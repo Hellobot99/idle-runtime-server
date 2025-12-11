@@ -1,0 +1,20 @@
+{
+    "name": "C++ Game Server Dev",
+    "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu-22.04",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "zxh404.vscode-proto3",
+                "waderyan.gitblame"
+            ]
+        }
+    },
+    // 컨테이너가 생성된 후 실행할 명령어 (라이브러리 자동 설치)
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libboost-all-dev protobuf-compiler libprotobuf-dev cmake gdb",
+    "remoteUser": "vscode"
+}
