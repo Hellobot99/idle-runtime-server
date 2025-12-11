@@ -1,0 +1,26 @@
+name: Server Build Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v3
+
+    - name: Install Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libboost-all-dev libprotobuf-dev protobuf-compiler cmake
+
+    - name: Generate Packets
+      run: make proto
+
+    - name: Build Server
+      run: make server-build
