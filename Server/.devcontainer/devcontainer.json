@@ -9,12 +9,11 @@
             "extensions": [
                 "ms-vscode.cpptools",
                 "ms-vscode.cmake-tools",
-                "zxh404.vscode-proto3",
-                "waderyan.gitblame"
+                "zxh404.vscode-proto3"
             ]
         }
     },
-    // 컨테이너가 생성된 후 실행할 명령어 (라이브러리 자동 설치)
+    // [롤백] 그냥 우분투가 주는 기본 버전(v3.12) 설치해라. 끝.
     "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libboost-all-dev protobuf-compiler libprotobuf-dev cmake gdb",
     "remoteUser": "vscode"
 }

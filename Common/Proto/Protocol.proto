@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package Protocol; // C++에서 사용할 네임스페이스 (Protocol::C_Login)
+
+// 유니티(C#)에서 사용할 옵션
+option csharp_namespace = "GameClient.Network.Gen";
+
+// 1. 클라이언트 -> 서버: 로그인 요청
+message C_Login {
+  string user_id = 1;
+  string password = 2;
+}
+
+// 2. 서버 -> 클라이언트: 로그인 응답
+message S_Login {
+  bool success = 1;
+  uint64 player_uid = 2; // 플레이어 고유 번호
+  string message = 3;    // 실패 사유 등
+}
