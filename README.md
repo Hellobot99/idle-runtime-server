@@ -25,7 +25,9 @@ git clone git@github.com:project-idle-runtime/Project-Idle-Runtime.git
 ```bash
 cd ..
 ./run_server.sh
+```
 
+```bash
 // run_server.sh 권한이 없다고 뜰 시
 chmod +x run_server.sh
 ```
