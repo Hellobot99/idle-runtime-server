@@ -10,12 +10,12 @@
 
 ```bash
 git clone git@github.com:project-idle-runtime/Project-Idle-Runtime.git
-cd Project-Idle-Runtime
+cd Project-Idle-Runtime/Server
 ```
 
 ## 3. 서버 실행
 
-1. VS Code로 프로젝트 폴더를 엽니다.
+1. VS Code로 Project-Idle-Runtime/Server 폴더를 엽니다.
 
 2. 왼쪽 아래의 >< (녹색 아이콘) 을 클릭하거나 F1 키를 눌러 Dev Containers: Reopen in Container 를 선택합니다. 초기 실행 시 도커 이미지를 다운로드하느라 시간이 조금 걸릴 수 있습니다.
 
