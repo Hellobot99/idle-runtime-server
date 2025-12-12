@@ -9,6 +9,7 @@
 ## 2. 프로젝트 설치
 
 ```bash
+git config --global core.autocrlf input
 git clone git@github.com:project-idle-runtime/Project-Idle-Runtime.git
 cd Project-Idle-Runtime/Server
 ```
@@ -24,6 +25,7 @@ cd Project-Idle-Runtime/Server
 4. 아래 명령어로 서버를 빌드하고 실행합니다.
 
 ```bash
+cd ..
 ./run_server.sh
 
 // run_server.sh 권한이 없다고 뜰 시
