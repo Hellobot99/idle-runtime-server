@@ -11,7 +11,6 @@
 ```bash
 git config --global core.autocrlf input
 git clone git@github.com:project-idle-runtime/Project-Idle-Runtime.git
-cd Project-Idle-Runtime/Server
 ```
 
 ## 3. 서버 실행
