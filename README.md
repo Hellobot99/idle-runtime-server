@@ -9,7 +9,6 @@
 ## 2. 프로젝트 설치
 
 ```bash
-git config --global core.autocrlf input
 git clone git@github.com:project-idle-runtime/Project-Idle-Runtime.git
 ```
 
