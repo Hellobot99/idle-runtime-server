@@ -17,3 +17,25 @@ message S_Login {
   uint64 player_uid = 2; // 플레이어 고유 번호
   string message = 3;    // 실패 사유 등
 }
+
+// --- START : 테스트 메시지들
+//
+// T1. 채팅 메시지 전송 (클라 -> 서버)
+message C_Chat {
+  string message = 1;
+}
+
+// T2. 채팅 메시지 브로드캐스트 (서버 -> 모든 클라)
+message S_Chat {
+  uint64 player_uid = 1;
+  string user_id = 2;
+  string message = 3;
+}
+
+// T3. 시스템 공지/알림 (서버 -> 모든 클라)
+message S_Notice {
+  string notice_text = 1;
+  string notice_type = 2; // "ALERT", "EVENT", "MAINTENANCE" 등
+}
+//
+// --- END
