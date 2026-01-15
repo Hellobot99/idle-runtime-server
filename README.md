@@ -43,21 +43,3 @@ chmod +x run_server.sh
 ```bash
 make proto
 ```
-
-# 클라이언트(Unity)
-
-## 환경 세팅과 테스트 씬 실행
-
-1. Unity Hub 설치 및 실행
-
-2. `Projects - Adds`, Client 폴더 선택하여 추가
-
-3. 추가된 프로젝트를 클릭하여 보이는 Install `Version 6000.2.8f1`버튼 클릭 후, Android 관련 선택지 및 Windows Build Support 선택 후 설치
-
-4. 에디터가 실행되면 테스트를 시작하고자 하는 씬에서 플레이(▶)
-
-## 실행 옵션 및 로컬 데이터 저장
-
-- 게임 시작 시 세팅은 `/Scriptable Object` 폴더의 에셋 파일에서 설정(네트워크 설정 등)
-
-- 추후 작성될 가변 데이터(json 등)는 `Application.persistentDataPath`(Windows의 경우, `C:\Users\[사용자 이름]\AppData\LocalLow\[회사 이름]\[게임 이름]`) 등 사용
