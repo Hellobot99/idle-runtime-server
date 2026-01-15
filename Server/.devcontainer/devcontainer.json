@@ -1,9 +1,22 @@
 {
     "name": "C++ Game Server Dev",
-    "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu-22.04",
+
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
     "features": {
         "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+        "ghcr.io/devcontainers/features/common-utils:2": {
+        "installZsh": true,
+        "configureZshAsDefaultShell": true,
+        "installOhMyZsh": true,
+        "upgradePackages": true,
+        "username": "vscode"
+        },
+        "ghcr.io/devcontainers/features/dotnet:2": { "version": "8.0" }
     },
+
     "customizations": {
         "vscode": {
             "extensions": [
@@ -13,7 +26,8 @@
             ]
         }
     },
-    // [롤백] 그냥 우분투가 주는 기본 버전(v3.12) 설치해라. 끝.
-    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libboost-all-dev protobuf-compiler libprotobuf-dev cmake gdb",
+
+    "forwardPorts": [7777, 3306, 6379],
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libboost-all-dev protobuf-compiler libprotobuf-dev cmake gdb netcat-openbsd",
     "remoteUser": "vscode"
 }

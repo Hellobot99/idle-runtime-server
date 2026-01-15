@@ -551,6 +551,7 @@ class C_Chat PROTOBUF_FINAL :
 
   enum : int {
     kMessageFieldNumber = 1,
+    kChannelIdFieldNumber = 2,
   };
   // string message = 1;
   void clear_message();
@@ -577,6 +578,15 @@ class C_Chat PROTOBUF_FINAL :
   std::string* _internal_mutable_message();
   public:
 
+  // uint32 channel_id = 2;
+  void clear_channel_id();
+  ::PROTOBUF_NAMESPACE_ID::uint32 channel_id() const;
+  void set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_channel_id() const;
+  void _internal_set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.C_Chat)
  private:
   class _Internal;
@@ -585,6 +595,7 @@ class C_Chat PROTOBUF_FINAL :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 channel_id_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -706,6 +717,7 @@ class S_Chat PROTOBUF_FINAL :
     kUserIdFieldNumber = 2,
     kMessageFieldNumber = 3,
     kPlayerUidFieldNumber = 1,
+    kChannelIdFieldNumber = 4,
   };
   // string user_id = 2;
   void clear_user_id();
@@ -766,6 +778,15 @@ class S_Chat PROTOBUF_FINAL :
   void _internal_set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
+  // uint32 channel_id = 4;
+  void clear_channel_id();
+  ::PROTOBUF_NAMESPACE_ID::uint32 channel_id() const;
+  void set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_channel_id() const;
+  void _internal_set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_Chat)
  private:
   class _Internal;
@@ -776,6 +797,7 @@ class S_Chat PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr user_id_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
   ::PROTOBUF_NAMESPACE_ID::uint64 player_uid_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 channel_id_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -1342,6 +1364,26 @@ inline void C_Chat::unsafe_arena_set_allocated_message(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Chat.message)
 }
 
+// uint32 channel_id = 2;
+inline void C_Chat::clear_channel_id() {
+  channel_id_ = 0u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 C_Chat::_internal_channel_id() const {
+  return channel_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 C_Chat::channel_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Chat.channel_id)
+  return _internal_channel_id();
+}
+inline void C_Chat::_internal_set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  
+  channel_id_ = value;
+}
+inline void C_Chat::set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_channel_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Chat.channel_id)
+}
+
 // -------------------------------------------------------------------
 
 // S_Chat
@@ -1526,6 +1568,26 @@ inline void S_Chat::unsafe_arena_set_allocated_message(
   message_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       message, GetArena());
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Chat.message)
+}
+
+// uint32 channel_id = 4;
+inline void S_Chat::clear_channel_id() {
+  channel_id_ = 0u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 S_Chat::_internal_channel_id() const {
+  return channel_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 S_Chat::channel_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Chat.channel_id)
+  return _internal_channel_id();
+}
+inline void S_Chat::_internal_set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  
+  channel_id_ = value;
+}
+inline void S_Chat::set_channel_id(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_channel_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Chat.channel_id)
 }
 
 // -------------------------------------------------------------------

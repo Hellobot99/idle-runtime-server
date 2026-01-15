@@ -23,6 +23,7 @@ message S_Login {
 // T1. 채팅 메시지 전송 (클라 -> 서버)
 message C_Chat {
   string message = 1;
+  uint32 channel_id = 2; // 0: Global, 1~N: Specific Channels, 1000+: Crew ID;
 }
 
 // T2. 채팅 메시지 브로드캐스트 (서버 -> 모든 클라)
@@ -30,6 +31,7 @@ message S_Chat {
   uint64 player_uid = 1;
   string user_id = 2;
   string message = 3;
+  uint32 channel_id = 4;
 }
 
 // T3. 시스템 공지/알림 (서버 -> 모든 클라)

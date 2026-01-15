@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "IA0uGZAIjVs=",
+  "success": true,
+  "projectFilePath": "/workspaces/Server/TestClient/TestClient.csproj",
+  "expectedPackageFiles": [
+    "/home/vscode/.nuget/packages/google.protobuf/3.33.4/google.protobuf.3.33.4.nupkg.sha512"
+  ],
+  "logs": []
+}

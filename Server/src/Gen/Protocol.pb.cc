@@ -132,6 +132,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::Protocol::C_Chat, message_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_Chat, channel_id_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Chat, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -140,6 +141,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Chat, player_uid_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Chat, user_id_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Chat, message_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Chat, channel_id_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Notice, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -152,8 +154,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 0, -1, sizeof(::Protocol::C_Login)},
   { 7, -1, sizeof(::Protocol::S_Login)},
   { 15, -1, sizeof(::Protocol::C_Chat)},
-  { 21, -1, sizeof(::Protocol::S_Chat)},
-  { 29, -1, sizeof(::Protocol::S_Notice)},
+  { 22, -1, sizeof(::Protocol::S_Chat)},
+  { 31, -1, sizeof(::Protocol::S_Notice)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -168,9 +170,10 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "\n\016Protocol.proto\022\010Protocol\",\n\007C_Login\022\017\n"
   "\007user_id\030\001 \001(\t\022\020\n\010password\030\002 \001(\t\"\?\n\007S_Lo"
   "gin\022\017\n\007success\030\001 \001(\010\022\022\n\nplayer_uid\030\002 \001(\004"
-  "\022\017\n\007message\030\003 \001(\t\"\031\n\006C_Chat\022\017\n\007message\030\001"
-  " \001(\t\">\n\006S_Chat\022\022\n\nplayer_uid\030\001 \001(\004\022\017\n\007us"
-  "er_id\030\002 \001(\t\022\017\n\007message\030\003 \001(\t\"4\n\010S_Notice"
+  "\022\017\n\007message\030\003 \001(\t\"-\n\006C_Chat\022\017\n\007message\030\001"
+  " \001(\t\022\022\n\nchannel_id\030\002 \001(\r\"R\n\006S_Chat\022\022\n\npl"
+  "ayer_uid\030\001 \001(\004\022\017\n\007user_id\030\002 \001(\t\022\017\n\007messa"
+  "ge\030\003 \001(\t\022\022\n\nchannel_id\030\004 \001(\r\"4\n\010S_Notice"
   "\022\023\n\013notice_text\030\001 \001(\t\022\023\n\013notice_type\030\002 \001"
   "(\tB\031\252\002\026GameClient.Network.Genb\006proto3"
   ;
@@ -185,7 +188,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Pro
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Protocol_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Protocol_2eproto = {
-  false, false, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 317,
+  false, false, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 357,
   &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_sccs, descriptor_table_Protocol_2eproto_deps, 5, 0,
   schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
   file_level_metadata_Protocol_2eproto, 5, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
@@ -732,12 +735,14 @@ C_Chat::C_Chat(const C_Chat& from)
     message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_message(),
       GetArena());
   }
+  channel_id_ = from.channel_id_;
   // @@protoc_insertion_point(copy_constructor:Protocol.C_Chat)
 }
 
 void C_Chat::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_C_Chat_Protocol_2eproto.base);
   message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  channel_id_ = 0u;
 }
 
 C_Chat::~C_Chat() {
@@ -773,6 +778,7 @@ void C_Chat::Clear() {
   (void) cached_has_bits;
 
   message_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  channel_id_ = 0u;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -790,6 +796,13 @@ const char* C_Chat::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::int
           auto str = _internal_mutable_message();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.C_Chat.message"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 channel_id = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          channel_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -831,6 +844,12 @@ failure:
         1, this->_internal_message(), target);
   }
 
+  // uint32 channel_id = 2;
+  if (this->channel_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(2, this->_internal_channel_id(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -852,6 +871,13 @@ size_t C_Chat::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
         this->_internal_message());
+  }
+
+  // uint32 channel_id = 2;
+  if (this->channel_id() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_channel_id());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -888,6 +914,9 @@ void C_Chat::MergeFrom(const C_Chat& from) {
   if (from.message().size() > 0) {
     _internal_set_message(from._internal_message());
   }
+  if (from.channel_id() != 0) {
+    _internal_set_channel_id(from._internal_channel_id());
+  }
 }
 
 void C_Chat::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
@@ -912,6 +941,7 @@ void C_Chat::InternalSwap(C_Chat* other) {
   using std::swap;
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   message_.Swap(&other->message_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  swap(channel_id_, other->channel_id_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Chat::GetMetadata() const {
@@ -946,7 +976,9 @@ S_Chat::S_Chat(const S_Chat& from)
     message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_message(),
       GetArena());
   }
-  player_uid_ = from.player_uid_;
+  ::memcpy(&player_uid_, &from.player_uid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&channel_id_) -
+    reinterpret_cast<char*>(&player_uid_)) + sizeof(channel_id_));
   // @@protoc_insertion_point(copy_constructor:Protocol.S_Chat)
 }
 
@@ -954,7 +986,9 @@ void S_Chat::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_S_Chat_Protocol_2eproto.base);
   user_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  player_uid_ = PROTOBUF_ULONGLONG(0);
+  ::memset(&player_uid_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&channel_id_) -
+      reinterpret_cast<char*>(&player_uid_)) + sizeof(channel_id_));
 }
 
 S_Chat::~S_Chat() {
@@ -992,7 +1026,9 @@ void S_Chat::Clear() {
 
   user_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   message_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  player_uid_ = PROTOBUF_ULONGLONG(0);
+  ::memset(&player_uid_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&channel_id_) -
+      reinterpret_cast<char*>(&player_uid_)) + sizeof(channel_id_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1026,6 +1062,13 @@ const char* S_Chat::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::int
           auto str = _internal_mutable_message();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.S_Chat.message"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint32 channel_id = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 32)) {
+          channel_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1083,6 +1126,12 @@ failure:
         3, this->_internal_message(), target);
   }
 
+  // uint32 channel_id = 4;
+  if (this->channel_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(4, this->_internal_channel_id(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1118,6 +1167,13 @@ size_t S_Chat::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
         this->_internal_player_uid());
+  }
+
+  // uint32 channel_id = 4;
+  if (this->channel_id() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_channel_id());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1160,6 +1216,9 @@ void S_Chat::MergeFrom(const S_Chat& from) {
   if (from.player_uid() != 0) {
     _internal_set_player_uid(from._internal_player_uid());
   }
+  if (from.channel_id() != 0) {
+    _internal_set_channel_id(from._internal_channel_id());
+  }
 }
 
 void S_Chat::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
@@ -1185,7 +1244,12 @@ void S_Chat::InternalSwap(S_Chat* other) {
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   user_id_.Swap(&other->user_id_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   message_.Swap(&other->message_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  swap(player_uid_, other->player_uid_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(S_Chat, channel_id_)
+      + sizeof(S_Chat::channel_id_)
+      - PROTOBUF_FIELD_OFFSET(S_Chat, player_uid_)>(
+          reinterpret_cast<char*>(&player_uid_),
+          reinterpret_cast<char*>(&other->player_uid_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Chat::GetMetadata() const {
