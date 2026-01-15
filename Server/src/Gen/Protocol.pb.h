@@ -31,6 +31,7 @@
 #include <google/protobuf/message.h>
 #include <google/protobuf/repeated_field.h>  // IWYU pragma: export
 #include <google/protobuf/extension_set.h>  // IWYU pragma: export
+#include <google/protobuf/generated_enum_reflection.h>
 #include <google/protobuf/unknown_field_set.h>
 // @@protoc_insertion_point(includes)
 #include <google/protobuf/port_def.inc>
@@ -80,6 +81,35 @@ template<> ::Protocol::S_Notice* Arena::CreateMaybeMessage<::Protocol::S_Notice>
 PROTOBUF_NAMESPACE_CLOSE
 namespace Protocol {
 
+enum PacketId : int {
+  PKT_NONE = 0,
+  C_LOGIN = 1,
+  S_LOGIN = 2,
+  C_CHAT = 3,
+  S_CHAT = 4,
+  S_NOTICE = 5,
+  PacketId_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
+  PacketId_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
+};
+bool PacketId_IsValid(int value);
+constexpr PacketId PacketId_MIN = PKT_NONE;
+constexpr PacketId PacketId_MAX = S_NOTICE;
+constexpr int PacketId_ARRAYSIZE = PacketId_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PacketId_descriptor();
+template<typename T>
+inline const std::string& PacketId_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, PacketId>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function PacketId_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    PacketId_descriptor(), enum_t_value);
+}
+inline bool PacketId_Parse(
+    const std::string& name, PacketId* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<PacketId>(
+    PacketId_descriptor(), name, value);
+}
 // ===================================================================
 
 class C_Login PROTOBUF_FINAL :
@@ -1771,6 +1801,16 @@ inline void S_Notice::unsafe_arena_set_allocated_notice_type(
 // @@protoc_insertion_point(namespace_scope)
 
 }  // namespace Protocol
+
+PROTOBUF_NAMESPACE_OPEN
+
+template <> struct is_proto_enum< ::Protocol::PacketId> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::PacketId>() {
+  return ::Protocol::PacketId_descriptor();
+}
+
+PROTOBUF_NAMESPACE_CLOSE
 
 // @@protoc_insertion_point(global_scope)
 

@@ -1,0 +1,1 @@
+class SocialSystem { public: void Update(float dt) {} };

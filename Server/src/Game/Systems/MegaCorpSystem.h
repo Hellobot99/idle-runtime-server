@@ -1,0 +1,1 @@
+class MegaCorpSystem { public: void Update(float dt) {} };

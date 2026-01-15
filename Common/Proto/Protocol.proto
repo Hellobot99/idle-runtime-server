@@ -5,6 +5,21 @@ package Protocol; // C++에서 사용할 네임스페이스 (Protocol::C_Login)
 // 유니티(C#)에서 사용할 옵션
 option csharp_namespace = "GameClient.Network.Gen";
 
+enum PacketId {
+  PKT_NONE = 0;
+  
+  // 로그인 관련
+  C_LOGIN = 1;
+  S_LOGIN = 2;
+
+  // 채팅 관련
+  C_CHAT = 3;
+  S_CHAT = 4;
+
+  // 알림/공지
+  S_NOTICE = 5;
+}
+
 // 1. 클라이언트 -> 서버: 로그인 요청
 message C_Login {
   string user_id = 1;
