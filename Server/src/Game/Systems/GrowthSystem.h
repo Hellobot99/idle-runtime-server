@@ -1,1 +1,0 @@
-class GrowthSystem { public: void Update(float dt) {} };

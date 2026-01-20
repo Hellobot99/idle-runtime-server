@@ -1,1 +1,0 @@
-class UserManager { public: void Update(float dt) {} };
