@@ -6,9 +6,10 @@
 
 class UserDAO {
 public:
-    // 유저 정보와 하드웨어 정보를 한 번에 로드
-    static bool LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerData& outData);
+    static int64_t FindUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey);
 
-    // 하드웨어 성장 정보 저장 (존재하면 Update, 없으면 Insert)
+    static int64_t CreateUser(sql::Connection* con, const std::string& authType, const std::string& authKey, const std::string& defaultUsername);
+
+    static bool LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerData& outData);
     static bool SaveHardware(sql::Connection* con, int64_t userId, const HardwareInfo& hw);
 };

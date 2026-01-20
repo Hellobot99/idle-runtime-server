@@ -2,6 +2,74 @@
 #include <cppconn/exception.h>
 #include <iostream>
 
+int64_t UserDAO::FindUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey) {
+    if (!con) return -1;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "SELECT user_id FROM user_auth WHERE auth_type = ? AND auth_key = ?"
+        ));
+        pstmt->setString(1, authType);
+        pstmt->setString(2, authKey);
+
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+        if (res->next()) {
+            return res->getInt64("user_id");
+        }
+        return -1;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] FindUser Error: " << e.what() << std::endl;
+        return -1;
+    }
+}
+
+int64_t UserDAO::CreateUser(sql::Connection* con, const std::string& authType, const std::string& authKey, const std::string& defaultUsername) {
+    if (!con) return -1;
+
+    try {
+        con->setAutoCommit(false);
+
+        std::unique_ptr<sql::PreparedStatement> pstmtUser(con->prepareStatement(
+            "INSERT INTO users (username) VALUES (?)"
+        ));
+        pstmtUser->setString(1, defaultUsername);
+        pstmtUser->executeUpdate();
+
+        std::unique_ptr<sql::PreparedStatement> pstmtId(con->prepareStatement("SELECT LAST_INSERT_ID()"));
+        std::unique_ptr<sql::ResultSet> resId(pstmtId->executeQuery());
+        
+        int64_t newUserId = -1;
+        if (resId->next()) {
+            newUserId = resId->getInt64(1);
+        }
+
+        if (newUserId == -1) throw sql::SQLException("Failed to retrieve new user ID");
+
+        std::unique_ptr<sql::PreparedStatement> pstmtAuth(con->prepareStatement(
+            "INSERT INTO user_auth (user_id, auth_type, auth_key) VALUES (?, ?, ?)"
+        ));
+        pstmtAuth->setInt64(1, newUserId);
+        pstmtAuth->setString(2, authType);
+        pstmtAuth->setString(3, authKey);
+        pstmtAuth->executeUpdate();
+
+        SaveHardware(con, newUserId, {1, 1, 1}); 
+
+        con->commit();
+        con->setAutoCommit(true);
+
+        return newUserId;
+
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] CreateUser Error: " << e.what() << std::endl;
+        try {
+            con->rollback();
+            con->setAutoCommit(true);
+        } catch (...) {}
+        return -1;
+    }
+}
+
 bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerData& outData) {
     if (!con) return false;
 

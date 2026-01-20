@@ -20,7 +20,9 @@ public:
     void Initialize(const std::string& dbUrl, const std::string& redisHost);
     void Stop();
 
-    // ================= [API] 게임 로직용 함수들 =================
+    void TryLogin(const std::string& authType, const std::string& authKey, std::function<void(int64_t)> callback);
+
+    void RegisterUser(const std::string& authType, const std::string& authKey, const std::string& username, std::function<void(int64_t)> callback);
 
     // 1. 유저 데이터 로드
     void LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback);

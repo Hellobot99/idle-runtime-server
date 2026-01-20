@@ -1,6 +1,7 @@
 #include "ClientSession.h"
 #include "Server.h"
 #include "Command.h"
+#include "PacketHandler.h" // [핵심] 패킷 핸들러 헤더 추가
 #include <iostream>
 #include "../Gen/Protocol.pb.h"
 
@@ -25,6 +26,7 @@ void ClientSession::Disconnect()
 {
     if (!socket_.is_open()) return;
 
+    // 연결 종료 시 로그아웃 처리는 여전히 필요함
     if (!name_.empty()) {
         auto cmd = std::make_unique<LogoutCommand>(sessionId_, name_);
         if (g_Server) Server::GetGLTInputQueue().Push(std::move(cmd));
@@ -35,7 +37,7 @@ void ClientSession::Disconnect()
     std::cout << "[Session] Disconnected Client: " << sessionId_ << std::endl;
 }
 
-// [1] 비동기 읽기
+// [1] 비동기 읽기 (헤더)
 void ClientSession::ReadHeader()
 {
     auto self(shared_from_this());
@@ -47,6 +49,7 @@ void ClientSession::ReadHeader()
                 if (!ec) {
                     const PacketHeader* header = boost::asio::buffer_cast<const PacketHeader*>(input_buffer_.data());
 
+                    // 헤더 유효성 검사
                     if (header->size < sizeof(PacketHeader) || header->size > 10000) {
                         Disconnect();
                         return;
@@ -55,6 +58,7 @@ void ClientSession::ReadHeader()
                     std::size_t bodySize = header->size - sizeof(PacketHeader);
                     if (bodySize > 0) ReadBody(bodySize);
                     else {
+                        // 바디가 없는 패킷 처리
                         ProcessPacket(header, nullptr);
                         input_buffer_.consume(sizeof(PacketHeader));
                         ReadHeader();
@@ -66,6 +70,7 @@ void ClientSession::ReadHeader()
             }));
 }
 
+// [1-2] 비동기 읽기 (바디)
 void ClientSession::ReadBody(std::size_t bodySize)
 {
     auto self(shared_from_this());
@@ -79,7 +84,7 @@ void ClientSession::ReadBody(std::size_t bodySize)
                     const PacketHeader* header = reinterpret_cast<const PacketHeader*>(dataPtr);
                     const char* payload = dataPtr + sizeof(PacketHeader);
 
-                    // Protobuf 파싱 호출
+                    // 패킷 처리 위임
                     ProcessPacket(header, payload);
 
                     input_buffer_.consume(sizeof(PacketHeader) + bodySize);
@@ -91,46 +96,10 @@ void ClientSession::ReadBody(std::size_t bodySize)
             }));
 }
 
-// [2] 패킷 파싱
 void ClientSession::ProcessPacket(const PacketHeader* header, const char* payload)
 {
-    std::unique_ptr<ICommand> command = nullptr;
-    int bodySize = header->size - sizeof(PacketHeader);
-
-    switch (header->id)
-    {
-    case Protocol::C_LOGIN:
-    {
-        Protocol::C_Login pkt; 
-        if (pkt.ParseFromArray(payload, bodySize))
-        {
-            // Proto 정의: string user_id = 1;
-            std::cout << "[RECV] LOGIN_REQ: " << pkt.user_id() << std::endl;
-            
-            // LoginCommand 생성
-            command = std::make_unique<LoginCommand>(sessionId_, pkt.user_id(), pkt.password());
-        }
-        break;
-    }
-
-    case Protocol::C_CHAT:
-    {
-        Protocol::C_Chat pkt;
-        if (pkt.ParseFromArray(payload, bodySize))
-        {
-            std::cout << "[RECV] CHAT: " << pkt.message() << std::endl;
-            
-            command = std::make_unique<ChatCommand>(sessionId_, pkt.message());
-        }
-        break;
-    }
-    
-    // 필요한 경우 다른 케이스 추가
-    }
-
-    if (command && g_Server) {
-        Server::GetGLTInputQueue().Push(std::move(command));
-    }
+    uint16_t bodySize = header->size - sizeof(PacketHeader);
+    PacketHandler::HandlePacket(shared_from_this(), header->id, payload, bodySize);
 }
 
 // [3] 패킷 전송
@@ -176,4 +145,3 @@ void ClientSession::DoWrite()
                 }
             }));
 }
-

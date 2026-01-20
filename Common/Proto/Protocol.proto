@@ -1,58 +1,129 @@
 syntax = "proto3";
 
-package Protocol; // C++에서 사용할 네임스페이스 (Protocol::C_Login)
+package Protocol;
 
-// 유니티(C#)에서 사용할 옵션
 option csharp_namespace = "GameClient.Network.Gen";
 
 enum PacketId {
   PKT_NONE = 0;
   
-  // 로그인 관련
+  // [1] 인증 관련 (Auth)
   C_LOGIN = 1;
   S_LOGIN = 2;
+  C_REGISTER = 3;     // 회원가입 요청
+  S_REGISTER = 4;     // 회원가입 응답
 
-  // 채팅 관련
-  C_CHAT = 3;
-  S_CHAT = 4;
+  // [2] 게임 진입 & 데이터 로딩 (Login 성공 후)
+  C_ENTER_GAME = 5;   // 게임 입장 요청 (데이터 주세요)
+  S_PLAYER_INFO = 6;  // 내 정보(재화, 스탯 등) 전송
 
-  // 알림/공지
-  S_NOTICE = 5;
+  // [3] 채팅 & 알림
+  C_CHAT = 7;
+  S_CHAT = 8;
+  S_NOTICE = 9;
+
+  // [4] 인게임 플레이 (성장 & 전투)
+  C_UPGRADE_HARDWARE = 10; // 장비 업그레이드 요청
+  S_UPGRADE_HARDWARE = 11; // 장비 업그레이드 결과
+
+  // [5] 시스템 관리
+  C_PING = 99; // 연결 확인 (Heartbeat)
+  S_PONG = 100;
 }
 
-// 1. 클라이언트 -> 서버: 로그인 요청
+// ---------------------------------------------
+// 1. 인증 (Auth)
+// ---------------------------------------------
+
 message C_Login {
-  string user_id = 1;
-  string password = 2;
+  string auth_type = 1; // "DEVICE", "GOOGLE" 등
+  string auth_key = 2;  // DeviceID 또는 Token
 }
 
-// 2. 서버 -> 클라이언트: 로그인 응답
 message S_Login {
   bool success = 1;
-  uint64 player_uid = 2; // 플레이어 고유 번호
-  string message = 3;    // 실패 사유 등
+  uint64 player_uid = 2; // 플레이어 고유 ID (DB PK)
+  string message = 3;    // 실패 시 이유
 }
 
-// --- START : 테스트 메시지들
-//
-// T1. 채팅 메시지 전송 (클라 -> 서버)
+message C_Register {
+  string auth_type = 1; 
+  string auth_key = 2;
+  string nickname = 3;   // 초기 닉네임 설정
+}
+
+message S_Register {
+  bool success = 1;
+  string message = 2;
+}
+
+// ---------------------------------------------
+// 2. 데이터 로딩 (User Data)
+// ---------------------------------------------
+
+// 로그인 성공 후, 클라가 "준비됐으니 데이터 줘"라고 보냄
+message C_EnterGame {
+  uint64 player_uid = 1;
+}
+
+// 서버가 DB에서 긁어온 유저의 모든 정보를 줌 (가장 중요 ⭐)
+message S_PlayerInfo {
+  uint64 player_uid = 1;
+  string nickname = 2;
+  
+  // 재화 (User_Progress 테이블 참고)
+  uint64 gold = 3;      // 크레딧
+  uint64 dia = 4;       // 유료 재화
+  int32 level = 5;      // 플레이어 레벨
+  uint64 exp = 6;       // 경험치
+
+  // 하드웨어 스펙 (User_Hardware 테이블 참고)
+  int32 cpu_level = 7;
+  int32 ram_level = 8;
+  int32 network_level = 9;
+}
+
+// ---------------------------------------------
+// 3. 인게임 플레이
+// ---------------------------------------------
+
 message C_Chat {
   string message = 1;
-  uint32 channel_id = 2; // 0: Global, 1~N: Specific Channels, 1000+: Crew ID;
+  uint32 channel_id = 2; 
 }
 
-// T2. 채팅 메시지 브로드캐스트 (서버 -> 모든 클라)
 message S_Chat {
   uint64 player_uid = 1;
-  string user_id = 2;
+  string nickname = 2;    // user_id 대신 nickname 사용 추천
   string message = 3;
   uint32 channel_id = 4;
 }
 
-// T3. 시스템 공지/알림 (서버 -> 모든 클라)
 message S_Notice {
   string notice_text = 1;
-  string notice_type = 2; // "ALERT", "EVENT", "MAINTENANCE" 등
+  string notice_type = 2; 
 }
-//
-// --- END
+
+// 하드웨어 업그레이드 (성장 시스템)
+message C_UpgradeHardware {
+  // 0: CPU, 1: RAM, 2: NETWORK
+  int32 hardware_type = 1; 
+}
+
+message S_UpgradeHardware {
+  bool success = 1;
+  int32 hardware_type = 2;
+  int32 new_level = 3;      // 변경된 레벨
+  uint64 remain_gold = 4;   // 차감되고 남은 돈 (동기화용)
+  uint64 current_dps = 5;   // 갱신된 위협도(공격력)
+}
+
+// ---------------------------------------------
+// 4. 시스템
+// ---------------------------------------------
+message C_Ping { 
+  int64 timestamp = 1; 
+}
+message S_Pong { 
+  int64 timestamp = 1; 
+}

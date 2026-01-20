@@ -43,6 +43,28 @@ void PersistenceManager::Stop() {
     std::cout << "[Persistence] Stopped." << std::endl;
 }
 
+void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey, std::function<void(int64_t)> callback) {
+    PushTask([authType, authKey, callback](sql::Connection* con) {
+        // DB 스레드에서 UserDAO 호출
+        int64_t userId = UserDAO::FindUserByAuthKey(con, authType, authKey);
+        
+        // 결과 콜백 (메인 로직에서 처리됨)
+        // userId가 -1이면 유저 없음(회원가입 필요)
+        if (callback) callback(userId);
+    });
+}
+
+// [신규] 회원가입 (새 유저 생성)
+void PersistenceManager::RegisterUser(const std::string& authType, const std::string& authKey, const std::string& username, std::function<void(int64_t)> callback) {
+    PushTask([authType, authKey, username, callback](sql::Connection* con) {
+        // DB 스레드에서 생성 트랜잭션 실행
+        int64_t newUserId = UserDAO::CreateUser(con, authType, authKey, username);
+        
+        // 생성된 ID 반환 (-1이면 실패)
+        if (callback) callback(newUserId);
+    });
+}
+
 void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback) {
     // *원래는 Redis 조회를 먼저 해야 하지만, 여기선 생략하고 비동기 DB 조회만 구현*
     PushTask([userId, callback](sql::Connection* con) {

@@ -48,7 +48,7 @@ struct TableStruct_Protocol_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxillaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[5]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[13]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -59,9 +59,21 @@ namespace Protocol {
 class C_Chat;
 class C_ChatDefaultTypeInternal;
 extern C_ChatDefaultTypeInternal _C_Chat_default_instance_;
+class C_EnterGame;
+class C_EnterGameDefaultTypeInternal;
+extern C_EnterGameDefaultTypeInternal _C_EnterGame_default_instance_;
 class C_Login;
 class C_LoginDefaultTypeInternal;
 extern C_LoginDefaultTypeInternal _C_Login_default_instance_;
+class C_Ping;
+class C_PingDefaultTypeInternal;
+extern C_PingDefaultTypeInternal _C_Ping_default_instance_;
+class C_Register;
+class C_RegisterDefaultTypeInternal;
+extern C_RegisterDefaultTypeInternal _C_Register_default_instance_;
+class C_UpgradeHardware;
+class C_UpgradeHardwareDefaultTypeInternal;
+extern C_UpgradeHardwareDefaultTypeInternal _C_UpgradeHardware_default_instance_;
 class S_Chat;
 class S_ChatDefaultTypeInternal;
 extern S_ChatDefaultTypeInternal _S_Chat_default_instance_;
@@ -71,13 +83,33 @@ extern S_LoginDefaultTypeInternal _S_Login_default_instance_;
 class S_Notice;
 class S_NoticeDefaultTypeInternal;
 extern S_NoticeDefaultTypeInternal _S_Notice_default_instance_;
+class S_PlayerInfo;
+class S_PlayerInfoDefaultTypeInternal;
+extern S_PlayerInfoDefaultTypeInternal _S_PlayerInfo_default_instance_;
+class S_Pong;
+class S_PongDefaultTypeInternal;
+extern S_PongDefaultTypeInternal _S_Pong_default_instance_;
+class S_Register;
+class S_RegisterDefaultTypeInternal;
+extern S_RegisterDefaultTypeInternal _S_Register_default_instance_;
+class S_UpgradeHardware;
+class S_UpgradeHardwareDefaultTypeInternal;
+extern S_UpgradeHardwareDefaultTypeInternal _S_UpgradeHardware_default_instance_;
 }  // namespace Protocol
 PROTOBUF_NAMESPACE_OPEN
 template<> ::Protocol::C_Chat* Arena::CreateMaybeMessage<::Protocol::C_Chat>(Arena*);
+template<> ::Protocol::C_EnterGame* Arena::CreateMaybeMessage<::Protocol::C_EnterGame>(Arena*);
 template<> ::Protocol::C_Login* Arena::CreateMaybeMessage<::Protocol::C_Login>(Arena*);
+template<> ::Protocol::C_Ping* Arena::CreateMaybeMessage<::Protocol::C_Ping>(Arena*);
+template<> ::Protocol::C_Register* Arena::CreateMaybeMessage<::Protocol::C_Register>(Arena*);
+template<> ::Protocol::C_UpgradeHardware* Arena::CreateMaybeMessage<::Protocol::C_UpgradeHardware>(Arena*);
 template<> ::Protocol::S_Chat* Arena::CreateMaybeMessage<::Protocol::S_Chat>(Arena*);
 template<> ::Protocol::S_Login* Arena::CreateMaybeMessage<::Protocol::S_Login>(Arena*);
 template<> ::Protocol::S_Notice* Arena::CreateMaybeMessage<::Protocol::S_Notice>(Arena*);
+template<> ::Protocol::S_PlayerInfo* Arena::CreateMaybeMessage<::Protocol::S_PlayerInfo>(Arena*);
+template<> ::Protocol::S_Pong* Arena::CreateMaybeMessage<::Protocol::S_Pong>(Arena*);
+template<> ::Protocol::S_Register* Arena::CreateMaybeMessage<::Protocol::S_Register>(Arena*);
+template<> ::Protocol::S_UpgradeHardware* Arena::CreateMaybeMessage<::Protocol::S_UpgradeHardware>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace Protocol {
 
@@ -85,15 +117,23 @@ enum PacketId : int {
   PKT_NONE = 0,
   C_LOGIN = 1,
   S_LOGIN = 2,
-  C_CHAT = 3,
-  S_CHAT = 4,
-  S_NOTICE = 5,
+  C_REGISTER = 3,
+  S_REGISTER = 4,
+  C_ENTER_GAME = 5,
+  S_PLAYER_INFO = 6,
+  C_CHAT = 7,
+  S_CHAT = 8,
+  S_NOTICE = 9,
+  C_UPGRADE_HARDWARE = 10,
+  S_UPGRADE_HARDWARE = 11,
+  C_PING = 99,
+  S_PONG = 100,
   PacketId_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
   PacketId_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
 };
 bool PacketId_IsValid(int value);
 constexpr PacketId PacketId_MIN = PKT_NONE;
-constexpr PacketId PacketId_MAX = S_NOTICE;
+constexpr PacketId PacketId_MAX = S_PONG;
 constexpr int PacketId_ARRAYSIZE = PacketId_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PacketId_descriptor();
@@ -225,57 +265,57 @@ class C_Login PROTOBUF_FINAL :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kUserIdFieldNumber = 1,
-    kPasswordFieldNumber = 2,
+    kAuthTypeFieldNumber = 1,
+    kAuthKeyFieldNumber = 2,
   };
-  // string user_id = 1;
-  void clear_user_id();
-  const std::string& user_id() const;
-  void set_user_id(const std::string& value);
-  void set_user_id(std::string&& value);
-  void set_user_id(const char* value);
-  void set_user_id(const char* value, size_t size);
-  std::string* mutable_user_id();
-  std::string* release_user_id();
-  void set_allocated_user_id(std::string* user_id);
+  // string auth_type = 1;
+  void clear_auth_type();
+  const std::string& auth_type() const;
+  void set_auth_type(const std::string& value);
+  void set_auth_type(std::string&& value);
+  void set_auth_type(const char* value);
+  void set_auth_type(const char* value, size_t size);
+  std::string* mutable_auth_type();
+  std::string* release_auth_type();
+  void set_allocated_auth_type(std::string* auth_type);
   GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
   "    string fields are deprecated and will be removed in a"
   "    future release.")
-  std::string* unsafe_arena_release_user_id();
+  std::string* unsafe_arena_release_auth_type();
   GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
   "    string fields are deprecated and will be removed in a"
   "    future release.")
-  void unsafe_arena_set_allocated_user_id(
-      std::string* user_id);
+  void unsafe_arena_set_allocated_auth_type(
+      std::string* auth_type);
   private:
-  const std::string& _internal_user_id() const;
-  void _internal_set_user_id(const std::string& value);
-  std::string* _internal_mutable_user_id();
+  const std::string& _internal_auth_type() const;
+  void _internal_set_auth_type(const std::string& value);
+  std::string* _internal_mutable_auth_type();
   public:
 
-  // string password = 2;
-  void clear_password();
-  const std::string& password() const;
-  void set_password(const std::string& value);
-  void set_password(std::string&& value);
-  void set_password(const char* value);
-  void set_password(const char* value, size_t size);
-  std::string* mutable_password();
-  std::string* release_password();
-  void set_allocated_password(std::string* password);
+  // string auth_key = 2;
+  void clear_auth_key();
+  const std::string& auth_key() const;
+  void set_auth_key(const std::string& value);
+  void set_auth_key(std::string&& value);
+  void set_auth_key(const char* value);
+  void set_auth_key(const char* value, size_t size);
+  std::string* mutable_auth_key();
+  std::string* release_auth_key();
+  void set_allocated_auth_key(std::string* auth_key);
   GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
   "    string fields are deprecated and will be removed in a"
   "    future release.")
-  std::string* unsafe_arena_release_password();
+  std::string* unsafe_arena_release_auth_key();
   GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
   "    string fields are deprecated and will be removed in a"
   "    future release.")
-  void unsafe_arena_set_allocated_password(
-      std::string* password);
+  void unsafe_arena_set_allocated_auth_key(
+      std::string* auth_key);
   private:
-  const std::string& _internal_password() const;
-  void _internal_set_password(const std::string& value);
-  std::string* _internal_mutable_password();
+  const std::string& _internal_auth_key() const;
+  void _internal_set_auth_key(const std::string& value);
+  std::string* _internal_mutable_auth_key();
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.C_Login)
@@ -285,8 +325,8 @@ class C_Login PROTOBUF_FINAL :
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr user_id_;
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr password_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr auth_type_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr auth_key_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -467,6 +507,755 @@ class S_Login PROTOBUF_FINAL :
 };
 // -------------------------------------------------------------------
 
+class C_Register PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_Register) */ {
+ public:
+  inline C_Register() : C_Register(nullptr) {};
+  virtual ~C_Register();
+
+  C_Register(const C_Register& from);
+  C_Register(C_Register&& from) noexcept
+    : C_Register() {
+    *this = ::std::move(from);
+  }
+
+  inline C_Register& operator=(const C_Register& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_Register& operator=(C_Register&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_Register& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_Register* internal_default_instance() {
+    return reinterpret_cast<const C_Register*>(
+               &_C_Register_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    2;
+
+  friend void swap(C_Register& a, C_Register& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_Register* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_Register* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_Register* New() const final {
+    return CreateMaybeMessage<C_Register>(nullptr);
+  }
+
+  C_Register* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_Register>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_Register& from);
+  void MergeFrom(const C_Register& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_Register* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_Register";
+  }
+  protected:
+  explicit C_Register(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kAuthTypeFieldNumber = 1,
+    kAuthKeyFieldNumber = 2,
+    kNicknameFieldNumber = 3,
+  };
+  // string auth_type = 1;
+  void clear_auth_type();
+  const std::string& auth_type() const;
+  void set_auth_type(const std::string& value);
+  void set_auth_type(std::string&& value);
+  void set_auth_type(const char* value);
+  void set_auth_type(const char* value, size_t size);
+  std::string* mutable_auth_type();
+  std::string* release_auth_type();
+  void set_allocated_auth_type(std::string* auth_type);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_auth_type();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_auth_type(
+      std::string* auth_type);
+  private:
+  const std::string& _internal_auth_type() const;
+  void _internal_set_auth_type(const std::string& value);
+  std::string* _internal_mutable_auth_type();
+  public:
+
+  // string auth_key = 2;
+  void clear_auth_key();
+  const std::string& auth_key() const;
+  void set_auth_key(const std::string& value);
+  void set_auth_key(std::string&& value);
+  void set_auth_key(const char* value);
+  void set_auth_key(const char* value, size_t size);
+  std::string* mutable_auth_key();
+  std::string* release_auth_key();
+  void set_allocated_auth_key(std::string* auth_key);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_auth_key();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_auth_key(
+      std::string* auth_key);
+  private:
+  const std::string& _internal_auth_key() const;
+  void _internal_set_auth_key(const std::string& value);
+  std::string* _internal_mutable_auth_key();
+  public:
+
+  // string nickname = 3;
+  void clear_nickname();
+  const std::string& nickname() const;
+  void set_nickname(const std::string& value);
+  void set_nickname(std::string&& value);
+  void set_nickname(const char* value);
+  void set_nickname(const char* value, size_t size);
+  std::string* mutable_nickname();
+  std::string* release_nickname();
+  void set_allocated_nickname(std::string* nickname);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_nickname();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_nickname(
+      std::string* nickname);
+  private:
+  const std::string& _internal_nickname() const;
+  void _internal_set_nickname(const std::string& value);
+  std::string* _internal_mutable_nickname();
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_Register)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr auth_type_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr auth_key_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_Register PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Register) */ {
+ public:
+  inline S_Register() : S_Register(nullptr) {};
+  virtual ~S_Register();
+
+  S_Register(const S_Register& from);
+  S_Register(S_Register&& from) noexcept
+    : S_Register() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Register& operator=(const S_Register& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Register& operator=(S_Register&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_Register& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_Register* internal_default_instance() {
+    return reinterpret_cast<const S_Register*>(
+               &_S_Register_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    3;
+
+  friend void swap(S_Register& a, S_Register& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Register* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Register* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_Register* New() const final {
+    return CreateMaybeMessage<S_Register>(nullptr);
+  }
+
+  S_Register* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_Register>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_Register& from);
+  void MergeFrom(const S_Register& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Register* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Register";
+  }
+  protected:
+  explicit S_Register(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMessageFieldNumber = 2,
+    kSuccessFieldNumber = 1,
+  };
+  // string message = 2;
+  void clear_message();
+  const std::string& message() const;
+  void set_message(const std::string& value);
+  void set_message(std::string&& value);
+  void set_message(const char* value);
+  void set_message(const char* value, size_t size);
+  std::string* mutable_message();
+  std::string* release_message();
+  void set_allocated_message(std::string* message);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_message();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_message(
+      std::string* message);
+  private:
+  const std::string& _internal_message() const;
+  void _internal_set_message(const std::string& value);
+  std::string* _internal_mutable_message();
+  public:
+
+  // bool success = 1;
+  void clear_success();
+  bool success() const;
+  void set_success(bool value);
+  private:
+  bool _internal_success() const;
+  void _internal_set_success(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Register)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+  bool success_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class C_EnterGame PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_EnterGame) */ {
+ public:
+  inline C_EnterGame() : C_EnterGame(nullptr) {};
+  virtual ~C_EnterGame();
+
+  C_EnterGame(const C_EnterGame& from);
+  C_EnterGame(C_EnterGame&& from) noexcept
+    : C_EnterGame() {
+    *this = ::std::move(from);
+  }
+
+  inline C_EnterGame& operator=(const C_EnterGame& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_EnterGame& operator=(C_EnterGame&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_EnterGame& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_EnterGame* internal_default_instance() {
+    return reinterpret_cast<const C_EnterGame*>(
+               &_C_EnterGame_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(C_EnterGame& a, C_EnterGame& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_EnterGame* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_EnterGame* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_EnterGame* New() const final {
+    return CreateMaybeMessage<C_EnterGame>(nullptr);
+  }
+
+  C_EnterGame* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_EnterGame>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_EnterGame& from);
+  void MergeFrom(const C_EnterGame& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_EnterGame* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_EnterGame";
+  }
+  protected:
+  explicit C_EnterGame(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kPlayerUidFieldNumber = 1,
+  };
+  // uint64 player_uid = 1;
+  void clear_player_uid();
+  ::PROTOBUF_NAMESPACE_ID::uint64 player_uid() const;
+  void set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_player_uid() const;
+  void _internal_set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_EnterGame)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 player_uid_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_PlayerInfo PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_PlayerInfo) */ {
+ public:
+  inline S_PlayerInfo() : S_PlayerInfo(nullptr) {};
+  virtual ~S_PlayerInfo();
+
+  S_PlayerInfo(const S_PlayerInfo& from);
+  S_PlayerInfo(S_PlayerInfo&& from) noexcept
+    : S_PlayerInfo() {
+    *this = ::std::move(from);
+  }
+
+  inline S_PlayerInfo& operator=(const S_PlayerInfo& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_PlayerInfo& operator=(S_PlayerInfo&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_PlayerInfo& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_PlayerInfo* internal_default_instance() {
+    return reinterpret_cast<const S_PlayerInfo*>(
+               &_S_PlayerInfo_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    5;
+
+  friend void swap(S_PlayerInfo& a, S_PlayerInfo& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_PlayerInfo* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_PlayerInfo* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_PlayerInfo* New() const final {
+    return CreateMaybeMessage<S_PlayerInfo>(nullptr);
+  }
+
+  S_PlayerInfo* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_PlayerInfo>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_PlayerInfo& from);
+  void MergeFrom(const S_PlayerInfo& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_PlayerInfo* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_PlayerInfo";
+  }
+  protected:
+  explicit S_PlayerInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kNicknameFieldNumber = 2,
+    kPlayerUidFieldNumber = 1,
+    kGoldFieldNumber = 3,
+    kDiaFieldNumber = 4,
+    kExpFieldNumber = 6,
+    kLevelFieldNumber = 5,
+    kCpuLevelFieldNumber = 7,
+    kRamLevelFieldNumber = 8,
+    kNetworkLevelFieldNumber = 9,
+  };
+  // string nickname = 2;
+  void clear_nickname();
+  const std::string& nickname() const;
+  void set_nickname(const std::string& value);
+  void set_nickname(std::string&& value);
+  void set_nickname(const char* value);
+  void set_nickname(const char* value, size_t size);
+  std::string* mutable_nickname();
+  std::string* release_nickname();
+  void set_allocated_nickname(std::string* nickname);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_nickname();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_nickname(
+      std::string* nickname);
+  private:
+  const std::string& _internal_nickname() const;
+  void _internal_set_nickname(const std::string& value);
+  std::string* _internal_mutable_nickname();
+  public:
+
+  // uint64 player_uid = 1;
+  void clear_player_uid();
+  ::PROTOBUF_NAMESPACE_ID::uint64 player_uid() const;
+  void set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_player_uid() const;
+  void _internal_set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 gold = 3;
+  void clear_gold();
+  ::PROTOBUF_NAMESPACE_ID::uint64 gold() const;
+  void set_gold(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_gold() const;
+  void _internal_set_gold(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 dia = 4;
+  void clear_dia();
+  ::PROTOBUF_NAMESPACE_ID::uint64 dia() const;
+  void set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_dia() const;
+  void _internal_set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 exp = 6;
+  void clear_exp();
+  ::PROTOBUF_NAMESPACE_ID::uint64 exp() const;
+  void set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_exp() const;
+  void _internal_set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // int32 level = 5;
+  void clear_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 level() const;
+  void set_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_level() const;
+  void _internal_set_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // int32 cpu_level = 7;
+  void clear_cpu_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 cpu_level() const;
+  void set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_cpu_level() const;
+  void _internal_set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // int32 ram_level = 8;
+  void clear_ram_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 ram_level() const;
+  void set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_ram_level() const;
+  void _internal_set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // int32 network_level = 9;
+  void clear_network_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 network_level() const;
+  void set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_network_level() const;
+  void _internal_set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_PlayerInfo)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 player_uid_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 gold_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 dia_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 exp_;
+  ::PROTOBUF_NAMESPACE_ID::int32 level_;
+  ::PROTOBUF_NAMESPACE_ID::int32 cpu_level_;
+  ::PROTOBUF_NAMESPACE_ID::int32 ram_level_;
+  ::PROTOBUF_NAMESPACE_ID::int32 network_level_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class C_Chat PROTOBUF_FINAL :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_Chat) */ {
  public:
@@ -509,7 +1298,7 @@ class C_Chat PROTOBUF_FINAL :
                &_C_Chat_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    6;
 
   friend void swap(C_Chat& a, C_Chat& b) {
     a.Swap(&b);
@@ -673,7 +1462,7 @@ class S_Chat PROTOBUF_FINAL :
                &_S_Chat_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    7;
 
   friend void swap(S_Chat& a, S_Chat& b) {
     a.Swap(&b);
@@ -744,34 +1533,34 @@ class S_Chat PROTOBUF_FINAL :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kUserIdFieldNumber = 2,
+    kNicknameFieldNumber = 2,
     kMessageFieldNumber = 3,
     kPlayerUidFieldNumber = 1,
     kChannelIdFieldNumber = 4,
   };
-  // string user_id = 2;
-  void clear_user_id();
-  const std::string& user_id() const;
-  void set_user_id(const std::string& value);
-  void set_user_id(std::string&& value);
-  void set_user_id(const char* value);
-  void set_user_id(const char* value, size_t size);
-  std::string* mutable_user_id();
-  std::string* release_user_id();
-  void set_allocated_user_id(std::string* user_id);
+  // string nickname = 2;
+  void clear_nickname();
+  const std::string& nickname() const;
+  void set_nickname(const std::string& value);
+  void set_nickname(std::string&& value);
+  void set_nickname(const char* value);
+  void set_nickname(const char* value, size_t size);
+  std::string* mutable_nickname();
+  std::string* release_nickname();
+  void set_allocated_nickname(std::string* nickname);
   GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
   "    string fields are deprecated and will be removed in a"
   "    future release.")
-  std::string* unsafe_arena_release_user_id();
+  std::string* unsafe_arena_release_nickname();
   GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
   "    string fields are deprecated and will be removed in a"
   "    future release.")
-  void unsafe_arena_set_allocated_user_id(
-      std::string* user_id);
+  void unsafe_arena_set_allocated_nickname(
+      std::string* nickname);
   private:
-  const std::string& _internal_user_id() const;
-  void _internal_set_user_id(const std::string& value);
-  std::string* _internal_mutable_user_id();
+  const std::string& _internal_nickname() const;
+  void _internal_set_nickname(const std::string& value);
+  std::string* _internal_mutable_nickname();
   public:
 
   // string message = 3;
@@ -824,7 +1613,7 @@ class S_Chat PROTOBUF_FINAL :
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr user_id_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
   ::PROTOBUF_NAMESPACE_ID::uint64 player_uid_;
   ::PROTOBUF_NAMESPACE_ID::uint32 channel_id_;
@@ -875,7 +1664,7 @@ class S_Notice PROTOBUF_FINAL :
                &_S_Notice_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    8;
 
   friend void swap(S_Notice& a, S_Notice& b) {
     a.Swap(&b);
@@ -1011,6 +1800,598 @@ class S_Notice PROTOBUF_FINAL :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class C_UpgradeHardware PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_UpgradeHardware) */ {
+ public:
+  inline C_UpgradeHardware() : C_UpgradeHardware(nullptr) {};
+  virtual ~C_UpgradeHardware();
+
+  C_UpgradeHardware(const C_UpgradeHardware& from);
+  C_UpgradeHardware(C_UpgradeHardware&& from) noexcept
+    : C_UpgradeHardware() {
+    *this = ::std::move(from);
+  }
+
+  inline C_UpgradeHardware& operator=(const C_UpgradeHardware& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_UpgradeHardware& operator=(C_UpgradeHardware&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_UpgradeHardware& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_UpgradeHardware* internal_default_instance() {
+    return reinterpret_cast<const C_UpgradeHardware*>(
+               &_C_UpgradeHardware_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    9;
+
+  friend void swap(C_UpgradeHardware& a, C_UpgradeHardware& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_UpgradeHardware* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_UpgradeHardware* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_UpgradeHardware* New() const final {
+    return CreateMaybeMessage<C_UpgradeHardware>(nullptr);
+  }
+
+  C_UpgradeHardware* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_UpgradeHardware>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_UpgradeHardware& from);
+  void MergeFrom(const C_UpgradeHardware& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_UpgradeHardware* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_UpgradeHardware";
+  }
+  protected:
+  explicit C_UpgradeHardware(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kHardwareTypeFieldNumber = 1,
+  };
+  // int32 hardware_type = 1;
+  void clear_hardware_type();
+  ::PROTOBUF_NAMESPACE_ID::int32 hardware_type() const;
+  void set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_hardware_type() const;
+  void _internal_set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_UpgradeHardware)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::int32 hardware_type_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_UpgradeHardware PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_UpgradeHardware) */ {
+ public:
+  inline S_UpgradeHardware() : S_UpgradeHardware(nullptr) {};
+  virtual ~S_UpgradeHardware();
+
+  S_UpgradeHardware(const S_UpgradeHardware& from);
+  S_UpgradeHardware(S_UpgradeHardware&& from) noexcept
+    : S_UpgradeHardware() {
+    *this = ::std::move(from);
+  }
+
+  inline S_UpgradeHardware& operator=(const S_UpgradeHardware& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_UpgradeHardware& operator=(S_UpgradeHardware&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_UpgradeHardware& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_UpgradeHardware* internal_default_instance() {
+    return reinterpret_cast<const S_UpgradeHardware*>(
+               &_S_UpgradeHardware_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    10;
+
+  friend void swap(S_UpgradeHardware& a, S_UpgradeHardware& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_UpgradeHardware* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_UpgradeHardware* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_UpgradeHardware* New() const final {
+    return CreateMaybeMessage<S_UpgradeHardware>(nullptr);
+  }
+
+  S_UpgradeHardware* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_UpgradeHardware>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_UpgradeHardware& from);
+  void MergeFrom(const S_UpgradeHardware& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_UpgradeHardware* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_UpgradeHardware";
+  }
+  protected:
+  explicit S_UpgradeHardware(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSuccessFieldNumber = 1,
+    kHardwareTypeFieldNumber = 2,
+    kRemainGoldFieldNumber = 4,
+    kCurrentDpsFieldNumber = 5,
+    kNewLevelFieldNumber = 3,
+  };
+  // bool success = 1;
+  void clear_success();
+  bool success() const;
+  void set_success(bool value);
+  private:
+  bool _internal_success() const;
+  void _internal_set_success(bool value);
+  public:
+
+  // int32 hardware_type = 2;
+  void clear_hardware_type();
+  ::PROTOBUF_NAMESPACE_ID::int32 hardware_type() const;
+  void set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_hardware_type() const;
+  void _internal_set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // uint64 remain_gold = 4;
+  void clear_remain_gold();
+  ::PROTOBUF_NAMESPACE_ID::uint64 remain_gold() const;
+  void set_remain_gold(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_remain_gold() const;
+  void _internal_set_remain_gold(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 current_dps = 5;
+  void clear_current_dps();
+  ::PROTOBUF_NAMESPACE_ID::uint64 current_dps() const;
+  void set_current_dps(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_current_dps() const;
+  void _internal_set_current_dps(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // int32 new_level = 3;
+  void clear_new_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 new_level() const;
+  void set_new_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_new_level() const;
+  void _internal_set_new_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_UpgradeHardware)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  bool success_;
+  ::PROTOBUF_NAMESPACE_ID::int32 hardware_type_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 remain_gold_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 current_dps_;
+  ::PROTOBUF_NAMESPACE_ID::int32 new_level_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class C_Ping PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_Ping) */ {
+ public:
+  inline C_Ping() : C_Ping(nullptr) {};
+  virtual ~C_Ping();
+
+  C_Ping(const C_Ping& from);
+  C_Ping(C_Ping&& from) noexcept
+    : C_Ping() {
+    *this = ::std::move(from);
+  }
+
+  inline C_Ping& operator=(const C_Ping& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_Ping& operator=(C_Ping&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_Ping& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_Ping* internal_default_instance() {
+    return reinterpret_cast<const C_Ping*>(
+               &_C_Ping_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    11;
+
+  friend void swap(C_Ping& a, C_Ping& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_Ping* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_Ping* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_Ping* New() const final {
+    return CreateMaybeMessage<C_Ping>(nullptr);
+  }
+
+  C_Ping* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_Ping>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_Ping& from);
+  void MergeFrom(const C_Ping& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_Ping* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_Ping";
+  }
+  protected:
+  explicit C_Ping(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTimestampFieldNumber = 1,
+  };
+  // int64 timestamp = 1;
+  void clear_timestamp();
+  ::PROTOBUF_NAMESPACE_ID::int64 timestamp() const;
+  void set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int64 _internal_timestamp() const;
+  void _internal_set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_Ping)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::int64 timestamp_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_Pong PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Pong) */ {
+ public:
+  inline S_Pong() : S_Pong(nullptr) {};
+  virtual ~S_Pong();
+
+  S_Pong(const S_Pong& from);
+  S_Pong(S_Pong&& from) noexcept
+    : S_Pong() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Pong& operator=(const S_Pong& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Pong& operator=(S_Pong&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_Pong& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_Pong* internal_default_instance() {
+    return reinterpret_cast<const S_Pong*>(
+               &_S_Pong_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    12;
+
+  friend void swap(S_Pong& a, S_Pong& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Pong* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Pong* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_Pong* New() const final {
+    return CreateMaybeMessage<S_Pong>(nullptr);
+  }
+
+  S_Pong* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_Pong>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_Pong& from);
+  void MergeFrom(const S_Pong& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Pong* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Pong";
+  }
+  protected:
+  explicit S_Pong(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTimestampFieldNumber = 1,
+  };
+  // int64 timestamp = 1;
+  void clear_timestamp();
+  ::PROTOBUF_NAMESPACE_ID::int64 timestamp() const;
+  void set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int64 _internal_timestamp() const;
+  void _internal_set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Pong)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::int64 timestamp_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -1022,166 +2403,166 @@ class S_Notice PROTOBUF_FINAL :
 #endif  // __GNUC__
 // C_Login
 
-// string user_id = 1;
-inline void C_Login::clear_user_id() {
-  user_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+// string auth_type = 1;
+inline void C_Login::clear_auth_type() {
+  auth_type_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline const std::string& C_Login::user_id() const {
-  // @@protoc_insertion_point(field_get:Protocol.C_Login.user_id)
-  return _internal_user_id();
+inline const std::string& C_Login::auth_type() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Login.auth_type)
+  return _internal_auth_type();
 }
-inline void C_Login::set_user_id(const std::string& value) {
-  _internal_set_user_id(value);
-  // @@protoc_insertion_point(field_set:Protocol.C_Login.user_id)
+inline void C_Login::set_auth_type(const std::string& value) {
+  _internal_set_auth_type(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Login.auth_type)
 }
-inline std::string* C_Login::mutable_user_id() {
-  // @@protoc_insertion_point(field_mutable:Protocol.C_Login.user_id)
-  return _internal_mutable_user_id();
+inline std::string* C_Login::mutable_auth_type() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_Login.auth_type)
+  return _internal_mutable_auth_type();
 }
-inline const std::string& C_Login::_internal_user_id() const {
-  return user_id_.Get();
+inline const std::string& C_Login::_internal_auth_type() const {
+  return auth_type_.Get();
 }
-inline void C_Login::_internal_set_user_id(const std::string& value) {
+inline void C_Login::_internal_set_auth_type(const std::string& value) {
   
-  user_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
 }
-inline void C_Login::set_user_id(std::string&& value) {
+inline void C_Login::set_auth_type(std::string&& value) {
   
-  user_id_.Set(
+  auth_type_.Set(
     &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
-  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Login.user_id)
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Login.auth_type)
 }
-inline void C_Login::set_user_id(const char* value) {
+inline void C_Login::set_auth_type(const char* value) {
   GOOGLE_DCHECK(value != nullptr);
   
-  user_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
               GetArena());
-  // @@protoc_insertion_point(field_set_char:Protocol.C_Login.user_id)
+  // @@protoc_insertion_point(field_set_char:Protocol.C_Login.auth_type)
 }
-inline void C_Login::set_user_id(const char* value,
+inline void C_Login::set_auth_type(const char* value,
     size_t size) {
   
-  user_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
       reinterpret_cast<const char*>(value), size), GetArena());
-  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Login.user_id)
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Login.auth_type)
 }
-inline std::string* C_Login::_internal_mutable_user_id() {
+inline std::string* C_Login::_internal_mutable_auth_type() {
   
-  return user_id_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  return auth_type_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline std::string* C_Login::release_user_id() {
-  // @@protoc_insertion_point(field_release:Protocol.C_Login.user_id)
-  return user_id_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+inline std::string* C_Login::release_auth_type() {
+  // @@protoc_insertion_point(field_release:Protocol.C_Login.auth_type)
+  return auth_type_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline void C_Login::set_allocated_user_id(std::string* user_id) {
-  if (user_id != nullptr) {
+inline void C_Login::set_allocated_auth_type(std::string* auth_type) {
+  if (auth_type != nullptr) {
     
   } else {
     
   }
-  user_id_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), user_id,
+  auth_type_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), auth_type,
       GetArena());
-  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Login.user_id)
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Login.auth_type)
 }
-inline std::string* C_Login::unsafe_arena_release_user_id() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Login.user_id)
+inline std::string* C_Login::unsafe_arena_release_auth_type() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Login.auth_type)
   GOOGLE_DCHECK(GetArena() != nullptr);
   
-  return user_id_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+  return auth_type_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       GetArena());
 }
-inline void C_Login::unsafe_arena_set_allocated_user_id(
-    std::string* user_id) {
+inline void C_Login::unsafe_arena_set_allocated_auth_type(
+    std::string* auth_type) {
   GOOGLE_DCHECK(GetArena() != nullptr);
-  if (user_id != nullptr) {
+  if (auth_type != nullptr) {
     
   } else {
     
   }
-  user_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      user_id, GetArena());
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Login.user_id)
+  auth_type_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      auth_type, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Login.auth_type)
 }
 
-// string password = 2;
-inline void C_Login::clear_password() {
-  password_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+// string auth_key = 2;
+inline void C_Login::clear_auth_key() {
+  auth_key_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline const std::string& C_Login::password() const {
-  // @@protoc_insertion_point(field_get:Protocol.C_Login.password)
-  return _internal_password();
+inline const std::string& C_Login::auth_key() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Login.auth_key)
+  return _internal_auth_key();
 }
-inline void C_Login::set_password(const std::string& value) {
-  _internal_set_password(value);
-  // @@protoc_insertion_point(field_set:Protocol.C_Login.password)
+inline void C_Login::set_auth_key(const std::string& value) {
+  _internal_set_auth_key(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Login.auth_key)
 }
-inline std::string* C_Login::mutable_password() {
-  // @@protoc_insertion_point(field_mutable:Protocol.C_Login.password)
-  return _internal_mutable_password();
+inline std::string* C_Login::mutable_auth_key() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_Login.auth_key)
+  return _internal_mutable_auth_key();
 }
-inline const std::string& C_Login::_internal_password() const {
-  return password_.Get();
+inline const std::string& C_Login::_internal_auth_key() const {
+  return auth_key_.Get();
 }
-inline void C_Login::_internal_set_password(const std::string& value) {
+inline void C_Login::_internal_set_auth_key(const std::string& value) {
   
-  password_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
 }
-inline void C_Login::set_password(std::string&& value) {
+inline void C_Login::set_auth_key(std::string&& value) {
   
-  password_.Set(
+  auth_key_.Set(
     &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
-  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Login.password)
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Login.auth_key)
 }
-inline void C_Login::set_password(const char* value) {
+inline void C_Login::set_auth_key(const char* value) {
   GOOGLE_DCHECK(value != nullptr);
   
-  password_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
               GetArena());
-  // @@protoc_insertion_point(field_set_char:Protocol.C_Login.password)
+  // @@protoc_insertion_point(field_set_char:Protocol.C_Login.auth_key)
 }
-inline void C_Login::set_password(const char* value,
+inline void C_Login::set_auth_key(const char* value,
     size_t size) {
   
-  password_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
       reinterpret_cast<const char*>(value), size), GetArena());
-  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Login.password)
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Login.auth_key)
 }
-inline std::string* C_Login::_internal_mutable_password() {
+inline std::string* C_Login::_internal_mutable_auth_key() {
   
-  return password_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  return auth_key_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline std::string* C_Login::release_password() {
-  // @@protoc_insertion_point(field_release:Protocol.C_Login.password)
-  return password_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+inline std::string* C_Login::release_auth_key() {
+  // @@protoc_insertion_point(field_release:Protocol.C_Login.auth_key)
+  return auth_key_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline void C_Login::set_allocated_password(std::string* password) {
-  if (password != nullptr) {
+inline void C_Login::set_allocated_auth_key(std::string* auth_key) {
+  if (auth_key != nullptr) {
     
   } else {
     
   }
-  password_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), password,
+  auth_key_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), auth_key,
       GetArena());
-  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Login.password)
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Login.auth_key)
 }
-inline std::string* C_Login::unsafe_arena_release_password() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Login.password)
+inline std::string* C_Login::unsafe_arena_release_auth_key() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Login.auth_key)
   GOOGLE_DCHECK(GetArena() != nullptr);
   
-  return password_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+  return auth_key_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       GetArena());
 }
-inline void C_Login::unsafe_arena_set_allocated_password(
-    std::string* password) {
+inline void C_Login::unsafe_arena_set_allocated_auth_key(
+    std::string* auth_key) {
   GOOGLE_DCHECK(GetArena() != nullptr);
-  if (password != nullptr) {
+  if (auth_key != nullptr) {
     
   } else {
     
   }
-  password_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      password, GetArena());
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Login.password)
+  auth_key_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      auth_key, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Login.auth_key)
 }
 
 // -------------------------------------------------------------------
@@ -1307,6 +2688,627 @@ inline void S_Login::unsafe_arena_set_allocated_message(
   message_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       message, GetArena());
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Login.message)
+}
+
+// -------------------------------------------------------------------
+
+// C_Register
+
+// string auth_type = 1;
+inline void C_Register::clear_auth_type() {
+  auth_type_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& C_Register::auth_type() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Register.auth_type)
+  return _internal_auth_type();
+}
+inline void C_Register::set_auth_type(const std::string& value) {
+  _internal_set_auth_type(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Register.auth_type)
+}
+inline std::string* C_Register::mutable_auth_type() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_Register.auth_type)
+  return _internal_mutable_auth_type();
+}
+inline const std::string& C_Register::_internal_auth_type() const {
+  return auth_type_.Get();
+}
+inline void C_Register::_internal_set_auth_type(const std::string& value) {
+  
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void C_Register::set_auth_type(std::string&& value) {
+  
+  auth_type_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Register.auth_type)
+}
+inline void C_Register::set_auth_type(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.C_Register.auth_type)
+}
+inline void C_Register::set_auth_type(const char* value,
+    size_t size) {
+  
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Register.auth_type)
+}
+inline std::string* C_Register::_internal_mutable_auth_type() {
+  
+  return auth_type_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* C_Register::release_auth_type() {
+  // @@protoc_insertion_point(field_release:Protocol.C_Register.auth_type)
+  return auth_type_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void C_Register::set_allocated_auth_type(std::string* auth_type) {
+  if (auth_type != nullptr) {
+    
+  } else {
+    
+  }
+  auth_type_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), auth_type,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Register.auth_type)
+}
+inline std::string* C_Register::unsafe_arena_release_auth_type() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Register.auth_type)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return auth_type_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void C_Register::unsafe_arena_set_allocated_auth_type(
+    std::string* auth_type) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (auth_type != nullptr) {
+    
+  } else {
+    
+  }
+  auth_type_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      auth_type, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Register.auth_type)
+}
+
+// string auth_key = 2;
+inline void C_Register::clear_auth_key() {
+  auth_key_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& C_Register::auth_key() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Register.auth_key)
+  return _internal_auth_key();
+}
+inline void C_Register::set_auth_key(const std::string& value) {
+  _internal_set_auth_key(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Register.auth_key)
+}
+inline std::string* C_Register::mutable_auth_key() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_Register.auth_key)
+  return _internal_mutable_auth_key();
+}
+inline const std::string& C_Register::_internal_auth_key() const {
+  return auth_key_.Get();
+}
+inline void C_Register::_internal_set_auth_key(const std::string& value) {
+  
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void C_Register::set_auth_key(std::string&& value) {
+  
+  auth_key_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Register.auth_key)
+}
+inline void C_Register::set_auth_key(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.C_Register.auth_key)
+}
+inline void C_Register::set_auth_key(const char* value,
+    size_t size) {
+  
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Register.auth_key)
+}
+inline std::string* C_Register::_internal_mutable_auth_key() {
+  
+  return auth_key_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* C_Register::release_auth_key() {
+  // @@protoc_insertion_point(field_release:Protocol.C_Register.auth_key)
+  return auth_key_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void C_Register::set_allocated_auth_key(std::string* auth_key) {
+  if (auth_key != nullptr) {
+    
+  } else {
+    
+  }
+  auth_key_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), auth_key,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Register.auth_key)
+}
+inline std::string* C_Register::unsafe_arena_release_auth_key() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Register.auth_key)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return auth_key_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void C_Register::unsafe_arena_set_allocated_auth_key(
+    std::string* auth_key) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (auth_key != nullptr) {
+    
+  } else {
+    
+  }
+  auth_key_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      auth_key, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Register.auth_key)
+}
+
+// string nickname = 3;
+inline void C_Register::clear_nickname() {
+  nickname_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& C_Register::nickname() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Register.nickname)
+  return _internal_nickname();
+}
+inline void C_Register::set_nickname(const std::string& value) {
+  _internal_set_nickname(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Register.nickname)
+}
+inline std::string* C_Register::mutable_nickname() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_Register.nickname)
+  return _internal_mutable_nickname();
+}
+inline const std::string& C_Register::_internal_nickname() const {
+  return nickname_.Get();
+}
+inline void C_Register::_internal_set_nickname(const std::string& value) {
+  
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void C_Register::set_nickname(std::string&& value) {
+  
+  nickname_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_Register.nickname)
+}
+inline void C_Register::set_nickname(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.C_Register.nickname)
+}
+inline void C_Register::set_nickname(const char* value,
+    size_t size) {
+  
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_Register.nickname)
+}
+inline std::string* C_Register::_internal_mutable_nickname() {
+  
+  return nickname_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* C_Register::release_nickname() {
+  // @@protoc_insertion_point(field_release:Protocol.C_Register.nickname)
+  return nickname_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void C_Register::set_allocated_nickname(std::string* nickname) {
+  if (nickname != nullptr) {
+    
+  } else {
+    
+  }
+  nickname_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), nickname,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_Register.nickname)
+}
+inline std::string* C_Register::unsafe_arena_release_nickname() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_Register.nickname)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return nickname_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void C_Register::unsafe_arena_set_allocated_nickname(
+    std::string* nickname) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (nickname != nullptr) {
+    
+  } else {
+    
+  }
+  nickname_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      nickname, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Register.nickname)
+}
+
+// -------------------------------------------------------------------
+
+// S_Register
+
+// bool success = 1;
+inline void S_Register::clear_success() {
+  success_ = false;
+}
+inline bool S_Register::_internal_success() const {
+  return success_;
+}
+inline bool S_Register::success() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Register.success)
+  return _internal_success();
+}
+inline void S_Register::_internal_set_success(bool value) {
+  
+  success_ = value;
+}
+inline void S_Register::set_success(bool value) {
+  _internal_set_success(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Register.success)
+}
+
+// string message = 2;
+inline void S_Register::clear_message() {
+  message_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& S_Register::message() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Register.message)
+  return _internal_message();
+}
+inline void S_Register::set_message(const std::string& value) {
+  _internal_set_message(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Register.message)
+}
+inline std::string* S_Register::mutable_message() {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Register.message)
+  return _internal_mutable_message();
+}
+inline const std::string& S_Register::_internal_message() const {
+  return message_.Get();
+}
+inline void S_Register::_internal_set_message(const std::string& value) {
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void S_Register::set_message(std::string&& value) {
+  
+  message_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.S_Register.message)
+}
+inline void S_Register::set_message(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.S_Register.message)
+}
+inline void S_Register::set_message(const char* value,
+    size_t size) {
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.S_Register.message)
+}
+inline std::string* S_Register::_internal_mutable_message() {
+  
+  return message_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* S_Register::release_message() {
+  // @@protoc_insertion_point(field_release:Protocol.S_Register.message)
+  return message_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void S_Register::set_allocated_message(std::string* message) {
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  message_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), message,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_Register.message)
+}
+inline std::string* S_Register::unsafe_arena_release_message() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.S_Register.message)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return message_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void S_Register::unsafe_arena_set_allocated_message(
+    std::string* message) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  message_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      message, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Register.message)
+}
+
+// -------------------------------------------------------------------
+
+// C_EnterGame
+
+// uint64 player_uid = 1;
+inline void C_EnterGame::clear_player_uid() {
+  player_uid_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 C_EnterGame::_internal_player_uid() const {
+  return player_uid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 C_EnterGame::player_uid() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_EnterGame.player_uid)
+  return _internal_player_uid();
+}
+inline void C_EnterGame::_internal_set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  player_uid_ = value;
+}
+inline void C_EnterGame::set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_player_uid(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_EnterGame.player_uid)
+}
+
+// -------------------------------------------------------------------
+
+// S_PlayerInfo
+
+// uint64 player_uid = 1;
+inline void S_PlayerInfo::clear_player_uid() {
+  player_uid_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::_internal_player_uid() const {
+  return player_uid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::player_uid() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.player_uid)
+  return _internal_player_uid();
+}
+inline void S_PlayerInfo::_internal_set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  player_uid_ = value;
+}
+inline void S_PlayerInfo::set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_player_uid(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.player_uid)
+}
+
+// string nickname = 2;
+inline void S_PlayerInfo::clear_nickname() {
+  nickname_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& S_PlayerInfo::nickname() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.nickname)
+  return _internal_nickname();
+}
+inline void S_PlayerInfo::set_nickname(const std::string& value) {
+  _internal_set_nickname(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.nickname)
+}
+inline std::string* S_PlayerInfo::mutable_nickname() {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_PlayerInfo.nickname)
+  return _internal_mutable_nickname();
+}
+inline const std::string& S_PlayerInfo::_internal_nickname() const {
+  return nickname_.Get();
+}
+inline void S_PlayerInfo::_internal_set_nickname(const std::string& value) {
+  
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void S_PlayerInfo::set_nickname(std::string&& value) {
+  
+  nickname_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.S_PlayerInfo.nickname)
+}
+inline void S_PlayerInfo::set_nickname(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.S_PlayerInfo.nickname)
+}
+inline void S_PlayerInfo::set_nickname(const char* value,
+    size_t size) {
+  
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.S_PlayerInfo.nickname)
+}
+inline std::string* S_PlayerInfo::_internal_mutable_nickname() {
+  
+  return nickname_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* S_PlayerInfo::release_nickname() {
+  // @@protoc_insertion_point(field_release:Protocol.S_PlayerInfo.nickname)
+  return nickname_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void S_PlayerInfo::set_allocated_nickname(std::string* nickname) {
+  if (nickname != nullptr) {
+    
+  } else {
+    
+  }
+  nickname_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), nickname,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_PlayerInfo.nickname)
+}
+inline std::string* S_PlayerInfo::unsafe_arena_release_nickname() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.S_PlayerInfo.nickname)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return nickname_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void S_PlayerInfo::unsafe_arena_set_allocated_nickname(
+    std::string* nickname) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (nickname != nullptr) {
+    
+  } else {
+    
+  }
+  nickname_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      nickname, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_PlayerInfo.nickname)
+}
+
+// uint64 gold = 3;
+inline void S_PlayerInfo::clear_gold() {
+  gold_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::_internal_gold() const {
+  return gold_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::gold() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.gold)
+  return _internal_gold();
+}
+inline void S_PlayerInfo::_internal_set_gold(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  gold_ = value;
+}
+inline void S_PlayerInfo::set_gold(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_gold(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.gold)
+}
+
+// uint64 dia = 4;
+inline void S_PlayerInfo::clear_dia() {
+  dia_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::_internal_dia() const {
+  return dia_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::dia() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.dia)
+  return _internal_dia();
+}
+inline void S_PlayerInfo::_internal_set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  dia_ = value;
+}
+inline void S_PlayerInfo::set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_dia(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.dia)
+}
+
+// int32 level = 5;
+inline void S_PlayerInfo::clear_level() {
+  level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_level() const {
+  return level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.level)
+  return _internal_level();
+}
+inline void S_PlayerInfo::_internal_set_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  level_ = value;
+}
+inline void S_PlayerInfo::set_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.level)
+}
+
+// uint64 exp = 6;
+inline void S_PlayerInfo::clear_exp() {
+  exp_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::_internal_exp() const {
+  return exp_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::exp() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.exp)
+  return _internal_exp();
+}
+inline void S_PlayerInfo::_internal_set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  exp_ = value;
+}
+inline void S_PlayerInfo::set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_exp(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.exp)
+}
+
+// int32 cpu_level = 7;
+inline void S_PlayerInfo::clear_cpu_level() {
+  cpu_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_cpu_level() const {
+  return cpu_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::cpu_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.cpu_level)
+  return _internal_cpu_level();
+}
+inline void S_PlayerInfo::_internal_set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  cpu_level_ = value;
+}
+inline void S_PlayerInfo::set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_cpu_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.cpu_level)
+}
+
+// int32 ram_level = 8;
+inline void S_PlayerInfo::clear_ram_level() {
+  ram_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_ram_level() const {
+  return ram_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::ram_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.ram_level)
+  return _internal_ram_level();
+}
+inline void S_PlayerInfo::_internal_set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  ram_level_ = value;
+}
+inline void S_PlayerInfo::set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_ram_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.ram_level)
+}
+
+// int32 network_level = 9;
+inline void S_PlayerInfo::clear_network_level() {
+  network_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_network_level() const {
+  return network_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::network_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.network_level)
+  return _internal_network_level();
+}
+inline void S_PlayerInfo::_internal_set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  network_level_ = value;
+}
+inline void S_PlayerInfo::set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_network_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.network_level)
 }
 
 // -------------------------------------------------------------------
@@ -1438,85 +3440,85 @@ inline void S_Chat::set_player_uid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   // @@protoc_insertion_point(field_set:Protocol.S_Chat.player_uid)
 }
 
-// string user_id = 2;
-inline void S_Chat::clear_user_id() {
-  user_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+// string nickname = 2;
+inline void S_Chat::clear_nickname() {
+  nickname_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline const std::string& S_Chat::user_id() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_Chat.user_id)
-  return _internal_user_id();
+inline const std::string& S_Chat::nickname() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Chat.nickname)
+  return _internal_nickname();
 }
-inline void S_Chat::set_user_id(const std::string& value) {
-  _internal_set_user_id(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_Chat.user_id)
+inline void S_Chat::set_nickname(const std::string& value) {
+  _internal_set_nickname(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Chat.nickname)
 }
-inline std::string* S_Chat::mutable_user_id() {
-  // @@protoc_insertion_point(field_mutable:Protocol.S_Chat.user_id)
-  return _internal_mutable_user_id();
+inline std::string* S_Chat::mutable_nickname() {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Chat.nickname)
+  return _internal_mutable_nickname();
 }
-inline const std::string& S_Chat::_internal_user_id() const {
-  return user_id_.Get();
+inline const std::string& S_Chat::_internal_nickname() const {
+  return nickname_.Get();
 }
-inline void S_Chat::_internal_set_user_id(const std::string& value) {
+inline void S_Chat::_internal_set_nickname(const std::string& value) {
   
-  user_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
 }
-inline void S_Chat::set_user_id(std::string&& value) {
+inline void S_Chat::set_nickname(std::string&& value) {
   
-  user_id_.Set(
+  nickname_.Set(
     &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
-  // @@protoc_insertion_point(field_set_rvalue:Protocol.S_Chat.user_id)
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.S_Chat.nickname)
 }
-inline void S_Chat::set_user_id(const char* value) {
+inline void S_Chat::set_nickname(const char* value) {
   GOOGLE_DCHECK(value != nullptr);
   
-  user_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
               GetArena());
-  // @@protoc_insertion_point(field_set_char:Protocol.S_Chat.user_id)
+  // @@protoc_insertion_point(field_set_char:Protocol.S_Chat.nickname)
 }
-inline void S_Chat::set_user_id(const char* value,
+inline void S_Chat::set_nickname(const char* value,
     size_t size) {
   
-  user_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+  nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
       reinterpret_cast<const char*>(value), size), GetArena());
-  // @@protoc_insertion_point(field_set_pointer:Protocol.S_Chat.user_id)
+  // @@protoc_insertion_point(field_set_pointer:Protocol.S_Chat.nickname)
 }
-inline std::string* S_Chat::_internal_mutable_user_id() {
+inline std::string* S_Chat::_internal_mutable_nickname() {
   
-  return user_id_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  return nickname_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline std::string* S_Chat::release_user_id() {
-  // @@protoc_insertion_point(field_release:Protocol.S_Chat.user_id)
-  return user_id_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+inline std::string* S_Chat::release_nickname() {
+  // @@protoc_insertion_point(field_release:Protocol.S_Chat.nickname)
+  return nickname_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
-inline void S_Chat::set_allocated_user_id(std::string* user_id) {
-  if (user_id != nullptr) {
+inline void S_Chat::set_allocated_nickname(std::string* nickname) {
+  if (nickname != nullptr) {
     
   } else {
     
   }
-  user_id_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), user_id,
+  nickname_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), nickname,
       GetArena());
-  // @@protoc_insertion_point(field_set_allocated:Protocol.S_Chat.user_id)
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_Chat.nickname)
 }
-inline std::string* S_Chat::unsafe_arena_release_user_id() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.S_Chat.user_id)
+inline std::string* S_Chat::unsafe_arena_release_nickname() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.S_Chat.nickname)
   GOOGLE_DCHECK(GetArena() != nullptr);
   
-  return user_id_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+  return nickname_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       GetArena());
 }
-inline void S_Chat::unsafe_arena_set_allocated_user_id(
-    std::string* user_id) {
+inline void S_Chat::unsafe_arena_set_allocated_nickname(
+    std::string* nickname) {
   GOOGLE_DCHECK(GetArena() != nullptr);
-  if (user_id != nullptr) {
+  if (nickname != nullptr) {
     
   } else {
     
   }
-  user_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      user_id, GetArena());
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Chat.user_id)
+  nickname_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      nickname, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Chat.nickname)
 }
 
 // string message = 3;
@@ -1786,9 +3788,201 @@ inline void S_Notice::unsafe_arena_set_allocated_notice_type(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Notice.notice_type)
 }
 
+// -------------------------------------------------------------------
+
+// C_UpgradeHardware
+
+// int32 hardware_type = 1;
+inline void C_UpgradeHardware::clear_hardware_type() {
+  hardware_type_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 C_UpgradeHardware::_internal_hardware_type() const {
+  return hardware_type_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 C_UpgradeHardware::hardware_type() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_UpgradeHardware.hardware_type)
+  return _internal_hardware_type();
+}
+inline void C_UpgradeHardware::_internal_set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  hardware_type_ = value;
+}
+inline void C_UpgradeHardware::set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_hardware_type(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_UpgradeHardware.hardware_type)
+}
+
+// -------------------------------------------------------------------
+
+// S_UpgradeHardware
+
+// bool success = 1;
+inline void S_UpgradeHardware::clear_success() {
+  success_ = false;
+}
+inline bool S_UpgradeHardware::_internal_success() const {
+  return success_;
+}
+inline bool S_UpgradeHardware::success() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpgradeHardware.success)
+  return _internal_success();
+}
+inline void S_UpgradeHardware::_internal_set_success(bool value) {
+  
+  success_ = value;
+}
+inline void S_UpgradeHardware::set_success(bool value) {
+  _internal_set_success(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpgradeHardware.success)
+}
+
+// int32 hardware_type = 2;
+inline void S_UpgradeHardware::clear_hardware_type() {
+  hardware_type_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_UpgradeHardware::_internal_hardware_type() const {
+  return hardware_type_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_UpgradeHardware::hardware_type() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpgradeHardware.hardware_type)
+  return _internal_hardware_type();
+}
+inline void S_UpgradeHardware::_internal_set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  hardware_type_ = value;
+}
+inline void S_UpgradeHardware::set_hardware_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_hardware_type(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpgradeHardware.hardware_type)
+}
+
+// int32 new_level = 3;
+inline void S_UpgradeHardware::clear_new_level() {
+  new_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_UpgradeHardware::_internal_new_level() const {
+  return new_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_UpgradeHardware::new_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpgradeHardware.new_level)
+  return _internal_new_level();
+}
+inline void S_UpgradeHardware::_internal_set_new_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  new_level_ = value;
+}
+inline void S_UpgradeHardware::set_new_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_new_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpgradeHardware.new_level)
+}
+
+// uint64 remain_gold = 4;
+inline void S_UpgradeHardware::clear_remain_gold() {
+  remain_gold_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_UpgradeHardware::_internal_remain_gold() const {
+  return remain_gold_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_UpgradeHardware::remain_gold() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpgradeHardware.remain_gold)
+  return _internal_remain_gold();
+}
+inline void S_UpgradeHardware::_internal_set_remain_gold(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  remain_gold_ = value;
+}
+inline void S_UpgradeHardware::set_remain_gold(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_remain_gold(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpgradeHardware.remain_gold)
+}
+
+// uint64 current_dps = 5;
+inline void S_UpgradeHardware::clear_current_dps() {
+  current_dps_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_UpgradeHardware::_internal_current_dps() const {
+  return current_dps_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_UpgradeHardware::current_dps() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpgradeHardware.current_dps)
+  return _internal_current_dps();
+}
+inline void S_UpgradeHardware::_internal_set_current_dps(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  current_dps_ = value;
+}
+inline void S_UpgradeHardware::set_current_dps(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_current_dps(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpgradeHardware.current_dps)
+}
+
+// -------------------------------------------------------------------
+
+// C_Ping
+
+// int64 timestamp = 1;
+inline void C_Ping::clear_timestamp() {
+  timestamp_ = PROTOBUF_LONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::int64 C_Ping::_internal_timestamp() const {
+  return timestamp_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int64 C_Ping::timestamp() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Ping.timestamp)
+  return _internal_timestamp();
+}
+inline void C_Ping::_internal_set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value) {
+  
+  timestamp_ = value;
+}
+inline void C_Ping::set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value) {
+  _internal_set_timestamp(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Ping.timestamp)
+}
+
+// -------------------------------------------------------------------
+
+// S_Pong
+
+// int64 timestamp = 1;
+inline void S_Pong::clear_timestamp() {
+  timestamp_ = PROTOBUF_LONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::int64 S_Pong::_internal_timestamp() const {
+  return timestamp_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int64 S_Pong::timestamp() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Pong.timestamp)
+  return _internal_timestamp();
+}
+inline void S_Pong::_internal_set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value) {
+  
+  timestamp_ = value;
+}
+inline void S_Pong::set_timestamp(::PROTOBUF_NAMESPACE_ID::int64 value) {
+  _internal_set_timestamp(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Pong.timestamp)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
