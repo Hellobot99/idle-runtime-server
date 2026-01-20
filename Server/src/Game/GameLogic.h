@@ -1,22 +1,21 @@
 #pragma once
-#include <thread>
 #include <atomic>
 #include <memory>
-#include "ThreadSafeQueue.h"
-#include "../Network/Command.h"
+#include <thread>
 
-// 전방 선언
+#include "../Network/Command.h"
+#include "../Utils/ThreadSafeQueue.h"
+
 class UserManager;
-class RoomManager; // 추가
+class RoomManager;
 class CrewManager;
 class EconomySystem;
 class GrowthSystem;
 class SocialSystem;
 class MegaCorpSystem;
 
-class GameLogic
-{
-public:
+class GameLogic {
+   public:
     // [수정] 생성자 파라미터에서 RoomManager 제거
     GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue);
     ~GameLogic();
@@ -25,21 +24,25 @@ public:
     void Stop();
 
     // [중요] 여기서 RoomManager를 생성합니다.
-    void Initialize(); 
+    void Initialize();
 
     // [추가] 커맨드들이 사용할 접근자
-    RoomManager* GetRoomManager() { return roomManager_.get(); }
-    UserManager* GetUserManager() { return userManager_.get(); } // 필요 시 추가
+    RoomManager* GetRoomManager() {
+        return roomManager_.get();
+    }
+    UserManager* GetUserManager() {
+        return userManager_.get();
+    }  // 필요 시 추가
 
     void SendGlobalNotice(const std::string& msg, const std::string& type);
 
-private:
+   private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
     std::atomic<bool> running_;
 
     // 매니저들 (소유권 가짐)
     std::unique_ptr<UserManager> userManager_;
-    std::unique_ptr<RoomManager> roomManager_; // 여기서 소유
+    std::unique_ptr<RoomManager> roomManager_;  // 여기서 소유
     std::unique_ptr<CrewManager> crewManager_;
 
     // 시스템들

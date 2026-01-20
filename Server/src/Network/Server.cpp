@@ -1,14 +1,16 @@
 #include "Server.h"
+
+#include <iostream>
+
 #include "../Game/GameLogic.h"
 #include "../Persistence/PersistenceManager.h"
-#include <iostream>
 
 // 정적 멤버 변수 정의 (필요시)
 ThreadSafeQueue<std::unique_ptr<ICommand>> Server::s_gltInputQueue;
 
 Server::Server(int ioThreadCount, int dbThreadCount)
     : io_thread_count_(ioThreadCount),
-      acceptor_(io_context_) // Acceptor 초기화
+      acceptor_(io_context_)  // Acceptor 초기화
 {
     // [변경 1] Persistence 객체 생성 제거 -> 매니저 초기화로 대체
     // DB 및 Redis 연결 정보는 설정 파일에서 읽거나 상수로 관리하는 것이 좋습니다.
@@ -21,13 +23,11 @@ Server::Server(int ioThreadCount, int dbThreadCount)
     gameLogic_->Initialize();
 }
 
-Server::~Server()
-{
+Server::~Server() {
     Stop();
 }
 
-bool Server::Start(uint16_t port)
-{
+bool Server::Start(uint16_t port) {
     try {
         // 1. Acceptor 설정
         tcp::endpoint endpoint(tcp::v4(), port);
@@ -43,26 +43,21 @@ bool Server::Start(uint16_t port)
 
         // 3. IO 스레드 풀 가동
         io_threads_.reserve(io_thread_count_);
-        for (int i = 0; i < io_thread_count_; ++i)
-        {
-            io_threads_.emplace_back([this]() {
-                io_context_.run();
-            });
+        for (int i = 0; i < io_thread_count_; ++i) {
+            io_threads_.emplace_back([this]() { io_context_.run(); });
         }
 
         // 4. 게임 로직 스레드 실행
         gameLogicThread_ = std::thread(&GameLogic::Run, gameLogic_.get());
 
         return true;
-    }
-    catch (std::exception& e) {
+    } catch (std::exception& e) {
         std::cerr << "[Error] Server Start Failed: " << e.what() << std::endl;
         return false;
     }
 }
 
-std::shared_ptr<ClientSession> Server::GetSession(uint32_t sessionId) 
-{
+std::shared_ptr<ClientSession> Server::GetSession(uint32_t sessionId) {
     std::lock_guard<std::mutex> lock(sessionMutex_);
     auto it = sessions_.find(sessionId);
     if (it != sessions_.end()) {
@@ -71,39 +66,35 @@ std::shared_ptr<ClientSession> Server::GetSession(uint32_t sessionId)
     return nullptr;
 }
 
-void Server::DoAccept()
-{
+void Server::DoAccept() {
     uint32_t newId = nextSessionId_.fetch_add(1);
     auto session = std::make_shared<ClientSession>(io_context_, newId);
 
-    acceptor_.async_accept(session->Socket(),
-        [this, session](boost::system::error_code ec) {
-            if (!ec) {
-                std::cout << "[Server] New Client Connected! ID: " << session->GetSessionId() << std::endl;
+    acceptor_.async_accept(session->Socket(), [this, session](boost::system::error_code ec) {
+        if (!ec) {
+            std::cout << "[Server] New Client Connected! ID: " << session->GetSessionId() << std::endl;
 
-                {
-                    std::lock_guard<std::mutex> lock(sessionMutex_);
-                    sessions_.emplace(session->GetSessionId(), session);
-                }
-
-                session->Start();
-            }
-            else {
-                std::cout << "[Error] Accept Failed: " << ec.message() << std::endl;
+            {
+                std::lock_guard<std::mutex> lock(sessionMutex_);
+                sessions_.emplace(session->GetSessionId(), session);
             }
 
-            DoAccept();
-        });
+            session->Start();
+        } else {
+            std::cout << "[Error] Accept Failed: " << ec.message() << std::endl;
+        }
+
+        DoAccept();
+    });
 }
 
-void Server::Stop()
-{
+void Server::Stop() {
     if (isStopped_) return;
     isStopped_ = true;
 
     // 1. 네트워크 종료
     io_context_.stop();
-    
+
     for (auto& t : io_threads_) {
         if (t.joinable()) t.join();
     }
@@ -121,19 +112,16 @@ void Server::Stop()
 
 // ---------------------------------------------------------
 
-ThreadSafeQueue<std::unique_ptr<ICommand>>& Server::GetGLTInputQueue()
-{
+ThreadSafeQueue<std::unique_ptr<ICommand>>& Server::GetGLTInputQueue() {
     return s_gltInputQueue;
 }
 
-void Server::RemoveSession(uint32_t sessionId)
-{
+void Server::RemoveSession(uint32_t sessionId) {
     std::lock_guard<std::mutex> lock(sessionMutex_);
     sessions_.erase(sessionId);
 }
 
-bool Server::IsUserConnected(const std::string& username)
-{
+bool Server::IsUserConnected(const std::string& username) {
     std::lock_guard<std::mutex> lock(sessionMutex_);
     for (auto& pair : sessions_) {
         if (pair.second && pair.second->GetName() == username) {
@@ -143,21 +131,18 @@ bool Server::IsUserConnected(const std::string& username)
     return false;
 }
 
-void Server::Broadcast(uint16_t id, const google::protobuf::Message& msg)
-{
+void Server::Broadcast(uint16_t id, const google::protobuf::Message& msg) {
     // 1. 세션 목록을 건드려야 하니 문을 잠급니다 (Thread-Safe)
     std::lock_guard<std::mutex> lock(sessionMutex_);
 
     // 2. 모든 세션을 순회하며 전송
-    for (auto& pair : sessions_)
-    {
+    for (auto& pair : sessions_) {
         auto session = pair.second;
-        
-        // 로그인한 유저에게만 보내고 싶다면 조건 추가 가능
-        // if (session->GetPlayerId() == 0) continue; 
 
-        if (session && session->Socket().is_open())
-        {
+        // 로그인한 유저에게만 보내고 싶다면 조건 추가 가능
+        // if (session->GetPlayerId() == 0) continue;
+
+        if (session && session->Socket().is_open()) {
             session->Send(id, msg);
         }
     }

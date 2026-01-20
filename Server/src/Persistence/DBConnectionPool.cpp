@@ -1,5 +1,7 @@
 #include "DBConnectionPool.h"
+
 #include <cppconn/exception.h>
+
 #include <iostream>
 
 DBConnectionPool& DBConnectionPool::Instance() {
@@ -10,8 +12,7 @@ DBConnectionPool& DBConnectionPool::Instance() {
 DBConnectionPool::DBConnectionPool() {
     try {
         driver_ = sql::mysql::get_mysql_driver_instance();
-    }
-    catch (sql::SQLException& e) {
+    } catch (sql::SQLException& e) {
         std::cerr << "[DBConnectionPool] Driver Init Error: " << e.what() << std::endl;
     }
 }
@@ -25,12 +26,13 @@ DBConnectionPool::~DBConnectionPool() {
     connections_.clear();
 }
 
-void DBConnectionPool::Initialize(const std::string& url, const std::string& user, const std::string& pass, int poolSize) {
+void DBConnectionPool::Initialize(const std::string& url, const std::string& user, const std::string& pass,
+                                  int poolSize) {
     url_ = url;
     user_ = user;
     pass_ = pass;
 
-    std::lock_guard<std::mutex> lock(mutex_); // 초기화 시에도 락을 거는 것이 안전
+    std::lock_guard<std::mutex> lock(mutex_);  // 초기화 시에도 락을 거는 것이 안전
     try {
         if (!driver_) driver_ = sql::mysql::get_mysql_driver_instance();
 
@@ -41,23 +43,22 @@ void DBConnectionPool::Initialize(const std::string& url, const std::string& use
             }
         }
         std::cout << "[DBConnectionPool] Initialized with " << connections_.size() << " connections." << std::endl;
-    }
-    catch (sql::SQLException& e) {
+    } catch (sql::SQLException& e) {
         std::cerr << "[DBConnectionPool] Initialize Error: " << e.what() << std::endl;
     }
 }
 
 sql::Connection* DBConnectionPool::Borrow() {
     std::lock_guard<std::mutex> lock(mutex_);
-    
+
     if (connections_.empty()) {
         // 풀이 비어있으면 새로 생성해서 반환 (임시 연결)
-        return CreateConnection(); 
+        return CreateConnection();
     }
 
     sql::Connection* con = connections_.back();
     connections_.pop_back();
-    
+
     // 연결이 유효한지 체크하고, 끊겼으면 재연결 시도 (선택 사항)
     if (con && !con->isValid()) {
         delete con;
@@ -80,10 +81,9 @@ sql::Connection* DBConnectionPool::CreateConnection() {
     try {
         auto* con = driver_->connect(url_, user_, pass_);
         // 스키마 설정 (필요시 파라미터로 빼는 것도 좋음)
-        con->setSchema("game_db"); 
+        con->setSchema("game_db");
         return con;
-    }
-    catch (sql::SQLException& e) {
+    } catch (sql::SQLException& e) {
         std::cerr << "[DBConnectionPool] Connect Failed: " << e.what() << std::endl;
         return nullptr;
     }

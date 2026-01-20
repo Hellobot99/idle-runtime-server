@@ -1,15 +1,16 @@
 #pragma once
 
-#include <boost/asio.hpp>
-#include <vector>
-#include <memory>
-#include <thread>
-#include <mutex>
-#include <map>
 #include <atomic>
-#include "ClientSession.h"
+#include <boost/asio.hpp>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <thread>
+#include <vector>
+
 #include "../Game/Object/RoomManager.h"
 #include "../Utils/ThreadSafeQueue.h"
+#include "ClientSession.h"
 #include "Command.h"
 
 using boost::asio::ip::tcp;
@@ -18,9 +19,8 @@ class GameLogic;
 class RoomManager;
 class ClientSession;
 
-class Server
-{
-public:
+class Server {
+   public:
     Server(int ioThreadCount, int dbThreadCount);
     ~Server();
 
@@ -28,18 +28,25 @@ public:
     void Stop();
 
     static ThreadSafeQueue<std::unique_ptr<ICommand>>& GetGLTInputQueue();
+
+    GameLogic* GetGameLogic() {
+        return gameLogic_.get();
+    }
+    RoomManager& GetRoomManager() {
+        return roomManager_;
+    }
+
     void RemoveSession(uint32_t sessionId);
-    RoomManager& GetRoomManager() { return roomManager_; }
     bool IsUserConnected(const std::string& username);
     std::shared_ptr<ClientSession> GetSession(uint32_t sessionId);
     void Broadcast(uint16_t id, const google::protobuf::Message& msg);
 
-private:
+   private:
     void DoAccept();
 
     // 핵심 엔진 (IOCP 핸들 대체)
     boost::asio::io_context io_context_;
-    
+
     // 연결 수락자 (Listen Socket 대체)
     tcp::acceptor acceptor_;
 

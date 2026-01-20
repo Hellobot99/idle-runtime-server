@@ -31,6 +31,11 @@ enum PacketId {
   S_ENTER_ROOM = 21;
   C_LEAVE_ROOM = 22;
   S_LEAVE_ROOM = 23;
+
+  C_CREATE_ROOM = 40;
+  S_CREATE_ROOM = 41;
+  C_ROOM_LIST = 42;
+  S_ROOM_LIST = 43;
   
   // 방에 있는 유저 목록 갱신용
   S_SPAWN_USER = 24;   // 누군가 방에 들어옴 (리스트 추가)
@@ -140,6 +145,34 @@ message C_LeaveRoom {
 message S_LeaveRoom {
   bool success = 1;
   int32 prev_room_id = 2;
+}
+
+// 방 생성 요청
+message C_CreateRoom {
+  string title = 1; // 방 제목
+}
+
+// 방 생성 결과
+message S_CreateRoom {
+  bool success = 1;
+  int32 room_id = 2;
+  string title = 3;
+}
+
+// 방 정보 구조체 (목록용)
+message RoomInfo {
+  int32 room_id = 1;
+  string title = 2;
+  int32 current_count = 3; // 현재 인원
+}
+
+// 방 목록 요청 (인자 없음)
+message C_RoomList {
+}
+
+// 방 목록 응답
+message S_RoomList {
+  repeated RoomInfo rooms = 1; // 방들의 리스트
 }
 
 // 내 방에 누가 들어왔을 때 (리스트 갱신용)
