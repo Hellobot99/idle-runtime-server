@@ -60,6 +60,16 @@ bool Server::Start(uint16_t port)
     }
 }
 
+std::shared_ptr<ClientSession> Server::GetSession(uint32_t sessionId) 
+{
+    std::lock_guard<std::mutex> lock(sessionMutex_);
+    auto it = sessions_.find(sessionId);
+    if (it != sessions_.end()) {
+        return it->second;
+    }
+    return nullptr;
+}
+
 void Server::DoAccept()
 {
     uint32_t newId = nextSessionId_.fetch_add(1);
@@ -121,14 +131,6 @@ void Server::RemoveSession(uint32_t sessionId)
     sessions_.erase(sessionId);
 }
 
-std::shared_ptr<ClientSession> Server::GetSession(uint32_t id)
-{
-    std::lock_guard<std::mutex> lock(sessionMutex_);
-    auto it = sessions_.find(id);
-    if (it == sessions_.end()) return nullptr;
-    return it->second;
-}
-
 bool Server::IsUserConnected(const std::string& username)
 {
     std::lock_guard<std::mutex> lock(sessionMutex_);
@@ -138,4 +140,24 @@ bool Server::IsUserConnected(const std::string& username)
         }
     }
     return false;
+}
+
+void Server::Broadcast(uint16_t id, const google::protobuf::Message& msg)
+{
+    // 1. 세션 목록을 건드려야 하니 문을 잠급니다 (Thread-Safe)
+    std::lock_guard<std::mutex> lock(sessionMutex_);
+
+    // 2. 모든 세션을 순회하며 전송
+    for (auto& pair : sessions_)
+    {
+        auto session = pair.second;
+        
+        // 로그인한 유저에게만 보내고 싶다면 조건 추가 가능
+        // if (session->GetPlayerId() == 0) continue; 
+
+        if (session && session->Socket().is_open())
+        {
+            session->Send(id, msg);
+        }
+    }
 }

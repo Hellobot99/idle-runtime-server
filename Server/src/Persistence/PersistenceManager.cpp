@@ -43,14 +43,13 @@ void PersistenceManager::Stop() {
     std::cout << "[Persistence] Stopped." << std::endl;
 }
 
-void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey, std::function<void(int64_t)> callback) {
+void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey, std::function<void(int64_t, std::string)> callback) {
     PushTask([authType, authKey, callback](sql::Connection* con) {
-        // DB 스레드에서 UserDAO 호출
-        int64_t userId = UserDAO::FindUserByAuthKey(con, authType, authKey);
+        // DB에서 ID와 닉네임 둘 다 가져옴
+        std::pair<int64_t, std::string> result = UserDAO::FindUserByAuthKey(con, authType, authKey);
         
-        // 결과 콜백 (메인 로직에서 처리됨)
-        // userId가 -1이면 유저 없음(회원가입 필요)
-        if (callback) callback(userId);
+        // 결과 전달 (ID, Nickname)
+        if (callback) callback(result.first, result.second);
     });
 }
 

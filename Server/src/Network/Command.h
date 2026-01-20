@@ -13,32 +13,6 @@ public:
     virtual void Execute(GameLogic& logic) = 0;
 };
 
-class RegisterCommand : public ICommand {
-public:
-    RegisterCommand(uint32_t sessionId, std::string username, std::string password)
-        : sessionId_(sessionId), username_(std::move(username)), password_(std::move(password)) {}
-
-    void Execute(GameLogic& logic) override;
-
-private:
-    uint32_t sessionId_;
-    std::string username_;
-    std::string password_;
-};
-
-class LoginCommand : public ICommand {
-public:
-    LoginCommand(uint32_t sessionId, std::string username, std::string password)
-        : sessionId_(sessionId), username_(std::move(username)), password_(std::move(password)) {}
-
-    void Execute(GameLogic& logic) override;
-
-private:
-    uint32_t sessionId_;
-    std::string username_;
-    std::string password_;
-};
-
 class LogoutCommand : public ICommand {
 public:
     LogoutCommand(uint32_t sessionId, std::string username)

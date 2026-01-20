@@ -2,24 +2,29 @@
 #include <cppconn/exception.h>
 #include <iostream>
 
-int64_t UserDAO::FindUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey) {
-    if (!con) return -1;
+std::pair<int64_t, std::string> UserDAO::FindUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey) {
+    if (!con) return {-1, ""};
 
     try {
+        // [수정] user_auth 테이블과 users 테이블을 조인해서 닉네임까지 한 번에 조회
         std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "SELECT user_id FROM user_auth WHERE auth_type = ? AND auth_key = ?"
+            "SELECT u.id, u.username "
+            "FROM user_auth a "
+            "JOIN users u ON a.user_id = u.id "
+            "WHERE a.auth_type = ? AND a.auth_key = ?"
         ));
         pstmt->setString(1, authType);
         pstmt->setString(2, authKey);
 
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
         if (res->next()) {
-            return res->getInt64("user_id");
+            // ID와 닉네임을 묶어서 반환
+            return { res->getInt64("id"), res->getString("username") };
         }
-        return -1;
+        return {-1, ""}; // 유저 없음
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] FindUser Error: " << e.what() << std::endl;
-        return -1;
+        return {-1, ""};
     }
 }
 

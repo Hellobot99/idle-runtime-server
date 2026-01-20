@@ -6,7 +6,7 @@
 
 class UserDAO {
 public:
-    static int64_t FindUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey);
+    static std::pair<int64_t, std::string> FindUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey);
 
     static int64_t CreateUser(sql::Connection* con, const std::string& authType, const std::string& authKey, const std::string& defaultUsername);
 

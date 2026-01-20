@@ -29,14 +29,14 @@ public:
 
     static ThreadSafeQueue<std::unique_ptr<ICommand>>& GetGLTInputQueue();
     void RemoveSession(uint32_t sessionId);
-    std::shared_ptr<ClientSession> GetSession(uint32_t id);
     RoomManager& GetRoomManager() { return roomManager_; }
     bool IsUserConnected(const std::string& username);
+    std::shared_ptr<ClientSession> GetSession(uint32_t sessionId);
+    void Broadcast(uint16_t id, const google::protobuf::Message& msg);
 
 private:
     void DoAccept();
 
-private:
     // 핵심 엔진 (IOCP 핸들 대체)
     boost::asio::io_context io_context_;
     
