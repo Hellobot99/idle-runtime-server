@@ -15,7 +15,6 @@
 using boost::asio::ip::tcp;
 
 class GameLogic;
-class Persistence;
 class RoomManager;
 class ClientSession;
 
@@ -29,7 +28,6 @@ public:
     void Stop();
 
     static ThreadSafeQueue<std::unique_ptr<ICommand>>& GetGLTInputQueue();
-    Persistence& GetPersistence() { return *persistence_; }
     void RemoveSession(uint32_t sessionId);
     std::shared_ptr<ClientSession> GetSession(uint32_t id);
     RoomManager& GetRoomManager() { return roomManager_; }
@@ -50,7 +48,6 @@ private:
     int io_thread_count_;
 
     RoomManager roomManager_;
-    std::unique_ptr<Persistence> persistence_;
     static ThreadSafeQueue<std::unique_ptr<ICommand>> s_gltInputQueue;
 
     // 게임 로직 스레드

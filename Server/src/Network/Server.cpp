@@ -1,17 +1,23 @@
 #include "Server.h"
 #include "../Game/GameLogic.h"
-//#include "Persistence.h"
+#include "../Persistence/PersistenceManager.h"
 #include <iostream>
 
-//ThreadSafeQueue<std::unique_ptr<ICommand>> Server::s_gltInputQueue;
+// 정적 멤버 변수 정의 (필요시)
+ThreadSafeQueue<std::unique_ptr<ICommand>> Server::s_gltInputQueue;
 
 Server::Server(int ioThreadCount, int dbThreadCount)
     : io_thread_count_(ioThreadCount),
-      acceptor_(io_context_) // Acceptor 초기화 (아직 open은 안 함)
+      acceptor_(io_context_) // Acceptor 초기화
 {
-    // DB 및 게임 로직 초기화 (기존과 동일)
-    persistence_ = std::make_unique<Persistence>(dbThreadCount);
-    gameLogic_ = std::make_unique<GameLogic>(Server::GetGLTInputQueue(), roomManager_, *persistence_);
+    // [변경 1] Persistence 객체 생성 제거 -> 매니저 초기화로 대체
+    // DB 및 Redis 연결 정보는 설정 파일에서 읽거나 상수로 관리하는 것이 좋습니다.
+    // 여기서는 예시로 하드코딩합니다.
+    PersistenceManager::Instance().Initialize("tcp://db:3306", "redis");
+
+    // [변경 2] GameLogic 생성 시 persistence 포인터 전달 제거
+    // GameLogic 내부에서도 PersistenceManager::Instance()를 직접 호출해서 쓰면 됩니다.
+    gameLogic_ = std::make_unique<GameLogic>(Server::GetGLTInputQueue(), roomManager_);
 }
 
 Server::~Server()
@@ -22,7 +28,7 @@ Server::~Server()
 bool Server::Start(uint16_t port)
 {
     try {
-        // 1. Acceptor 설정 (기존의 socket(), bind(), listen() 과정)
+        // 1. Acceptor 설정
         tcp::endpoint endpoint(tcp::v4(), port);
         acceptor_.open(endpoint.protocol());
         acceptor_.set_option(tcp::acceptor::reuse_address(true));
@@ -34,8 +40,7 @@ bool Server::Start(uint16_t port)
         // 2. 비동기 Accept 시작
         DoAccept();
 
-        // 3. IO 스레드 풀 가동 (기존 IOCPWorker 스레드 대체)
-        // io_context.run()을 호출하면 이 스레드들이 워커가 됩니다.
+        // 3. IO 스레드 풀 가동
         io_threads_.reserve(io_thread_count_);
         for (int i = 0; i < io_thread_count_; ++i)
         {
@@ -44,7 +49,7 @@ bool Server::Start(uint16_t port)
             });
         }
 
-        // 4. 게임 로직 스레드 실행 (기존과 동일)
+        // 4. 게임 로직 스레드 실행
         gameLogicThread_ = std::thread(&GameLogic::Run, gameLogic_.get());
 
         return true;
@@ -57,33 +62,25 @@ bool Server::Start(uint16_t port)
 
 void Server::DoAccept()
 {
-    // 1. 새 세션 생성 (io_context 전달)
-    // 주의: 아직 ClientSession 생성자를 안 고쳤으므로 여기서 에러가 날 수 있음. 
-    // 다음 단계에서 ClientSession::ClientSession(io_context&)로 고쳐야 함.
     uint32_t newId = nextSessionId_.fetch_add(1);
     auto session = std::make_shared<ClientSession>(io_context_, newId);
 
-    // 2. 비동기 Accept 요청
     acceptor_.async_accept(session->Socket(),
         [this, session](boost::system::error_code ec) {
             if (!ec) {
-                // 연결 성공
                 std::cout << "[Server] New Client Connected! ID: " << session->GetSessionId() << std::endl;
 
-                // 세션 매니저에 등록
                 {
                     std::lock_guard<std::mutex> lock(sessionMutex_);
                     sessions_.emplace(session->GetSessionId(), session);
                 }
 
-                // 세션 시작 (Recv 대기)
                 session->Start();
             }
             else {
                 std::cout << "[Error] Accept Failed: " << ec.message() << std::endl;
             }
 
-            // 3. 다음 연결을 받기 위해 재귀 호출 (무한 루프 역할)
             DoAccept();
         });
 }
@@ -105,14 +102,12 @@ void Server::Stop()
     if (gameLogic_) gameLogic_->Stop();
     if (gameLogicThread_.joinable()) gameLogicThread_.join();
 
-    // 3. DB 종료
-    if (persistence_) persistence_->Stop();
+    // [변경 3] PersistenceManager 종료 (싱글톤 호출)
+    PersistenceManager::Instance().Stop();
 
     std::cout << "[Server] Stopped." << std::endl;
 }
 
-// ---------------------------------------------------------
-// 아래 Getter/Setter는 기존 로직 유지
 // ---------------------------------------------------------
 
 ThreadSafeQueue<std::unique_ptr<ICommand>>& Server::GetGLTInputQueue()

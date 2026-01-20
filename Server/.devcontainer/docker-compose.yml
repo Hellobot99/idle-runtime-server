@@ -20,19 +20,20 @@ services:
     image: mysql:8.0
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: GameDB
+      MYSQL_ROOT_PASSWORD: MyHardPassword123!@#
+      MYSQL_DATABASE: game_db
     volumes:
       - mysql-data:/var/lib/mysql # 컨테이너 꺼도 데이터 유지
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
 
   # 3. Redis (채팅/랭킹/캐시)
   redis:
     image: redis:alpine
     restart: always
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
 
 volumes:
   mysql-data:

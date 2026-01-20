@@ -28,6 +28,6 @@
     },
 
     "forwardPorts": [7777, 3306, 6379],
-    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libboost-all-dev protobuf-compiler libprotobuf-dev cmake gdb netcat-openbsd",
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libboost-all-dev protobuf-compiler libprotobuf-dev cmake gdb netcat-openbsd libmysqlcppconn-dev libhiredis-dev redis-tools default-mysql-client",
     "remoteUser": "vscode"
 }

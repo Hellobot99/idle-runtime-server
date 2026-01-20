@@ -25,7 +25,6 @@ void ClientSession::Disconnect()
 {
     if (!socket_.is_open()) return;
 
-    // 로그아웃 처리
     if (!name_.empty()) {
         auto cmd = std::make_unique<LogoutCommand>(sessionId_, name_);
         if (g_Server) Server::GetGLTInputQueue().Push(std::move(cmd));
@@ -36,14 +35,11 @@ void ClientSession::Disconnect()
     std::cout << "[Session] Disconnected Client: " << sessionId_ << std::endl;
 }
 
-// -----------------------------------------------------------
-// [1] 비동기 읽기 (Boost.Asio)
-// -----------------------------------------------------------
+// [1] 비동기 읽기
 void ClientSession::ReadHeader()
 {
     auto self(shared_from_this());
 
-    // [수정] PacketHeader 사용 (PacketHeader -> PacketHeader 통일)
     boost::asio::async_read(socket_, input_buffer_,
         boost::asio::transfer_exactly(sizeof(PacketHeader)),
         boost::asio::bind_executor(strand_,
@@ -51,17 +47,14 @@ void ClientSession::ReadHeader()
                 if (!ec) {
                     const PacketHeader* header = boost::asio::buffer_cast<const PacketHeader*>(input_buffer_.data());
 
-                    // 패킷 검증
                     if (header->size < sizeof(PacketHeader) || header->size > 10000) {
                         Disconnect();
                         return;
                     }
 
-                    // 바디 읽기
                     std::size_t bodySize = header->size - sizeof(PacketHeader);
                     if (bodySize > 0) ReadBody(bodySize);
                     else {
-                        // 바디 없는 패킷 처리
                         ProcessPacket(header, nullptr);
                         input_buffer_.consume(sizeof(PacketHeader));
                         ReadHeader();
@@ -98,16 +91,12 @@ void ClientSession::ReadBody(std::size_t bodySize)
             }));
 }
 
-// -----------------------------------------------------------
-// [2] 패킷 파싱 (Google Protobuf)
-// -----------------------------------------------------------
+// [2] 패킷 파싱
 void ClientSession::ProcessPacket(const PacketHeader* header, const char* payload)
 {
     std::unique_ptr<ICommand> command = nullptr;
     int bodySize = header->size - sizeof(PacketHeader);
 
-    // [수정] switch문에서 PacketId Enum 사용
-    // 주의: Proto 파일에 'enum PacketId { ... }'가 정의되어 있어야 합니다.
     switch (header->id)
     {
     case Protocol::C_LOGIN:
@@ -129,16 +118,14 @@ void ClientSession::ProcessPacket(const PacketHeader* header, const char* payloa
         Protocol::C_Chat pkt;
         if (pkt.ParseFromArray(payload, bodySize))
         {
-            // [수정] Proto 정의에 맞춰 .msg() -> .message() 로 변경
             std::cout << "[RECV] CHAT: " << pkt.message() << std::endl;
             
-            // ChatCommand 생성 (channel_id는 ChatCommand 구조에 따라 추가 전달 필요)
             command = std::make_unique<ChatCommand>(sessionId_, pkt.message());
         }
         break;
     }
     
-    // 필요한 경우 다른 케이스 추가 (C_MOVE 등)
+    // 필요한 경우 다른 케이스 추가
     }
 
     if (command && g_Server) {
@@ -146,7 +133,7 @@ void ClientSession::ProcessPacket(const PacketHeader* header, const char* payloa
     }
 }
 
-// [3] 패킷 전송 (Protobuf Serialization)
+// [3] 패킷 전송
 void ClientSession::Send(uint16_t id, const google::protobuf::Message& msg)
 {
     int bodySize = msg.ByteSizeLong();
@@ -189,3 +176,4 @@ void ClientSession::DoWrite()
                 }
             }));
 }
+
