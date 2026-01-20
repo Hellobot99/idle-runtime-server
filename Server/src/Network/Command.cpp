@@ -18,28 +18,30 @@ void LogoutCommand::Execute(GameLogic& logic)
 void ChatCommand::Execute(GameLogic& logic)
 {
     auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
 
-    if (session == nullptr) {
-        return; 
+    // 1. 내가 속한 방 ID 가져오기 (기본값 1번 방으로 가정)
+    int32_t myRoomId = session->GetRoomId();
+    if (myRoomId == 0) myRoomId = 1; // 임시: 방 없으면 1번 방 취급
+
+    // 2. 패킷 조립
+    Protocol::S_Chat res;
+    res.set_player_uid(session->GetPlayerId());
+    res.set_nickname(session->GetNickname());
+    res.set_message(message_);
+    res.set_channel_id(myRoomId);
+
+    // 3. [변경] Server 전체 브로드캐스트가 아니라, Room 브로드캐스트 사용
+    auto room = logic.GetRoomManager()->GetRoom(myRoomId);
+    if (room) {
+        room->Broadcast(Protocol::PacketId::S_CHAT, res);
+        std::cout << "[Chat] Room " << myRoomId << " - " << message_ << std::endl;
+    } else {
+        std::cout << "[Chat] Room not found: " << myRoomId << std::endl;
     }
 
-    uint64_t playerId = session->GetPlayerId();
-    std::string nickname = session->GetNickname();
-
-    // 방 ID는 1로 고정 (나중에 RoomManager 생기면 logic.GetRoomManager()... 로 변경)
-    PersistenceManager::Instance().SaveChat(1, playerId, nickname, message_);
-
-    // 5. 브로드캐스팅 패킷 조립
-    Protocol::S_Chat res;
-    res.set_player_uid(playerId);
-    res.set_nickname(nickname);
-    res.set_message(message_);
-    res.set_channel_id(1);
-
-    // 6. 전송
-    g_Server->Broadcast(Protocol::PacketId::S_CHAT, res);
-
-    std::cout << "📢 [Chat] " << nickname << ": " << message_ << std::endl;
+    // 4. DB 저장
+    PersistenceManager::Instance().SaveChat(myRoomId, session->GetPlayerId(), session->GetNickname(), message_);
 }
 
 void EnterRoomCommand::Execute(GameLogic& logic) {

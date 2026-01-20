@@ -35,6 +35,9 @@ public:
     void SetName(const std::string& name) { name_ = name; }
     std::string GetName() const { return name_; }
 
+    void SetRoomId(int32_t roomId) { roomId_ = roomId; }
+    int32_t GetRoomId() const { return roomId_; }
+
 private:
     void ReadHeader();
     void ReadBody(std::size_t bodySize);
@@ -55,6 +58,7 @@ private:
     uint64_t playerId_ = 0; 
     
     std::string name_; // 닉네임 저장용
+    int32_t roomId_ = 0;
 
     boost::asio::streambuf input_buffer_;
     std::deque<std::vector<char>> send_queue_;

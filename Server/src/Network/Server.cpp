@@ -17,7 +17,8 @@ Server::Server(int ioThreadCount, int dbThreadCount)
 
     // [변경 2] GameLogic 생성 시 persistence 포인터 전달 제거
     // GameLogic 내부에서도 PersistenceManager::Instance()를 직접 호출해서 쓰면 됩니다.
-    gameLogic_ = std::make_unique<GameLogic>(Server::GetGLTInputQueue(), roomManager_);
+    gameLogic_ = std::make_unique<GameLogic>(Server::GetGLTInputQueue());
+    gameLogic_->Initialize();
 }
 
 Server::~Server()
