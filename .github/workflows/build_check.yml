@@ -17,7 +17,7 @@ jobs:
     - name: Install Dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y libboost-all-dev libprotobuf-dev protobuf-compiler cmake
+        sudo apt-get install -y libboost-all-dev libprotobuf-dev protobuf-compiler cmake libhiredis-dev libmysqlcppconn-dev libmysqlclient-dev
 
     - name: Generate Packets
       run: make proto
