@@ -5,6 +5,7 @@
 
 #include "../Network/Command.h"
 #include "../Utils/ThreadSafeQueue.h"
+#include "Object/CrewManager.h"
 
 class UserManager;
 class RoomManager;
@@ -30,11 +31,12 @@ class GameLogic {
     RoomManager* GetRoomManager() {
         return roomManager_.get();
     }
+    CrewManager* GetCrewManager() {
+        return crewManager_.get();
+    }
     UserManager* GetUserManager() {
         return userManager_.get();
-    }  // 필요 시 추가
-
-    void SendGlobalNotice(const std::string& msg, const std::string& type);
+    }
 
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
@@ -42,7 +44,7 @@ class GameLogic {
 
     // 매니저들 (소유권 가짐)
     std::unique_ptr<UserManager> userManager_;
-    std::unique_ptr<RoomManager> roomManager_;  // 여기서 소유
+    std::unique_ptr<RoomManager> roomManager_;
     std::unique_ptr<CrewManager> crewManager_;
 
     // 시스템들

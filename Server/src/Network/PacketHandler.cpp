@@ -40,8 +40,14 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             if (pkt.ParseFromArray(buffer, len)) HandleChatReq(session, pkt);
             break;
         }
+        // 귓속말 추가
+        case Protocol::PacketId::C_WHISPER: {
+            Protocol::C_Whisper pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleWhisperReq(session, pkt);
+            break;
+        }
 
-        // --- 룸 관리 (신규 추가) ---
+        // --- 룸 관리 ---
         case Protocol::PacketId::C_CREATE_ROOM: {
             Protocol::C_CreateRoom pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleCreateRoomReq(session, pkt);
@@ -63,6 +69,41 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             break;
         }
 
+        case Protocol::PacketId::C_CREATE_CREW: {
+            Protocol::C_CreateCrew pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleCreateCrewReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CREW_LIST: {
+            Protocol::C_CrewList pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleCrewListReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_JOIN_CREW_REQ: {
+            Protocol::C_JoinCrewReq pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleJoinCrewReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_JOIN_CREW_ACCEPT: {
+            Protocol::C_JoinCrewAccept pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleJoinCrewAcceptReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CREW_MEMBER_LIST: {
+            Protocol::C_CrewMemberList pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleCrewMemberListReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_KICK_CREW_MEMBER: {
+            Protocol::C_KickCrewMember pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleKickCrewMemberReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_LEAVE_CREW: {
+            Protocol::C_LeaveCrew pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleLeaveCrewReq(session, pkt);
+            break;
+        }
         default:
             std::cout << "Unknown Packet ID: " << packetId << std::endl;
             break;
@@ -70,98 +111,107 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
 }
 
 // =============================================================
-// 2. 인증 관련 처리 (비동기 DB)
-// =============================================================
-
-void PacketHandler::HandleLoginReq(std::shared_ptr<ClientSession> session, const Protocol::C_Login& pkt) {
-    std::string authType = pkt.auth_type();
-    std::string authKey = pkt.auth_key();
-
-    std::cout << "[PacketHandler] 로그인 시도: " << authType << " / " << authKey << std::endl;
-
-    PersistenceManager::Instance().TryLogin(authType, authKey, [session](int64_t userId, std::string nickname) {
-        Protocol::S_Login res;
-        if (userId != -1) {
-            session->SetPlayerId(userId);
-            session->SetNickname(nickname);  // 세션에 닉네임 저장
-            res.set_success(true);
-            res.set_player_uid(userId);
-            res.set_message("Login Success");
-            std::cout << "로그인 성공! ID: " << userId << " Nick: " << nickname << std::endl;
-        } else {
-            res.set_success(false);
-            res.set_player_uid(0);
-            res.set_message("Account not found. Please Register.");
-            std::cout << "로그인 실패 (계정 없음)" << std::endl;
-        }
-        session->Send(Protocol::PacketId::S_LOGIN, res);
-    });
-}
-
-void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, const Protocol::C_Register& pkt) {
-    std::string authType = pkt.auth_type();
-    std::string authKey = pkt.auth_key();
-    std::string nickname = pkt.nickname();
-
-    std::cout << "[PacketHandler] 회원가입 요청: " << nickname << std::endl;
-
-    PersistenceManager::Instance().RegisterUser(authType, authKey, nickname, [session](int64_t newId) {
-        Protocol::S_Register res;
-        if (newId != -1) {
-            res.set_success(true);
-            res.set_message("Registration Complete");
-            std::cout << "회원가입 완료! New ID: " << newId << std::endl;
-        } else {
-            res.set_success(false);
-            res.set_message("Registration Failed (Duplicate?)");
-        }
-        session->Send(Protocol::PacketId::S_REGISTER, res);
-    });
-}
-
-// =============================================================
 // 3. 게임 로직 처리 (Command -> Queue)
 // =============================================================
 
 void PacketHandler::HandleEnterGameReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterGame& pkt) {
-    // TODO: DB에서 유저 데이터 전체 로드 후 S_PLAYER_INFO 전송
+    // TODO: DB 로드 및 접속 처리
 }
 
+// [수정] 일반 채팅 (타입/타겟 포함)
 void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Chat& pkt) {
-    if (session->GetPlayerId() == 0) return;  // 로그인 체크
+    if (session->GetPlayerId() == 0) return;
 
-    auto cmd = std::make_unique<ChatCommand>(session->GetSessionId(), pkt.message());
+    // Command 생성자에 type과 target_uid를 같이 넘깁니다.
+    auto cmd = std::make_unique<ChatCommand>(session->GetSessionId(), pkt.message(), pkt.type(), pkt.target_uid());
+
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
-// 방 생성
-void PacketHandler::HandleCreateRoomReq(std::shared_ptr<ClientSession> session, const Protocol::C_CreateRoom& pkt) {
+// [신규] 귓속말
+void PacketHandler::HandleWhisperReq(std::shared_ptr<ClientSession> session, const Protocol::C_Whisper& pkt) {
     if (session->GetPlayerId() == 0) return;
 
+    // 귓속말 커맨드 생성 (상대 닉네임, 메시지)
+    auto cmd = std::make_unique<WhisperCommand>(session->GetSessionId(), pkt.target_nickname(), pkt.message());
+
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// ... (CreateRoom, RoomList 등 룸 관련 코드는 기존 유지) ...
+void PacketHandler::HandleCreateRoomReq(std::shared_ptr<ClientSession> session, const Protocol::C_CreateRoom& pkt) {
+    if (session->GetPlayerId() == 0) return;
     auto cmd = std::make_unique<CreateRoomCommand>(session->GetSessionId(), pkt.title());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
-// 방 목록 조회
 void PacketHandler::HandleRoomListReq(std::shared_ptr<ClientSession> session, const Protocol::C_RoomList& pkt) {
     if (session->GetPlayerId() == 0) return;
-
     auto cmd = std::make_unique<RoomListCommand>(session->GetSessionId());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
-// 방 입장
 void PacketHandler::HandleEnterRoomReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterRoom& pkt) {
     if (session->GetPlayerId() == 0) return;
-
     auto cmd = std::make_unique<EnterRoomCommand>(session->GetSessionId(), pkt.room_id());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
-// 방 퇴장
 void PacketHandler::HandleLeaveRoomReq(std::shared_ptr<ClientSession> session, const Protocol::C_LeaveRoom& pkt) {
     if (session->GetPlayerId() == 0) return;
-
     auto cmd = std::make_unique<LeaveRoomCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 1. 크루 생성
+void PacketHandler::HandleCreateCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_CreateCrew& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CreateCrewCommand>(session->GetSessionId(), pkt.name(), pkt.notice());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 2. 크루 목록 조회 (검색)
+void PacketHandler::HandleCrewListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewList& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CrewListCommand>(session->GetSessionId(), pkt.search_keyword());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 3. 가입 신청 (유저 -> 서버)
+void PacketHandler::HandleJoinCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_JoinCrewReq& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<JoinCrewReqCommand>(session->GetSessionId(), pkt.crew_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 4. 가입 승인/거절 (크루장 -> 서버)
+void PacketHandler::HandleJoinCrewAcceptReq(std::shared_ptr<ClientSession> session,
+                                            const Protocol::C_JoinCrewAccept& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    // 대상 UID와 수락 여부(true/false) 전달
+    auto cmd = std::make_unique<JoinCrewAcceptCommand>(session->GetSessionId(), pkt.target_uid(), pkt.is_accept());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 5. 멤버 목록 조회
+void PacketHandler::HandleCrewMemberListReq(std::shared_ptr<ClientSession> session,
+                                            const Protocol::C_CrewMemberList& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CrewMemberListCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 6. 멤버 추방
+void PacketHandler::HandleKickCrewMemberReq(std::shared_ptr<ClientSession> session,
+                                            const Protocol::C_KickCrewMember& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<KickCrewMemberCommand>(session->GetSessionId(), pkt.target_uid());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 7. 크루 탈퇴
+void PacketHandler::HandleLeaveCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_LeaveCrew& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<LeaveCrewCommand>(session->GetSessionId());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

@@ -4,12 +4,31 @@
 #include <string>
 #include <vector>
 
+#include "../Gen/Protocol.pb.h"  // [필수] Protocol::ChatType 사용을 위해 추가
+
 class GameLogic;
 
 class ICommand {
    public:
     virtual ~ICommand() = default;
     virtual void Execute(GameLogic& logic) = 0;
+};
+
+// =============================================================
+// [1] 인증 / 접속 관련
+// =============================================================
+
+class LoginSuccessCommand : public ICommand {
+   public:
+    LoginSuccessCommand(uint32_t sessionId, uint64_t playerId, std::string nickname)
+        : sessionId_(sessionId), playerId_(playerId), nickname_(nickname) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    uint64_t playerId_;
+    std::string nickname_;
 };
 
 class LogoutCommand : public ICommand {
@@ -21,6 +40,31 @@ class LogoutCommand : public ICommand {
    private:
     uint32_t sessionId_;
     std::string username_;
+};
+
+// =============================================================
+// [2] 룸(Room) 관련
+// =============================================================
+
+class CreateRoomCommand : public ICommand {
+   public:
+    CreateRoomCommand(uint32_t sessionId, std::string title) : sessionId_(sessionId), title_(title) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    std::string title_;
+};
+
+class RoomListCommand : public ICommand {
+   public:
+    RoomListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
 };
 
 class EnterRoomCommand : public ICommand {
@@ -44,37 +88,124 @@ class LeaveRoomCommand : public ICommand {
     uint32_t sessionId_;
 };
 
+// =============================================================
+// [3] 채팅 관련 (통합)
+// =============================================================
+
 class ChatCommand : public ICommand {
    public:
-    ChatCommand(uint32_t sessionId, std::string message) : sessionId_(sessionId), message_(std::move(message)) {}
+    // 일반, 전체, 길드 채팅 모두 여기서 처리 (type으로 구분)
+    ChatCommand(uint32_t sessionId, std::string message, Protocol::ChatType type, uint64_t targetUid)
+        : sessionId_(sessionId), message_(message), type_(type), targetUid_(targetUid) {}
 
     void Execute(GameLogic& logic) override;
 
    private:
     uint32_t sessionId_;
     std::string message_;
+    Protocol::ChatType type_;
+    uint64_t targetUid_;
 };
 
-class CreateRoomCommand : public ICommand {
+class WhisperCommand : public ICommand {
    public:
-    CreateRoomCommand(uint32_t sessionId, std::string title) : sessionId_(sessionId), title_(title) {}
+    WhisperCommand(uint32_t sessionId, std::string targetNick, std::string message)
+        : sessionId_(sessionId), targetNick_(targetNick), message_(message) {}
 
     void Execute(GameLogic& logic) override;
 
    private:
     uint32_t sessionId_;
-    std::string title_;
+    std::string targetNick_;
+    std::string message_;
 };
 
-class RoomListCommand : public ICommand {
-   public:
-    RoomListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+// =============================================================
+// [4] 크루(길드) 관련 (신규 추가)
+// =============================================================
 
+// 1. 크루 생성 (notice 추가됨)
+class CreateCrewCommand : public ICommand {
+   public:
+    CreateCrewCommand(uint32_t sessionId, std::string name, std::string notice)
+        : sessionId_(sessionId), name_(name), notice_(notice) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    std::string name_;
+    std::string notice_;
+};
+
+// 2. 크루 목록 조회
+class CrewListCommand : public ICommand {
+   public:
+    CrewListCommand(uint32_t sessionId, std::string keyword) : sessionId_(sessionId), keyword_(keyword) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    std::string keyword_;
+};
+
+// 3. 가입 신청 (이름 변경: JoinCrew -> JoinCrewReq)
+class JoinCrewReqCommand : public ICommand {
+   public:
+    JoinCrewReqCommand(uint32_t sessionId, int32_t crewId) : sessionId_(sessionId), crewId_(crewId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t crewId_;
+};
+
+// 4. 가입 승인/거절
+class JoinCrewAcceptCommand : public ICommand {
+   public:
+    JoinCrewAcceptCommand(uint32_t sessionId, uint64_t targetUid, bool isAccept)
+        : sessionId_(sessionId), targetUid_(targetUid), isAccept_(isAccept) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    uint64_t targetUid_;
+    bool isAccept_;
+};
+
+// 5. 멤버 목록 조회
+class CrewMemberListCommand : public ICommand {
+   public:
+    CrewMemberListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
     void Execute(GameLogic& logic) override;
 
    private:
     uint32_t sessionId_;
 };
+
+// 6. 멤버 추방
+class KickCrewMemberCommand : public ICommand {
+   public:
+    KickCrewMemberCommand(uint32_t sessionId, uint64_t targetUid) : sessionId_(sessionId), targetUid_(targetUid) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    uint64_t targetUid_;
+};
+
+// 7. 탈퇴
+class LeaveCrewCommand : public ICommand {
+   public:
+    LeaveCrewCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// =============================================================
+// [5] 기타
+// =============================================================
 
 class UpgradeCommand : public ICommand {
    public:

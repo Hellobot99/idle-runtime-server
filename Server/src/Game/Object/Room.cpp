@@ -16,7 +16,7 @@ void Room::Enter(std::shared_ptr<ClientSession> session) {
     welcomeMsg.set_player_uid(0);  // 0 = System Message
     welcomeMsg.set_nickname("SYSTEM");
     welcomeMsg.set_message("[" + session->GetNickname() + "] 님이 입장하셨습니다.");
-    welcomeMsg.set_channel_id(roomId_);
+    welcomeMsg.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
 
     for (auto& pair : sessions_) {
         auto existingSession = pair.second;
@@ -61,7 +61,7 @@ void Room::Leave(uint32_t sessionId) {
     byeMsg.set_player_uid(0);
     byeMsg.set_nickname("SYSTEM");
     byeMsg.set_message("[" + nickname + "] 님이 퇴장하셨습니다.");
-    byeMsg.set_channel_id(roomId_);
+    byeMsg.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
 
     for (auto& pair : sessions_) {
         auto session = pair.second;
