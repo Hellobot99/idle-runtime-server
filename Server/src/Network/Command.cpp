@@ -40,6 +40,13 @@ void LoginSuccessCommand::Execute(GameLogic& logic) {
     // 3. User 객체 생성
     auto newUser = std::make_shared<User>(playerId_, nickname_, session);
 
+    // 3-1. DB에서 로드한 crewId 설정
+    if (crewId_ != 0) {
+        newUser->SetCrewId(crewId_);
+        std::cout << "[LoginSuccessCommand] User crewId set from DB - PlayerID: " << playerId_ << ", CrewID: "
+                  << crewId_ << std::endl;
+    }
+
     // 4. UserManager에 등록
     logic.GetUserManager()->AddUser(newUser);
 
@@ -257,61 +264,98 @@ void RoomListCommand::Execute(GameLogic& logic) {
 // 1. 크루 생성
 void CreateCrewCommand::Execute(GameLogic& logic) {
     auto session = g_Server->GetSession(sessionId_);
-    if (!session) return;
+    if (!session) {
+        std::cout << "[CreateCrewCommand] Session not found - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
 
     auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
-    if (!user) return;
+    if (!user) {
+        std::cout << "[CreateCrewCommand] User not found - PlayerID: " << session->GetPlayerId() << std::endl;
+        return;
+    }
 
-    Protocol::S_CreateCrew res;
+    std::cout << "[CreateCrewCommand] Execute - PlayerID: " << user->GetPlayerId() << ", Nickname: "
+              << user->GetNickname() << ", CrewName: " << name_ << ", Notice: " << notice_ << std::endl;
 
     // 이미 크루에 가입되어 있는지 확인
     if (user->GetCrewId() != 0) {
+        std::cout << "[CreateCrewCommand] User already in crew - PlayerID: " << user->GetPlayerId()
+                  << ", CurrentCrewID: " << user->GetCrewId() << std::endl;
+        Protocol::S_CreateCrew res;
         res.set_success(false);
         res.set_message("이미 가입된 크루가 있습니다.");
         user->Send(Protocol::PacketId::S_CREATE_CREW, res);
         return;
     }
 
-    // 크루 매니저를 통해 실제 생성
-    auto newCrew = logic.GetCrewManager()->CreateCrew(name_, user->GetPlayerId());
-    if (newCrew) {
-        user->SetCrewId(newCrew->GetCrewId());
-        // user->SetCrewRole(Protocol::CrewRole::ROLE_MASTER); // 역할 설정이 필요하다면 추가
-
-        res.set_success(true);
-        res.set_crew_id(newCrew->GetCrewId());
-        res.set_name(newCrew->GetName());
-        res.set_message("크루가 성공적으로 생성되었습니다.");
-    } else {
-        res.set_success(false);
-        res.set_message("크루 생성에 실패했습니다 (중복된 이름 등).");
-    }
-
-    user->Send(Protocol::PacketId::S_CREATE_CREW, res);
+    // 크루 매니저를 통해 실제 생성 (비동기 처리)
+    // 패킷 전송과 User의 crewId 설정은 CrewManager의 콜백에서 처리됨
+    std::cout << "[CreateCrewCommand] Forwarding to CrewManager - Name: " << name_ << std::endl;
+    logic.GetCrewManager()->CreateCrew(name_, user->GetPlayerId(), notice_, sessionId_, logic.GetUserManager());
 }
 
 // 2. 크루 목록 조회
 void CrewListCommand::Execute(GameLogic& logic) {
     auto user = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
-    if (!user) return;
+    if (!user) {
+        std::cout << "[CrewListCommand] User not found - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
+
+    std::cout << "[CrewListCommand] Execute - PlayerID: " << user->GetPlayerId() << ", Keyword: \"" << keyword_ << "\""
+              << std::endl;
 
     Protocol::S_CrewList res;
-    // CrewManager에서 목록을 가져오는 함수가 필요합니다 (GetCrewListPacket 등)
-    // 여기서는 간단히 로직 흐름만 기술합니다.
-    // logic.GetCrewManager()->FillCrewListPacket(res, keyword_);
 
+    // 모든 크루 가져오기
+    auto allCrews = logic.GetCrewManager()->GetAllCrews();
+
+    std::cout << "[CrewListCommand] Total crews in manager: " << allCrews.size() << std::endl;
+
+    // 검색어 필터링 (keyword가 비어있으면 전체 반환)
+    for (const auto& crew : allCrews) {
+        if (keyword_.empty() || crew->GetName().find(keyword_) != std::string::npos) {
+            auto* crewInfo = res.add_crews();
+            crewInfo->set_crew_id(crew->GetCrewId());
+            crewInfo->set_name(crew->GetName());
+
+            // 리더 닉네임 가져오기 (온라인인 경우에만 가능)
+            std::string leaderName = "Leader";  // 기본값 (오프라인)
+            auto leaderUser = logic.GetUserManager()->FindUser(crew->GetLeaderId());
+            if (leaderUser) {
+                leaderName = leaderUser->GetNickname();
+            }
+            crewInfo->set_master_name(leaderName);
+
+            crewInfo->set_member_count(crew->GetMemberCount());
+            crewInfo->set_notice(crew->GetNotice());
+
+            std::cout << "[CrewListCommand] Added crew - ID: " << crew->GetCrewId() << ", Name: " << crew->GetName()
+                      << ", Leader: " << leaderName << ", Members: " << crew->GetMemberCount() << std::endl;
+        }
+    }
+
+    std::cout << "[CrewListCommand] Sending " << res.crews_size() << " crews to client" << std::endl;
     user->Send(Protocol::PacketId::S_CREW_LIST, res);
 }
 
 // 3. 가입 신청 (유저 -> 서버)
 void JoinCrewReqCommand::Execute(GameLogic& logic) {
     auto user = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
-    if (!user) return;
+    if (!user) {
+        std::cout << "[JoinCrewReqCommand] User not found - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
+
+    std::cout << "[JoinCrewReqCommand] Execute - PlayerID: " << user->GetPlayerId() << ", Nickname: "
+              << user->GetNickname() << ", TargetCrewID: " << crewId_ << std::endl;
 
     Protocol::S_JoinCrewReq res;
 
     auto crew = logic.GetCrewManager()->GetCrew(crewId_);
     if (!crew) {
+        std::cout << "[JoinCrewReqCommand] Crew not found - CrewID: " << crewId_ << std::endl;
         res.set_success(false);
         res.set_message("존재하지 않는 크루입니다.");
         user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
@@ -320,6 +364,8 @@ void JoinCrewReqCommand::Execute(GameLogic& logic) {
 
     // 실제 서비스라면 여기서 '가입 대기 목록'에 추가하는 로직이 들어갑니다.
     // 일단 지금은 즉시 가입으로 처리하거나 신청 완료 메시지만 보냅니다.
+    std::cout << "[JoinCrewReqCommand] Join request sent - PlayerID: " << user->GetPlayerId() << ", CrewID: "
+              << crewId_ << ", CrewName: " << crew->GetName() << std::endl;
     res.set_success(true);
     res.set_message("가입 신청을 보냈습니다. (길드장의 승인을 기다리세요)");
     user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
@@ -330,25 +376,50 @@ void JoinCrewReqCommand::Execute(GameLogic& logic) {
 // 4. 가입 승인/거절 (길드장 -> 서버)
 void JoinCrewAcceptCommand::Execute(GameLogic& logic) {
     auto masterUser = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
-    if (!masterUser) return;
+    if (!masterUser) {
+        std::cout << "[JoinCrewAcceptCommand] Master user not found - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
+
+    std::cout << "[JoinCrewAcceptCommand] Execute - MasterID: " << masterUser->GetPlayerId() << ", TargetUID: "
+              << targetUid_ << ", IsAccept: " << (isAccept_ ? "true" : "false") << std::endl;
 
     // 길드장 권한 체크 로직 필요...
     int32_t crewId = masterUser->GetCrewId();
     auto crew = logic.GetCrewManager()->GetCrew(crewId);
 
     if (isAccept_ && crew) {
+        std::cout << "[JoinCrewAcceptCommand] Processing acceptance - CrewID: " << crewId << ", CrewName: "
+                  << crew->GetName() << std::endl;
+
         // 신청한 유저 찾기
         auto targetUser = logic.GetUserManager()->FindUser(targetUid_);
         if (targetUser) {
+            // 1. 메모리 업데이트
             crew->AddMember(targetUid_);
             targetUser->SetCrewId(crewId);
+            std::cout << "[JoinCrewAcceptCommand] Member added - TargetID: " << targetUid_ << ", Nickname: "
+                      << targetUser->GetNickname() << ", CrewID: " << crewId << std::endl;
 
-            // 타겟 유저에게 알림
+            // 2. DB 업데이트 (비동기)
+            PersistenceManager::Instance().UpdateUserCrewId(targetUid_, crewId);
+            std::cout << "[JoinCrewAcceptCommand] DB update request sent for TargetID: " << targetUid_ << std::endl;
+
+            // 3. 타겟 유저에게 알림
             Protocol::S_JoinCrewAccept res;
             res.set_success(true);
             res.set_is_accept(true);
             res.set_target_nickname(targetUser->GetNickname());
             targetUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+        } else {
+            std::cout << "[JoinCrewAcceptCommand] Target user not found - TargetUID: " << targetUid_ << std::endl;
+        }
+    } else {
+        if (!crew) {
+            std::cout << "[JoinCrewAcceptCommand] Crew not found - MasterCrewID: " << crewId << std::endl;
+        }
+        if (!isAccept_) {
+            std::cout << "[JoinCrewAcceptCommand] Request rejected by master - TargetUID: " << targetUid_ << std::endl;
         }
     }
 }
@@ -356,56 +427,159 @@ void JoinCrewAcceptCommand::Execute(GameLogic& logic) {
 // 5. 멤버 목록 조회
 void CrewMemberListCommand::Execute(GameLogic& logic) {
     auto user = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
-    if (!user || user->GetCrewId() == 0) return;
+    if (!user || user->GetCrewId() == 0) {
+        std::cout << "[CrewMemberListCommand] User not in crew - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
 
     auto crew = logic.GetCrewManager()->GetCrew(user->GetCrewId());
-    if (crew) {
-        Protocol::S_CrewMemberList res;
-        res.set_crew_id(crew->GetCrewId());
-
-        // Crew 객체 내부의 멤버 ID 목록을 순회하며 패킷 채우기
-        // logic.GetUserManager()를 사용해 온라인 여부를 체크할 수 있습니다.
-        user->Send(Protocol::PacketId::S_CREW_MEMBER_LIST, res);
+    if (!crew) {
+        std::cout << "[CrewMemberListCommand] Crew not found - CrewID: " << user->GetCrewId() << std::endl;
+        return;
     }
+
+    std::cout << "[CrewMemberListCommand] Execute - PlayerID: " << user->GetPlayerId() << ", CrewID: "
+              << crew->GetCrewId() << ", CrewName: " << crew->GetName() << std::endl;
+
+    Protocol::S_CrewMemberList res;
+    res.set_crew_id(crew->GetCrewId());
+
+    // 크루 멤버 ID 목록 가져오기
+    auto memberIds = crew->GetMemberIds();
+    std::cout << "[CrewMemberListCommand] Total members: " << memberIds.size() << std::endl;
+
+    // 각 멤버에 대해 정보 추가
+    for (uint64_t memberId : memberIds) {
+        auto* memberInfo = res.add_members();
+        memberInfo->set_player_uid(memberId);
+
+        // UserManager에서 온라인 여부 확인
+        auto memberUser = logic.GetUserManager()->FindUser(memberId);
+        if (memberUser) {
+            // 온라인 사용자
+            memberInfo->set_nickname(memberUser->GetNickname());
+            memberInfo->set_is_online(true);
+            memberInfo->set_level(1);  // TODO: 실제 레벨 정보 가져오기
+
+            // 리더 여부 확인
+            if (memberId == crew->GetLeaderId()) {
+                memberInfo->set_role(Protocol::ROLE_MASTER);
+            } else {
+                memberInfo->set_role(Protocol::ROLE_MEMBER);
+            }
+
+            std::cout << "[CrewMemberListCommand] Member - UID: " << memberId << ", Nick: "
+                      << memberUser->GetNickname() << ", Online: true, Role: " << memberInfo->role() << std::endl;
+        } else {
+            // 오프라인 사용자 (TODO: DB에서 닉네임 조회 필요)
+            memberInfo->set_nickname("Offline User");
+            memberInfo->set_is_online(false);
+            memberInfo->set_level(1);
+
+            if (memberId == crew->GetLeaderId()) {
+                memberInfo->set_role(Protocol::ROLE_MASTER);
+            } else {
+                memberInfo->set_role(Protocol::ROLE_MEMBER);
+            }
+
+            std::cout << "[CrewMemberListCommand] Member - UID: " << memberId << ", Offline (nickname unavailable)"
+                      << std::endl;
+        }
+    }
+
+    std::cout << "[CrewMemberListCommand] Sending " << res.members_size() << " members to client" << std::endl;
+    user->Send(Protocol::PacketId::S_CREW_MEMBER_LIST, res);
 }
 
 // 6. 크루 멤버 추방
 void KickCrewMemberCommand::Execute(GameLogic& logic) {
     auto masterUser = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
-    if (!masterUser) return;
+    if (!masterUser) {
+        std::cout << "[KickCrewMemberCommand] Master user not found - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
+
+    std::cout << "[KickCrewMemberCommand] Execute - MasterID: " << masterUser->GetPlayerId() << ", MasterCrewID: "
+              << masterUser->GetCrewId() << ", TargetUID: " << targetUid_ << std::endl;
 
     auto crew = logic.GetCrewManager()->GetCrew(masterUser->GetCrewId());
     if (crew) {
+        std::cout << "[KickCrewMemberCommand] Processing kick - CrewID: " << crew->GetCrewId() << ", CrewName: "
+                  << crew->GetName() << std::endl;
+
         // 추방 로직 (권한 확인 필요)
+        // 1. 메모리 업데이트
         crew->RemoveMember(targetUid_);
+        std::cout << "[KickCrewMemberCommand] Member removed from crew memory - TargetUID: " << targetUid_ << std::endl;
 
         auto targetUser = logic.GetUserManager()->FindUser(targetUid_);
         if (targetUser) {
             targetUser->SetCrewId(0);
+            std::cout << "[KickCrewMemberCommand] Target user's crewId reset - TargetUID: " << targetUid_
+                      << ", Nickname: " << targetUser->GetNickname() << std::endl;
+        } else {
+            std::cout << "[KickCrewMemberCommand] Target user not online - TargetUID: " << targetUid_ << std::endl;
         }
 
+        // 2. DB 업데이트 (비동기)
+        PersistenceManager::Instance().RemoveCrewMember(targetUid_);
+        std::cout << "[KickCrewMemberCommand] DB update request sent for TargetUID: " << targetUid_ << std::endl;
+
+        // 3. 응답 전송
         Protocol::S_KickCrewMember res;
         res.set_success(true);
         res.set_target_uid(targetUid_);
         masterUser->Send(Protocol::PacketId::S_KICK_CREW_MEMBER, res);
+        std::cout << "[KickCrewMemberCommand] Kick completed - TargetUID: " << targetUid_ << std::endl;
+    } else {
+        std::cout << "[KickCrewMemberCommand] Crew not found - MasterCrewID: " << masterUser->GetCrewId() << std::endl;
     }
 }
 
 // 7. 크루 탈퇴
 void LeaveCrewCommand::Execute(GameLogic& logic) {
     auto user = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
-    if (!user || user->GetCrewId() == 0) return;
+    if (!user) {
+        std::cout << "[LeaveCrewCommand] User not found - SessionID: " << sessionId_ << std::endl;
+        return;
+    }
+
+    if (user->GetCrewId() == 0) {
+        std::cout << "[LeaveCrewCommand] User not in any crew - PlayerID: " << user->GetPlayerId() << std::endl;
+        return;
+    }
 
     int32_t crewId = user->GetCrewId();
+    std::cout << "[LeaveCrewCommand] Execute - PlayerID: " << user->GetPlayerId() << ", Nickname: "
+              << user->GetNickname() << ", CrewID: " << crewId << std::endl;
+
     auto crew = logic.GetCrewManager()->GetCrew(crewId);
     if (crew) {
-        crew->RemoveMember(user->GetPlayerId());
-        user->SetCrewId(0);
+        uint64_t playerId = user->GetPlayerId();
+        std::string crewName = crew->GetName();
 
+        std::cout << "[LeaveCrewCommand] Leaving crew - CrewName: " << crewName << ", PlayerID: " << playerId
+                  << std::endl;
+
+        // 1. 메모리 업데이트
+        crew->RemoveMember(playerId);
+        user->SetCrewId(0);
+        std::cout << "[LeaveCrewCommand] Memory updated - PlayerID: " << playerId << " removed from CrewID: " << crewId
+                  << std::endl;
+
+        // 2. DB 업데이트 (비동기)
+        PersistenceManager::Instance().RemoveCrewMember(playerId);
+        std::cout << "[LeaveCrewCommand] DB update request sent for PlayerID: " << playerId << std::endl;
+
+        // 3. 응답 전송
         Protocol::S_LeaveCrew res;
         res.set_success(true);
         res.set_message("크루에서 탈퇴하였습니다.");
         user->Send(Protocol::PacketId::S_LEAVE_CREW, res);
+        std::cout << "[LeaveCrewCommand] Leave completed - PlayerID: " << playerId << ", Left CrewName: " << crewName
+                  << std::endl;
+    } else {
+        std::cout << "[LeaveCrewCommand] Crew not found - CrewID: " << crewId << std::endl;
     }
 }
 

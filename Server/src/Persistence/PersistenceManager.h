@@ -1,18 +1,19 @@
 #pragma once
 
-#include "RedisClient.h"
-#include "../Utils/Common.h"
 #include <mysql_connection.h>
 
-#include <string>
-#include <functional>
-#include <thread>
-#include <queue>
-#include <mutex>
 #include <condition_variable>
+#include <functional>
+#include <mutex>
+#include <queue>
+#include <string>
+#include <thread>
+
+#include "../Utils/Common.h"
+#include "RedisClient.h"
 
 class PersistenceManager {
-public:
+   public:
     // 싱글톤 인스턴스 접근
     static PersistenceManager& Instance();
 
@@ -20,9 +21,11 @@ public:
     void Initialize(const std::string& dbUrl, const std::string& redisHost);
     void Stop();
 
-    void TryLogin(const std::string& authType, const std::string& authKey, std::function<void(int64_t, std::string)> callback);
+    void TryLogin(const std::string& authType, const std::string& authKey,
+                  std::function<void(int64_t, std::string, int32_t)> callback);
 
-    void RegisterUser(const std::string& authType, const std::string& authKey, const std::string& username, std::function<void(int64_t)> callback);
+    void RegisterUser(const std::string& authType, const std::string& authKey, const std::string& username,
+                      std::function<void(int64_t)> callback);
 
     // 1. 유저 데이터 로드
     void LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback);
@@ -37,7 +40,14 @@ public:
     PersistenceManager(const PersistenceManager&) = delete;
     void operator=(const PersistenceManager&) = delete;
 
-private:
+    void CreateCrew(const std::string& name, uint64_t leaderId, const std::string& notice,
+                    std::function<void(int32_t)> callback);
+
+    void DeleteCrew(int32_t crewId, std::function<void(bool)> callback = nullptr);
+    void UpdateUserCrewId(uint64_t userId, int32_t crewId);
+    void RemoveCrewMember(uint64_t userId);
+
+   private:
     PersistenceManager() = default;
     ~PersistenceManager();
 
@@ -45,7 +55,7 @@ private:
     void PushTask(std::function<void(sql::Connection*)> task);
     void WorkerLoop();
 
-private:
+   private:
     RedisClient redis_;
     bool running_ = false;
 

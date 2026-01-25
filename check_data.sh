@@ -33,7 +33,12 @@ else
     mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_hardware;" 2>/dev/null
     echo ""
 
-    # 3. 채팅 로그 (최신 10개)
+    # [NEW] 3. 크루(길드) 정보 추가됨
+    echo ">> Table: crews (Guild Info)"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM crews;" 2>/dev/null
+    echo ""
+
+    # 4. 채팅 로그 (최신 10개)
     echo ">> Table: chat_logs (Logs - Latest 10)"
     mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM chat_logs ORDER BY id DESC LIMIT 10;" 2>/dev/null
     echo ""

@@ -14,8 +14,10 @@ class CrewManager {
     void Initialize();
     bool RemoveCrew(int32_t crewId);
 
-    std::shared_ptr<Crew> CreateCrew(const std::string& name, uint64_t leaderId);
+    void CreateCrew(const std::string& name, uint64_t leaderId, const std::string& notice, uint64_t sessionId,
+                    class UserManager* userManager);
     std::shared_ptr<Crew> GetCrew(int32_t crewId);
+    std::vector<std::shared_ptr<Crew>> GetAllCrews();
 
    private:
     std::mutex mutex_;

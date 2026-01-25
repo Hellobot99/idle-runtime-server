@@ -114,6 +114,49 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
 // 3. 게임 로직 처리 (Command -> Queue)
 // =============================================================
 
+void PacketHandler::HandleLoginReq(std::shared_ptr<ClientSession> session, const Protocol::C_Login& pkt) {
+    std::string authType = pkt.auth_type();
+    std::string authKey = pkt.auth_key();
+
+    // DB 스레드에 로그인 요청
+    PersistenceManager::Instance().TryLogin(authType, authKey, [session](int64_t userId, std::string nickname, int32_t crewId) {
+        if (userId != -1) {
+            // [성공] 메인 로직 큐에 LoginSuccessCommand 전달 (여기서 유저 생성 X)
+            auto cmd = std::make_unique<LoginSuccessCommand>(session->GetSessionId(), userId, nickname, crewId);
+            if (g_Server) {
+                g_Server->GetGLTInputQueue().Push(std::move(cmd));
+            }
+        } else {
+            // [실패] 즉시 실패 응답 전송
+            Protocol::S_Login res;
+            res.set_success(false);
+            res.set_player_uid(0);
+            res.set_message("Account not found. Please Register.");
+
+            session->Send(Protocol::PacketId::S_LOGIN, res);
+        }
+    });
+}
+
+void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, const Protocol::C_Register& pkt) {
+    std::string authType = pkt.auth_type();
+    std::string authKey = pkt.auth_key();
+    std::string nickname = pkt.nickname();
+
+    // DB 스레드에 회원가입 요청
+    PersistenceManager::Instance().RegisterUser(authType, authKey, nickname, [session](int64_t newId) {
+        Protocol::S_Register res;
+        if (newId != -1) {
+            res.set_success(true);
+            res.set_message("Registration Complete");
+        } else {
+            res.set_success(false);
+            res.set_message("Registration Failed (Duplicate?)");
+        }
+        session->Send(Protocol::PacketId::S_REGISTER, res);
+    });
+}
+
 void PacketHandler::HandleEnterGameReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterGame& pkt) {
     // TODO: DB 로드 및 접속 처리
 }

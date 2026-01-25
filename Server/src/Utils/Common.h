@@ -26,3 +26,12 @@ struct ChatLog {
     std::string message;
     int64_t timestamp;
 };
+
+// 크루 데이터
+struct CrewData {
+    int32_t crewId;
+    std::string name;
+    uint64_t leaderId;
+    std::string notice;
+    std::vector<uint64_t> memberIds;  // 크루에 속한 모든 멤버 ID
+};

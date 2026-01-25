@@ -24,10 +24,6 @@ class UserManager {
 
    private:
     std::mutex mutex_;
-
-    // 메인 저장소: PlayerID -> Session
     std::map<uint64_t, std::shared_ptr<User>> users_;
-
-    // 보조 인덱스: Nickname -> PlayerID (빠른 검색용)
     std::map<std::string, uint64_t> nicknameMap_;
 };

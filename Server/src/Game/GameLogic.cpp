@@ -46,6 +46,10 @@ void GameLogic::Initialize() {
     roomManager_->Initialize();  // RoomManager 내부의 Initialize (1번방 생성 등) 호출
 
     std::cout << "[GameLogic] RoomManager Initialized." << std::endl;
+
+    // CrewManager 초기화 (DB에서 크루 로딩)
+    crewManager_->Initialize();
+    std::cout << "[GameLogic] CrewManager Initialized." << std::endl;
 }
 
 void GameLogic::Run() {

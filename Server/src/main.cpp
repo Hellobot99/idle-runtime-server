@@ -1,4 +1,3 @@
-// src/main.cpp
 #include <chrono>
 #include <iostream>
 #include <sstream>
@@ -10,6 +9,8 @@
 #include "Network/Server.h"
 
 Server* g_Server = nullptr;
+
+void ProcessConsoleCommand(const std::string& line);
 
 int main() {
     try {

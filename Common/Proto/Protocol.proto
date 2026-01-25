@@ -128,14 +128,14 @@ message S_PlayerInfo {
   uint64 player_uid = 1;
   string nickname = 2;
   uint64 gold = 3; 
-  int32 level = 4;
-  int32 crew_id = 5;       // 소속 크루 ID (0이면 없음)
-  string crew_name = 6;    // 소속 크루 이름
-  
-  // 스탯 정보
+  uint64 dia = 4;
+  int32 level = 5;
+  uint64 exp = 6;
   int32 cpu_level = 7;
   int32 ram_level = 8;
   int32 network_level = 9;
+  int32 crew_id = 10;       // 소속 크루 ID (0이면 없음)
+  string crew_name = 11;
 }
 
 // ---------------------------------------------------------
@@ -240,7 +240,6 @@ message S_SpawnUser {
   uint64 player_uid = 1;
   string nickname = 2;
   int32 room_id = 3;
-  // 아바타 정보나 상태값 등을 여기에 추가
 }
 
 message S_DespawnUser {

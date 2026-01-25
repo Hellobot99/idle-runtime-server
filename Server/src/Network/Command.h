@@ -20,8 +20,8 @@ class ICommand {
 
 class LoginSuccessCommand : public ICommand {
    public:
-    LoginSuccessCommand(uint32_t sessionId, uint64_t playerId, std::string nickname)
-        : sessionId_(sessionId), playerId_(playerId), nickname_(nickname) {}
+    LoginSuccessCommand(uint32_t sessionId, uint64_t playerId, std::string nickname, int32_t crewId)
+        : sessionId_(sessionId), playerId_(playerId), nickname_(nickname), crewId_(crewId) {}
 
     void Execute(GameLogic& logic) override;
 
@@ -29,6 +29,7 @@ class LoginSuccessCommand : public ICommand {
     uint32_t sessionId_;
     uint64_t playerId_;
     std::string nickname_;
+    int32_t crewId_;
 };
 
 class LogoutCommand : public ICommand {

@@ -46,13 +46,13 @@ void PersistenceManager::Stop() {
 }
 
 void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey,
-                                  std::function<void(int64_t, std::string)> callback) {
+                                  std::function<void(int64_t, std::string, int32_t)> callback) {
     PushTask([authType, authKey, callback](sql::Connection* con) {
-        // DB에서 ID와 닉네임 둘 다 가져옴
-        std::pair<int64_t, std::string> result = UserDAO::FindUserByAuthKey(con, authType, authKey);
+        // DB에서 ID, 닉네임, crew_id 가져옴
+        UserDAO::UserLoginInfo info = UserDAO::FindUserByAuthKey(con, authType, authKey);
 
-        // 결과 전달 (ID, Nickname)
-        if (callback) callback(result.first, result.second);
+        // 결과 전달 (ID, Nickname, CrewID)
+        if (callback) callback(info.userId, info.nickname, info.crewId);
     });
 }
 
@@ -113,9 +113,41 @@ void PersistenceManager::PushTask(std::function<void(sql::Connection*)> task) {
     cv_.notify_one();
 }
 
-void PersistenceManager::WorkerLoop() {
-    std::cout << "DEBUG: [WorkerLoop] 스레드 루프 시작!" << std::endl;
+void PersistenceManager::CreateCrew(const std::string& name, uint64_t leaderId, const std::string& notice,
+                                    std::function<void(int32_t)> callback) {
+    // 작업 큐에 람다 함수(Task)를 넣습니다.
+    PushTask([name, leaderId, notice, callback](sql::Connection* con) {
+        // 1. UserDAO 호출 (커넥션을 인자로 전달)
+        // 주의: UserDAO::CreateCrew는 (sql::Connection*, name, leaderId, notice) 형태여야 함
+        int32_t newCrewId = UserDAO::CreateCrew(con, name, leaderId, notice);
 
+        // 2. 결과 콜백 실행
+        // 주의: 이 콜백은 'Worker Thread'에서 실행됩니다.
+        // CrewManager에서 받을 때 Lock 처리가 필요할 수 있습니다.
+        if (callback) {
+            callback(newCrewId);
+        }
+    });
+}
+
+void PersistenceManager::DeleteCrew(int32_t crewId, std::function<void(bool)> callback) {
+    PushTask([crewId, callback](sql::Connection* con) {
+        bool success = UserDAO::DeleteCrew(con, crewId);
+        if (callback) {
+            callback(success);
+        }
+    });
+}
+
+void PersistenceManager::UpdateUserCrewId(uint64_t userId, int32_t crewId) {
+    PushTask([userId, crewId](sql::Connection* con) { UserDAO::UpdateUserCrewId(con, userId, crewId); });
+}
+
+void PersistenceManager::RemoveCrewMember(uint64_t userId) {
+    PushTask([userId](sql::Connection* con) { UserDAO::RemoveCrewMember(con, userId); });
+}
+
+void PersistenceManager::WorkerLoop() {
     while (running_) {
         std::function<void(sql::Connection*)> task;
         {

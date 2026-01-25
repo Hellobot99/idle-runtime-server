@@ -1363,14 +1363,16 @@ class S_PlayerInfo PROTOBUF_FINAL :
 
   enum : int {
     kNicknameFieldNumber = 2,
-    kCrewNameFieldNumber = 6,
+    kCrewNameFieldNumber = 11,
     kPlayerUidFieldNumber = 1,
     kGoldFieldNumber = 3,
-    kLevelFieldNumber = 4,
-    kCrewIdFieldNumber = 5,
+    kDiaFieldNumber = 4,
+    kExpFieldNumber = 6,
+    kLevelFieldNumber = 5,
     kCpuLevelFieldNumber = 7,
     kRamLevelFieldNumber = 8,
     kNetworkLevelFieldNumber = 9,
+    kCrewIdFieldNumber = 10,
   };
   // string nickname = 2;
   void clear_nickname();
@@ -1397,7 +1399,7 @@ class S_PlayerInfo PROTOBUF_FINAL :
   std::string* _internal_mutable_nickname();
   public:
 
-  // string crew_name = 6;
+  // string crew_name = 11;
   void clear_crew_name();
   const std::string& crew_name() const;
   void set_crew_name(const std::string& value);
@@ -1440,22 +1442,31 @@ class S_PlayerInfo PROTOBUF_FINAL :
   void _internal_set_gold(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
-  // int32 level = 4;
+  // uint64 dia = 4;
+  void clear_dia();
+  ::PROTOBUF_NAMESPACE_ID::uint64 dia() const;
+  void set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_dia() const;
+  void _internal_set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 exp = 6;
+  void clear_exp();
+  ::PROTOBUF_NAMESPACE_ID::uint64 exp() const;
+  void set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_exp() const;
+  void _internal_set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // int32 level = 5;
   void clear_level();
   ::PROTOBUF_NAMESPACE_ID::int32 level() const;
   void set_level(::PROTOBUF_NAMESPACE_ID::int32 value);
   private:
   ::PROTOBUF_NAMESPACE_ID::int32 _internal_level() const;
   void _internal_set_level(::PROTOBUF_NAMESPACE_ID::int32 value);
-  public:
-
-  // int32 crew_id = 5;
-  void clear_crew_id();
-  ::PROTOBUF_NAMESPACE_ID::int32 crew_id() const;
-  void set_crew_id(::PROTOBUF_NAMESPACE_ID::int32 value);
-  private:
-  ::PROTOBUF_NAMESPACE_ID::int32 _internal_crew_id() const;
-  void _internal_set_crew_id(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
   // int32 cpu_level = 7;
@@ -1485,6 +1496,15 @@ class S_PlayerInfo PROTOBUF_FINAL :
   void _internal_set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
+  // int32 crew_id = 10;
+  void clear_crew_id();
+  ::PROTOBUF_NAMESPACE_ID::int32 crew_id() const;
+  void set_crew_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_crew_id() const;
+  void _internal_set_crew_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_PlayerInfo)
  private:
   class _Internal;
@@ -1496,11 +1516,13 @@ class S_PlayerInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr crew_name_;
   ::PROTOBUF_NAMESPACE_ID::uint64 player_uid_;
   ::PROTOBUF_NAMESPACE_ID::uint64 gold_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 dia_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 exp_;
   ::PROTOBUF_NAMESPACE_ID::int32 level_;
-  ::PROTOBUF_NAMESPACE_ID::int32 crew_id_;
   ::PROTOBUF_NAMESPACE_ID::int32 cpu_level_;
   ::PROTOBUF_NAMESPACE_ID::int32 ram_level_;
   ::PROTOBUF_NAMESPACE_ID::int32 network_level_;
+  ::PROTOBUF_NAMESPACE_ID::int32 crew_id_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -8622,7 +8644,27 @@ inline void S_PlayerInfo::set_gold(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.gold)
 }
 
-// int32 level = 4;
+// uint64 dia = 4;
+inline void S_PlayerInfo::clear_dia() {
+  dia_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::_internal_dia() const {
+  return dia_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::dia() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.dia)
+  return _internal_dia();
+}
+inline void S_PlayerInfo::_internal_set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  dia_ = value;
+}
+inline void S_PlayerInfo::set_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_dia(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.dia)
+}
+
+// int32 level = 5;
 inline void S_PlayerInfo::clear_level() {
   level_ = 0;
 }
@@ -8642,7 +8684,87 @@ inline void S_PlayerInfo::set_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.level)
 }
 
-// int32 crew_id = 5;
+// uint64 exp = 6;
+inline void S_PlayerInfo::clear_exp() {
+  exp_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::_internal_exp() const {
+  return exp_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_PlayerInfo::exp() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.exp)
+  return _internal_exp();
+}
+inline void S_PlayerInfo::_internal_set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  exp_ = value;
+}
+inline void S_PlayerInfo::set_exp(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_exp(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.exp)
+}
+
+// int32 cpu_level = 7;
+inline void S_PlayerInfo::clear_cpu_level() {
+  cpu_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_cpu_level() const {
+  return cpu_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::cpu_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.cpu_level)
+  return _internal_cpu_level();
+}
+inline void S_PlayerInfo::_internal_set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  cpu_level_ = value;
+}
+inline void S_PlayerInfo::set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_cpu_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.cpu_level)
+}
+
+// int32 ram_level = 8;
+inline void S_PlayerInfo::clear_ram_level() {
+  ram_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_ram_level() const {
+  return ram_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::ram_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.ram_level)
+  return _internal_ram_level();
+}
+inline void S_PlayerInfo::_internal_set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  ram_level_ = value;
+}
+inline void S_PlayerInfo::set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_ram_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.ram_level)
+}
+
+// int32 network_level = 9;
+inline void S_PlayerInfo::clear_network_level() {
+  network_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_network_level() const {
+  return network_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::network_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.network_level)
+  return _internal_network_level();
+}
+inline void S_PlayerInfo::_internal_set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  network_level_ = value;
+}
+inline void S_PlayerInfo::set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_network_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.network_level)
+}
+
+// int32 crew_id = 10;
 inline void S_PlayerInfo::clear_crew_id() {
   crew_id_ = 0;
 }
@@ -8662,7 +8784,7 @@ inline void S_PlayerInfo::set_crew_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.crew_id)
 }
 
-// string crew_name = 6;
+// string crew_name = 11;
 inline void S_PlayerInfo::clear_crew_name() {
   crew_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
@@ -8741,66 +8863,6 @@ inline void S_PlayerInfo::unsafe_arena_set_allocated_crew_name(
   crew_name_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       crew_name, GetArena());
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_PlayerInfo.crew_name)
-}
-
-// int32 cpu_level = 7;
-inline void S_PlayerInfo::clear_cpu_level() {
-  cpu_level_ = 0;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_cpu_level() const {
-  return cpu_level_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::cpu_level() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.cpu_level)
-  return _internal_cpu_level();
-}
-inline void S_PlayerInfo::_internal_set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  
-  cpu_level_ = value;
-}
-inline void S_PlayerInfo::set_cpu_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _internal_set_cpu_level(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.cpu_level)
-}
-
-// int32 ram_level = 8;
-inline void S_PlayerInfo::clear_ram_level() {
-  ram_level_ = 0;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_ram_level() const {
-  return ram_level_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::ram_level() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.ram_level)
-  return _internal_ram_level();
-}
-inline void S_PlayerInfo::_internal_set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  
-  ram_level_ = value;
-}
-inline void S_PlayerInfo::set_ram_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _internal_set_ram_level(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.ram_level)
-}
-
-// int32 network_level = 9;
-inline void S_PlayerInfo::clear_network_level() {
-  network_level_ = 0;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::_internal_network_level() const {
-  return network_level_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 S_PlayerInfo::network_level() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.network_level)
-  return _internal_network_level();
-}
-inline void S_PlayerInfo::_internal_set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  
-  network_level_ = value;
-}
-inline void S_PlayerInfo::set_network_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _internal_set_network_level(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.network_level)
 }
 
 // -------------------------------------------------------------------
