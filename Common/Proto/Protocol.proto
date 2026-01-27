@@ -42,7 +42,7 @@ enum PacketId {
   C_ROOM_LIST = 42;
   S_ROOM_LIST = 43;
   
-  S_SPAWN_USER = 24;   
+  S_SPAWN_USER = 24;    
   S_DESPAWN_USER = 25; 
 
   // [6] 크루(길드)
@@ -134,7 +134,7 @@ message S_PlayerInfo {
   int32 cpu_level = 7;
   int32 ram_level = 8;
   int32 network_level = 9;
-  int32 crew_id = 10;       // 소속 크루 ID (0이면 없음)
+  int32 crew_id = 10;        // 소속 크루 ID (0이면 없음)
   string crew_name = 11;
 }
 
@@ -143,8 +143,8 @@ message S_PlayerInfo {
 // ---------------------------------------------------------
 message C_Chat {
   string message = 1;
-  ChatType type = 2;       // 일반/전체/길드 등
-  uint64 target_uid = 3;   // 귓속말 대상 (없으면 0)
+  ChatType type = 2;        // 일반/전체/길드 등
+  uint64 target_uid = 3;    // 귓속말 대상 (없으면 0)
 }
 
 message S_Chat {
@@ -264,8 +264,8 @@ message CrewInfo {
 message CrewMemberInfo {
   uint64 player_uid = 1;
   string nickname = 2;
-  CrewRole role = 3;       // 직급
-  bool is_online = 4;      // 접속 여부
+  CrewRole role = 3;        // 직급
+  bool is_online = 4;       // 접속 여부
   int32 level = 5;
 }
 

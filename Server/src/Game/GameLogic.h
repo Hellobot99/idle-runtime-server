@@ -7,6 +7,7 @@
 #include "../Utils/ThreadSafeQueue.h"
 #include "Object/CrewManager.h"
 
+// 전방 선언
 class UserManager;
 class RoomManager;
 class CrewManager;
@@ -17,17 +18,17 @@ class MegaCorpSystem;
 
 class GameLogic {
    public:
-    // [수정] 생성자 파라미터에서 RoomManager 제거
     GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue);
     ~GameLogic();
 
     void Run();
     void Stop();
 
-    // [중요] 여기서 RoomManager를 생성합니다.
     void Initialize();
 
-    // [추가] 커맨드들이 사용할 접근자
+    // ---------------------------------------------------------
+    // [1] 매니저 접근자
+    // ---------------------------------------------------------
     RoomManager* GetRoomManager() {
         return roomManager_.get();
     }
@@ -38,16 +39,29 @@ class GameLogic {
         return userManager_.get();
     }
 
+    // ---------------------------------------------------------
+    // [2] 시스템 접근자
+    // ---------------------------------------------------------
+    GrowthSystem* GetGrowthSystem() {
+        return growthSystem_.get();
+    }
+
+    EconomySystem* GetEconomySystem() {
+        return economySystem_.get();
+    }
+
+    MegaCorpSystem* GetMegaCorpSystem() {
+        return megaCorpSystem_.get();
+    }
+
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
     std::atomic<bool> running_;
 
-    // 매니저들 (소유권 가짐)
     std::unique_ptr<UserManager> userManager_;
     std::unique_ptr<RoomManager> roomManager_;
     std::unique_ptr<CrewManager> crewManager_;
 
-    // 시스템들
     std::unique_ptr<EconomySystem> economySystem_;
     std::unique_ptr<GrowthSystem> growthSystem_;
     std::unique_ptr<SocialSystem> socialSystem_;

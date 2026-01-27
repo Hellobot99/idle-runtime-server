@@ -40,10 +40,15 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             if (pkt.ParseFromArray(buffer, len)) HandleChatReq(session, pkt);
             break;
         }
-        // 귓속말 추가
         case Protocol::PacketId::C_WHISPER: {
             Protocol::C_Whisper pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleWhisperReq(session, pkt);
+            break;
+        }
+
+        case Protocol::PacketId::C_UPGRADE_HARDWARE: {
+            Protocol::C_UpgradeHardware pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleUpgradeHardwareReq(session, pkt);
             break;
         }
 
@@ -69,6 +74,7 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             break;
         }
 
+        // --- 크루(길드) 관리 ---
         case Protocol::PacketId::C_CREATE_CREW: {
             Protocol::C_CreateCrew pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleCreateCrewReq(session, pkt);
@@ -104,6 +110,7 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             if (pkt.ParseFromArray(buffer, len)) HandleLeaveCrewReq(session, pkt);
             break;
         }
+
         default:
             std::cout << "Unknown Packet ID: " << packetId << std::endl;
             break;
@@ -119,23 +126,24 @@ void PacketHandler::HandleLoginReq(std::shared_ptr<ClientSession> session, const
     std::string authKey = pkt.auth_key();
 
     // DB 스레드에 로그인 요청
-    PersistenceManager::Instance().TryLogin(authType, authKey, [session](int64_t userId, std::string nickname, int32_t crewId) {
-        if (userId != -1) {
-            // [성공] 메인 로직 큐에 LoginSuccessCommand 전달 (여기서 유저 생성 X)
-            auto cmd = std::make_unique<LoginSuccessCommand>(session->GetSessionId(), userId, nickname, crewId);
-            if (g_Server) {
-                g_Server->GetGLTInputQueue().Push(std::move(cmd));
-            }
-        } else {
-            // [실패] 즉시 실패 응답 전송
-            Protocol::S_Login res;
-            res.set_success(false);
-            res.set_player_uid(0);
-            res.set_message("Account not found. Please Register.");
+    PersistenceManager::Instance().TryLogin(
+        authType, authKey, [session](int64_t userId, std::string nickname, int32_t crewId) {
+            if (userId != -1) {
+                // [성공] 메인 로직 큐에 LoginSuccessCommand 전달 (여기서 유저 생성 X)
+                auto cmd = std::make_unique<LoginSuccessCommand>(session->GetSessionId(), userId, nickname, crewId);
+                if (g_Server) {
+                    g_Server->GetGLTInputQueue().Push(std::move(cmd));
+                }
+            } else {
+                // [실패] 즉시 실패 응답 전송
+                Protocol::S_Login res;
+                res.set_success(false);
+                res.set_player_uid(0);
+                res.set_message("Account not found. Please Register.");
 
-            session->Send(Protocol::PacketId::S_LOGIN, res);
-        }
-    });
+                session->Send(Protocol::PacketId::S_LOGIN, res);
+            }
+        });
 }
 
 void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, const Protocol::C_Register& pkt) {
@@ -158,9 +166,22 @@ void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, co
 }
 
 void PacketHandler::HandleEnterGameReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterGame& pkt) {
-    // TODO: DB 로드 및 접속 처리
-}
+    uint64_t uid = session->GetPlayerId();
+    if (uid == 0) return;  // 로그인 안 된 상태
 
+    // 1. DB 스레드에 플레이어 데이터 로드 요청
+    PersistenceManager::Instance().LoadPlayer(
+        uid, [sessionId = session->GetSessionId()](bool success, PlayerData data) {
+            if (success) {
+                // 2. 로드 성공 시, 결과 처리를 위한 커맨드를 메인 큐에 넣음
+                auto cmd = std::make_unique<EnterGameLoadedCommand>(sessionId, data);
+                if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+            } else {
+                // 로드 실패 처리 (로그 등)
+                std::cerr << "[PacketHandler] LoadPlayer Failed for Session: " << sessionId << std::endl;
+            }
+        });
+}
 // [수정] 일반 채팅 (타입/타겟 포함)
 void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Chat& pkt) {
     if (session->GetPlayerId() == 0) return;
@@ -256,5 +277,13 @@ void PacketHandler::HandleKickCrewMemberReq(std::shared_ptr<ClientSession> sessi
 void PacketHandler::HandleLeaveCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_LeaveCrew& pkt) {
     if (session->GetPlayerId() == 0) return;
     auto cmd = std::make_unique<LeaveCrewCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
+                                             const Protocol::C_UpgradeHardware& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<UpgradeHardwareCommand>(session->GetSessionId(), pkt.hardware_type());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

@@ -1,5 +1,39 @@
-class EconomySystem { 
-public: 
-    void Update(float dt, UserManager& userMgr) { 
-    } 
+#pragma once
+#include <memory>
+
+#include "../Object/UserManager.h"
+
+// 나중에 DB 저장을 위해 필요
+#include "../../Persistence/PersistenceManager.h"
+
+class EconomySystem {
+   public:
+    EconomySystem() = default;
+    ~EconomySystem() = default;
+
+    // [메인 루프] GameLogic에서 매 프레임 호출
+    // dt: 지난 프레임과의 시간 차 (Delta Time)
+    void Update(float dt, UserManager& userMgr);
+
+    // [공용 API] 돈 벌기 (퀘스트 완료, 아이템 판매 등)
+    // return: 성공 시 true, 현재 소지 한도 초과 등 실패 시 false
+    bool EarnMoney(std::shared_ptr<User> user, int64_t amount);
+
+    // [공용 API] 돈 쓰기 (상점 구매, 업그레이드 등)
+    // return: 잔액이 충분하면 차감 후 true, 부족하면 false
+    bool SpendMoney(std::shared_ptr<User> user, int64_t amount);
+
+   private:
+    // [내부 로직] 접속 중인 유저들에게 자원 지급 (자동 채굴)
+    void ProcessPassiveIncome(UserManager& userMgr);
+
+    // [내부 로직] 유저 스펙(CPU/RAM) 기반 채굴량 계산
+    int64_t CalculateIncomePerTick(std::shared_ptr<User> user);
+
+   private:
+    // 채굴 주기 타이머
+    float incomeTimer_ = 0.0f;
+
+    // 채굴 간격 (예: 5초마다 자원 지급)
+    const float INCOME_INTERVAL = 5.0f;
 };

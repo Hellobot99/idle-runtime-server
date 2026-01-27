@@ -25,6 +25,11 @@ mysql -h $DB_HOST -u$DB_USER -p$DB_PASS $DB_NAME <<EOF
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL DEFAULT 'Unknown',
+    credits BIGINT DEFAULT 1000,  -- [수정] gold -> credits
+    dia BIGINT DEFAULT 0,
+    level INT DEFAULT 1,
+    exp BIGINT DEFAULT 0,
+    crew_id INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -40,10 +45,45 @@ DEALLOCATE PREPARE stmt;
 ALTER TABLE users MODIFY username VARCHAR(50) NOT NULL DEFAULT 'Unknown';
 
 -- 1-3. crew_id 컬럼 추가 (없으면 추가)
--- 유저가 소속된 크루 ID를 저장. 0이면 소속 없음.
 SET @exist_crew := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'crew_id' AND table_schema = '$DB_NAME');
 SET @sql_crew := IF(@exist_crew = 0, 'ALTER TABLE users ADD COLUMN crew_id INT DEFAULT 0', 'SELECT "crew_id already exists"');
 PREPARE stmt FROM @sql_crew;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-4. credits 컬럼 추가 [NEW] (기존 gold 대체)
+SET @exist_credits := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'credits' AND table_schema = '$DB_NAME');
+SET @sql_credits := IF(@exist_credits = 0, 'ALTER TABLE users ADD COLUMN credits BIGINT DEFAULT 1000', 'SELECT "credits already exists"');
+PREPARE stmt FROM @sql_credits;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- (참고) 만약 기존에 gold 컬럼이 만들어져 있다면 삭제하거나 이름을 바꾸는 로직이 필요할 수 있습니다.
+-- 필요하다면 아래 주석을 해제하여 사용하세요.
+-- SET @exist_old_gold := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'gold' AND table_schema = '$DB_NAME');
+-- SET @sql_old_gold := IF(@exist_old_gold > 0, 'ALTER TABLE users CHANGE COLUMN gold credits BIGINT DEFAULT 1000', 'SELECT "No gold column to rename"');
+-- PREPARE stmt FROM @sql_old_gold;
+-- EXECUTE stmt;
+-- DEALLOCATE PREPARE stmt;
+
+-- 1-5. dia 컬럼 추가 [NEW]
+SET @exist_dia := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'dia' AND table_schema = '$DB_NAME');
+SET @sql_dia := IF(@exist_dia = 0, 'ALTER TABLE users ADD COLUMN dia BIGINT DEFAULT 0', 'SELECT "dia already exists"');
+PREPARE stmt FROM @sql_dia;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-6. level 컬럼 추가 [NEW]
+SET @exist_level := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'level' AND table_schema = '$DB_NAME');
+SET @sql_level := IF(@exist_level = 0, 'ALTER TABLE users ADD COLUMN level INT DEFAULT 1', 'SELECT "level already exists"');
+PREPARE stmt FROM @sql_level;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-7. exp 컬럼 추가 [NEW]
+SET @exist_exp := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'exp' AND table_schema = '$DB_NAME');
+SET @sql_exp := IF(@exist_exp = 0, 'ALTER TABLE users ADD COLUMN exp BIGINT DEFAULT 0', 'SELECT "exp already exists"');
+PREPARE stmt FROM @sql_exp;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
@@ -58,12 +98,12 @@ CREATE TABLE IF NOT EXISTS user_auth (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- [3] user_progress 테이블 생성
+-- [3] user_progress 테이블
 CREATE TABLE IF NOT EXISTS user_progress (
     user_id BIGINT PRIMARY KEY,
     player_level INT DEFAULT 1,
     current_exp BIGINT DEFAULT 0,
-    gold BIGINT DEFAULT 0,
+    credits BIGINT DEFAULT 0, -- [수정] gold -> credits
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 

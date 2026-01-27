@@ -35,4 +35,6 @@ class PacketHandler {
     static void HandleCrewMemberListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewMemberList& pkt);
     static void HandleKickCrewMemberReq(std::shared_ptr<ClientSession> session, const Protocol::C_KickCrewMember& pkt);
     static void HandleLeaveCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_LeaveCrew& pkt);
+    static void HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
+                                         const Protocol::C_UpgradeHardware& pkt);
 };

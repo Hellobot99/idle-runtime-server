@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "../Gen/Protocol.pb.h"  // [필수] Protocol::ChatType 사용을 위해 추가
+#include "../Utils/Common.h"     // PlayerData 구조체 사용을 위해 추가
 
 class GameLogic;
 
@@ -41,6 +42,18 @@ class LogoutCommand : public ICommand {
    private:
     uint32_t sessionId_;
     std::string username_;
+};
+
+class EnterGameLoadedCommand : public ICommand {
+   public:
+    // PlayerData 구조체는 UserDAO.h나 Common.h에 정의되어 있다고 가정
+    EnterGameLoadedCommand(uint32_t sessionId, const PlayerData& data) : sessionId_(sessionId), data_(data) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    PlayerData data_;
 };
 
 // =============================================================
@@ -205,15 +218,16 @@ class LeaveCrewCommand : public ICommand {
 };
 
 // =============================================================
-// [5] 기타
+// [5] 성장 시스템
 // =============================================================
 
-class UpgradeCommand : public ICommand {
+class UpgradeHardwareCommand : public ICommand {
    public:
-    UpgradeCommand(uint32_t sessionId, int type) : sessionId_(sessionId), type_(type) {}
+    UpgradeHardwareCommand(uint32_t sessionId, int32_t type) : sessionId_(sessionId), type_(type) {}
+
     void Execute(GameLogic& logic) override;
 
    private:
     uint32_t sessionId_;
-    int type_;
+    int32_t type_;
 };

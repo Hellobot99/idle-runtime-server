@@ -31,11 +31,6 @@ class User : public std::enable_shared_from_this<User> {
         }
     }
 
-    void SetInfo(int32_t hp, int32_t mp) {
-        hp_ = hp;
-        mp_ = mp;
-    }
-
     void SetRoomId(int32_t roomId) {
         roomId_ = roomId;
     }
@@ -52,13 +47,48 @@ class User : public std::enable_shared_from_this<User> {
         return crewId_;
     }
 
-   public:
-    int32_t hp_ = 100;
-    int32_t mp_ = 50;
+    uint64_t GetCredits() const {
+        return credits_;
+    }
+    void SetCredits(uint64_t credits) {
+        credits_ = credits;
+    }
+
+    bool SpendCredits(uint64_t amount) {
+        if (credits_ < amount) return false;
+        credits_ -= amount;
+        return true;
+    }
+
+    int32_t GetCpuLevel() const {
+        return cpuLevel_;
+    }
+    void SetCpuLevel(int32_t level) {
+        cpuLevel_ = level;
+    }
+
+    int32_t GetRamLevel() const {
+        return ramLevel_;
+    }
+    void SetRamLevel(int32_t level) {
+        ramLevel_ = level;
+    }
+
+    int32_t GetNetworkLevel() const {
+        return networkLevel_;
+    }
+    void SetNetworkLevel(int32_t level) {
+        networkLevel_ = level;
+    }
 
    private:
     uint64_t playerId_;
     std::string nickname_;
+    uint64_t credits_ = 1000;
+    int32_t cpuLevel_ = 1;
+    int32_t ramLevel_ = 1;
+    int32_t networkLevel_ = 1;
+
     int32_t roomId_ = 0;
     int32_t crewId_ = 0;
 

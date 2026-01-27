@@ -5,7 +5,7 @@
 #include <iostream>
 
 UserDAO::UserLoginInfo UserDAO::FindUserByAuthKey(sql::Connection* con, const std::string& authType,
-                                                   const std::string& authKey) {
+                                                  const std::string& authKey) {
     if (!con) return {-1, "", 0};
 
     try {
@@ -25,8 +25,8 @@ UserDAO::UserLoginInfo UserDAO::FindUserByAuthKey(sql::Connection* con, const st
             info.nickname = res->getString("username");
             info.crewId = res->getInt("crew_id");
 
-            std::cout << "[UserDAO] FindUserByAuthKey SUCCESS - UserID: " << info.userId << ", Nickname: "
-                      << info.nickname << ", CrewID: " << info.crewId << std::endl;
+            std::cout << "[UserDAO] FindUserByAuthKey SUCCESS - UserID: " << info.userId
+                      << ", Nickname: " << info.nickname << ", CrewID: " << info.crewId << std::endl;
             return info;
         }
         std::cout << "[UserDAO] FindUserByAuthKey FAILED - User not found" << std::endl;
@@ -88,9 +88,9 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
     if (!con) return false;
 
     try {
-        // LEFT JOIN을 사용하여 하드웨어 정보가 없더라도 유저 정보는 가져옴
         std::unique_ptr<sql::PreparedStatement> pstmt(
-            con->prepareStatement("SELECT u.id, u.username, h.cpu_level, h.ram_level "
+            con->prepareStatement("SELECT u.id, u.username, u.credits, u.dia, u.level, u.exp, "
+                                  "h.cpu_level, h.ram_level, h.network_level "
                                   "FROM users u "
                                   "LEFT JOIN user_hardware h ON u.id = h.user_id "
                                   "WHERE u.id = ?"));
@@ -100,11 +100,14 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
 
         if (res->next()) {
             outData.playerId = res->getInt64("id");
-            // outData.username = res->getString("username"); // 필요하다면
+            outData.credits = res->getUInt64("credits");
+            outData.dia = res->getUInt64("dia");
+            outData.level = res->getInt("level");
+            outData.exp = res->getUInt64("exp");
 
-            // 하드웨어 정보 (NULL일 경우 0으로 처리)
             outData.hardware.cpuLevel = res->getInt("cpu_level");
             outData.hardware.ramLevel = res->getInt("ram_level");
+            outData.hardware.networkLevel = res->getInt("network_level");
             return true;
         }
         return false;
@@ -118,7 +121,6 @@ bool UserDAO::SaveHardware(sql::Connection* con, int64_t userId, const HardwareI
     if (!con) return false;
 
     try {
-        // INSERT ... ON DUPLICATE KEY UPDATE 구문 (있으면 수정, 없으면 추가)
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("INSERT INTO user_hardware (user_id, cpu_level, ram_level, network_level) "
                                   "VALUES (?, ?, ?, ?) "
@@ -128,7 +130,7 @@ bool UserDAO::SaveHardware(sql::Connection* con, int64_t userId, const HardwareI
         pstmt->setInt64(1, userId);
         pstmt->setInt(2, hw.cpuLevel);
         pstmt->setInt(3, hw.ramLevel);
-        pstmt->setInt(4, 0);  // network_level (임시 0)
+        pstmt->setInt(4, hw.networkLevel);
 
         // UPDATE
         pstmt->setInt(5, hw.cpuLevel);
@@ -138,6 +140,20 @@ bool UserDAO::SaveHardware(sql::Connection* con, int64_t userId, const HardwareI
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] SaveHardware Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveUserCredits(sql::Connection* con, int64_t userId, uint64_t credits) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET credits = ? WHERE id = ?"));
+        pstmt->setUInt64(1, credits);
+        pstmt->setInt64(2, userId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
         return false;
     }
 }
@@ -176,8 +192,8 @@ int32_t UserDAO::CreateCrew(sql::Connection* con, const std::string& name, uint6
             pstmtUpdate->setInt(1, newCrewId);
             pstmtUpdate->setUInt64(2, leaderUid);
             pstmtUpdate->executeUpdate();
-            std::cout << "[UserDAO] Leader's crew_id updated in DB - LeaderUID: " << leaderUid << ", CrewID: "
-                      << newCrewId << std::endl;
+            std::cout << "[UserDAO] Leader's crew_id updated in DB - LeaderUID: " << leaderUid
+                      << ", CrewID: " << newCrewId << std::endl;
 
             std::cout << "[UserDAO] CreateCrew SUCCESS - CrewID: " << newCrewId << ", Name: " << name << std::endl;
             return newCrewId;  // DB에서 만든 ID 반환
@@ -231,7 +247,8 @@ bool UserDAO::UpdateUserCrewId(sql::Connection* con, uint64_t userId, int32_t cr
     std::cout << "[UserDAO] UpdateUserCrewId - UserID: " << userId << ", CrewID: " << crewId << std::endl;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement("UPDATE users SET crew_id = ? WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET crew_id = ? WHERE id = ?"));
         pstmt->setInt(1, crewId);
         pstmt->setUInt64(2, userId);
         int updatedRows = pstmt->executeUpdate();
@@ -239,8 +256,8 @@ bool UserDAO::UpdateUserCrewId(sql::Connection* con, uint64_t userId, int32_t cr
                   << ", AffectedRows: " << updatedRows << std::endl;
         return true;
     } catch (sql::SQLException& e) {
-        std::cerr << "[UserDAO] UpdateUserCrewId Error: " << e.what() << " (UserID: " << userId << ", CrewID: " << crewId
-                  << ")" << std::endl;
+        std::cerr << "[UserDAO] UpdateUserCrewId Error: " << e.what() << " (UserID: " << userId
+                  << ", CrewID: " << crewId << ")" << std::endl;
         return false;
     }
 }
@@ -302,8 +319,8 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
                 crew.memberIds.push_back(resMembers->getUInt64("id"));
             }
 
-            std::cout << "[UserDAO] Crew members loaded - CrewID: " << crew.crewId << ", MemberCount: "
-                      << crew.memberIds.size() << std::endl;
+            std::cout << "[UserDAO] Crew members loaded - CrewID: " << crew.crewId
+                      << ", MemberCount: " << crew.memberIds.size() << std::endl;
 
             crews.push_back(crew);
         }
