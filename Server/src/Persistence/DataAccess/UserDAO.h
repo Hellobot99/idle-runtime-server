@@ -31,4 +31,5 @@ class UserDAO {
     static bool LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerData& outData);
     static bool SaveHardware(sql::Connection* con, int64_t userId, const HardwareInfo& hw);
     static bool SaveUserCredits(sql::Connection* con, int64_t userId, uint64_t credits);
+    static bool SaveUserLevelExp(sql::Connection* con, int64_t userId, int32_t level, int64_t exp);
 };

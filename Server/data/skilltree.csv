@@ -1,0 +1,52 @@
+,,,,
+ID,Name,Effect,Value,Description
+5001,레거시 커널,CPU_ADD,50.0,CPU 추가
+5002,비상금 캐시,RAM_ADD,20.0,RAM 추가
+5003,패스트 부트,NET_ADD,5.0,NET(네트워크) 추가
+5004,오버라이트,CPU_ADD,100.0,CPU 추가
+5005,위조 신분증,START_LV_ADD,1.0,시작 레벨 추가
+5006,광대역 할당,NET_ADD,10.0,NET(네트워크) 추가
+5007,사전 연산,CPU_ADD,250.0,CPU 추가
+5008,더미 데이터,RAM_ADD,100.0,RAM 추가
+5009,핫스왑,NET_ADD,20.0,NET(네트워크) 추가
+5010,기록 말소,START_LV_ADD,3.0,시작 레벨 추가
+5011,듀얼 코어,CPU_MUL,0.1,CPU 배율
+5012,증설 슬롯,RAM_MUL,0.1,RAM 배율
+5013,전용 회선,NET_MUL,0.1,NET(네트워크) 배율
+5014,클럭 동기화,CPU_ADD,1000.0,CPU 추가
+5015,유령 계정,START_LV_ADD,5.0,시작 레벨 추가
+5016,캐시 서버,NET_ADD,50.0,NET(네트워크) 추가
+5017,병렬 프로세싱,CPU_MUL,0.2,CPU 배율
+5018,가상 메모리,RAM_MUL,0.2,RAM 배율
+5019,광섬유 케이블,NET_MUL,0.2,NET(네트워크) 배율
+5020,시민권 해킹,START_LV_ADD,7.0,시작 레벨 추가
+5021,쿼드 코어,CPU_MUL,0.3,CPU 배율
+5022,클라우드 DB,RAM_MUL,0.3,RAM 배율
+5023,5G 모듈,NET_MUL,0.3,NET(네트워크) 배율
+5024,로직 밤,CPU_ADD,5000.0,CPU 추가
+5025,신분 세탁,START_LV_ADD,10.0,시작 레벨 추가
+5026,저지연 통신,NET_ADD,100.0,NET(네트워크) 추가
+5027,AI 코프로세서,CPU_MUL,0.5,CPU 배율
+5028,분산 원장,RAM_MUL,0.5,RAM 배율
+5029,위성 업링크,NET_MUL,0.5,NET(네트워크) 배율
+5030,메인프레임,CPU_ADD,10000.0,CPU 추가
+5031,양자 중첩,CPU_MUL,0.8,CPU 배율
+5032,홀로그램 저장,RAM_MUL,0.8,RAM 배율
+5033,타키온 통신,NET_MUL,0.8,NET(네트워크) 배율
+5034,뉴럴 네트워크,CPU_ADD,50000.0,CPU 추가
+5035,완벽한 알리바이,START_LV_ADD,15.0,시작 레벨 추가
+5036,웜홀 터널링,NET_ADD,500.0,NET(네트워크) 추가
+5037,초전도 연산,CPU_MUL,1.0,CPU 배율
+5038,무한 버퍼,RAM_MUL,1.0,RAM 배율
+5039,제로 레이턴시,NET_MUL,1.0,NET(네트워크) 배율
+5040,기계 승화,CPU_MUL,1.5,CPU 배율
+5041,CPU: 제우스,CPU_MUL,2.0,CPU 배율
+5042,RAM: 하데스,RAM_MUL,2.0,RAM 배율
+5043,NET: 헤르메스,NET_MUL,2.0,NET(네트워크) 배율
+5044,전뇌화,CPU_MUL,5.0,CPU 배율
+5045,디지털 환생,START_LV_ADD,20.0,시작 레벨 추가
+5046,초공간 도약,NET_MUL,5.0,NET(네트워크) 배율
+5047,옴니버스 CPU,CPU_MUL,10.0,CPU 배율
+5048,코스믹 RAM,RAM_MUL,10.0,RAM 배율
+5049,워프 드라이브,NET_MUL,10.0,NET(네트워크) 배율
+5050,시스템 관리자,START_LV_ADD,30.0,시작 레벨 추가

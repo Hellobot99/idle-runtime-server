@@ -13,6 +13,7 @@ class RoomManager;
 class CrewManager;
 class EconomySystem;
 class GrowthSystem;
+class LevelSystem;
 class SocialSystem;
 class MegaCorpSystem;
 
@@ -50,6 +51,10 @@ class GameLogic {
         return economySystem_.get();
     }
 
+    LevelSystem* GetLevelSystem() {
+        return levelSystem_.get();
+    }
+
     MegaCorpSystem* GetMegaCorpSystem() {
         return megaCorpSystem_.get();
     }
@@ -64,6 +69,7 @@ class GameLogic {
 
     std::unique_ptr<EconomySystem> economySystem_;
     std::unique_ptr<GrowthSystem> growthSystem_;
+    std::unique_ptr<LevelSystem> levelSystem_;
     std::unique_ptr<SocialSystem> socialSystem_;
     std::unique_ptr<MegaCorpSystem> megaCorpSystem_;
 };

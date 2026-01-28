@@ -80,15 +80,23 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
     });
 }
 
-void PersistenceManager::SaveHardwareGrowth(int64_t userId, int cpu, int ram) {
+void PersistenceManager::SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network) {
     // A. Redis: 즉시 업데이트 (빠른 반응성)
     redis_.Set("user:" + std::to_string(userId) + ":cpu", std::to_string(cpu));
 
     // B. DB: 비동기 큐에 작업 등록 (느긋하게 저장)
-    PushTask([userId, cpu, ram](sql::Connection* con) {
-        HardwareInfo hw = {cpu, ram, 0};
+    PushTask([userId, cpu, ram, network](sql::Connection* con) {
+        HardwareInfo hw = {cpu, ram, network};
         UserDAO::SaveHardware(con, userId, hw);
     });
+}
+
+void PersistenceManager::SaveUserCredits(int64_t userId, int64_t credits) {
+    PushTask([userId, credits](sql::Connection* con) { UserDAO::SaveUserCredits(con, userId, credits); });
+}
+
+void PersistenceManager::SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp) {
+    PushTask([userId, level, exp](sql::Connection* con) { UserDAO::SaveUserLevelExp(con, userId, level, exp); });
 }
 
 void PersistenceManager::SaveChat(int roomId, int64_t sessionId, const std::string& nick, const std::string& msg) {

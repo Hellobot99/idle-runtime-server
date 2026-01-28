@@ -15,6 +15,9 @@ class UserManager {
 
     std::shared_ptr<User> FindUser(uint64_t playerId);
     std::shared_ptr<User> FindUserByNickname(const std::string& nickname);
+    std::map<uint64_t, std::shared_ptr<User>>& GetUsers() {
+        return users_;
+    }
 
     // 현재 접속자 수
     int GetUserCount() {

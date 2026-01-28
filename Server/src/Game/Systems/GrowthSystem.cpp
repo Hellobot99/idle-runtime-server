@@ -2,11 +2,25 @@
 
 #include <iostream>
 
-uint64_t GrowthSystem::CalculateCost(int32_t currentLevel) {
-    // 공식: 기본비용 * (1.5 ^ (현재레벨 - 1))
-    // 예: 1Lv -> 100원, 2Lv -> 150원, 3Lv -> 225원
-    double multiplier = std::pow(COST_MULTIPLIER, currentLevel - 1);
-    return static_cast<uint64_t>(BASE_COST * multiplier);
+uint64_t GrowthSystem::CalculateCost(int32_t type, int32_t currentLevel) {
+    // 부품별 기본 가격 결정
+    uint64_t baseCost = CPU_BASE_COST;  // 기본값
+    switch (type) {
+        case 1:
+            baseCost = CPU_BASE_COST;  // 100
+            break;
+        case 2:
+            baseCost = RAM_BASE_COST;  // 500
+            break;
+        case 3:
+            baseCost = NETWORK_BASE_COST;  // 200
+            break;
+    }
+
+    // 공식: 부품별 기본 가격 * (1.15 ^ 현재레벨)
+    // 예: CPU Lv.1 -> 100 * 1.15^1 = 115원
+    double multiplier = std::pow(COST_MULTIPLIER, currentLevel);
+    return static_cast<uint64_t>(baseCost * multiplier);
 }
 
 void GrowthSystem::TryUpgrade(std::shared_ptr<User> user, int32_t type) {
@@ -22,13 +36,16 @@ void GrowthSystem::TryUpgrade(std::shared_ptr<User> user, int32_t type) {
         case 2:
             currentLevel = user->GetRamLevel();
             break;  // RAM
+        case 3:
+            currentLevel = user->GetNetworkLevel();
+            break;  // Network
         default:
             SendFailure(user, type, "잘못된 하드웨어 타입입니다.");
             return;
     }
 
-    // 2. 비용 계산
-    uint64_t cost = CalculateCost(currentLevel);
+    // 2. 비용 계산 (타입에 따라 기본 가격이 다름)
+    uint64_t cost = CalculateCost(type, currentLevel);
 
     // 3. 크레딧이 충분한지 확인
     if (user->GetCredits() < cost) {
@@ -44,16 +61,17 @@ void GrowthSystem::TryUpgrade(std::shared_ptr<User> user, int32_t type) {
         user->SetCpuLevel(newLevel);
     else if (type == 2)
         user->SetRamLevel(newLevel);
+    else if (type == 3)
+        user->SetNetworkLevel(newLevel);
 
     // 5. DB 저장 및 클라 응답
     HandleUpgradeSuccess(user, type, newLevel, cost);
 }
 
 void GrowthSystem::HandleUpgradeSuccess(std::shared_ptr<User> user, int32_t type, int32_t newLevel, uint64_t cost) {
-    // A. DB 저장 (비동기) - PersistenceManager에 해당 함수 추가 필요
-    // PersistenceManager::Instance().SaveUserGrowth(user->GetPlayerId(), user->GetCredits(), user->GetCpuLevel(),
-    // user->GetRamLevel()); 일단 기존에 있는 SaveHardwareGrowth 활용 (크레딧 저장은 추후 추가 필요)
-    PersistenceManager::Instance().SaveHardwareGrowth(user->GetPlayerId(), user->GetCpuLevel(), user->GetRamLevel());
+    // A. DB 저장 (비동기)
+    PersistenceManager::Instance().SaveHardwareGrowth(user->GetPlayerId(), user->GetCpuLevel(), user->GetRamLevel(),
+                                                       user->GetNetworkLevel());
 
     // B. 성공 패킷 전송
     Protocol::S_UpgradeHardware res;

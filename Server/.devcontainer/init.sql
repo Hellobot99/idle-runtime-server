@@ -4,16 +4,19 @@ CREATE DATABASE IF NOT EXISTS game_db
 
 USE game_db;
 
--- 1. 유저 테이블 (기본 정보)
+-- 1. 유저 테이블 (기본 정보 + 성장/재화 통합)
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL DEFAULT 'Unknown',
+    credits BIGINT DEFAULT 1000,
+    dia BIGINT DEFAULT 0,
+    level INT DEFAULT 1,
+    exp BIGINT DEFAULT 0,
+    crew_id INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 2. 유저 인증 테이블 (계정 연동 정보)
--- auth_type: 'email', 'google', 'guest' 등
--- auth_key: 이메일 주소나 고유 식별자
 CREATE TABLE IF NOT EXISTS user_auth (
     auth_type VARCHAR(20) NOT NULL,
     auth_key VARCHAR(255) NOT NULL,
@@ -22,7 +25,7 @@ CREATE TABLE IF NOT EXISTS user_auth (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 3. 하드웨어 테이블 (성장 요소 1)
+-- 3. 하드웨어 테이블 (성장 요소 - CPU/RAM/Network)
 CREATE TABLE IF NOT EXISTS user_hardware (
     user_id BIGINT PRIMARY KEY,
     cpu_level INT DEFAULT 1,
@@ -31,16 +34,7 @@ CREATE TABLE IF NOT EXISTS user_hardware (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 4. 진행도 테이블 (성장 요소 2 - 레벨/재화)
-CREATE TABLE IF NOT EXISTS user_progress (
-    user_id BIGINT PRIMARY KEY,
-    player_level INT DEFAULT 1,
-    current_exp BIGINT DEFAULT 0,
-    gold BIGINT DEFAULT 0,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
-
--- 5. 로그 테이블
+-- 4. 로그 테이블 (채팅 기록)
 CREATE TABLE IF NOT EXISTS chat_logs (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     session_id BIGINT NOT NULL,
@@ -50,6 +44,7 @@ CREATE TABLE IF NOT EXISTS chat_logs (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 5. 크루(길드) 테이블
 CREATE TABLE IF NOT EXISTS crews (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(30) NOT NULL UNIQUE,  -- 크루 이름 중복 불가

@@ -31,7 +31,9 @@ class PersistenceManager {
     void LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback);
 
     // 2. 하드웨어 업그레이드 저장 (Write-Back)
-    void SaveHardwareGrowth(int64_t userId, int cpu, int ram);
+    void SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network);
+    void SaveUserCredits(int64_t userId, int64_t credits);
+    void SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp);
 
     // 3. 채팅 저장
     void SaveChat(int roomId, int64_t sessionId, const std::string& nick, const std::string& msg);
@@ -47,7 +49,7 @@ class PersistenceManager {
     void UpdateUserCrewId(uint64_t userId, int32_t crewId);
     void RemoveCrewMember(uint64_t userId);
 
-   private:
+      private:
     PersistenceManager() = default;
     ~PersistenceManager();
 

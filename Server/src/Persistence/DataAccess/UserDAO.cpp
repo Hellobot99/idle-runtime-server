@@ -158,6 +158,22 @@ bool UserDAO::SaveUserCredits(sql::Connection* con, int64_t userId, uint64_t cre
     }
 }
 
+bool UserDAO::SaveUserLevelExp(sql::Connection* con, int64_t userId, int32_t level, int64_t exp) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET level = ?, exp = ? WHERE id = ?"));
+        pstmt->setInt(1, level);
+        pstmt->setInt64(2, exp);
+        pstmt->setInt64(3, userId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveUserLevelExp Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
 int32_t UserDAO::CreateCrew(sql::Connection* con, const std::string& name, uint64_t leaderUid,
                             const std::string& notice) {
     if (!con) {
@@ -306,9 +322,6 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
             crew.leaderId = res->getUInt64("leader_uid");
             crew.notice = res->getString("notice");
 
-            std::cout << "[UserDAO] Loading crew - ID: " << crew.crewId << ", Name: " << crew.name
-                      << ", LeaderUID: " << crew.leaderId << std::endl;
-
             // 2. 이 크루에 속한 모든 멤버 ID 가져오기
             std::unique_ptr<sql::PreparedStatement> pstmtMembers(
                 con->prepareStatement("SELECT id FROM users WHERE crew_id = ?"));
@@ -318,9 +331,6 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
             while (resMembers->next()) {
                 crew.memberIds.push_back(resMembers->getUInt64("id"));
             }
-
-            std::cout << "[UserDAO] Crew members loaded - CrewID: " << crew.crewId
-                      << ", MemberCount: " << crew.memberIds.size() << std::endl;
 
             crews.push_back(crew);
         }

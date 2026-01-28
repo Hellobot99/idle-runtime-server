@@ -1,14 +1,14 @@
 #pragma once
 #include <memory>
 
+#include "../../Persistence/PersistenceManager.h"
 #include "../Object/UserManager.h"
 
-// 나중에 DB 저장을 위해 필요
-#include "../../Persistence/PersistenceManager.h"
+class LevelSystem;
 
 class EconomySystem {
    public:
-    EconomySystem() = default;
+    EconomySystem(LevelSystem* levelSystem);
     ~EconomySystem() = default;
 
     // [메인 루프] GameLogic에서 매 프레임 호출
@@ -36,4 +36,7 @@ class EconomySystem {
 
     // 채굴 간격 (예: 5초마다 자원 지급)
     const float INCOME_INTERVAL = 5.0f;
+
+    // 레벨 시스템 참조 (경험치 지급용)
+    LevelSystem* levelSystem_ = nullptr;
 };

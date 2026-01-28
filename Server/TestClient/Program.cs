@@ -13,17 +13,22 @@ class Program
     static NetworkStream _stream;
     static bool _isConnected = false;
 
-    static string _deviceId = "DEVICE_" + new Random().Next(1000, 9999);
-    static string _myNickname = "Unknown";
-    static ulong _myPlayerId = 0; // [NEW] 내 UID 저장용
+    // [수정] 하드코딩된 고정 ID (이 값은 절대 변하지 않음)
+    const string FIXED_DEVICE_ID = "MY_TEST_ID_0001";
 
-    // [1] 로컬 패킷 ID 정의 
+    // 현재 사용할 ID (처음에는 고정 ID로 시작)
+    static string _deviceId = FIXED_DEVICE_ID;
+
+    static string _myNickname = "Unknown";
+    static ulong _myPlayerId = 0;
+
+    // [1] 로컬 패킷 ID 정의
     enum MsgId : ushort
     {
         PKT_NONE = 0,
         C_LOGIN = 1, S_LOGIN = 2,
         C_REGISTER = 3, S_REGISTER = 4,
-        C_ENTER_GAME = 5, S_PLAYER_INFO = 6, // [Check] 게임 진입
+        C_ENTER_GAME = 5, S_PLAYER_INFO = 6,
         C_CHAT = 7, S_CHAT = 8,
         S_NOTICE = 9,
         C_UPGRADE_HARDWARE = 10, S_UPGRADE_HARDWARE = 11,
@@ -41,11 +46,31 @@ class Program
         C_CREW_MEMBER_LIST = 62, S_CREW_MEMBER_LIST = 63
     }
 
+    // [추가] ID를 랜덤으로 변경하는 함수 (새 계정 만들기용)
+    static void GenerateRandomDeviceId()
+    {
+        _deviceId = "DEVICE_" + new Random().Next(10000, 99999);
+        _myPlayerId = 0; // 플레이어 정보 초기화
+        _myNickname = "Unknown";
+        Console.WriteLine($"\n[Info] 새로운 랜덤 Device ID 발급됨: {_deviceId}");
+        Console.WriteLine("이제 '1. 회원가입'을 진행하세요.");
+    }
+
+    // [추가] ID를 고정값으로 복구하는 함수
+    static void ResetToFixedDeviceId()
+    {
+        _deviceId = FIXED_DEVICE_ID;
+        _myPlayerId = 0;
+        _myNickname = "Unknown";
+        Console.WriteLine($"\n[Info] 고정 Device ID로 복구됨: {_deviceId}");
+        Console.WriteLine("이제 '2. 로그인'을 진행하세요.");
+    }
+
     static void Main(string[] args)
     {
         try
         {
-            Console.WriteLine($"[Client] My Device ID: {_deviceId}");
+            Console.WriteLine($"[Client] Current Device ID: {_deviceId}");
             Console.WriteLine("[Client] Connecting to 127.0.0.1:7777...");
 
             _client = new TcpClient("127.0.0.1", 7777);
@@ -78,6 +103,11 @@ class Program
                     case ConsoleKey.M: SendCrewMemberList(); break;
                     case ConsoleKey.L: SendLeaveCrew(); break;
                     case ConsoleKey.K: SendKickCrewMember(); break;
+
+                    // [추가] ID 제어 기능
+                    case ConsoleKey.R: GenerateRandomDeviceId(); break; // 랜덤 ID
+                    case ConsoleKey.F: ResetToFixedDeviceId(); break;   // 고정 ID 복구
+
                     case ConsoleKey.Q:
                         _isConnected = false;
                         _client.Close();
@@ -86,7 +116,10 @@ class Program
                 System.Threading.Thread.Sleep(200);
             }
         }
-        catch (Exception e) { Console.WriteLine($"Error: {e.Message}"); }
+        catch (Exception e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
+        }
     }
 
     static void PrintMenu()
@@ -103,13 +136,23 @@ class Program
         Console.WriteLine("[0] 가입 신청  [A] 가입 승인");
         Console.WriteLine("[M] 멤버 조회  [L] 크루 탈퇴");
         Console.WriteLine("[K] 멤버 추방");
-        Console.WriteLine("-------------------------------------------");
+        Console.WriteLine("---------------- [ ID Control ] -----------");
+        Console.WriteLine("[R] 랜덤 ID 생성 (새 계정용)");
+        Console.WriteLine("[F] 고정 ID 복구 (기존 계정용)");
         Console.WriteLine("[Q] 종료");
         Console.Write("명령 선택: ");
     }
 
     // --- [전송 함수들] ---
-    static void SendRegister() { C_Register pkt = new C_Register { AuthType = "DEVICE", AuthKey = _deviceId, Nickname = "User_" + new Random().Next(100, 999) }; SendPacket(pkt, (ushort)MsgId.C_REGISTER); Console.WriteLine($"[Send] 회원가입 요청"); }
+    static void SendRegister()
+    {
+        Console.Write("닉네임 입력 (엔터=랜덤): ");
+        string nick = Console.ReadLine();
+        if (string.IsNullOrEmpty(nick)) nick = "User_" + new Random().Next(100, 999);
+        C_Register pkt = new C_Register { AuthType = "DEVICE", AuthKey = _deviceId, Nickname = nick };
+        SendPacket(pkt, (ushort)MsgId.C_REGISTER);
+        Console.WriteLine($"[Send] 회원가입 요청 (닉네임: {nick})");
+    }
 
     static void SendLogin()
     {
@@ -118,7 +161,6 @@ class Program
         Console.WriteLine($"[Send] 로그인 요청");
     }
 
-    // [NEW] 게임 진입 요청 (로그인 성공 후 호출됨)
     static void SendEnterGame()
     {
         if (_myPlayerId == 0) return;
@@ -132,8 +174,25 @@ class Program
     static void SendCreateRoom() { Console.Write("방 제목: "); string title = Console.ReadLine(); C_CreateRoom pkt = new C_CreateRoom { Title = title }; SendPacket(pkt, (ushort)MsgId.C_CREATE_ROOM); }
     static void SendEnterRoom() { Console.Write("방 번호: "); int.TryParse(Console.ReadLine(), out int id); C_EnterRoom pkt = new C_EnterRoom { RoomId = id }; SendPacket(pkt, (ushort)MsgId.C_ENTER_ROOM); }
     static void SendLeaveRoom() { SendPacket(new C_LeaveRoom(), (ushort)MsgId.C_LEAVE_ROOM); Console.WriteLine("[Send] 퇴장 요청"); }
-    static void SendCreateCrew() { Console.Write("크루명: "); string n = Console.ReadLine(); C_CreateCrew pkt = new C_CreateCrew { Name = n, Notice = "Welcome" }; SendPacket(pkt, (ushort)MsgId.C_CREATE_CREW); }
-    static void SendCrewList() { SendPacket(new C_CrewList(), (ushort)MsgId.C_CREW_LIST); }
+    static void SendCreateCrew()
+    {
+        Console.Write("크루명: ");
+        string name = Console.ReadLine();
+        Console.Write("공지사항 (엔터=Welcome): ");
+        string notice = Console.ReadLine();
+        if (string.IsNullOrEmpty(notice)) notice = "Welcome!";
+        C_CreateCrew pkt = new C_CreateCrew { Name = name, Notice = notice };
+        SendPacket(pkt, (ushort)MsgId.C_CREATE_CREW);
+        Console.WriteLine($"[Send] 크루 생성 요청 (이름: {name})");
+    }
+
+    static void SendCrewList()
+    {
+        Console.Write("검색어 (엔터=전체): ");
+        string keyword = Console.ReadLine();
+        SendPacket(new C_CrewList { SearchKeyword = keyword ?? "" }, (ushort)MsgId.C_CREW_LIST);
+        Console.WriteLine($"[Send] 크루 목록 요청{(string.IsNullOrEmpty(keyword) ? "" : $" (검색: {keyword})")}");
+    }
     static void SendJoinCrewReq() { Console.Write("크루ID: "); int.TryParse(Console.ReadLine(), out int id); SendPacket(new C_JoinCrewReq { CrewId = id }, (ushort)MsgId.C_JOIN_CREW_REQ); }
     static void SendJoinCrewAccept() { Console.Write("타겟UID: "); ulong.TryParse(Console.ReadLine(), out ulong uid); SendPacket(new C_JoinCrewAccept { TargetUid = uid, IsAccept = true }, (ushort)MsgId.C_JOIN_CREW_ACCEPT); }
     static void SendCrewMemberList() { SendPacket(new C_CrewMemberList(), (ushort)MsgId.C_CREW_MEMBER_LIST); }
@@ -204,13 +263,16 @@ class Program
     {
         switch (id)
         {
+            case MsgId.S_REGISTER:
+                var register = S_Register.Parser.ParseFrom(data);
+                Console.WriteLine($"[Register] Success: {register.Success}, Msg: {register.Message}");
+                break;
+
             case MsgId.S_LOGIN:
                 var login = S_Login.Parser.ParseFrom(data);
                 Console.WriteLine($"[Login] Success: {login.Success}, Msg: {login.Message}, UID: {login.PlayerUid}");
-
                 if (login.Success)
                 {
-                    // [핵심] 로그인 성공 시 -> UID 저장 후 -> 게임 진입 요청 자동 전송
                     _myPlayerId = login.PlayerUid;
                     SendEnterGame();
                 }
@@ -219,10 +281,10 @@ class Program
             case MsgId.S_PLAYER_INFO:
                 var info = S_PlayerInfo.Parser.ParseFrom(data);
                 _myNickname = info.Nickname;
-                _myPlayerId = info.PlayerUid; // 확실하게 갱신
+                _myPlayerId = info.PlayerUid;
                 Console.WriteLine("\n[MyInfo Recv] ===================================");
                 Console.WriteLine($" 닉네임: {info.Nickname} (UID: {info.PlayerUid})");
-                Console.WriteLine($" 재화: {info.Gold} Credits, {info.Dia} Dia");
+                Console.WriteLine($" 재화: {info.Gold} Gold, {info.Dia} Dia");
                 Console.WriteLine($" 레벨: {info.Level} (Exp: {info.Exp})");
                 Console.WriteLine($" 스펙: CPU Lv.{info.CpuLevel} | RAM Lv.{info.RamLevel} | Net Lv.{info.NetworkLevel}");
                 Console.WriteLine($" 크루: {(info.CrewId > 0 ? info.CrewName : "없음")}");
@@ -235,25 +297,137 @@ class Program
                 if (upgrade.Success)
                 {
                     Console.WriteLine($"[Upgrade SUCCESS] {hwName} -> Lv.{upgrade.NewLevel}");
+                    // [주의] .proto 필드명 확인 필요 (RemainGold vs RemainCredits)
                     Console.WriteLine($"                  남은 돈: {upgrade.RemainGold}");
                 }
                 else
                     Console.WriteLine($"[Upgrade FAILED] {upgrade.Message}");
                 break;
 
-            // ... 기존 핸들러들
-            case MsgId.S_CHAT: Console.WriteLine($"[Chat] {S_Chat.Parser.ParseFrom(data).Message}"); break;
-            case MsgId.S_ROOM_LIST: Console.WriteLine("[Room List] Received."); break;
-            case MsgId.S_CREW_LIST: Console.WriteLine("[Crew List] Received."); break;
-            case MsgId.S_CREATE_CREW: Console.WriteLine($"[Create Crew] {S_CreateCrew.Parser.ParseFrom(data).Message}"); break;
-            case MsgId.S_JOIN_CREW_REQ: Console.WriteLine($"[Join Req] {S_JoinCrewReq.Parser.ParseFrom(data).Message}"); break;
-            case MsgId.S_JOIN_CREW_ACCEPT: var acc = S_JoinCrewAccept.Parser.ParseFrom(data); Console.WriteLine($"[Join Result] {acc.TargetNickname} -> {(acc.IsAccept ? "승인" : "거절")}"); break;
-            case MsgId.S_CREW_MEMBER_LIST: Console.WriteLine("[Crew Members] Received."); break;
-            case MsgId.S_LEAVE_CREW: Console.WriteLine($"[Leave Crew] {S_LeaveCrew.Parser.ParseFrom(data).Message}"); break;
-            case MsgId.S_KICK_CREW_MEMBER: Console.WriteLine($"[Kick] Success: {S_KickCrewMember.Parser.ParseFrom(data).Success}"); break;
+            // --- [수정] 크루 목록 상세 출력 ---
+            case MsgId.S_CREW_LIST:
+                var crewList = S_CrewList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Crew List] 총 {crewList.Crews.Count}개 크루");
+                Console.WriteLine("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                foreach (var crew in crewList.Crews)
+                {
+                    Console.WriteLine($" [{crew.CrewId}] {crew.Name}");
+                    Console.WriteLine($"     대장: {crew.MasterName} | 멤버: {crew.MemberCount}명");
+                    if (!string.IsNullOrEmpty(crew.Notice))
+                        Console.WriteLine($"     공지: {crew.Notice}");
+                    Console.WriteLine("──────────────────────────────────────────");
+                }
+                break;
+
+            case MsgId.S_CREATE_CREW:
+                var create = S_CreateCrew.Parser.ParseFrom(data);
+                if (create.Success)
+                    Console.WriteLine($"[Create Crew] ✓ 크루 생성 성공 - ID: {create.CrewId}, 이름: {create.Name}");
+                else
+                    Console.WriteLine($"[Create Crew] ✗ 생성 실패: {create.Message}");
+                break;
+
+            case MsgId.S_JOIN_CREW_REQ:
+                var joinReq = S_JoinCrewReq.Parser.ParseFrom(data);
+                if (joinReq.Success)
+                    Console.WriteLine($"[Join Req] ✓ {joinReq.Message}");
+                else
+                    Console.WriteLine($"[Join Req] ✗ {joinReq.Message}");
+                break;
+
+            case MsgId.S_JOIN_CREW_ACCEPT:
+                var acc = S_JoinCrewAccept.Parser.ParseFrom(data);
+                if (acc.Success)
+                    Console.WriteLine($"[Join Accept] ✓ {acc.TargetNickname}님 가입 {(acc.IsAccept ? "승인" : "거절")} 완료");
+                else
+                    Console.WriteLine($"[Join Accept] ✗ 처리 실패 (권한 없음 또는 대상 없음)");
+                break;
+
+            // --- [수정] 멤버 목록 상세 출력 ---
+            case MsgId.S_CREW_MEMBER_LIST:
+                var memList = S_CrewMemberList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Crew Members] 크루 ID: {memList.CrewId} | 총 {memList.Members.Count}명");
+                Console.WriteLine("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                foreach (var mem in memList.Members)
+                {
+                    string role = (mem.Role == CrewRole.RoleMaster) ? "👑 길드장" :
+                                  (mem.Role == CrewRole.RoleSubMaster) ? "⭐ 부길장" : "   멤버";
+                    string online = mem.IsOnline ? "🟢" : "⚫";
+                    Console.WriteLine($" {online} {role} | {mem.Nickname} (UID: {mem.PlayerUid}) Lv.{mem.Level}");
+                }
+                Console.WriteLine("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                break;
+
+            case MsgId.S_LEAVE_CREW:
+                var leaveCrew = S_LeaveCrew.Parser.ParseFrom(data);
+                if (leaveCrew.Success)
+                    Console.WriteLine($"[Leave Crew] ✓ {leaveCrew.Message}");
+                else
+                    Console.WriteLine($"[Leave Crew] ✗ {leaveCrew.Message}");
+                break;
+
+            case MsgId.S_KICK_CREW_MEMBER:
+                var kick = S_KickCrewMember.Parser.ParseFrom(data);
+                if (kick.Success)
+                    Console.WriteLine($"[Kick] ✓ UID {kick.TargetUid}님을 추방했습니다.");
+                else
+                    Console.WriteLine($"[Kick] ✗ 추방 실패");
+                break;
+
+            case MsgId.S_CHAT:
+                var chat = S_Chat.Parser.ParseFrom(data);
+                Console.WriteLine($"[Chat] {chat.Message}");
+                break;
+
+            case MsgId.S_ROOM_LIST:
+                var roomList = S_RoomList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Room List] 총 {roomList.Rooms.Count}개 방");
+                foreach (var room in roomList.Rooms)
+                {
+                    Console.WriteLine($" - [{room.RoomId}] {room.Title} (인원: {room.CurrentCount}명)");
+                }
+                Console.WriteLine("-------------------------------------------");
+                break;
+
+            case MsgId.S_CREATE_ROOM:
+                var createRoom = S_CreateRoom.Parser.ParseFrom(data);
+                if (createRoom.Success)
+                    Console.WriteLine($"[Create Room] 방 생성 성공 - ID: {createRoom.RoomId}, 제목: {createRoom.Title}");
+                else
+                    Console.WriteLine($"[Create Room] 방 생성 실패");
+                break;
+
+            case MsgId.S_ENTER_ROOM:
+                var enterRoom = S_EnterRoom.Parser.ParseFrom(data);
+                if (enterRoom.Success)
+                    Console.WriteLine($"[Enter Room] 입장 성공 - Room ID: {enterRoom.RoomId}");
+                else
+                    Console.WriteLine($"[Enter Room] 입장 실패");
+                break;
+
+            case MsgId.S_LEAVE_ROOM:
+                var leaveRoom = S_LeaveRoom.Parser.ParseFrom(data);
+                if (leaveRoom.Success)
+                    Console.WriteLine($"[Leave Room] 퇴장 성공 - 이전 Room ID: {leaveRoom.PrevRoomId}");
+                break;
+
+            case MsgId.S_SPAWN_USER:
+                var spawn = S_SpawnUser.Parser.ParseFrom(data);
+                Console.WriteLine($"[Spawn] {spawn.Nickname}님이 방에 들어왔습니다.");
+                break;
+
+            case MsgId.S_DESPAWN_USER:
+                var despawn = S_DespawnUser.Parser.ParseFrom(data);
+                Console.WriteLine($"[Despawn] UID {despawn.PlayerUid}님이 방을 나갔습니다.");
+                break;
+
+            case MsgId.S_NOTICE:
+                var notice = S_Notice.Parser.ParseFrom(data);
+                Console.WriteLine($"[공지] {notice.NoticeText}");
+                break;
 
             default:
-                // Console.WriteLine($"[Recv] Unknown Packet: {id}");
+                Console.WriteLine($"[Recv] Unknown Packet ID: {id}");
                 break;
         }
     }

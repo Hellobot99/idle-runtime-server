@@ -6,6 +6,7 @@
 #include "../Game/Object/RoomManager.h"
 #include "../Game/Object/UserManager.h"
 #include "../Game/Systems/GrowthSystem.h"
+#include "../Game/Systems/LevelSystem.h"
 #include "../Gen/Protocol.pb.h"
 #include "../Persistence/PersistenceManager.h"
 #include "Server.h"
@@ -102,8 +103,8 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
 
     res.set_gold(user->GetCredits());
     res.set_dia(0);
-    res.set_level(1);
-    res.set_exp(0);
+    res.set_level(user->GetLevel());
+    res.set_exp(user->GetExp());
 
     // 하드웨어 정보
     res.set_cpu_level(user->GetCpuLevel());
@@ -128,6 +129,28 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
 void ChatCommand::Execute(GameLogic& logic) {
     auto user = logic.GetUserManager()->FindUser(g_Server->GetSession(sessionId_)->GetPlayerId());
     if (!user) return;
+
+    // 디버그 명령어: /gainexp <amount>
+    if (message_.rfind("/gainexp ", 0) == 0) {
+        try {
+            int64_t expAmount = std::stoll(message_.substr(9));
+            if (expAmount > 0) {
+                logic.GetLevelSystem()->GainExp(user, expAmount);
+
+                Protocol::S_Chat debugRes;
+                debugRes.set_message("[DEBUG] +" + std::to_string(expAmount) + " EXP 획득!");
+                debugRes.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
+                user->Send(Protocol::PacketId::S_CHAT, debugRes);
+                return;
+            }
+        } catch (...) {
+            Protocol::S_Chat errRes;
+            errRes.set_message("[ERROR] 사용법: /gainexp <amount>");
+            errRes.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
+            user->Send(Protocol::PacketId::S_CHAT, errRes);
+            return;
+        }
+    }
 
     // 공통 응답 패킷 준비
     Protocol::S_Chat res;

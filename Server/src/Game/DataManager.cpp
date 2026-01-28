@@ -1,0 +1,363 @@
+#include "DataManager.h"
+
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+
+// CSV 라인 파싱 (따옴표 안의 쉼표 처리)
+static std::vector<std::string> ParseCSVLine(const std::string& line) {
+    std::vector<std::string> result;
+    std::string current;
+    bool inQuotes = false;
+
+    for (size_t i = 0; i < line.size(); ++i) {
+        char c = line[i];
+
+        if (c == '"') {
+            inQuotes = !inQuotes;
+        } else if (c == ',' && !inQuotes) {
+            result.push_back(current);
+            current.clear();
+        } else {
+            current += c;
+        }
+    }
+    result.push_back(current);
+    return result;
+}
+
+// 문자열에서 쉼표(,) 제거 후 숫자로 변환하는 헬퍼 함수
+static int64_t ParsePrice(std::string str) {
+    // 따옴표(") 제거
+    str.erase(std::remove(str.begin(), str.end(), '\"'), str.end());
+    // 쉼표(,) 제거
+    str.erase(std::remove(str.begin(), str.end(), ','), str.end());
+
+    try {
+        return std::stoll(str);
+    } catch (const std::exception& e) {
+        std::cerr << "[ParsePrice] Error parsing: " << str << " - " << e.what() << std::endl;
+        return 0;
+    }
+}
+
+DataManager& DataManager::Instance() {
+    static DataManager instance;
+    return instance;
+}
+
+void DataManager::Initialize() {
+    LoadHardwareFile("Server/data/cpu.csv", 1);
+    LoadHardwareFile("Server/data/ram.csv", 2);
+    LoadHardwareFile("Server/data/network.csv", 3);
+
+    LoadMegaCorpFile("Server/data/megacorp.csv");
+    LoadToolFile("Server/data/tool.csv");
+    LoadExpFile("Server/data/exp.csv");
+    LoadSkillTreeFile("Server/data/skilltree.csv");
+
+    std::cout << "[DataManager] Init Complete." << std::endl;
+    std::cout << " - Hardware Names: " << hardwareNames_.size() << std::endl;
+    std::cout << " - MegaCorps: " << megaCorps_.size() << std::endl;
+    std::cout << " - Tools: " << tools_.size() << std::endl;
+    std::cout << " - Exp Table: " << expTable_.size() << std::endl;
+    std::cout << " - Skill Trees: " << skillTrees_.size() << std::endl;
+
+    // 3. 데이터 검증
+    if (!Validate()) {
+        std::cerr << "[DataManager] CRITICAL: Data validation failed!" << std::endl;
+    }
+}
+
+bool DataManager::Validate() const {
+    bool isValid = true;
+
+    // 1. 하드웨어 이름 검증
+    if (hardwareNames_.empty()) {
+        std::cerr << "[DataManager] CRITICAL: No hardware names loaded!" << std::endl;
+        isValid = false;
+    } else {
+        std::cout << "[DataManager] Validation: Hardware names OK (" << hardwareNames_.size() << " entries)"
+                  << std::endl;
+    }
+
+    // 2. 메가코프 검증
+    if (megaCorps_.empty()) {
+        std::cerr << "[DataManager] WARNING: No MegaCorps loaded!" << std::endl;
+        isValid = false;
+    } else {
+        std::cout << "[DataManager] Validation: MegaCorps OK (" << megaCorps_.size() << " entries)" << std::endl;
+    }
+
+    // 3. 툴 검증
+    if (tools_.empty()) {
+        std::cerr << "[DataManager] WARNING: No Tools loaded!" << std::endl;
+        isValid = false;
+    } else {
+        std::cout << "[DataManager] Validation: Tools OK (" << tools_.size() << " entries)" << std::endl;
+    }
+
+    // 4. 경험치 테이블 검증
+    if (expTable_.empty()) {
+        std::cerr << "[DataManager] CRITICAL: No Exp Table loaded!" << std::endl;
+        isValid = false;
+    } else {
+        std::cout << "[DataManager] Validation: Exp Table OK (" << expTable_.size() << " entries)" << std::endl;
+    }
+
+    // 5. 스킬 트리 검증
+    if (skillTrees_.empty()) {
+        std::cerr << "[DataManager] WARNING: No Skill Trees loaded!" << std::endl;
+        isValid = false;
+    } else {
+        std::cout << "[DataManager] Validation: Skill Trees OK (" << skillTrees_.size() << " entries)" << std::endl;
+    }
+
+    return isValid;
+}
+
+void DataManager::LoadHardwareFile(const std::string& path, int type) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 빈 열 스킵
+    std::getline(file, line);  // 헤더 스킵
+
+    int lineNum = 2;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty() || line.find(',') == std::string::npos) continue;
+
+        std::vector<std::string> row = ParseCSVLine(line);
+
+        if (row.size() >= 3) {
+            try {
+                int level = std::stoi(row[1]);
+                std::string name = row[2];
+                hardwareNames_[GetKey(type, level)] = name;
+            } catch (const std::exception& e) {
+                std::cerr << "[Hardware] Parse Error at line " << lineNum << " (type " << type << "): " << e.what()
+                          << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[Hardware] Invalid column count at line " << lineNum << ": expected 3+, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+// 메가코프 로딩
+void DataManager::LoadMegaCorpFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 빈 열 스킵
+    std::getline(file, line);  // 헤더 스킵 (ID, 이름, 티어...)
+
+    int lineNum = 2;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        // 새로운 CSV 파서 사용 (따옴표 처리)
+        std::vector<std::string> row = ParseCSVLine(line);
+
+        // 컬럼: [0]ID, [1]이름, [2]티어, [3]테마, [4]설명, [5]레이어, [6]초당크레딧, [7]체력, [8]보상
+        if (row.size() >= 9) {
+            try {
+                MegaCorpData data;
+                data.id = std::stoi(row[0]);
+                data.name = row[1];
+                data.tier = std::stoi(row[2]);
+                data.theme = row[3];
+                data.desc = row[4];
+                data.layer = std::stoi(row[5]);
+                data.creditPerSec = std::stod(row[6]);
+                data.maxHp = std::stoll(row[7]);
+                data.reward = std::stoll(row[8]);
+
+                megaCorps_[data.id] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[MegaCorp] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[MegaCorp] Invalid column count at line " << lineNum << ": expected 9, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+// 툴 로딩
+void DataManager::LoadToolFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 빈 열 스킵
+    std::getline(file, line);  // 헤더 스킵
+
+    int lineNum = 2;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        // 새로운 CSV 파서 사용 (따옴표 처리)
+        std::vector<std::string> row = ParseCSVLine(line);
+
+        // 컬럼: [0]ID, [1]툴명, [2]효과, [3]획득방법, [4]가격, [5]등급, [6]설명
+        if (row.size() >= 7) {
+            try {
+                ToolData data;
+                data.id = std::stoi(row[0]);
+                data.name = row[1];
+                data.effect = row[2];
+                data.method = row[3];
+                data.price = ParsePrice(row[4]);
+                data.grade = row[5];
+                data.desc = row[6];
+
+                tools_[data.id] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[Tool] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[Tool] Invalid column count at line " << lineNum << ": expected 7, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+// 경험치 테이블 로딩
+void DataManager::LoadExpFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 헤더 스킵 (Level,Required_exp,ExpRequired,RewardCredit,UnlockFeature)
+
+    int lineNum = 1;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        // 새로운 CSV 파서 사용 (따옴표 처리)
+        std::vector<std::string> row = ParseCSVLine(line);
+
+        // 컬럼: [0]Level, [1]Required_exp, [2]ExpRequired, [3]RewardCredit, [4]UnlockFeature
+        if (row.size() >= 4) {
+            try {
+                ExpData data;
+                data.level = std::stoi(row[0]);
+                data.requiredExp = std::stoll(row[1]);
+                data.totalExp = std::stoll(row[2]);
+                data.rewardCredit = std::stoll(row[3]);
+                data.unlockFeature = (row.size() >= 5) ? row[4] : "";
+
+                expTable_[data.level] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[ExpTable] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[ExpTable] Invalid column count at line " << lineNum << ": expected 4+, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+const MegaCorpData* DataManager::GetMegaCorp(int id) {
+    auto it = megaCorps_.find(id);
+    if (it != megaCorps_.end()) return &it->second;
+    return nullptr;
+}
+
+const ToolData* DataManager::GetTool(int id) {
+    auto it = tools_.find(id);
+    if (it != tools_.end()) return &it->second;
+    return nullptr;
+}
+
+const ExpData* DataManager::GetExpData(int level) {
+    auto it = expTable_.find(level);
+    if (it != expTable_.end()) return &it->second;
+    return nullptr;
+}
+
+const SkillTreeData* DataManager::GetSkillTree(int id) {
+    auto it = skillTrees_.find(id);
+    if (it != skillTrees_.end()) return &it->second;
+    return nullptr;
+}
+
+// ... GetHardwareName, GetKey 등은 기존 유지 ...
+std::string DataManager::GetHardwareName(int type, int level) {
+    int key = GetKey(type, level);
+    auto it = hardwareNames_.find(key);
+    if (it != hardwareNames_.end()) return it->second;
+    return "Unknown Device";
+}
+
+int DataManager::GetKey(int type, int level) {
+    return (type * 1000) + level;
+}
+
+void DataManager::LoadSkillTreeFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    int lineNum = 0;
+
+    // 헤더 스킵 (첫 줄은 빈 줄일 수 있고, 두 번째 줄은 헤더)
+    std::getline(file, line);  // 빈 줄 or 헤더
+    std::getline(file, line);  // 헤더 (ID,Name,Effect,Value,Description)
+
+    while (std::getline(file, line)) {
+        lineNum++;
+
+        if (line.empty()) continue;
+
+        auto row = ParseCSVLine(line);
+
+        // 최소 5개 컬럼 필요: ID, Name, Effect, Value, Description
+        if (row.size() >= 5) {
+            try {
+                SkillTreeData data;
+                data.id = std::stoi(row[0]);
+                data.name = row[1];
+                data.effect = row[2];
+                data.value = std::stod(row[3]);
+                data.desc = row[4];
+
+                skillTrees_[data.id] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[SkillTree] Parse error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "[SkillTree] Raw data: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[SkillTree] Invalid column count at line " << lineNum << ": expected 5, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
