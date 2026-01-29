@@ -98,14 +98,8 @@ CREATE TABLE IF NOT EXISTS user_auth (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- [3] user_progress 테이블
-CREATE TABLE IF NOT EXISTS user_progress (
-    user_id BIGINT PRIMARY KEY,
-    player_level INT DEFAULT 1,
-    current_exp BIGINT DEFAULT 0,
-    credits BIGINT DEFAULT 0, -- [수정] gold -> credits
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
+-- [3] user_progress 테이블 (삭제됨 - users 테이블로 통합)
+-- 레거시 테이블이므로 [7]에서 DROP 처리
 
 -- [4] user_hardware 테이블 생성 및 수정
 CREATE TABLE IF NOT EXISTS user_hardware (
@@ -138,6 +132,38 @@ CREATE TABLE IF NOT EXISTS crews (
     leader_uid BIGINT NOT NULL,
     notice TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- [7] user_progress 테이블 삭제 (레거시 - users 테이블로 대체됨)
+DROP TABLE IF EXISTS user_progress;
+
+-- [8] user_megacorp (메가코프 진행) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_megacorp (
+    user_id BIGINT PRIMARY KEY,
+    current_stage_id INT DEFAULT 7001,         -- 현재 도전 가능한 스테이지 (첫 스테이지부터 시작)
+    max_cleared_id INT DEFAULT 0,              -- 최고 클리어 스테이지 (0 = 아직 클리어 없음)
+    entry_time TIMESTAMP NULL,                 -- 입장 시간 (클리어 시간 검증용)
+    total_credit_per_sec DOUBLE DEFAULT 0.0,   -- 점령 보상 합계 (초당 크레딧)
+    last_reward_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- 마지막 점령 보상 수령 시간
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [9] user_tools (유저 보유 툴) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_tools (
+    user_id BIGINT NOT NULL,
+    tool_id INT NOT NULL,
+    acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, tool_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [10] user_equipped_tools (유저 장착 툴) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_equipped_tools (
+    user_id BIGINT NOT NULL,
+    slot_index INT NOT NULL,
+    tool_id INT NOT NULL,
+    PRIMARY KEY (user_id, slot_index),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 EOF

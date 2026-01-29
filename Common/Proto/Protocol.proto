@@ -67,6 +67,23 @@ enum PacketId {
   C_CREW_MEMBER_LIST = 62;  // 멤버 목록 조회
   S_CREW_MEMBER_LIST = 63;
 
+  C_ENTER_MEGACORP = 70;
+  S_ENTER_MEGACORP = 71;
+  C_CLEAR_MEGACORP = 72;
+  S_CLEAR_MEGACORP = 73;
+  C_MEGACORP_INFO = 74;
+  S_MEGACORP_INFO = 75;
+
+  // [8] 툴 시스템
+  C_TOOL_LIST = 80;
+  S_TOOL_LIST = 81;
+  C_BUY_TOOL = 82;
+  S_BUY_TOOL = 83;
+  C_EQUIP_TOOL = 84;
+  S_EQUIP_TOOL = 85;
+  C_UNEQUIP_TOOL = 86;
+  S_UNEQUIP_TOOL = 87;
+
   // [7] 시스템 관리
   C_PING = 99;
   S_PONG = 100;
@@ -136,6 +153,9 @@ message S_PlayerInfo {
   int32 network_level = 9;
   int32 crew_id = 10;        // 소속 크루 ID (0이면 없음)
   string crew_name = 11;
+  repeated int32 owned_tools = 12;       // 보유 툴 ID 목록
+  repeated int32 equipped_tools = 13;    // 장착 툴 ID 목록 (슬롯 순서)
+
 }
 
 // ---------------------------------------------------------
@@ -348,6 +368,52 @@ message C_CrewChat {
   string message = 1;
 }
 
+// ==================== 메가코프 ====================
+
+// 입장 요청
+message C_EnterMegaCorp {
+    int32 stage_id = 1;  // 7001 ~ (megacorp.csv의 ID)
+}
+
+// 입장 응답
+message S_EnterMegaCorp {
+    bool success = 1;
+    int32 stage_id = 2;
+    string stage_name = 3;
+    int64 boss_hp = 4;
+    int32 time_limit = 5;  // 제한 시간 (초)
+    string message = 6;    // 실패 시 사유
+}
+
+// 클리어 요청
+message C_ClearMegaCorp {
+    int32 stage_id = 1;
+    int64 damage_dealt = 2;  // 클라이언트가 계산한 데미지 (검증용)
+}
+
+// 클리어 응답
+message S_ClearMegaCorp {
+    bool success = 1;
+    int32 stage_id = 2;
+    bool is_first_clear = 3;      // 최초 클리어 여부
+    int64 reward_credit = 4;      // 획득 크레딧
+    double credit_per_sec = 5;    // 점령 보상 (초당 크레딧)
+    int32 next_stage_id = 6;      // 다음 스테이지 ID (0이면 없음)
+    string message = 7;
+}
+
+// 진행 정보 요청
+message C_MegaCorpInfo {
+}
+
+// 진행 정보 응답
+message S_MegaCorpInfo {
+    int32 current_stage_id = 1;   // 현재 도전 가능한 스테이지
+    int32 max_cleared_id = 2;     // 최고 클리어 스테이지
+    double total_credit_per_sec = 3;  // 총 점령 보상
+}
+
+
 // ---------------------------------------------------------
 // [7] 시스템
 // ---------------------------------------------------------
@@ -362,4 +428,56 @@ message S_Pong {
 message S_Error {
   int32 error_code = 1;
   string error_msg = 2;
+}
+
+// ==================== 툴 시스템 ====================
+
+message ToolInfo {
+    int32 tool_id = 1;
+    bool is_equipped = 2;
+}
+
+// 보유 툴 목록 조회
+message C_ToolList {}
+
+message S_ToolList {
+    repeated ToolInfo tools = 1;           // 보유 툴 목록
+    repeated int32 equipped_tools = 2;     // 장착 순서 (슬롯 인덱스 순)
+    int32 max_slots = 3;                   // 최대 슬롯 수
+}
+
+// 툴 구매
+message C_BuyTool {
+    int32 tool_id = 1;
+}
+
+message S_BuyTool {
+    bool success = 1;
+    int32 tool_id = 2;
+    uint64 remain_credits = 3;
+    string message = 4;
+}
+
+// 툴 장착
+message C_EquipTool {
+    int32 tool_id = 1;
+}
+
+message S_EquipTool {
+    bool success = 1;
+    int32 tool_id = 2;
+    repeated int32 equipped_tools = 3;     // 장착 후 전체 장착 목록
+    string message = 4;
+}
+
+// 툴 장착 해제
+message C_UnequipTool {
+    int32 tool_id = 1;
+}
+
+message S_UnequipTool {
+    bool success = 1;
+    int32 tool_id = 2;
+    repeated int32 equipped_tools = 3;
+    string message = 4;
 }
