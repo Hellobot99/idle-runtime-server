@@ -231,3 +231,113 @@ class UpgradeHardwareCommand : public ICommand {
     uint32_t sessionId_;
     int32_t type_;
 };
+
+// =============================================================
+// [6] 툴 시스템
+// =============================================================
+
+// 1. 보유 툴 목록 조회
+class ToolListCommand : public ICommand {
+   public:
+    ToolListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// 2. 툴 구매
+class BuyToolCommand : public ICommand {
+   public:
+    BuyToolCommand(uint32_t sessionId, int32_t toolId) : sessionId_(sessionId), toolId_(toolId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t toolId_;
+};
+
+// 3. 툴 장착
+class EquipToolCommand : public ICommand {
+   public:
+    EquipToolCommand(uint32_t sessionId, int32_t toolId) : sessionId_(sessionId), toolId_(toolId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t toolId_;
+};
+
+// 4. 툴 장착 해제
+class UnequipToolCommand : public ICommand {
+   public:
+    UnequipToolCommand(uint32_t sessionId, int32_t toolId) : sessionId_(sessionId), toolId_(toolId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t toolId_;
+};
+
+// =============================================================
+// [7] 메가코프 시스템
+// =============================================================
+
+// 1. 메가코프 입장
+class EnterMegaCorpCommand : public ICommand {
+   public:
+    EnterMegaCorpCommand(uint32_t sessionId, int32_t stageId) : sessionId_(sessionId), stageId_(stageId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t stageId_;
+};
+
+// 2. 메가코프 클리어
+class ClearMegaCorpCommand : public ICommand {
+   public:
+    ClearMegaCorpCommand(uint32_t sessionId, int32_t stageId, int64_t damageDealt)
+        : sessionId_(sessionId), stageId_(stageId), damageDealt_(damageDealt) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t stageId_;
+    int64_t damageDealt_;
+};
+
+// 3. 메가코프 정보 조회
+class MegaCorpInfoCommand : public ICommand {
+   public:
+    MegaCorpInfoCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// =============================================================
+// [8] 악명 시스템 (신분 세탁)
+// =============================================================
+
+// 1. 신분 세탁 (포맷)
+class FormatCommand : public ICommand {
+   public:
+    FormatCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// 2. 악명 스킬 구매
+class BuySkillCommand : public ICommand {
+   public:
+    BuySkillCommand(uint32_t sessionId, int32_t skillId) : sessionId_(sessionId), skillId_(skillId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t skillId_;
+};

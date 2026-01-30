@@ -52,3 +52,21 @@ CREATE TABLE IF NOT EXISTS crews (
     notice TEXT,                       -- 공지사항
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 6. 유저 보유 툴 테이블
+CREATE TABLE IF NOT EXISTS user_tools (
+    user_id BIGINT NOT NULL,
+    tool_id INT NOT NULL,
+    acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, tool_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 7. 유저 장착 툴 테이블 (슬롯 순서 보존)
+CREATE TABLE IF NOT EXISTS user_equipped_tools (
+    user_id BIGINT NOT NULL,
+    slot_index INT NOT NULL,
+    tool_id INT NOT NULL,
+    PRIMARY KEY (user_id, slot_index),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

@@ -37,4 +37,19 @@ class PacketHandler {
     static void HandleLeaveCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_LeaveCrew& pkt);
     static void HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
                                          const Protocol::C_UpgradeHardware& pkt);
+
+    // [6] 메가코프 관련 핸들러
+    static void HandleEnterMegaCorpReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterMegaCorp& pkt);
+    static void HandleClearMegaCorpReq(std::shared_ptr<ClientSession> session, const Protocol::C_ClearMegaCorp& pkt);
+    static void HandleMegaCorpInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_MegaCorpInfo& pkt);
+
+    // [7] 툴 관련 핸들러
+    static void HandleToolListReq(std::shared_ptr<ClientSession> session, const Protocol::C_ToolList& pkt);
+    static void HandleBuyToolReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuyTool& pkt);
+    static void HandleEquipToolReq(std::shared_ptr<ClientSession> session, const Protocol::C_EquipTool& pkt);
+    static void HandleUnequipToolReq(std::shared_ptr<ClientSession> session, const Protocol::C_UnequipTool& pkt);
+
+    // [8] 악명 관련 핸들러
+    static void HandleFormatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Format& pkt);
+    static void HandleBuySkillReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuySkill& pkt);
 };

@@ -95,6 +95,32 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
     user->SetCredits(data_.credits);
     user->SetCpuLevel(data_.hardware.cpuLevel);
     user->SetRamLevel(data_.hardware.ramLevel);
+    user->SetNetworkLevel(data_.hardware.networkLevel);
+    user->SetLevel(data_.level);
+    user->SetExp(data_.exp);
+
+    // 메가코프 데이터 반영
+    user->SetCurrentStageId(data_.megaCorp.currentStageId);
+    user->SetMaxClearedId(data_.megaCorp.maxClearedId);
+    user->SetMegaCorpEntryTime(data_.megaCorp.entryTime);
+    user->SetTotalCreditPerSec(data_.megaCorp.totalCreditPerSec);
+    user->SetLastRewardTime(data_.megaCorp.lastRewardTime);
+
+    // 툴 데이터 반영
+    for (int toolId : data_.ownedTools) {
+        user->AddOwnedTool(toolId);
+    }
+    for (int toolId : data_.equippedTools) {
+        user->AddOwnedTool(toolId);  // 장착 중인 툴도 보유 목록에 있어야 함
+        user->EquipTool(toolId);
+    }
+
+    // 악명 데이터 반영
+    user->SetInfamyLevel(data_.infamyLevel);
+    user->SetInfamyPoints(data_.infamyPoints);
+    for (int skillId : data_.skills) {
+        user->AddSkill(skillId);
+    }
 
     // 2. 응답 패킷 생성 (S_PLAYER_INFO)
     Protocol::S_PlayerInfo res;
@@ -118,6 +144,24 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
         if (crew) {
             res.set_crew_name(crew->GetName());
         }
+    }
+
+    // 툴 정보
+    for (int toolId : user->GetOwnedTools()) {
+        res.add_owned_tools(toolId);
+    }
+    for (int toolId : user->GetEquippedTools()) {
+        res.add_equipped_tools(toolId);
+    }
+
+    // 위협도
+    res.set_threat_level(user->CalculateThreatLevel());
+
+    // 악명 정보
+    res.set_infamy_level(user->GetInfamyLevel());
+    res.set_infamy_points(user->GetInfamyPoints());
+    for (int skillId : user->GetSkills()) {
+        res.add_skills(skillId);
     }
 
     // 3. 전송
@@ -158,6 +202,7 @@ void ChatCommand::Execute(GameLogic& logic) {
     res.set_nickname(user->GetNickname());
     res.set_message(message_);
     res.set_type(type_);  // 요청받은 타입 그대로 설정
+    res.set_infamy_level(user->GetInfamyLevel());
 
     switch (type_) {
         // 1. 일반 채팅 (같은 방 사람들에게만)
@@ -698,4 +743,304 @@ void UpgradeHardwareCommand::Execute(GameLogic& logic) {
             logic.GetGrowthSystem()->TryUpgrade(user, type_);
         }
     }
+}
+
+// =============================================================
+// [6] 툴 시스템
+// =============================================================
+
+#include "../Game/DataManager.h"
+
+// 1. 보유 툴 목록 조회
+void ToolListCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_ToolList res;
+
+    // 보유 툴 목록 (ToolInfo 형태)
+    for (int toolId : user->GetOwnedTools()) {
+        auto* info = res.add_tools();
+        info->set_tool_id(toolId);
+        // 장착 여부 확인
+        const auto& equipped = user->GetEquippedTools();
+        bool isEquipped = std::find(equipped.begin(), equipped.end(), toolId) != equipped.end();
+        info->set_is_equipped(isEquipped);
+    }
+
+    // 장착 순서
+    for (int toolId : user->GetEquippedTools()) {
+        res.add_equipped_tools(toolId);
+    }
+
+    // 최대 슬롯 수
+    res.set_max_slots(user->GetMaxToolSlots());
+
+    user->Send(Protocol::PacketId::S_TOOL_LIST, res);
+}
+
+// 2. 툴 구매
+void BuyToolCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_BuyTool res;
+    res.set_tool_id(toolId_);
+
+    // 이미 보유 중인지 확인
+    if (user->HasTool(toolId_)) {
+        res.set_success(false);
+        res.set_remain_credits(user->GetCredits());
+        res.set_message("이미 보유한 툴입니다.");
+        user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+        return;
+    }
+
+    // 툴 데이터 조회
+    const ToolData* toolData = DataManager::Instance().GetTool(toolId_);
+    if (!toolData) {
+        res.set_success(false);
+        res.set_remain_credits(user->GetCredits());
+        res.set_message("존재하지 않는 툴입니다.");
+        user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+        return;
+    }
+
+    // 크레딧 확인
+    if (static_cast<int64_t>(user->GetCredits()) < toolData->price) {
+        res.set_success(false);
+        res.set_remain_credits(user->GetCredits());
+        res.set_message("크레딧이 부족합니다.");
+        user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+        return;
+    }
+
+    // 구매 처리
+    user->SetCredits(user->GetCredits() - toolData->price);
+    user->AddOwnedTool(toolId_);
+
+    // DB 저장
+    PersistenceManager::Instance().AddUserTool(user->GetPlayerId(), toolId_);
+
+    res.set_success(true);
+    res.set_remain_credits(user->GetCredits());
+    res.set_message("구매 완료!");
+    user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+
+    std::cout << "[Tool] User " << user->GetNickname() << " bought Tool " << toolId_ << std::endl;
+}
+
+// 3. 툴 장착
+void EquipToolCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_EquipTool res;
+    res.set_tool_id(toolId_);
+
+    // 보유 여부 확인
+    if (!user->HasTool(toolId_)) {
+        res.set_success(false);
+        res.set_message("보유하지 않은 툴입니다.");
+        user->Send(Protocol::PacketId::S_EQUIP_TOOL, res);
+        return;
+    }
+
+    // 장착 시도
+    if (!user->EquipTool(toolId_)) {
+        res.set_success(false);
+        res.set_message("장착에 실패했습니다. (이미 장착 중이거나 슬롯 부족)");
+        user->Send(Protocol::PacketId::S_EQUIP_TOOL, res);
+        return;
+    }
+
+    // DB 저장
+    PersistenceManager::Instance().SaveEquippedTools(
+        user->GetPlayerId(),
+        std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+
+    res.set_success(true);
+    res.set_message("장착 완료!");
+    for (int id : user->GetEquippedTools()) {
+        res.add_equipped_tools(id);
+    }
+    user->Send(Protocol::PacketId::S_EQUIP_TOOL, res);
+
+    std::cout << "[Tool] User " << user->GetNickname() << " equipped Tool " << toolId_ << std::endl;
+}
+
+// 4. 툴 장착 해제
+void UnequipToolCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_UnequipTool res;
+    res.set_tool_id(toolId_);
+
+    // 장착 해제 시도
+    if (!user->UnequipTool(toolId_)) {
+        res.set_success(false);
+        res.set_message("장착 해제에 실패했습니다. (장착되지 않은 툴)");
+        user->Send(Protocol::PacketId::S_UNEQUIP_TOOL, res);
+        return;
+    }
+
+    // DB 저장
+    PersistenceManager::Instance().SaveEquippedTools(
+        user->GetPlayerId(),
+        std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+
+    res.set_success(true);
+    res.set_message("장착 해제 완료!");
+    for (int id : user->GetEquippedTools()) {
+        res.add_equipped_tools(id);
+    }
+    user->Send(Protocol::PacketId::S_UNEQUIP_TOOL, res);
+
+    std::cout << "[Tool] User " << user->GetNickname() << " unequipped Tool " << toolId_ << std::endl;
+}
+
+// =============================================================
+// [7] 메가코프 시스템
+// =============================================================
+
+#include "../Game/Systems/MegaCorpSystem.h"
+
+// 1. 메가코프 입장
+void EnterMegaCorpCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto megaCorpSystem = logic.GetMegaCorpSystem();
+    if (!megaCorpSystem) return;
+
+    // 입장 처리
+    auto result = megaCorpSystem->EnterStage(user, stageId_);
+
+    // 응답 전송
+    Protocol::S_EnterMegaCorp res;
+    res.set_success(result.success);
+    res.set_stage_id(result.stageId);
+    res.set_stage_name(result.stageName);
+    res.set_boss_hp(result.bossHp);
+    res.set_time_limit(result.timeLimit);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_ENTER_MEGACORP, res);
+}
+
+// 2. 메가코프 클리어
+void ClearMegaCorpCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto megaCorpSystem = logic.GetMegaCorpSystem();
+    if (!megaCorpSystem) return;
+
+    // 클리어 처리
+    auto result = megaCorpSystem->ClearStage(user, stageId_, damageDealt_);
+
+    // 응답 전송
+    Protocol::S_ClearMegaCorp res;
+    res.set_success(result.success);
+    res.set_stage_id(result.stageId);
+    res.set_is_first_clear(result.isFirstClear);
+    res.set_reward_credit(result.rewardCredit);
+    res.set_credit_per_sec(result.creditPerSec);
+    res.set_next_stage_id(result.nextStageId);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_CLEAR_MEGACORP, res);
+}
+
+// 3. 메가코프 정보 조회
+void MegaCorpInfoCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto megaCorpSystem = logic.GetMegaCorpSystem();
+    if (!megaCorpSystem) return;
+
+    // 정보 조회
+    auto result = megaCorpSystem->GetInfo(user);
+
+    // 응답 전송
+    Protocol::S_MegaCorpInfo res;
+    res.set_current_stage_id(result.currentStageId);
+    res.set_max_cleared_id(result.maxClearedId);
+    res.set_total_credit_per_sec(result.totalCreditPerSec);
+
+    user->Send(Protocol::PacketId::S_MEGACORP_INFO, res);
+}
+
+// =============================================================
+// [8] 악명 시스템 (신분 세탁)
+// =============================================================
+
+#include "../Game/Systems/InfamySystem.h"
+
+// 1. 신분 세탁 (포맷)
+void FormatCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto infamySystem = logic.GetInfamySystem();
+    if (!infamySystem) return;
+
+    auto result = infamySystem->Format(user);
+
+    Protocol::S_Format res;
+    res.set_success(result.success);
+    res.set_new_infamy_level(result.newInfamyLevel);
+    res.set_earned_points(result.earnedPoints);
+    res.set_total_points(result.totalPoints);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_FORMAT, res);
+}
+
+// 2. 악명 스킬 구매
+void BuySkillCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto infamySystem = logic.GetInfamySystem();
+    if (!infamySystem) return;
+
+    auto result = infamySystem->BuySkill(user, skillId_);
+
+    Protocol::S_BuySkill res;
+    res.set_success(result.success);
+    res.set_skill_id(result.skillId);
+    res.set_remain_points(result.remainPoints);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_BUY_SKILL, res);
 }

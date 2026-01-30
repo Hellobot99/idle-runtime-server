@@ -155,6 +155,76 @@ void PersistenceManager::RemoveCrewMember(uint64_t userId) {
     PushTask([userId](sql::Connection* con) { UserDAO::RemoveCrewMember(con, userId); });
 }
 
+// =============================================================
+// 메가코프 관련
+// =============================================================
+
+void PersistenceManager::SaveMegaCorpEntryTime(int64_t userId, int64_t entryTime) {
+    PushTask([userId, entryTime](sql::Connection* con) {
+        UserDAO::UpdateMegaCorpEntryTime(con, userId, entryTime);
+    });
+}
+
+void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, int32_t nextStageId,
+                                            double addCreditPerSec) {
+    PushTask([userId, clearedId, nextStageId, addCreditPerSec](sql::Connection* con) {
+        UserDAO::UpdateMegaCorpClear(con, userId, clearedId, nextStageId, addCreditPerSec);
+    });
+}
+
+// =============================================================
+// 툴 시스템
+// =============================================================
+
+void PersistenceManager::AddUserTool(int64_t userId, int toolId) {
+    PushTask([userId, toolId](sql::Connection* con) {
+        UserDAO::AddUserTool(con, userId, toolId);
+    });
+}
+
+void PersistenceManager::RemoveUserTool(int64_t userId, int toolId) {
+    PushTask([userId, toolId](sql::Connection* con) {
+        UserDAO::RemoveUserTool(con, userId, toolId);
+    });
+}
+
+void PersistenceManager::SaveEquippedTools(int64_t userId, const std::vector<int>& equippedTools) {
+    PushTask([userId, equippedTools](sql::Connection* con) {
+        UserDAO::SaveEquippedTools(con, userId, equippedTools);
+    });
+}
+
+// =============================================================
+// 악명 시스템
+// =============================================================
+
+void PersistenceManager::AddUserSkill(int64_t userId, int skillId) {
+    PushTask([userId, skillId](sql::Connection* con) {
+        UserDAO::AddUserSkill(con, userId, skillId);
+    });
+}
+
+void PersistenceManager::SaveInfamyFormat(int64_t userId, int32_t newInfamyLevel,
+                                           int64_t newInfamyPoints, int32_t startLevel) {
+    PushTask([userId, newInfamyLevel, newInfamyPoints, startLevel](sql::Connection* con) {
+        UserDAO::SaveInfamyFormat(con, userId, newInfamyLevel, newInfamyPoints, startLevel);
+    });
+}
+
+void PersistenceManager::SaveInfamyPoints(int64_t userId, int64_t infamyPoints) {
+    PushTask([userId, infamyPoints](sql::Connection* con) {
+        try {
+            std::unique_ptr<sql::PreparedStatement> pstmt(
+                con->prepareStatement("UPDATE users SET infamy_points = ? WHERE id = ?"));
+            pstmt->setInt64(1, infamyPoints);
+            pstmt->setInt64(2, userId);
+            pstmt->executeUpdate();
+        } catch (sql::SQLException& e) {
+            std::cerr << "[Persistence] SaveInfamyPoints Error: " << e.what() << std::endl;
+        }
+    });
+}
+
 void PersistenceManager::WorkerLoop() {
     while (running_) {
         std::function<void(sql::Connection*)> task;

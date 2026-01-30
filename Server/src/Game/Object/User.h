@@ -2,9 +2,11 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <vector>
 
 #include "../../Gen/Protocol.pb.h"
 #include "../../Network/ClientSession.h"
+#include "../../Utils/Common.h"
 
 class User : public std::enable_shared_from_this<User> {
    public:
@@ -137,6 +139,94 @@ class User : public std::enable_shared_from_this<User> {
 
     SkillBonus CalculateSkillBonus() const;
 
+    // ===== 툴 시스템 =====
+    // 보유 툴 관리
+    void AddOwnedTool(int toolId) { ownedTools_.insert(toolId); }
+    bool HasTool(int toolId) const { return ownedTools_.count(toolId) > 0; }
+    const std::set<int>& GetOwnedTools() const { return ownedTools_; }
+
+    // 장착 툴 관리
+    bool EquipTool(int toolId);
+    bool UnequipTool(int toolId);
+    const std::vector<int>& GetEquippedTools() const { return equippedTools_; }
+    int GetMaxToolSlots() const;  // 레벨 기반 + 툴 보너스
+
+    // 툴 효과 합산 (장착된 툴 기준)
+    struct ToolBonus {
+        // 클릭
+        double clickDmgPer = 0.0;     // 수동 클릭 데미지 %
+        double autoClickCps = 0.0;    // 초당 자동 클릭 수
+
+        // 하드웨어 효율
+        double hwCpuEff = 0.0;        // CPU 성능 %
+        double hwRamEff = 0.0;        // RAM 성능 %
+        double hwNetEff = 0.0;        // Network 성능 %
+
+        // 하드웨어 레벨 보너스
+        int hwCpuLevelAdd = 0;
+        int hwRamLevelAdd = 0;
+        int hwNetLevelAdd = 0;
+
+        // 데미지
+        double dmgPer = 0.0;          // 전체 데미지 %
+        double dmgBossPer = 0.0;      // 보스 데미지 %
+        double dmgSectorBio = 0.0;    // 바이오 섹터 %
+        double dmgSectorFinance = 0.0;// 금융 섹터 %
+        double dmgSectorMilitary = 0.0;// 군사 섹터 %
+        double dmgSectorIndustry = 0.0;// 공업 섹터 %
+        double dmgSectorAll = 0.0;    // 모든 섹터 %
+
+        // 수입
+        double incomeCreditPer = 0.0; // 크레딧 획득량 %
+        double incomeExpPer = 0.0;    // 경험치 획득량 %
+
+        // 보상
+        double rewardOffline = 0.0;   // 오프라인 보상 %
+        double rewardBossCredit = 0.0;// 보스 처치 크레딧 %
+
+        // 보스전 특수
+        double bossTimeAdd = 0.0;     // 보스전 시간 +N초
+        double bossHpMinus = 0.0;     // 보스 체력 -N%
+
+        // 유틸리티
+        int toolSlotAdd = 0;          // 툴 슬롯 +N
+        double synergyBoost = 0.0;    // 다른 툴 효과 %
+        double statAllBoost = 0.0;    // 모든 능력치 %
+    };
+
+    ToolBonus CalculateToolBonus() const;
+
+    // 특정 섹터에 대한 총 데미지 배율 (툴 보너스 기반)
+    double GetSectorDamageMultiplier(const std::string& theme) const;
+
+    // 위협도 계산 (하드웨어 + 툴 + 경험치 종합)
+    int64_t CalculateThreatLevel() const;
+
+    // ===== 메가코프 관련 =====
+    int32_t GetCurrentStageId() const { return megaCorpCurrentStageId_; }
+    void SetCurrentStageId(int32_t id) { megaCorpCurrentStageId_ = id; }
+
+    int32_t GetMaxClearedId() const { return megaCorpMaxClearedId_; }
+    void SetMaxClearedId(int32_t id) { megaCorpMaxClearedId_ = id; }
+
+    int64_t GetMegaCorpEntryTime() const { return megaCorpEntryTime_; }
+    void SetMegaCorpEntryTime(int64_t time) { megaCorpEntryTime_ = time; }
+
+    double GetTotalCreditPerSec() const { return megaCorpTotalCreditPerSec_; }
+    void SetTotalCreditPerSec(double cps) { megaCorpTotalCreditPerSec_ = cps; }
+    void AddCreditPerSec(double cps) { megaCorpTotalCreditPerSec_ += cps; }
+
+    int64_t GetLastRewardTime() const { return megaCorpLastRewardTime_; }
+    void SetLastRewardTime(int64_t time) { megaCorpLastRewardTime_ = time; }
+
+    // ===== 악명 시스템 =====
+    int32_t GetInfamyLevel() const { return infamyLevel_; }
+    void SetInfamyLevel(int32_t level) { infamyLevel_ = level; }
+
+    int64_t GetInfamyPoints() const { return infamyPoints_; }
+    void SetInfamyPoints(int64_t points) { infamyPoints_ = points; }
+    void AddInfamyPoints(int64_t points) { infamyPoints_ += points; }
+
    private:
     uint64_t playerId_;
     std::string nickname_;
@@ -154,6 +244,22 @@ class User : public std::enable_shared_from_this<User> {
 
     // 보유 스킬 목록
     std::set<int> skills_;
+
+    // 툴 시스템
+    std::set<int> ownedTools_;          // 보유 툴 ID 목록
+    std::vector<int> equippedTools_;    // 장착 중인 툴 ID 목록 (슬롯 순서)
+    static constexpr int BASE_TOOL_SLOTS = 3;  // 기본 툴 슬롯 수
+
+    // 악명 시스템
+    int32_t infamyLevel_ = 0;
+    int64_t infamyPoints_ = 0;
+
+    // 메가코프 진행 정보
+    int32_t megaCorpCurrentStageId_ = 7001;   // 현재 도전 가능한 스테이지
+    int32_t megaCorpMaxClearedId_ = 0;        // 최고 클리어 스테이지
+    int64_t megaCorpEntryTime_ = 0;           // 입장 시간 (0 = 미입장)
+    double megaCorpTotalCreditPerSec_ = 0.0;  // 점령 보상 합계
+    int64_t megaCorpLastRewardTime_ = 0;      // 마지막 점령 보상 수령 시간
 
     std::weak_ptr<ClientSession> session_;
 };

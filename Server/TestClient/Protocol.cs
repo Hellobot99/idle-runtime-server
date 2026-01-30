@@ -31,84 +31,124 @@ namespace GameClient.Network.Gen {
             "CWF1dGhfdHlwZRgBIAEoCRIQCghhdXRoX2tleRgCIAEoCRIQCghuaWNrbmFt",
             "ZRgDIAEoCSIuCgpTX1JlZ2lzdGVyEg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVz",
             "c2FnZRgCIAEoCSIhCgtDX0VudGVyR2FtZRISCgpwbGF5ZXJfdWlkGAEgASgE",
-            "IswBCgxTX1BsYXllckluZm8SEgoKcGxheWVyX3VpZBgBIAEoBBIQCghuaWNr",
+            "IswCCgxTX1BsYXllckluZm8SEgoKcGxheWVyX3VpZBgBIAEoBBIQCghuaWNr",
             "bmFtZRgCIAEoCRIMCgRnb2xkGAMgASgEEgsKA2RpYRgEIAEoBBINCgVsZXZl",
             "bBgFIAEoBRILCgNleHAYBiABKAQSEQoJY3B1X2xldmVsGAcgASgFEhEKCXJh",
             "bV9sZXZlbBgIIAEoBRIVCg1uZXR3b3JrX2xldmVsGAkgASgFEg8KB2NyZXdf",
-            "aWQYCiABKAUSEQoJY3Jld19uYW1lGAsgASgJIk8KBkNfQ2hhdBIPCgdtZXNz",
-            "YWdlGAEgASgJEiAKBHR5cGUYAiABKA4yEi5Qcm90b2NvbC5DaGF0VHlwZRIS",
-            "Cgp0YXJnZXRfdWlkGAMgASgEImEKBlNfQ2hhdBISCgpwbGF5ZXJfdWlkGAEg",
-            "ASgEEhAKCG5pY2tuYW1lGAIgASgJEg8KB21lc3NhZ2UYAyABKAkSIAoEdHlw",
-            "ZRgEIAEoDjISLlByb3RvY29sLkNoYXRUeXBlIjUKCUNfV2hpc3BlchIXCg90",
-            "YXJnZXRfbmlja25hbWUYASABKAkSDwoHbWVzc2FnZRgCIAEoCSJYCglTX1do",
-            "aXNwZXISDwoHaXNfc2VuZBgBIAEoCBIRCglvdGhlcl91aWQYAiABKAQSFgoO",
-            "b3RoZXJfbmlja25hbWUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCSI0CghTX05v",
-            "dGljZRITCgtub3RpY2VfdGV4dBgBIAEoCRITCgtub3RpY2VfdHlwZRgCIAEo",
-            "BSIqChFDX1VwZ3JhZGVIYXJkd2FyZRIVCg1oYXJkd2FyZV90eXBlGAEgASgF",
-            "InQKEVNfVXBncmFkZUhhcmR3YXJlEg8KB3N1Y2Nlc3MYASABKAgSFQoNaGFy",
-            "ZHdhcmVfdHlwZRgCIAEoBRIRCgluZXdfbGV2ZWwYAyABKAUSEwoLcmVtYWlu",
-            "X2dvbGQYBCABKAQSDwoHbWVzc2FnZRgFIAEoCSJHCgxDX0NyZWF0ZVJvb20S",
-            "DQoFdGl0bGUYASABKAkSEAoIcGFzc3dvcmQYAiABKAkSFgoObWF4X3VzZXJf",
-            "Y291bnQYAyABKAUiPwoMU19DcmVhdGVSb29tEg8KB3N1Y2Nlc3MYASABKAgS",
-            "DwoHcm9vbV9pZBgCIAEoBRINCgV0aXRsZRgDIAEoCSIwCgtDX0VudGVyUm9v",
-            "bRIPCgdyb29tX2lkGAEgASgFEhAKCHBhc3N3b3JkGAIgASgJIj4KC1NfRW50",
-            "ZXJSb29tEg8KB3N1Y2Nlc3MYASABKAgSDwoHcm9vbV9pZBgCIAEoBRINCgV0",
-            "aXRsZRgDIAEoCSINCgtDX0xlYXZlUm9vbSI0CgtTX0xlYXZlUm9vbRIPCgdz",
-            "dWNjZXNzGAEgASgIEhQKDHByZXZfcm9vbV9pZBgCIAEoBSIMCgpDX1Jvb21M",
-            "aXN0ImgKCFJvb21JbmZvEg8KB3Jvb21faWQYASABKAUSDQoFdGl0bGUYAiAB",
-            "KAkSFQoNY3VycmVudF9jb3VudBgDIAEoBRIRCgltYXhfY291bnQYBCABKAUS",
-            "EgoKaXNfcHJpdmF0ZRgFIAEoCCIvCgpTX1Jvb21MaXN0EiEKBXJvb21zGAEg",
-            "AygLMhIuUHJvdG9jb2wuUm9vbUluZm8iRAoLU19TcGF3blVzZXISEgoKcGxh",
-            "eWVyX3VpZBgBIAEoBBIQCghuaWNrbmFtZRgCIAEoCRIPCgdyb29tX2lkGAMg",
-            "ASgFIiMKDVNfRGVzcGF3blVzZXISEgoKcGxheWVyX3VpZBgBIAEoBCJ+CghD",
-            "cmV3SW5mbxIPCgdjcmV3X2lkGAEgASgFEgwKBG5hbWUYAiABKAkSEwoLbWFz",
-            "dGVyX25hbWUYAyABKAkSFAoMbWVtYmVyX2NvdW50GAQgASgFEhgKEG1heF9t",
-            "ZW1iZXJfY291bnQYBSABKAUSDgoGbm90aWNlGAYgASgJInoKDkNyZXdNZW1i",
-            "ZXJJbmZvEhIKCnBsYXllcl91aWQYASABKAQSEAoIbmlja25hbWUYAiABKAkS",
-            "IAoEcm9sZRgDIAEoDjISLlByb3RvY29sLkNyZXdSb2xlEhEKCWlzX29ubGlu",
-            "ZRgEIAEoCBINCgVsZXZlbBgFIAEoBSIsCgxDX0NyZWF0ZUNyZXcSDAoEbmFt",
-            "ZRgBIAEoCRIOCgZub3RpY2UYAiABKAkiTwoMU19DcmVhdGVDcmV3Eg8KB3N1",
-            "Y2Nlc3MYASABKAgSDwoHY3Jld19pZBgCIAEoBRIMCgRuYW1lGAMgASgJEg8K",
-            "B21lc3NhZ2UYBCABKAkiJAoKQ19DcmV3TGlzdBIWCg5zZWFyY2hfa2V5d29y",
-            "ZBgBIAEoCSIvCgpTX0NyZXdMaXN0EiEKBWNyZXdzGAEgAygLMhIuUHJvdG9j",
-            "b2wuQ3Jld0luZm8iIAoNQ19Kb2luQ3Jld1JlcRIPCgdjcmV3X2lkGAEgASgF",
-            "IjEKDVNfSm9pbkNyZXdSZXESDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdl",
-            "GAIgASgJIjkKEENfSm9pbkNyZXdBY2NlcHQSEgoKdGFyZ2V0X3VpZBgBIAEo",
-            "BBIRCglpc19hY2NlcHQYAiABKAgiYwoQU19Kb2luQ3Jld0FjY2VwdBIPCgdz",
-            "dWNjZXNzGAEgASgIEhIKCnRhcmdldF91aWQYAiABKAQSEQoJaXNfYWNjZXB0",
-            "GAMgASgIEhcKD3RhcmdldF9uaWNrbmFtZRgEIAEoCSISChBDX0NyZXdNZW1i",
-            "ZXJMaXN0Ik4KEFNfQ3Jld01lbWJlckxpc3QSDwoHY3Jld19pZBgBIAEoBRIp",
-            "CgdtZW1iZXJzGAIgAygLMhguUHJvdG9jb2wuQ3Jld01lbWJlckluZm8iJgoQ",
-            "Q19LaWNrQ3Jld01lbWJlchISCgp0YXJnZXRfdWlkGAEgASgEIkgKEFNfS2lj",
-            "a0NyZXdNZW1iZXISDwoHc3VjY2VzcxgBIAEoCBISCgp0YXJnZXRfdWlkGAIg",
-            "ASgEEg8KB21lc3NhZ2UYAyABKAkiDQoLQ19MZWF2ZUNyZXciLwoLU19MZWF2",
-            "ZUNyZXcSDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdlGAIgASgJIh0KCkNf",
-            "Q3Jld0NoYXQSDwoHbWVzc2FnZRgBIAEoCSIbCgZDX1BpbmcSEQoJdGltZXN0",
-            "YW1wGAEgASgDIhsKBlNfUG9uZxIRCgl0aW1lc3RhbXAYASABKAMiMAoHU19F",
-            "cnJvchISCgplcnJvcl9jb2RlGAEgASgFEhEKCWVycm9yX21zZxgCIAEoCSrs",
-            "BQoIUGFja2V0SWQSDAoIUEtUX05PTkUQABILCgdDX0xPR0lOEAESCwoHU19M",
-            "T0dJThACEg4KCkNfUkVHSVNURVIQAxIOCgpTX1JFR0lTVEVSEAQSEAoMQ19F",
-            "TlRFUl9HQU1FEAUSEQoNU19QTEFZRVJfSU5GTxAGEgoKBkNfQ0hBVBAHEgoK",
-            "BlNfQ0hBVBAIEgwKCFNfTk9USUNFEAkSDQoJQ19XSElTUEVSEAwSDQoJU19X",
-            "SElTUEVSEA0SFgoSQ19VUEdSQURFX0hBUkRXQVJFEAoSFgoSU19VUEdSQURF",
-            "X0hBUkRXQVJFEAsSEAoMQ19FTlRFUl9ST09NEBQSEAoMU19FTlRFUl9ST09N",
-            "EBUSEAoMQ19MRUFWRV9ST09NEBYSEAoMU19MRUFWRV9ST09NEBcSEQoNQ19D",
-            "UkVBVEVfUk9PTRAoEhEKDVNfQ1JFQVRFX1JPT00QKRIPCgtDX1JPT01fTElT",
-            "VBAqEg8KC1NfUk9PTV9MSVNUECsSEAoMU19TUEFXTl9VU0VSEBgSEgoOU19E",
-            "RVNQQVdOX1VTRVIQGRIRCg1DX0NSRUFURV9DUkVXEDISEQoNU19DUkVBVEVf",
-            "Q1JFVxAzEg8KC0NfQ1JFV19MSVNUEDQSDwoLU19DUkVXX0xJU1QQNRITCg9D",
-            "X0pPSU5fQ1JFV19SRVEQNhITCg9TX0pPSU5fQ1JFV19SRVEQNxIWChJDX0pP",
-            "SU5fQ1JFV19BQ0NFUFQQOBIWChJTX0pPSU5fQ1JFV19BQ0NFUFQQORIQCgxD",
-            "X0xFQVZFX0NSRVcQOhIQCgxTX0xFQVZFX0NSRVcQOxIWChJDX0tJQ0tfQ1JF",
-            "V19NRU1CRVIQPBIWChJTX0tJQ0tfQ1JFV19NRU1CRVIQPRIWChJDX0NSRVdf",
-            "TUVNQkVSX0xJU1QQPhIWChJTX0NSRVdfTUVNQkVSX0xJU1QQPxIKCgZDX1BJ",
-            "TkcQYxIKCgZTX1BPTkcQZBILCgdTX0VSUk9SEGUqiwEKCENoYXRUeXBlEhIK",
-            "DkNIQVRfVFlQRV9OT05FEAASFAoQQ0hBVF9UWVBFX05PUk1BTBABEhQKEENI",
-            "QVRfVFlQRV9HTE9CQUwQAhISCg5DSEFUX1RZUEVfQ1JFVxADEhUKEUNIQVRf",
-            "VFlQRV9XSElTUEVSEAQSFAoQQ0hBVF9UWVBFX1NZU1RFTRAFKlAKCENyZXdS",
-            "b2xlEg0KCVJPTEVfTk9ORRAAEg8KC1JPTEVfTUVNQkVSEAESEwoPUk9MRV9T",
-            "VUJfTUFTVEVSEAISDwoLUk9MRV9NQVNURVIQA0IZqgIWR2FtZUNsaWVudC5O",
-            "ZXR3b3JrLkdlbmIGcHJvdG8z"));
+            "aWQYCiABKAUSEQoJY3Jld19uYW1lGAsgASgJEhMKC293bmVkX3Rvb2xzGAwg",
+            "AygFEhYKDmVxdWlwcGVkX3Rvb2xzGA0gAygFEhQKDHRocmVhdF9sZXZlbBgO",
+            "IAEoAxIUCgxpbmZhbXlfbGV2ZWwYDyABKAUSFQoNaW5mYW15X3BvaW50cxgQ",
+            "IAEoAxIOCgZza2lsbHMYESADKAUiTwoGQ19DaGF0Eg8KB21lc3NhZ2UYASAB",
+            "KAkSIAoEdHlwZRgCIAEoDjISLlByb3RvY29sLkNoYXRUeXBlEhIKCnRhcmdl",
+            "dF91aWQYAyABKAQidwoGU19DaGF0EhIKCnBsYXllcl91aWQYASABKAQSEAoI",
+            "bmlja25hbWUYAiABKAkSDwoHbWVzc2FnZRgDIAEoCRIgCgR0eXBlGAQgASgO",
+            "MhIuUHJvdG9jb2wuQ2hhdFR5cGUSFAoMaW5mYW15X2xldmVsGAUgASgFIjUK",
+            "CUNfV2hpc3BlchIXCg90YXJnZXRfbmlja25hbWUYASABKAkSDwoHbWVzc2Fn",
+            "ZRgCIAEoCSJYCglTX1doaXNwZXISDwoHaXNfc2VuZBgBIAEoCBIRCglvdGhl",
+            "cl91aWQYAiABKAQSFgoOb3RoZXJfbmlja25hbWUYAyABKAkSDwoHbWVzc2Fn",
+            "ZRgEIAEoCSI0CghTX05vdGljZRITCgtub3RpY2VfdGV4dBgBIAEoCRITCgtu",
+            "b3RpY2VfdHlwZRgCIAEoBSIqChFDX1VwZ3JhZGVIYXJkd2FyZRIVCg1oYXJk",
+            "d2FyZV90eXBlGAEgASgFInQKEVNfVXBncmFkZUhhcmR3YXJlEg8KB3N1Y2Nl",
+            "c3MYASABKAgSFQoNaGFyZHdhcmVfdHlwZRgCIAEoBRIRCgluZXdfbGV2ZWwY",
+            "AyABKAUSEwoLcmVtYWluX2dvbGQYBCABKAQSDwoHbWVzc2FnZRgFIAEoCSJH",
+            "CgxDX0NyZWF0ZVJvb20SDQoFdGl0bGUYASABKAkSEAoIcGFzc3dvcmQYAiAB",
+            "KAkSFgoObWF4X3VzZXJfY291bnQYAyABKAUiPwoMU19DcmVhdGVSb29tEg8K",
+            "B3N1Y2Nlc3MYASABKAgSDwoHcm9vbV9pZBgCIAEoBRINCgV0aXRsZRgDIAEo",
+            "CSIwCgtDX0VudGVyUm9vbRIPCgdyb29tX2lkGAEgASgFEhAKCHBhc3N3b3Jk",
+            "GAIgASgJIj4KC1NfRW50ZXJSb29tEg8KB3N1Y2Nlc3MYASABKAgSDwoHcm9v",
+            "bV9pZBgCIAEoBRINCgV0aXRsZRgDIAEoCSINCgtDX0xlYXZlUm9vbSI0CgtT",
+            "X0xlYXZlUm9vbRIPCgdzdWNjZXNzGAEgASgIEhQKDHByZXZfcm9vbV9pZBgC",
+            "IAEoBSIMCgpDX1Jvb21MaXN0ImgKCFJvb21JbmZvEg8KB3Jvb21faWQYASAB",
+            "KAUSDQoFdGl0bGUYAiABKAkSFQoNY3VycmVudF9jb3VudBgDIAEoBRIRCglt",
+            "YXhfY291bnQYBCABKAUSEgoKaXNfcHJpdmF0ZRgFIAEoCCIvCgpTX1Jvb21M",
+            "aXN0EiEKBXJvb21zGAEgAygLMhIuUHJvdG9jb2wuUm9vbUluZm8iWgoLU19T",
+            "cGF3blVzZXISEgoKcGxheWVyX3VpZBgBIAEoBBIQCghuaWNrbmFtZRgCIAEo",
+            "CRIPCgdyb29tX2lkGAMgASgFEhQKDGluZmFteV9sZXZlbBgEIAEoBSIjCg1T",
+            "X0Rlc3Bhd25Vc2VyEhIKCnBsYXllcl91aWQYASABKAQifgoIQ3Jld0luZm8S",
+            "DwoHY3Jld19pZBgBIAEoBRIMCgRuYW1lGAIgASgJEhMKC21hc3Rlcl9uYW1l",
+            "GAMgASgJEhQKDG1lbWJlcl9jb3VudBgEIAEoBRIYChBtYXhfbWVtYmVyX2Nv",
+            "dW50GAUgASgFEg4KBm5vdGljZRgGIAEoCSKQAQoOQ3Jld01lbWJlckluZm8S",
+            "EgoKcGxheWVyX3VpZBgBIAEoBBIQCghuaWNrbmFtZRgCIAEoCRIgCgRyb2xl",
+            "GAMgASgOMhIuUHJvdG9jb2wuQ3Jld1JvbGUSEQoJaXNfb25saW5lGAQgASgI",
+            "Eg0KBWxldmVsGAUgASgFEhQKDGluZmFteV9sZXZlbBgGIAEoBSIsCgxDX0Ny",
+            "ZWF0ZUNyZXcSDAoEbmFtZRgBIAEoCRIOCgZub3RpY2UYAiABKAkiTwoMU19D",
+            "cmVhdGVDcmV3Eg8KB3N1Y2Nlc3MYASABKAgSDwoHY3Jld19pZBgCIAEoBRIM",
+            "CgRuYW1lGAMgASgJEg8KB21lc3NhZ2UYBCABKAkiJAoKQ19DcmV3TGlzdBIW",
+            "Cg5zZWFyY2hfa2V5d29yZBgBIAEoCSIvCgpTX0NyZXdMaXN0EiEKBWNyZXdz",
+            "GAEgAygLMhIuUHJvdG9jb2wuQ3Jld0luZm8iIAoNQ19Kb2luQ3Jld1JlcRIP",
+            "CgdjcmV3X2lkGAEgASgFIjEKDVNfSm9pbkNyZXdSZXESDwoHc3VjY2VzcxgB",
+            "IAEoCBIPCgdtZXNzYWdlGAIgASgJIjkKEENfSm9pbkNyZXdBY2NlcHQSEgoK",
+            "dGFyZ2V0X3VpZBgBIAEoBBIRCglpc19hY2NlcHQYAiABKAgiYwoQU19Kb2lu",
+            "Q3Jld0FjY2VwdBIPCgdzdWNjZXNzGAEgASgIEhIKCnRhcmdldF91aWQYAiAB",
+            "KAQSEQoJaXNfYWNjZXB0GAMgASgIEhcKD3RhcmdldF9uaWNrbmFtZRgEIAEo",
+            "CSISChBDX0NyZXdNZW1iZXJMaXN0Ik4KEFNfQ3Jld01lbWJlckxpc3QSDwoH",
+            "Y3Jld19pZBgBIAEoBRIpCgdtZW1iZXJzGAIgAygLMhguUHJvdG9jb2wuQ3Jl",
+            "d01lbWJlckluZm8iJgoQQ19LaWNrQ3Jld01lbWJlchISCgp0YXJnZXRfdWlk",
+            "GAEgASgEIkgKEFNfS2lja0NyZXdNZW1iZXISDwoHc3VjY2VzcxgBIAEoCBIS",
+            "Cgp0YXJnZXRfdWlkGAIgASgEEg8KB21lc3NhZ2UYAyABKAkiDQoLQ19MZWF2",
+            "ZUNyZXciLwoLU19MZWF2ZUNyZXcSDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNz",
+            "YWdlGAIgASgJIh0KCkNfQ3Jld0NoYXQSDwoHbWVzc2FnZRgBIAEoCSIjCg9D",
+            "X0VudGVyTWVnYUNvcnASEAoIc3RhZ2VfaWQYASABKAUifgoPU19FbnRlck1l",
+            "Z2FDb3JwEg8KB3N1Y2Nlc3MYASABKAgSEAoIc3RhZ2VfaWQYAiABKAUSEgoK",
+            "c3RhZ2VfbmFtZRgDIAEoCRIPCgdib3NzX2hwGAQgASgDEhIKCnRpbWVfbGlt",
+            "aXQYBSABKAUSDwoHbWVzc2FnZRgGIAEoCSI5Cg9DX0NsZWFyTWVnYUNvcnAS",
+            "EAoIc3RhZ2VfaWQYASABKAUSFAoMZGFtYWdlX2RlYWx0GAIgASgDIqMBCg9T",
+            "X0NsZWFyTWVnYUNvcnASDwoHc3VjY2VzcxgBIAEoCBIQCghzdGFnZV9pZBgC",
+            "IAEoBRIWCg5pc19maXJzdF9jbGVhchgDIAEoCBIVCg1yZXdhcmRfY3JlZGl0",
+            "GAQgASgDEhYKDmNyZWRpdF9wZXJfc2VjGAUgASgBEhUKDW5leHRfc3RhZ2Vf",
+            "aWQYBiABKAUSDwoHbWVzc2FnZRgHIAEoCSIQCg5DX01lZ2FDb3JwSW5mbyJg",
+            "Cg5TX01lZ2FDb3JwSW5mbxIYChBjdXJyZW50X3N0YWdlX2lkGAEgASgFEhYK",
+            "Dm1heF9jbGVhcmVkX2lkGAIgASgFEhwKFHRvdGFsX2NyZWRpdF9wZXJfc2Vj",
+            "GAMgASgBIgoKCENfRm9ybWF0InMKCFNfRm9ybWF0Eg8KB3N1Y2Nlc3MYASAB",
+            "KAgSGAoQbmV3X2luZmFteV9sZXZlbBgCIAEoBRIVCg1lYXJuZWRfcG9pbnRz",
+            "GAMgASgDEhQKDHRvdGFsX3BvaW50cxgEIAEoAxIPCgdtZXNzYWdlGAUgASgJ",
+            "Ih4KCkNfQnV5U2tpbGwSEAoIc2tpbGxfaWQYASABKAUiVwoKU19CdXlTa2ls",
+            "bBIPCgdzdWNjZXNzGAEgASgIEhAKCHNraWxsX2lkGAIgASgFEhUKDXJlbWFp",
+            "bl9wb2ludHMYAyABKAMSDwoHbWVzc2FnZRgEIAEoCSIbCgZDX1BpbmcSEQoJ",
+            "dGltZXN0YW1wGAEgASgDIhsKBlNfUG9uZxIRCgl0aW1lc3RhbXAYASABKAMi",
+            "MAoHU19FcnJvchISCgplcnJvcl9jb2RlGAEgASgFEhEKCWVycm9yX21zZxgC",
+            "IAEoCSIwCghUb29sSW5mbxIPCgd0b29sX2lkGAEgASgFEhMKC2lzX2VxdWlw",
+            "cGVkGAIgASgIIgwKCkNfVG9vbExpc3QiWgoKU19Ub29sTGlzdBIhCgV0b29s",
+            "cxgBIAMoCzISLlByb3RvY29sLlRvb2xJbmZvEhYKDmVxdWlwcGVkX3Rvb2xz",
+            "GAIgAygFEhEKCW1heF9zbG90cxgDIAEoBSIcCglDX0J1eVRvb2wSDwoHdG9v",
+            "bF9pZBgBIAEoBSJWCglTX0J1eVRvb2wSDwoHc3VjY2VzcxgBIAEoCBIPCgd0",
+            "b29sX2lkGAIgASgFEhYKDnJlbWFpbl9jcmVkaXRzGAMgASgEEg8KB21lc3Nh",
+            "Z2UYBCABKAkiHgoLQ19FcXVpcFRvb2wSDwoHdG9vbF9pZBgBIAEoBSJYCgtT",
+            "X0VxdWlwVG9vbBIPCgdzdWNjZXNzGAEgASgIEg8KB3Rvb2xfaWQYAiABKAUS",
+            "FgoOZXF1aXBwZWRfdG9vbHMYAyADKAUSDwoHbWVzc2FnZRgEIAEoCSIgCg1D",
+            "X1VuZXF1aXBUb29sEg8KB3Rvb2xfaWQYASABKAUiWgoNU19VbmVxdWlwVG9v",
+            "bBIPCgdzdWNjZXNzGAEgASgIEg8KB3Rvb2xfaWQYAiABKAUSFgoOZXF1aXBw",
+            "ZWRfdG9vbHMYAyADKAUSDwoHbWVzc2FnZRgEIAEoCSq6CAoIUGFja2V0SWQS",
+            "DAoIUEtUX05PTkUQABILCgdDX0xPR0lOEAESCwoHU19MT0dJThACEg4KCkNf",
+            "UkVHSVNURVIQAxIOCgpTX1JFR0lTVEVSEAQSEAoMQ19FTlRFUl9HQU1FEAUS",
+            "EQoNU19QTEFZRVJfSU5GTxAGEgoKBkNfQ0hBVBAHEgoKBlNfQ0hBVBAIEgwK",
+            "CFNfTk9USUNFEAkSDQoJQ19XSElTUEVSEAwSDQoJU19XSElTUEVSEA0SFgoS",
+            "Q19VUEdSQURFX0hBUkRXQVJFEAoSFgoSU19VUEdSQURFX0hBUkRXQVJFEAsS",
+            "EAoMQ19FTlRFUl9ST09NEBQSEAoMU19FTlRFUl9ST09NEBUSEAoMQ19MRUFW",
+            "RV9ST09NEBYSEAoMU19MRUFWRV9ST09NEBcSEQoNQ19DUkVBVEVfUk9PTRAo",
+            "EhEKDVNfQ1JFQVRFX1JPT00QKRIPCgtDX1JPT01fTElTVBAqEg8KC1NfUk9P",
+            "TV9MSVNUECsSEAoMU19TUEFXTl9VU0VSEBgSEgoOU19ERVNQQVdOX1VTRVIQ",
+            "GRIRCg1DX0NSRUFURV9DUkVXEDISEQoNU19DUkVBVEVfQ1JFVxAzEg8KC0Nf",
+            "Q1JFV19MSVNUEDQSDwoLU19DUkVXX0xJU1QQNRITCg9DX0pPSU5fQ1JFV19S",
+            "RVEQNhITCg9TX0pPSU5fQ1JFV19SRVEQNxIWChJDX0pPSU5fQ1JFV19BQ0NF",
+            "UFQQOBIWChJTX0pPSU5fQ1JFV19BQ0NFUFQQORIQCgxDX0xFQVZFX0NSRVcQ",
+            "OhIQCgxTX0xFQVZFX0NSRVcQOxIWChJDX0tJQ0tfQ1JFV19NRU1CRVIQPBIW",
+            "ChJTX0tJQ0tfQ1JFV19NRU1CRVIQPRIWChJDX0NSRVdfTUVNQkVSX0xJU1QQ",
+            "PhIWChJTX0NSRVdfTUVNQkVSX0xJU1QQPxIUChBDX0VOVEVSX01FR0FDT1JQ",
+            "EEYSFAoQU19FTlRFUl9NRUdBQ09SUBBHEhQKEENfQ0xFQVJfTUVHQUNPUlAQ",
+            "SBIUChBTX0NMRUFSX01FR0FDT1JQEEkSEwoPQ19NRUdBQ09SUF9JTkZPEEoS",
+            "EwoPU19NRUdBQ09SUF9JTkZPEEsSDwoLQ19UT09MX0xJU1QQUBIPCgtTX1RP",
+            "T0xfTElTVBBREg4KCkNfQlVZX1RPT0wQUhIOCgpTX0JVWV9UT09MEFMSEAoM",
+            "Q19FUVVJUF9UT09MEFQSEAoMU19FUVVJUF9UT09MEFUSEgoOQ19VTkVRVUlQ",
+            "X1RPT0wQVhISCg5TX1VORVFVSVBfVE9PTBBXEgwKCENfRk9STUFUEFoSDAoI",
+            "U19GT1JNQVQQWxIPCgtDX0JVWV9TS0lMTBBcEg8KC1NfQlVZX1NLSUxMEF0S",
+            "CgoGQ19QSU5HEGMSCgoGU19QT05HEGQSCwoHU19FUlJPUhBlKosBCghDaGF0",
+            "VHlwZRISCg5DSEFUX1RZUEVfTk9ORRAAEhQKEENIQVRfVFlQRV9OT1JNQUwQ",
+            "ARIUChBDSEFUX1RZUEVfR0xPQkFMEAISEgoOQ0hBVF9UWVBFX0NSRVcQAxIV",
+            "ChFDSEFUX1RZUEVfV0hJU1BFUhAEEhQKEENIQVRfVFlQRV9TWVNURU0QBSpQ",
+            "CghDcmV3Um9sZRINCglST0xFX05PTkUQABIPCgtST0xFX01FTUJFUhABEhMK",
+            "D1JPTEVfU1VCX01BU1RFUhACEg8KC1JPTEVfTUFTVEVSEANCGaoCFkdhbWVD",
+            "bGllbnQuTmV0d29yay5HZW5iBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::GameClient.Network.Gen.PacketId), typeof(global::GameClient.Network.Gen.ChatType), typeof(global::GameClient.Network.Gen.CrewRole), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -117,9 +157,9 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Register), global::GameClient.Network.Gen.C_Register.Parser, new[]{ "AuthType", "AuthKey", "Nickname" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Register), global::GameClient.Network.Gen.S_Register.Parser, new[]{ "Success", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_EnterGame), global::GameClient.Network.Gen.C_EnterGame.Parser, new[]{ "PlayerUid" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_PlayerInfo), global::GameClient.Network.Gen.S_PlayerInfo.Parser, new[]{ "PlayerUid", "Nickname", "Gold", "Dia", "Level", "Exp", "CpuLevel", "RamLevel", "NetworkLevel", "CrewId", "CrewName" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_PlayerInfo), global::GameClient.Network.Gen.S_PlayerInfo.Parser, new[]{ "PlayerUid", "Nickname", "Gold", "Dia", "Level", "Exp", "CpuLevel", "RamLevel", "NetworkLevel", "CrewId", "CrewName", "OwnedTools", "EquippedTools", "ThreatLevel", "InfamyLevel", "InfamyPoints", "Skills" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Chat), global::GameClient.Network.Gen.C_Chat.Parser, new[]{ "Message", "Type", "TargetUid" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Chat), global::GameClient.Network.Gen.S_Chat.Parser, new[]{ "PlayerUid", "Nickname", "Message", "Type" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Chat), global::GameClient.Network.Gen.S_Chat.Parser, new[]{ "PlayerUid", "Nickname", "Message", "Type", "InfamyLevel" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Whisper), global::GameClient.Network.Gen.C_Whisper.Parser, new[]{ "TargetNickname", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Whisper), global::GameClient.Network.Gen.S_Whisper.Parser, new[]{ "IsSend", "OtherUid", "OtherNickname", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Notice), global::GameClient.Network.Gen.S_Notice.Parser, new[]{ "NoticeText", "NoticeType" }, null, null, null, null),
@@ -134,10 +174,10 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_RoomList), global::GameClient.Network.Gen.C_RoomList.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.RoomInfo), global::GameClient.Network.Gen.RoomInfo.Parser, new[]{ "RoomId", "Title", "CurrentCount", "MaxCount", "IsPrivate" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_RoomList), global::GameClient.Network.Gen.S_RoomList.Parser, new[]{ "Rooms" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_SpawnUser), global::GameClient.Network.Gen.S_SpawnUser.Parser, new[]{ "PlayerUid", "Nickname", "RoomId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_SpawnUser), global::GameClient.Network.Gen.S_SpawnUser.Parser, new[]{ "PlayerUid", "Nickname", "RoomId", "InfamyLevel" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_DespawnUser), global::GameClient.Network.Gen.S_DespawnUser.Parser, new[]{ "PlayerUid" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.CrewInfo), global::GameClient.Network.Gen.CrewInfo.Parser, new[]{ "CrewId", "Name", "MasterName", "MemberCount", "MaxMemberCount", "Notice" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.CrewMemberInfo), global::GameClient.Network.Gen.CrewMemberInfo.Parser, new[]{ "PlayerUid", "Nickname", "Role", "IsOnline", "Level" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.CrewMemberInfo), global::GameClient.Network.Gen.CrewMemberInfo.Parser, new[]{ "PlayerUid", "Nickname", "Role", "IsOnline", "Level", "InfamyLevel" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_CreateCrew), global::GameClient.Network.Gen.C_CreateCrew.Parser, new[]{ "Name", "Notice" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_CreateCrew), global::GameClient.Network.Gen.S_CreateCrew.Parser, new[]{ "Success", "CrewId", "Name", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_CrewList), global::GameClient.Network.Gen.C_CrewList.Parser, new[]{ "SearchKeyword" }, null, null, null, null),
@@ -153,9 +193,28 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_LeaveCrew), global::GameClient.Network.Gen.C_LeaveCrew.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_LeaveCrew), global::GameClient.Network.Gen.S_LeaveCrew.Parser, new[]{ "Success", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_CrewChat), global::GameClient.Network.Gen.C_CrewChat.Parser, new[]{ "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_EnterMegaCorp), global::GameClient.Network.Gen.C_EnterMegaCorp.Parser, new[]{ "StageId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_EnterMegaCorp), global::GameClient.Network.Gen.S_EnterMegaCorp.Parser, new[]{ "Success", "StageId", "StageName", "BossHp", "TimeLimit", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_ClearMegaCorp), global::GameClient.Network.Gen.C_ClearMegaCorp.Parser, new[]{ "StageId", "DamageDealt" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_ClearMegaCorp), global::GameClient.Network.Gen.S_ClearMegaCorp.Parser, new[]{ "Success", "StageId", "IsFirstClear", "RewardCredit", "CreditPerSec", "NextStageId", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_MegaCorpInfo), global::GameClient.Network.Gen.C_MegaCorpInfo.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_MegaCorpInfo), global::GameClient.Network.Gen.S_MegaCorpInfo.Parser, new[]{ "CurrentStageId", "MaxClearedId", "TotalCreditPerSec" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Format), global::GameClient.Network.Gen.C_Format.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Format), global::GameClient.Network.Gen.S_Format.Parser, new[]{ "Success", "NewInfamyLevel", "EarnedPoints", "TotalPoints", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_BuySkill), global::GameClient.Network.Gen.C_BuySkill.Parser, new[]{ "SkillId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_BuySkill), global::GameClient.Network.Gen.S_BuySkill.Parser, new[]{ "Success", "SkillId", "RemainPoints", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Ping), global::GameClient.Network.Gen.C_Ping.Parser, new[]{ "Timestamp" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Pong), global::GameClient.Network.Gen.S_Pong.Parser, new[]{ "Timestamp" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Error), global::GameClient.Network.Gen.S_Error.Parser, new[]{ "ErrorCode", "ErrorMsg" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Error), global::GameClient.Network.Gen.S_Error.Parser, new[]{ "ErrorCode", "ErrorMsg" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.ToolInfo), global::GameClient.Network.Gen.ToolInfo.Parser, new[]{ "ToolId", "IsEquipped" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_ToolList), global::GameClient.Network.Gen.C_ToolList.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_ToolList), global::GameClient.Network.Gen.S_ToolList.Parser, new[]{ "Tools", "EquippedTools", "MaxSlots" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_BuyTool), global::GameClient.Network.Gen.C_BuyTool.Parser, new[]{ "ToolId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_BuyTool), global::GameClient.Network.Gen.S_BuyTool.Parser, new[]{ "Success", "ToolId", "RemainCredits", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_EquipTool), global::GameClient.Network.Gen.C_EquipTool.Parser, new[]{ "ToolId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_EquipTool), global::GameClient.Network.Gen.S_EquipTool.Parser, new[]{ "Success", "ToolId", "EquippedTools", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_UnequipTool), global::GameClient.Network.Gen.C_UnequipTool.Parser, new[]{ "ToolId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_UnequipTool), global::GameClient.Network.Gen.S_UnequipTool.Parser, new[]{ "Success", "ToolId", "EquippedTools", "Message" }, null, null, null, null)
           }));
     }
     #endregion
@@ -251,6 +310,30 @@ namespace GameClient.Network.Gen {
     /// </summary>
     [pbr::OriginalName("C_CREW_MEMBER_LIST")] CCrewMemberList = 62,
     [pbr::OriginalName("S_CREW_MEMBER_LIST")] SCrewMemberList = 63,
+    [pbr::OriginalName("C_ENTER_MEGACORP")] CEnterMegacorp = 70,
+    [pbr::OriginalName("S_ENTER_MEGACORP")] SEnterMegacorp = 71,
+    [pbr::OriginalName("C_CLEAR_MEGACORP")] CClearMegacorp = 72,
+    [pbr::OriginalName("S_CLEAR_MEGACORP")] SClearMegacorp = 73,
+    [pbr::OriginalName("C_MEGACORP_INFO")] CMegacorpInfo = 74,
+    [pbr::OriginalName("S_MEGACORP_INFO")] SMegacorpInfo = 75,
+    /// <summary>
+    /// [8] 툴 시스템
+    /// </summary>
+    [pbr::OriginalName("C_TOOL_LIST")] CToolList = 80,
+    [pbr::OriginalName("S_TOOL_LIST")] SToolList = 81,
+    [pbr::OriginalName("C_BUY_TOOL")] CBuyTool = 82,
+    [pbr::OriginalName("S_BUY_TOOL")] SBuyTool = 83,
+    [pbr::OriginalName("C_EQUIP_TOOL")] CEquipTool = 84,
+    [pbr::OriginalName("S_EQUIP_TOOL")] SEquipTool = 85,
+    [pbr::OriginalName("C_UNEQUIP_TOOL")] CUnequipTool = 86,
+    [pbr::OriginalName("S_UNEQUIP_TOOL")] SUnequipTool = 87,
+    /// <summary>
+    /// [9] 악명 (신분 세탁)
+    /// </summary>
+    [pbr::OriginalName("C_FORMAT")] CFormat = 90,
+    [pbr::OriginalName("S_FORMAT")] SFormat = 91,
+    [pbr::OriginalName("C_BUY_SKILL")] CBuySkill = 92,
+    [pbr::OriginalName("S_BUY_SKILL")] SBuySkill = 93,
     /// <summary>
     /// [7] 시스템 관리
     /// </summary>
@@ -1198,6 +1281,12 @@ namespace GameClient.Network.Gen {
       networkLevel_ = other.networkLevel_;
       crewId_ = other.crewId_;
       crewName_ = other.crewName_;
+      ownedTools_ = other.ownedTools_.Clone();
+      equippedTools_ = other.equippedTools_.Clone();
+      threatLevel_ = other.threatLevel_;
+      infamyLevel_ = other.infamyLevel_;
+      infamyPoints_ = other.infamyPoints_;
+      skills_ = other.skills_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1330,6 +1419,87 @@ namespace GameClient.Network.Gen {
       }
     }
 
+    /// <summary>Field number for the "owned_tools" field.</summary>
+    public const int OwnedToolsFieldNumber = 12;
+    private static readonly pb::FieldCodec<int> _repeated_ownedTools_codec
+        = pb::FieldCodec.ForInt32(98);
+    private readonly pbc::RepeatedField<int> ownedTools_ = new pbc::RepeatedField<int>();
+    /// <summary>
+    /// 보유 툴 ID 목록
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<int> OwnedTools {
+      get { return ownedTools_; }
+    }
+
+    /// <summary>Field number for the "equipped_tools" field.</summary>
+    public const int EquippedToolsFieldNumber = 13;
+    private static readonly pb::FieldCodec<int> _repeated_equippedTools_codec
+        = pb::FieldCodec.ForInt32(106);
+    private readonly pbc::RepeatedField<int> equippedTools_ = new pbc::RepeatedField<int>();
+    /// <summary>
+    /// 장착 툴 ID 목록 (슬롯 순서)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<int> EquippedTools {
+      get { return equippedTools_; }
+    }
+
+    /// <summary>Field number for the "threat_level" field.</summary>
+    public const int ThreatLevelFieldNumber = 14;
+    private long threatLevel_;
+    /// <summary>
+    /// 위협도 (Hash)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long ThreatLevel {
+      get { return threatLevel_; }
+      set {
+        threatLevel_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "infamy_level" field.</summary>
+    public const int InfamyLevelFieldNumber = 15;
+    private int infamyLevel_;
+    /// <summary>
+    /// 악명 레벨
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int InfamyLevel {
+      get { return infamyLevel_; }
+      set {
+        infamyLevel_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "infamy_points" field.</summary>
+    public const int InfamyPointsFieldNumber = 16;
+    private long infamyPoints_;
+    /// <summary>
+    /// 악명 포인트
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long InfamyPoints {
+      get { return infamyPoints_; }
+      set {
+        infamyPoints_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "skills" field.</summary>
+    public const int SkillsFieldNumber = 17;
+    private static readonly pb::FieldCodec<int> _repeated_skills_codec
+        = pb::FieldCodec.ForInt32(138);
+    private readonly pbc::RepeatedField<int> skills_ = new pbc::RepeatedField<int>();
+    /// <summary>
+    /// 보유 악명 스킬 ID 목록
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<int> Skills {
+      get { return skills_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public override bool Equals(object other) {
       return Equals(other as S_PlayerInfo);
@@ -1354,6 +1524,12 @@ namespace GameClient.Network.Gen {
       if (NetworkLevel != other.NetworkLevel) return false;
       if (CrewId != other.CrewId) return false;
       if (CrewName != other.CrewName) return false;
+      if(!ownedTools_.Equals(other.ownedTools_)) return false;
+      if(!equippedTools_.Equals(other.equippedTools_)) return false;
+      if (ThreatLevel != other.ThreatLevel) return false;
+      if (InfamyLevel != other.InfamyLevel) return false;
+      if (InfamyPoints != other.InfamyPoints) return false;
+      if(!skills_.Equals(other.skills_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1371,6 +1547,12 @@ namespace GameClient.Network.Gen {
       if (NetworkLevel != 0) hash ^= NetworkLevel.GetHashCode();
       if (CrewId != 0) hash ^= CrewId.GetHashCode();
       if (CrewName.Length != 0) hash ^= CrewName.GetHashCode();
+      hash ^= ownedTools_.GetHashCode();
+      hash ^= equippedTools_.GetHashCode();
+      if (ThreatLevel != 0L) hash ^= ThreatLevel.GetHashCode();
+      if (InfamyLevel != 0) hash ^= InfamyLevel.GetHashCode();
+      if (InfamyPoints != 0L) hash ^= InfamyPoints.GetHashCode();
+      hash ^= skills_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1428,6 +1610,21 @@ namespace GameClient.Network.Gen {
         output.WriteRawTag(90);
         output.WriteString(CrewName);
       }
+      ownedTools_.WriteTo(output, _repeated_ownedTools_codec);
+      equippedTools_.WriteTo(output, _repeated_equippedTools_codec);
+      if (ThreatLevel != 0L) {
+        output.WriteRawTag(112);
+        output.WriteInt64(ThreatLevel);
+      }
+      if (InfamyLevel != 0) {
+        output.WriteRawTag(120);
+        output.WriteInt32(InfamyLevel);
+      }
+      if (InfamyPoints != 0L) {
+        output.WriteRawTag(128, 1);
+        output.WriteInt64(InfamyPoints);
+      }
+      skills_.WriteTo(output, _repeated_skills_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1469,6 +1666,18 @@ namespace GameClient.Network.Gen {
       if (CrewName.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(CrewName);
       }
+      size += ownedTools_.CalculateSize(_repeated_ownedTools_codec);
+      size += equippedTools_.CalculateSize(_repeated_equippedTools_codec);
+      if (ThreatLevel != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ThreatLevel);
+      }
+      if (InfamyLevel != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(InfamyLevel);
+      }
+      if (InfamyPoints != 0L) {
+        size += 2 + pb::CodedOutputStream.ComputeInt64Size(InfamyPoints);
+      }
+      size += skills_.CalculateSize(_repeated_skills_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -1513,6 +1722,18 @@ namespace GameClient.Network.Gen {
       if (other.CrewName.Length != 0) {
         CrewName = other.CrewName;
       }
+      ownedTools_.Add(other.ownedTools_);
+      equippedTools_.Add(other.equippedTools_);
+      if (other.ThreatLevel != 0L) {
+        ThreatLevel = other.ThreatLevel;
+      }
+      if (other.InfamyLevel != 0) {
+        InfamyLevel = other.InfamyLevel;
+      }
+      if (other.InfamyPoints != 0L) {
+        InfamyPoints = other.InfamyPoints;
+      }
+      skills_.Add(other.skills_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1566,6 +1787,33 @@ namespace GameClient.Network.Gen {
           }
           case 90: {
             CrewName = input.ReadString();
+            break;
+          }
+          case 98:
+          case 96: {
+            ownedTools_.AddEntriesFrom(input, _repeated_ownedTools_codec);
+            break;
+          }
+          case 106:
+          case 104: {
+            equippedTools_.AddEntriesFrom(input, _repeated_equippedTools_codec);
+            break;
+          }
+          case 112: {
+            ThreatLevel = input.ReadInt64();
+            break;
+          }
+          case 120: {
+            InfamyLevel = input.ReadInt32();
+            break;
+          }
+          case 128: {
+            InfamyPoints = input.ReadInt64();
+            break;
+          }
+          case 138:
+          case 136: {
+            skills_.AddEntriesFrom(input, _repeated_skills_codec);
             break;
           }
         }
@@ -1799,6 +2047,7 @@ namespace GameClient.Network.Gen {
       nickname_ = other.nickname_;
       message_ = other.message_;
       type_ = other.type_;
+      infamyLevel_ = other.infamyLevel_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1851,6 +2100,20 @@ namespace GameClient.Network.Gen {
       }
     }
 
+    /// <summary>Field number for the "infamy_level" field.</summary>
+    public const int InfamyLevelFieldNumber = 5;
+    private int infamyLevel_;
+    /// <summary>
+    /// 악명 레벨 (표기용)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int InfamyLevel {
+      get { return infamyLevel_; }
+      set {
+        infamyLevel_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public override bool Equals(object other) {
       return Equals(other as S_Chat);
@@ -1868,6 +2131,7 @@ namespace GameClient.Network.Gen {
       if (Nickname != other.Nickname) return false;
       if (Message != other.Message) return false;
       if (Type != other.Type) return false;
+      if (InfamyLevel != other.InfamyLevel) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1878,6 +2142,7 @@ namespace GameClient.Network.Gen {
       if (Nickname.Length != 0) hash ^= Nickname.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (Type != global::GameClient.Network.Gen.ChatType.None) hash ^= Type.GetHashCode();
+      if (InfamyLevel != 0) hash ^= InfamyLevel.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1907,6 +2172,10 @@ namespace GameClient.Network.Gen {
         output.WriteRawTag(32);
         output.WriteEnum((int) Type);
       }
+      if (InfamyLevel != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(InfamyLevel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1926,6 +2195,9 @@ namespace GameClient.Network.Gen {
       }
       if (Type != global::GameClient.Network.Gen.ChatType.None) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Type);
+      }
+      if (InfamyLevel != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(InfamyLevel);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1949,6 +2221,9 @@ namespace GameClient.Network.Gen {
       }
       if (other.Type != global::GameClient.Network.Gen.ChatType.None) {
         Type = other.Type;
+      }
+      if (other.InfamyLevel != 0) {
+        InfamyLevel = other.InfamyLevel;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1975,6 +2250,10 @@ namespace GameClient.Network.Gen {
           }
           case 32: {
             Type = (global::GameClient.Network.Gen.ChatType) input.ReadEnum();
+            break;
+          }
+          case 40: {
+            InfamyLevel = input.ReadInt32();
             break;
           }
         }
@@ -4376,6 +4655,7 @@ namespace GameClient.Network.Gen {
       playerUid_ = other.playerUid_;
       nickname_ = other.nickname_;
       roomId_ = other.roomId_;
+      infamyLevel_ = other.infamyLevel_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4417,6 +4697,20 @@ namespace GameClient.Network.Gen {
       }
     }
 
+    /// <summary>Field number for the "infamy_level" field.</summary>
+    public const int InfamyLevelFieldNumber = 4;
+    private int infamyLevel_;
+    /// <summary>
+    /// 악명 레벨 (표기용)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int InfamyLevel {
+      get { return infamyLevel_; }
+      set {
+        infamyLevel_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public override bool Equals(object other) {
       return Equals(other as S_SpawnUser);
@@ -4433,6 +4727,7 @@ namespace GameClient.Network.Gen {
       if (PlayerUid != other.PlayerUid) return false;
       if (Nickname != other.Nickname) return false;
       if (RoomId != other.RoomId) return false;
+      if (InfamyLevel != other.InfamyLevel) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4442,6 +4737,7 @@ namespace GameClient.Network.Gen {
       if (PlayerUid != 0UL) hash ^= PlayerUid.GetHashCode();
       if (Nickname.Length != 0) hash ^= Nickname.GetHashCode();
       if (RoomId != 0) hash ^= RoomId.GetHashCode();
+      if (InfamyLevel != 0) hash ^= InfamyLevel.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4467,6 +4763,10 @@ namespace GameClient.Network.Gen {
         output.WriteRawTag(24);
         output.WriteInt32(RoomId);
       }
+      if (InfamyLevel != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(InfamyLevel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4483,6 +4783,9 @@ namespace GameClient.Network.Gen {
       }
       if (RoomId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(RoomId);
+      }
+      if (InfamyLevel != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(InfamyLevel);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4503,6 +4806,9 @@ namespace GameClient.Network.Gen {
       }
       if (other.RoomId != 0) {
         RoomId = other.RoomId;
+      }
+      if (other.InfamyLevel != 0) {
+        InfamyLevel = other.InfamyLevel;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4525,6 +4831,10 @@ namespace GameClient.Network.Gen {
           }
           case 24: {
             RoomId = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            InfamyLevel = input.ReadInt32();
             break;
           }
         }
@@ -4970,6 +5280,7 @@ namespace GameClient.Network.Gen {
       role_ = other.role_;
       isOnline_ = other.isOnline_;
       level_ = other.level_;
+      infamyLevel_ = other.infamyLevel_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -5039,6 +5350,20 @@ namespace GameClient.Network.Gen {
       }
     }
 
+    /// <summary>Field number for the "infamy_level" field.</summary>
+    public const int InfamyLevelFieldNumber = 6;
+    private int infamyLevel_;
+    /// <summary>
+    /// 악명 레벨
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int InfamyLevel {
+      get { return infamyLevel_; }
+      set {
+        infamyLevel_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public override bool Equals(object other) {
       return Equals(other as CrewMemberInfo);
@@ -5057,6 +5382,7 @@ namespace GameClient.Network.Gen {
       if (Role != other.Role) return false;
       if (IsOnline != other.IsOnline) return false;
       if (Level != other.Level) return false;
+      if (InfamyLevel != other.InfamyLevel) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -5068,6 +5394,7 @@ namespace GameClient.Network.Gen {
       if (Role != global::GameClient.Network.Gen.CrewRole.RoleNone) hash ^= Role.GetHashCode();
       if (IsOnline != false) hash ^= IsOnline.GetHashCode();
       if (Level != 0) hash ^= Level.GetHashCode();
+      if (InfamyLevel != 0) hash ^= InfamyLevel.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -5101,6 +5428,10 @@ namespace GameClient.Network.Gen {
         output.WriteRawTag(40);
         output.WriteInt32(Level);
       }
+      if (InfamyLevel != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(InfamyLevel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -5123,6 +5454,9 @@ namespace GameClient.Network.Gen {
       }
       if (Level != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(Level);
+      }
+      if (InfamyLevel != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(InfamyLevel);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -5149,6 +5483,9 @@ namespace GameClient.Network.Gen {
       }
       if (other.Level != 0) {
         Level = other.Level;
+      }
+      if (other.InfamyLevel != 0) {
+        InfamyLevel = other.InfamyLevel;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -5179,6 +5516,10 @@ namespace GameClient.Network.Gen {
           }
           case 40: {
             Level = input.ReadInt32();
+            break;
+          }
+          case 48: {
+            InfamyLevel = input.ReadInt32();
             break;
           }
         }
@@ -7457,6 +7798,1894 @@ namespace GameClient.Network.Gen {
   }
 
   /// <summary>
+  /// 입장 요청
+  /// </summary>
+  public sealed partial class C_EnterMegaCorp : pb::IMessage<C_EnterMegaCorp> {
+    private static readonly pb::MessageParser<C_EnterMegaCorp> _parser = new pb::MessageParser<C_EnterMegaCorp>(() => new C_EnterMegaCorp());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_EnterMegaCorp> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[41]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_EnterMegaCorp() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_EnterMegaCorp(C_EnterMegaCorp other) : this() {
+      stageId_ = other.stageId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_EnterMegaCorp Clone() {
+      return new C_EnterMegaCorp(this);
+    }
+
+    /// <summary>Field number for the "stage_id" field.</summary>
+    public const int StageIdFieldNumber = 1;
+    private int stageId_;
+    /// <summary>
+    /// 7001 ~ (megacorp.csv의 ID)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int StageId {
+      get { return stageId_; }
+      set {
+        stageId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_EnterMegaCorp);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_EnterMegaCorp other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (StageId != other.StageId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (StageId != 0) hash ^= StageId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (StageId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(StageId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (StageId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(StageId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_EnterMegaCorp other) {
+      if (other == null) {
+        return;
+      }
+      if (other.StageId != 0) {
+        StageId = other.StageId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            StageId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 입장 응답
+  /// </summary>
+  public sealed partial class S_EnterMegaCorp : pb::IMessage<S_EnterMegaCorp> {
+    private static readonly pb::MessageParser<S_EnterMegaCorp> _parser = new pb::MessageParser<S_EnterMegaCorp>(() => new S_EnterMegaCorp());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_EnterMegaCorp> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[42]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_EnterMegaCorp() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_EnterMegaCorp(S_EnterMegaCorp other) : this() {
+      success_ = other.success_;
+      stageId_ = other.stageId_;
+      stageName_ = other.stageName_;
+      bossHp_ = other.bossHp_;
+      timeLimit_ = other.timeLimit_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_EnterMegaCorp Clone() {
+      return new S_EnterMegaCorp(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "stage_id" field.</summary>
+    public const int StageIdFieldNumber = 2;
+    private int stageId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int StageId {
+      get { return stageId_; }
+      set {
+        stageId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "stage_name" field.</summary>
+    public const int StageNameFieldNumber = 3;
+    private string stageName_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string StageName {
+      get { return stageName_; }
+      set {
+        stageName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "boss_hp" field.</summary>
+    public const int BossHpFieldNumber = 4;
+    private long bossHp_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long BossHp {
+      get { return bossHp_; }
+      set {
+        bossHp_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "time_limit" field.</summary>
+    public const int TimeLimitFieldNumber = 5;
+    private int timeLimit_;
+    /// <summary>
+    /// 제한 시간 (초)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int TimeLimit {
+      get { return timeLimit_; }
+      set {
+        timeLimit_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 6;
+    private string message_ = "";
+    /// <summary>
+    /// 실패 시 사유
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_EnterMegaCorp);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_EnterMegaCorp other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (StageId != other.StageId) return false;
+      if (StageName != other.StageName) return false;
+      if (BossHp != other.BossHp) return false;
+      if (TimeLimit != other.TimeLimit) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (StageId != 0) hash ^= StageId.GetHashCode();
+      if (StageName.Length != 0) hash ^= StageName.GetHashCode();
+      if (BossHp != 0L) hash ^= BossHp.GetHashCode();
+      if (TimeLimit != 0) hash ^= TimeLimit.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (StageId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(StageId);
+      }
+      if (StageName.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(StageName);
+      }
+      if (BossHp != 0L) {
+        output.WriteRawTag(32);
+        output.WriteInt64(BossHp);
+      }
+      if (TimeLimit != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(TimeLimit);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (StageId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(StageId);
+      }
+      if (StageName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(StageName);
+      }
+      if (BossHp != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(BossHp);
+      }
+      if (TimeLimit != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TimeLimit);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_EnterMegaCorp other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.StageId != 0) {
+        StageId = other.StageId;
+      }
+      if (other.StageName.Length != 0) {
+        StageName = other.StageName;
+      }
+      if (other.BossHp != 0L) {
+        BossHp = other.BossHp;
+      }
+      if (other.TimeLimit != 0) {
+        TimeLimit = other.TimeLimit;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            StageId = input.ReadInt32();
+            break;
+          }
+          case 26: {
+            StageName = input.ReadString();
+            break;
+          }
+          case 32: {
+            BossHp = input.ReadInt64();
+            break;
+          }
+          case 40: {
+            TimeLimit = input.ReadInt32();
+            break;
+          }
+          case 50: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 클리어 요청
+  /// </summary>
+  public sealed partial class C_ClearMegaCorp : pb::IMessage<C_ClearMegaCorp> {
+    private static readonly pb::MessageParser<C_ClearMegaCorp> _parser = new pb::MessageParser<C_ClearMegaCorp>(() => new C_ClearMegaCorp());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_ClearMegaCorp> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[43]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ClearMegaCorp() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ClearMegaCorp(C_ClearMegaCorp other) : this() {
+      stageId_ = other.stageId_;
+      damageDealt_ = other.damageDealt_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ClearMegaCorp Clone() {
+      return new C_ClearMegaCorp(this);
+    }
+
+    /// <summary>Field number for the "stage_id" field.</summary>
+    public const int StageIdFieldNumber = 1;
+    private int stageId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int StageId {
+      get { return stageId_; }
+      set {
+        stageId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "damage_dealt" field.</summary>
+    public const int DamageDealtFieldNumber = 2;
+    private long damageDealt_;
+    /// <summary>
+    /// 클라이언트가 계산한 데미지 (검증용)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long DamageDealt {
+      get { return damageDealt_; }
+      set {
+        damageDealt_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_ClearMegaCorp);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_ClearMegaCorp other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (StageId != other.StageId) return false;
+      if (DamageDealt != other.DamageDealt) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (StageId != 0) hash ^= StageId.GetHashCode();
+      if (DamageDealt != 0L) hash ^= DamageDealt.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (StageId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(StageId);
+      }
+      if (DamageDealt != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(DamageDealt);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (StageId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(StageId);
+      }
+      if (DamageDealt != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(DamageDealt);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_ClearMegaCorp other) {
+      if (other == null) {
+        return;
+      }
+      if (other.StageId != 0) {
+        StageId = other.StageId;
+      }
+      if (other.DamageDealt != 0L) {
+        DamageDealt = other.DamageDealt;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            StageId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            DamageDealt = input.ReadInt64();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 클리어 응답
+  /// </summary>
+  public sealed partial class S_ClearMegaCorp : pb::IMessage<S_ClearMegaCorp> {
+    private static readonly pb::MessageParser<S_ClearMegaCorp> _parser = new pb::MessageParser<S_ClearMegaCorp>(() => new S_ClearMegaCorp());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_ClearMegaCorp> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[44]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ClearMegaCorp() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ClearMegaCorp(S_ClearMegaCorp other) : this() {
+      success_ = other.success_;
+      stageId_ = other.stageId_;
+      isFirstClear_ = other.isFirstClear_;
+      rewardCredit_ = other.rewardCredit_;
+      creditPerSec_ = other.creditPerSec_;
+      nextStageId_ = other.nextStageId_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ClearMegaCorp Clone() {
+      return new S_ClearMegaCorp(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "stage_id" field.</summary>
+    public const int StageIdFieldNumber = 2;
+    private int stageId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int StageId {
+      get { return stageId_; }
+      set {
+        stageId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "is_first_clear" field.</summary>
+    public const int IsFirstClearFieldNumber = 3;
+    private bool isFirstClear_;
+    /// <summary>
+    /// 최초 클리어 여부
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool IsFirstClear {
+      get { return isFirstClear_; }
+      set {
+        isFirstClear_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "reward_credit" field.</summary>
+    public const int RewardCreditFieldNumber = 4;
+    private long rewardCredit_;
+    /// <summary>
+    /// 획득 크레딧
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long RewardCredit {
+      get { return rewardCredit_; }
+      set {
+        rewardCredit_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "credit_per_sec" field.</summary>
+    public const int CreditPerSecFieldNumber = 5;
+    private double creditPerSec_;
+    /// <summary>
+    /// 점령 보상 (초당 크레딧)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public double CreditPerSec {
+      get { return creditPerSec_; }
+      set {
+        creditPerSec_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "next_stage_id" field.</summary>
+    public const int NextStageIdFieldNumber = 6;
+    private int nextStageId_;
+    /// <summary>
+    /// 다음 스테이지 ID (0이면 없음)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int NextStageId {
+      get { return nextStageId_; }
+      set {
+        nextStageId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 7;
+    private string message_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_ClearMegaCorp);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_ClearMegaCorp other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (StageId != other.StageId) return false;
+      if (IsFirstClear != other.IsFirstClear) return false;
+      if (RewardCredit != other.RewardCredit) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(CreditPerSec, other.CreditPerSec)) return false;
+      if (NextStageId != other.NextStageId) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (StageId != 0) hash ^= StageId.GetHashCode();
+      if (IsFirstClear != false) hash ^= IsFirstClear.GetHashCode();
+      if (RewardCredit != 0L) hash ^= RewardCredit.GetHashCode();
+      if (CreditPerSec != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(CreditPerSec);
+      if (NextStageId != 0) hash ^= NextStageId.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (StageId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(StageId);
+      }
+      if (IsFirstClear != false) {
+        output.WriteRawTag(24);
+        output.WriteBool(IsFirstClear);
+      }
+      if (RewardCredit != 0L) {
+        output.WriteRawTag(32);
+        output.WriteInt64(RewardCredit);
+      }
+      if (CreditPerSec != 0D) {
+        output.WriteRawTag(41);
+        output.WriteDouble(CreditPerSec);
+      }
+      if (NextStageId != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(NextStageId);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(58);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (StageId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(StageId);
+      }
+      if (IsFirstClear != false) {
+        size += 1 + 1;
+      }
+      if (RewardCredit != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(RewardCredit);
+      }
+      if (CreditPerSec != 0D) {
+        size += 1 + 8;
+      }
+      if (NextStageId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(NextStageId);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_ClearMegaCorp other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.StageId != 0) {
+        StageId = other.StageId;
+      }
+      if (other.IsFirstClear != false) {
+        IsFirstClear = other.IsFirstClear;
+      }
+      if (other.RewardCredit != 0L) {
+        RewardCredit = other.RewardCredit;
+      }
+      if (other.CreditPerSec != 0D) {
+        CreditPerSec = other.CreditPerSec;
+      }
+      if (other.NextStageId != 0) {
+        NextStageId = other.NextStageId;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            StageId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            IsFirstClear = input.ReadBool();
+            break;
+          }
+          case 32: {
+            RewardCredit = input.ReadInt64();
+            break;
+          }
+          case 41: {
+            CreditPerSec = input.ReadDouble();
+            break;
+          }
+          case 48: {
+            NextStageId = input.ReadInt32();
+            break;
+          }
+          case 58: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 진행 정보 요청
+  /// </summary>
+  public sealed partial class C_MegaCorpInfo : pb::IMessage<C_MegaCorpInfo> {
+    private static readonly pb::MessageParser<C_MegaCorpInfo> _parser = new pb::MessageParser<C_MegaCorpInfo>(() => new C_MegaCorpInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_MegaCorpInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[45]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_MegaCorpInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_MegaCorpInfo(C_MegaCorpInfo other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_MegaCorpInfo Clone() {
+      return new C_MegaCorpInfo(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_MegaCorpInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_MegaCorpInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_MegaCorpInfo other) {
+      if (other == null) {
+        return;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 진행 정보 응답
+  /// </summary>
+  public sealed partial class S_MegaCorpInfo : pb::IMessage<S_MegaCorpInfo> {
+    private static readonly pb::MessageParser<S_MegaCorpInfo> _parser = new pb::MessageParser<S_MegaCorpInfo>(() => new S_MegaCorpInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_MegaCorpInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[46]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_MegaCorpInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_MegaCorpInfo(S_MegaCorpInfo other) : this() {
+      currentStageId_ = other.currentStageId_;
+      maxClearedId_ = other.maxClearedId_;
+      totalCreditPerSec_ = other.totalCreditPerSec_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_MegaCorpInfo Clone() {
+      return new S_MegaCorpInfo(this);
+    }
+
+    /// <summary>Field number for the "current_stage_id" field.</summary>
+    public const int CurrentStageIdFieldNumber = 1;
+    private int currentStageId_;
+    /// <summary>
+    /// 현재 도전 가능한 스테이지
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CurrentStageId {
+      get { return currentStageId_; }
+      set {
+        currentStageId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "max_cleared_id" field.</summary>
+    public const int MaxClearedIdFieldNumber = 2;
+    private int maxClearedId_;
+    /// <summary>
+    /// 최고 클리어 스테이지
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int MaxClearedId {
+      get { return maxClearedId_; }
+      set {
+        maxClearedId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "total_credit_per_sec" field.</summary>
+    public const int TotalCreditPerSecFieldNumber = 3;
+    private double totalCreditPerSec_;
+    /// <summary>
+    /// 총 점령 보상
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public double TotalCreditPerSec {
+      get { return totalCreditPerSec_; }
+      set {
+        totalCreditPerSec_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_MegaCorpInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_MegaCorpInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (CurrentStageId != other.CurrentStageId) return false;
+      if (MaxClearedId != other.MaxClearedId) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(TotalCreditPerSec, other.TotalCreditPerSec)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (CurrentStageId != 0) hash ^= CurrentStageId.GetHashCode();
+      if (MaxClearedId != 0) hash ^= MaxClearedId.GetHashCode();
+      if (TotalCreditPerSec != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(TotalCreditPerSec);
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (CurrentStageId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(CurrentStageId);
+      }
+      if (MaxClearedId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(MaxClearedId);
+      }
+      if (TotalCreditPerSec != 0D) {
+        output.WriteRawTag(25);
+        output.WriteDouble(TotalCreditPerSec);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (CurrentStageId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(CurrentStageId);
+      }
+      if (MaxClearedId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(MaxClearedId);
+      }
+      if (TotalCreditPerSec != 0D) {
+        size += 1 + 8;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_MegaCorpInfo other) {
+      if (other == null) {
+        return;
+      }
+      if (other.CurrentStageId != 0) {
+        CurrentStageId = other.CurrentStageId;
+      }
+      if (other.MaxClearedId != 0) {
+        MaxClearedId = other.MaxClearedId;
+      }
+      if (other.TotalCreditPerSec != 0D) {
+        TotalCreditPerSec = other.TotalCreditPerSec;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            CurrentStageId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            MaxClearedId = input.ReadInt32();
+            break;
+          }
+          case 25: {
+            TotalCreditPerSec = input.ReadDouble();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 신분 세탁 (포맷)
+  /// </summary>
+  public sealed partial class C_Format : pb::IMessage<C_Format> {
+    private static readonly pb::MessageParser<C_Format> _parser = new pb::MessageParser<C_Format>(() => new C_Format());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_Format> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[47]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_Format() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_Format(C_Format other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_Format Clone() {
+      return new C_Format(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_Format);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_Format other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_Format other) {
+      if (other == null) {
+        return;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_Format : pb::IMessage<S_Format> {
+    private static readonly pb::MessageParser<S_Format> _parser = new pb::MessageParser<S_Format>(() => new S_Format());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_Format> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[48]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_Format() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_Format(S_Format other) : this() {
+      success_ = other.success_;
+      newInfamyLevel_ = other.newInfamyLevel_;
+      earnedPoints_ = other.earnedPoints_;
+      totalPoints_ = other.totalPoints_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_Format Clone() {
+      return new S_Format(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "new_infamy_level" field.</summary>
+    public const int NewInfamyLevelFieldNumber = 2;
+    private int newInfamyLevel_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int NewInfamyLevel {
+      get { return newInfamyLevel_; }
+      set {
+        newInfamyLevel_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "earned_points" field.</summary>
+    public const int EarnedPointsFieldNumber = 3;
+    private long earnedPoints_;
+    /// <summary>
+    /// 획득 악명 포인트
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long EarnedPoints {
+      get { return earnedPoints_; }
+      set {
+        earnedPoints_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "total_points" field.</summary>
+    public const int TotalPointsFieldNumber = 4;
+    private long totalPoints_;
+    /// <summary>
+    /// 보유 악명 포인트
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long TotalPoints {
+      get { return totalPoints_; }
+      set {
+        totalPoints_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 5;
+    private string message_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_Format);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_Format other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (NewInfamyLevel != other.NewInfamyLevel) return false;
+      if (EarnedPoints != other.EarnedPoints) return false;
+      if (TotalPoints != other.TotalPoints) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (NewInfamyLevel != 0) hash ^= NewInfamyLevel.GetHashCode();
+      if (EarnedPoints != 0L) hash ^= EarnedPoints.GetHashCode();
+      if (TotalPoints != 0L) hash ^= TotalPoints.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (NewInfamyLevel != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(NewInfamyLevel);
+      }
+      if (EarnedPoints != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(EarnedPoints);
+      }
+      if (TotalPoints != 0L) {
+        output.WriteRawTag(32);
+        output.WriteInt64(TotalPoints);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (NewInfamyLevel != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(NewInfamyLevel);
+      }
+      if (EarnedPoints != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(EarnedPoints);
+      }
+      if (TotalPoints != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(TotalPoints);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_Format other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.NewInfamyLevel != 0) {
+        NewInfamyLevel = other.NewInfamyLevel;
+      }
+      if (other.EarnedPoints != 0L) {
+        EarnedPoints = other.EarnedPoints;
+      }
+      if (other.TotalPoints != 0L) {
+        TotalPoints = other.TotalPoints;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            NewInfamyLevel = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            EarnedPoints = input.ReadInt64();
+            break;
+          }
+          case 32: {
+            TotalPoints = input.ReadInt64();
+            break;
+          }
+          case 42: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 악명 스킬 구매
+  /// </summary>
+  public sealed partial class C_BuySkill : pb::IMessage<C_BuySkill> {
+    private static readonly pb::MessageParser<C_BuySkill> _parser = new pb::MessageParser<C_BuySkill>(() => new C_BuySkill());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_BuySkill> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[49]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuySkill() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuySkill(C_BuySkill other) : this() {
+      skillId_ = other.skillId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuySkill Clone() {
+      return new C_BuySkill(this);
+    }
+
+    /// <summary>Field number for the "skill_id" field.</summary>
+    public const int SkillIdFieldNumber = 1;
+    private int skillId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int SkillId {
+      get { return skillId_; }
+      set {
+        skillId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_BuySkill);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_BuySkill other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (SkillId != other.SkillId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (SkillId != 0) hash ^= SkillId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (SkillId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(SkillId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (SkillId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(SkillId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_BuySkill other) {
+      if (other == null) {
+        return;
+      }
+      if (other.SkillId != 0) {
+        SkillId = other.SkillId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            SkillId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_BuySkill : pb::IMessage<S_BuySkill> {
+    private static readonly pb::MessageParser<S_BuySkill> _parser = new pb::MessageParser<S_BuySkill>(() => new S_BuySkill());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_BuySkill> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[50]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuySkill() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuySkill(S_BuySkill other) : this() {
+      success_ = other.success_;
+      skillId_ = other.skillId_;
+      remainPoints_ = other.remainPoints_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuySkill Clone() {
+      return new S_BuySkill(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "skill_id" field.</summary>
+    public const int SkillIdFieldNumber = 2;
+    private int skillId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int SkillId {
+      get { return skillId_; }
+      set {
+        skillId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "remain_points" field.</summary>
+    public const int RemainPointsFieldNumber = 3;
+    private long remainPoints_;
+    /// <summary>
+    /// 남은 악명 포인트
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long RemainPoints {
+      get { return remainPoints_; }
+      set {
+        remainPoints_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 4;
+    private string message_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_BuySkill);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_BuySkill other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (SkillId != other.SkillId) return false;
+      if (RemainPoints != other.RemainPoints) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (SkillId != 0) hash ^= SkillId.GetHashCode();
+      if (RemainPoints != 0L) hash ^= RemainPoints.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (SkillId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(SkillId);
+      }
+      if (RemainPoints != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(RemainPoints);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (SkillId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(SkillId);
+      }
+      if (RemainPoints != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(RemainPoints);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_BuySkill other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.SkillId != 0) {
+        SkillId = other.SkillId;
+      }
+      if (other.RemainPoints != 0L) {
+        RemainPoints = other.RemainPoints;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            SkillId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            RemainPoints = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
   /// ---------------------------------------------------------
   /// [7] 시스템
   /// ---------------------------------------------------------
@@ -7469,7 +9698,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[41]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[51]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7598,7 +9827,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[42]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[52]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7727,7 +9956,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[43]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[53]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7868,6 +10097,1470 @@ namespace GameClient.Network.Gen {
           }
           case 18: {
             ErrorMsg = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class ToolInfo : pb::IMessage<ToolInfo> {
+    private static readonly pb::MessageParser<ToolInfo> _parser = new pb::MessageParser<ToolInfo>(() => new ToolInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<ToolInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[54]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ToolInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ToolInfo(ToolInfo other) : this() {
+      toolId_ = other.toolId_;
+      isEquipped_ = other.isEquipped_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ToolInfo Clone() {
+      return new ToolInfo(this);
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 1;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "is_equipped" field.</summary>
+    public const int IsEquippedFieldNumber = 2;
+    private bool isEquipped_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool IsEquipped {
+      get { return isEquipped_; }
+      set {
+        isEquipped_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as ToolInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(ToolInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ToolId != other.ToolId) return false;
+      if (IsEquipped != other.IsEquipped) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      if (IsEquipped != false) hash ^= IsEquipped.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (ToolId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(ToolId);
+      }
+      if (IsEquipped != false) {
+        output.WriteRawTag(16);
+        output.WriteBool(IsEquipped);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      if (IsEquipped != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(ToolInfo other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      if (other.IsEquipped != false) {
+        IsEquipped = other.IsEquipped;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            IsEquipped = input.ReadBool();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 보유 툴 목록 조회
+  /// </summary>
+  public sealed partial class C_ToolList : pb::IMessage<C_ToolList> {
+    private static readonly pb::MessageParser<C_ToolList> _parser = new pb::MessageParser<C_ToolList>(() => new C_ToolList());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_ToolList> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[55]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ToolList() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ToolList(C_ToolList other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ToolList Clone() {
+      return new C_ToolList(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_ToolList);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_ToolList other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_ToolList other) {
+      if (other == null) {
+        return;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_ToolList : pb::IMessage<S_ToolList> {
+    private static readonly pb::MessageParser<S_ToolList> _parser = new pb::MessageParser<S_ToolList>(() => new S_ToolList());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_ToolList> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[56]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ToolList() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ToolList(S_ToolList other) : this() {
+      tools_ = other.tools_.Clone();
+      equippedTools_ = other.equippedTools_.Clone();
+      maxSlots_ = other.maxSlots_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ToolList Clone() {
+      return new S_ToolList(this);
+    }
+
+    /// <summary>Field number for the "tools" field.</summary>
+    public const int ToolsFieldNumber = 1;
+    private static readonly pb::FieldCodec<global::GameClient.Network.Gen.ToolInfo> _repeated_tools_codec
+        = pb::FieldCodec.ForMessage(10, global::GameClient.Network.Gen.ToolInfo.Parser);
+    private readonly pbc::RepeatedField<global::GameClient.Network.Gen.ToolInfo> tools_ = new pbc::RepeatedField<global::GameClient.Network.Gen.ToolInfo>();
+    /// <summary>
+    /// 보유 툴 목록
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<global::GameClient.Network.Gen.ToolInfo> Tools {
+      get { return tools_; }
+    }
+
+    /// <summary>Field number for the "equipped_tools" field.</summary>
+    public const int EquippedToolsFieldNumber = 2;
+    private static readonly pb::FieldCodec<int> _repeated_equippedTools_codec
+        = pb::FieldCodec.ForInt32(18);
+    private readonly pbc::RepeatedField<int> equippedTools_ = new pbc::RepeatedField<int>();
+    /// <summary>
+    /// 장착 순서 (슬롯 인덱스 순)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<int> EquippedTools {
+      get { return equippedTools_; }
+    }
+
+    /// <summary>Field number for the "max_slots" field.</summary>
+    public const int MaxSlotsFieldNumber = 3;
+    private int maxSlots_;
+    /// <summary>
+    /// 최대 슬롯 수
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int MaxSlots {
+      get { return maxSlots_; }
+      set {
+        maxSlots_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_ToolList);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_ToolList other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if(!tools_.Equals(other.tools_)) return false;
+      if(!equippedTools_.Equals(other.equippedTools_)) return false;
+      if (MaxSlots != other.MaxSlots) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      hash ^= tools_.GetHashCode();
+      hash ^= equippedTools_.GetHashCode();
+      if (MaxSlots != 0) hash ^= MaxSlots.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      tools_.WriteTo(output, _repeated_tools_codec);
+      equippedTools_.WriteTo(output, _repeated_equippedTools_codec);
+      if (MaxSlots != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(MaxSlots);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      size += tools_.CalculateSize(_repeated_tools_codec);
+      size += equippedTools_.CalculateSize(_repeated_equippedTools_codec);
+      if (MaxSlots != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(MaxSlots);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_ToolList other) {
+      if (other == null) {
+        return;
+      }
+      tools_.Add(other.tools_);
+      equippedTools_.Add(other.equippedTools_);
+      if (other.MaxSlots != 0) {
+        MaxSlots = other.MaxSlots;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            tools_.AddEntriesFrom(input, _repeated_tools_codec);
+            break;
+          }
+          case 18:
+          case 16: {
+            equippedTools_.AddEntriesFrom(input, _repeated_equippedTools_codec);
+            break;
+          }
+          case 24: {
+            MaxSlots = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 툴 구매
+  /// </summary>
+  public sealed partial class C_BuyTool : pb::IMessage<C_BuyTool> {
+    private static readonly pb::MessageParser<C_BuyTool> _parser = new pb::MessageParser<C_BuyTool>(() => new C_BuyTool());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_BuyTool> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[57]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuyTool() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuyTool(C_BuyTool other) : this() {
+      toolId_ = other.toolId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuyTool Clone() {
+      return new C_BuyTool(this);
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 1;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_BuyTool);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_BuyTool other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ToolId != other.ToolId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (ToolId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(ToolId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_BuyTool other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_BuyTool : pb::IMessage<S_BuyTool> {
+    private static readonly pb::MessageParser<S_BuyTool> _parser = new pb::MessageParser<S_BuyTool>(() => new S_BuyTool());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_BuyTool> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[58]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuyTool() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuyTool(S_BuyTool other) : this() {
+      success_ = other.success_;
+      toolId_ = other.toolId_;
+      remainCredits_ = other.remainCredits_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuyTool Clone() {
+      return new S_BuyTool(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 2;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "remain_credits" field.</summary>
+    public const int RemainCreditsFieldNumber = 3;
+    private ulong remainCredits_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ulong RemainCredits {
+      get { return remainCredits_; }
+      set {
+        remainCredits_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 4;
+    private string message_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_BuyTool);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_BuyTool other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (ToolId != other.ToolId) return false;
+      if (RemainCredits != other.RemainCredits) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      if (RemainCredits != 0UL) hash ^= RemainCredits.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (ToolId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(ToolId);
+      }
+      if (RemainCredits != 0UL) {
+        output.WriteRawTag(24);
+        output.WriteUInt64(RemainCredits);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      if (RemainCredits != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(RemainCredits);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_BuyTool other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      if (other.RemainCredits != 0UL) {
+        RemainCredits = other.RemainCredits;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            RemainCredits = input.ReadUInt64();
+            break;
+          }
+          case 34: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 툴 장착
+  /// </summary>
+  public sealed partial class C_EquipTool : pb::IMessage<C_EquipTool> {
+    private static readonly pb::MessageParser<C_EquipTool> _parser = new pb::MessageParser<C_EquipTool>(() => new C_EquipTool());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_EquipTool> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[59]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_EquipTool() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_EquipTool(C_EquipTool other) : this() {
+      toolId_ = other.toolId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_EquipTool Clone() {
+      return new C_EquipTool(this);
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 1;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_EquipTool);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_EquipTool other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ToolId != other.ToolId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (ToolId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(ToolId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_EquipTool other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_EquipTool : pb::IMessage<S_EquipTool> {
+    private static readonly pb::MessageParser<S_EquipTool> _parser = new pb::MessageParser<S_EquipTool>(() => new S_EquipTool());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_EquipTool> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[60]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_EquipTool() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_EquipTool(S_EquipTool other) : this() {
+      success_ = other.success_;
+      toolId_ = other.toolId_;
+      equippedTools_ = other.equippedTools_.Clone();
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_EquipTool Clone() {
+      return new S_EquipTool(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 2;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "equipped_tools" field.</summary>
+    public const int EquippedToolsFieldNumber = 3;
+    private static readonly pb::FieldCodec<int> _repeated_equippedTools_codec
+        = pb::FieldCodec.ForInt32(26);
+    private readonly pbc::RepeatedField<int> equippedTools_ = new pbc::RepeatedField<int>();
+    /// <summary>
+    /// 장착 후 전체 장착 목록
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<int> EquippedTools {
+      get { return equippedTools_; }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 4;
+    private string message_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_EquipTool);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_EquipTool other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (ToolId != other.ToolId) return false;
+      if(!equippedTools_.Equals(other.equippedTools_)) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      hash ^= equippedTools_.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (ToolId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(ToolId);
+      }
+      equippedTools_.WriteTo(output, _repeated_equippedTools_codec);
+      if (Message.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      size += equippedTools_.CalculateSize(_repeated_equippedTools_codec);
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_EquipTool other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      equippedTools_.Add(other.equippedTools_);
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+          case 26:
+          case 24: {
+            equippedTools_.AddEntriesFrom(input, _repeated_equippedTools_codec);
+            break;
+          }
+          case 34: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 툴 장착 해제
+  /// </summary>
+  public sealed partial class C_UnequipTool : pb::IMessage<C_UnequipTool> {
+    private static readonly pb::MessageParser<C_UnequipTool> _parser = new pb::MessageParser<C_UnequipTool>(() => new C_UnequipTool());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_UnequipTool> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[61]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_UnequipTool() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_UnequipTool(C_UnequipTool other) : this() {
+      toolId_ = other.toolId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_UnequipTool Clone() {
+      return new C_UnequipTool(this);
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 1;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_UnequipTool);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_UnequipTool other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ToolId != other.ToolId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (ToolId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(ToolId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_UnequipTool other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_UnequipTool : pb::IMessage<S_UnequipTool> {
+    private static readonly pb::MessageParser<S_UnequipTool> _parser = new pb::MessageParser<S_UnequipTool>(() => new S_UnequipTool());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_UnequipTool> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[62]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_UnequipTool() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_UnequipTool(S_UnequipTool other) : this() {
+      success_ = other.success_;
+      toolId_ = other.toolId_;
+      equippedTools_ = other.equippedTools_.Clone();
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_UnequipTool Clone() {
+      return new S_UnequipTool(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "tool_id" field.</summary>
+    public const int ToolIdFieldNumber = 2;
+    private int toolId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ToolId {
+      get { return toolId_; }
+      set {
+        toolId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "equipped_tools" field.</summary>
+    public const int EquippedToolsFieldNumber = 3;
+    private static readonly pb::FieldCodec<int> _repeated_equippedTools_codec
+        = pb::FieldCodec.ForInt32(26);
+    private readonly pbc::RepeatedField<int> equippedTools_ = new pbc::RepeatedField<int>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<int> EquippedTools {
+      get { return equippedTools_; }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 4;
+    private string message_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_UnequipTool);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_UnequipTool other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (ToolId != other.ToolId) return false;
+      if(!equippedTools_.Equals(other.equippedTools_)) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (ToolId != 0) hash ^= ToolId.GetHashCode();
+      hash ^= equippedTools_.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (ToolId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(ToolId);
+      }
+      equippedTools_.WriteTo(output, _repeated_equippedTools_codec);
+      if (Message.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (ToolId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ToolId);
+      }
+      size += equippedTools_.CalculateSize(_repeated_equippedTools_codec);
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_UnequipTool other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.ToolId != 0) {
+        ToolId = other.ToolId;
+      }
+      equippedTools_.Add(other.equippedTools_);
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            ToolId = input.ReadInt32();
+            break;
+          }
+          case 26:
+          case 24: {
+            equippedTools_.AddEntriesFrom(input, _repeated_equippedTools_codec);
+            break;
+          }
+          case 34: {
+            Message = input.ReadString();
             break;
           }
         }

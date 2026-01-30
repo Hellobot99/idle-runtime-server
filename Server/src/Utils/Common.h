@@ -10,6 +10,15 @@ struct HardwareInfo {
     int networkLevel = 1;
 };
 
+// 메가코프 진행 정보
+struct MegaCorpProgress {
+    int32_t currentStageId = 7001;   // 현재 도전 가능한 스테이지
+    int32_t maxClearedId = 0;        // 최고 클리어 스테이지 (0 = 아직 클리어 없음)
+    int64_t entryTime = 0;           // 입장 시간 (Unix timestamp, 0 = 미입장)
+    double totalCreditPerSec = 0.0;  // 점령 보상 합계 (초당 크레딧)
+    int64_t lastRewardTime = 0;      // 마지막 점령 보상 수령 시간
+};
+
 // 유저 전체 정보 (DB 스키마와 일치시킴)
 struct PlayerData {
     int64_t playerId;
@@ -22,11 +31,17 @@ struct PlayerData {
     int64_t exp = 0;      // 경험치
 
     HardwareInfo hardware;
-    int currentMegaCorpTier = 0;
-};
+    MegaCorpProgress megaCorp;  // 메가코프 진행 정보
 
-#pragma once
-#include <string>
+    // 툴 시스템
+    std::vector<int> ownedTools;      // 보유 툴 ID 목록
+    std::vector<int> equippedTools;   // 장착 툴 ID 목록 (슬롯 순서)
+
+    // 악명 시스템
+    int32_t infamyLevel = 0;          // 악명 레벨 (신분 세탁 횟수)
+    int64_t infamyPoints = 0;         // 악명 포인트
+    std::vector<int> skills;          // 보유 악명 스킬 ID 목록
+};
 
 // 메가코프(보스/던전) 데이터
 struct MegaCorpData {
@@ -41,15 +56,129 @@ struct MegaCorpData {
     int64_t reward;       // 최초 클리어 보상
 };
 
-// 툴(아이템/스킬) 데이터
+// 툴 효과 타입
+enum class ToolEffectType {
+    NONE = 0,
+
+    // 클릭 관련
+    CLICK_DMG_PER,       // 수동 클릭 데미지 %
+    DMG_CLICK_PER,       // 수동 클릭 데미지 % (별도 카테고리)
+    AUTO_CLICK_CPS,      // 초당 자동 클릭
+
+    // 하드웨어 효율
+    HW_CPU_EFFICIENCY,   // CPU 성능 %
+    HW_RAM_EFFICIENCY,   // RAM 성능 %
+    HW_NET_EFFICIENCY,   // Network 성능 %
+    HW_ALL_EFFICIENCY,   // 전체 하드웨어 성능 %
+    HW_CPU_RAM_DUAL,     // CPU+RAM 동시 %
+    HW_CPU_NET_DUAL,     // CPU+Network 동시 %
+
+    // 하드웨어 레벨 보너스
+    HW_CPU_LEVEL_ADD,    // CPU 레벨 +N
+    HW_RAM_LEVEL_ADD,    // RAM 레벨 +N
+    HW_NET_LEVEL_ADD,    // Network 레벨 +N
+
+    // 데미지 계열
+    DMG_PER,             // 전체 데미지 %
+    DMG_BOSS_PER,        // 보스 데미지 %
+    DMG_SECTOR_BIO,      // 바이오 섹터 데미지 %
+    DMG_SECTOR_FINANCE,  // 금융 섹터 데미지 %
+    DMG_SECTOR_MILITARY, // 군사 섹터 데미지 %
+    DMG_SECTOR_INDUSTRY, // 공업 섹터 데미지 %
+    DMG_SECTOR_ALL,      // 모든 섹터 데미지 %
+
+    // 수입 계열
+    INCOME_CREDIT_PER,   // 크레딧 획득량 %
+    INCOME_EXP_PER,      // 경험치 획득량 %
+    INCOME_ALL_PER,      // 크레딧+경험치 %
+
+    // 보상 계열
+    REWARD_OFFLINE_EFFICIENCY, // 오프라인 보상 %
+    REWARD_BOSS_CREDIT_PER,    // 보스 처치 크레딧 %
+
+    // 보스전 특수
+    BATTLE_BOSS_TIME_ADD,  // 보스전 시간 +N초
+    BOSS_MAX_HP_MINUS,     // 보스 체력 -N%
+
+    // 유틸리티
+    MAX_TOOL_SLOT_ADD,   // 툴 슬롯 +N
+    SYNERGY_TOOL_BOOST,  // 장착된 다른 툴 효과 +N%
+    STAT_ALL_BOOST,      // 모든 능력치 +N%
+};
+
+// 문자열 → ToolEffectType 변환
+inline ToolEffectType ParseToolEffectType(const std::string& str) {
+    if (str == "CLICK_DMG_PER") return ToolEffectType::CLICK_DMG_PER;
+    if (str == "DMG_CLICK_PER") return ToolEffectType::DMG_CLICK_PER;
+    if (str == "AUTO_CLICK_CPS") return ToolEffectType::AUTO_CLICK_CPS;
+    if (str == "HW_CPU_EFFICIENCY") return ToolEffectType::HW_CPU_EFFICIENCY;
+    if (str == "HW_RAM_EFFICIENCY") return ToolEffectType::HW_RAM_EFFICIENCY;
+    if (str == "HW_NET_EFFICIENCY") return ToolEffectType::HW_NET_EFFICIENCY;
+    if (str == "HW_ALL_EFFICIENCY") return ToolEffectType::HW_ALL_EFFICIENCY;
+    if (str == "HW_CPU_RAM_DUAL") return ToolEffectType::HW_CPU_RAM_DUAL;
+    if (str == "HW_CPU_NET_DUAL") return ToolEffectType::HW_CPU_NET_DUAL;
+    if (str == "HW_CPU_LEVEL_ADD") return ToolEffectType::HW_CPU_LEVEL_ADD;
+    if (str == "HW_RAM_LEVEL_ADD") return ToolEffectType::HW_RAM_LEVEL_ADD;
+    if (str == "HW_NET_LEVEL_ADD") return ToolEffectType::HW_NET_LEVEL_ADD;
+    if (str == "DMG_PER") return ToolEffectType::DMG_PER;
+    if (str == "DMG_BOSS_PER") return ToolEffectType::DMG_BOSS_PER;
+    if (str == "DMG_SECTOR_BIO") return ToolEffectType::DMG_SECTOR_BIO;
+    if (str == "DMG_SECTOR_FINANCE") return ToolEffectType::DMG_SECTOR_FINANCE;
+    if (str == "DMG_SECTOR_MILITARY") return ToolEffectType::DMG_SECTOR_MILITARY;
+    if (str == "DMG_SECTOR_INDUSTRY") return ToolEffectType::DMG_SECTOR_INDUSTRY;
+    if (str == "DMG_SECTOR_ALL") return ToolEffectType::DMG_SECTOR_ALL;
+    if (str == "INCOME_CREDIT_PER") return ToolEffectType::INCOME_CREDIT_PER;
+    if (str == "INCOME_EXP_PER") return ToolEffectType::INCOME_EXP_PER;
+    if (str == "INCOME_ALL_PER") return ToolEffectType::INCOME_ALL_PER;
+    if (str == "REWARD_OFFLINE_EFFICIENCY") return ToolEffectType::REWARD_OFFLINE_EFFICIENCY;
+    if (str == "REWARD_BOSS_CREDIT_PER") return ToolEffectType::REWARD_BOSS_CREDIT_PER;
+    if (str == "BATTLE_BOSS_TIME_ADD") return ToolEffectType::BATTLE_BOSS_TIME_ADD;
+    if (str == "BOSS_MAX_HP_MINUS") return ToolEffectType::BOSS_MAX_HP_MINUS;
+    if (str == "MAX_TOOL_SLOT_ADD") return ToolEffectType::MAX_TOOL_SLOT_ADD;
+    if (str == "SYNERGY_TOOL_BOOST") return ToolEffectType::SYNERGY_TOOL_BOOST;
+    if (str == "STAT_ALL_BOOST") return ToolEffectType::STAT_ALL_BOOST;
+    return ToolEffectType::NONE;
+}
+
+// 효과 값 문자열 파싱 ("+10%"→0.10, "+5초"→5.0, "1"→1.0, "-10%"→-0.10)
+inline double ParseToolEffectValue(const std::string& str) {
+    std::string s = str;
+    // '+' 제거
+    if (!s.empty() && s[0] == '+') s = s.substr(1);
+
+    // '%' 처리 → 퍼센트를 소수로
+    size_t pctPos = s.find('%');
+    if (pctPos != std::string::npos) {
+        s = s.substr(0, pctPos);
+        try { return std::stod(s) / 100.0; }
+        catch (...) { return 0.0; }
+    }
+
+    // '초' 제거 (시간값)
+    // UTF-8: 초 = 0xEC 0xB4 0x88
+    size_t secPos = s.find("\xEC\xB4\x88");
+    if (secPos != std::string::npos) {
+        s = s.substr(0, secPos);
+        try { return std::stod(s); }
+        catch (...) { return 0.0; }
+    }
+
+    // 순수 숫자
+    try { return std::stod(s); }
+    catch (...) { return 0.0; }
+}
+
+// 툴(아이템/장비) 데이터
 struct ToolData {
-    int id;              // ID (3001 ~)
-    std::string name;    // 툴명
-    std::string effect;  // 효과 텍스트
-    std::string method;  // 획득 방법
-    int64_t price;       // 가격
-    std::string grade;   // 등급
-    std::string desc;    // 설명
+    int id;                        // ID (3001 ~)
+    std::string name;              // 툴명
+    std::string effectDesc;        // 효과 설명 텍스트 (UI용)
+    ToolEffectType effectType;     // 효과 타입 (코드)
+    double effectValue;            // 효과 수치 (퍼센트는 0.1 = 10%)
+    std::string method;            // 획득 방법 (상점/드랍/히든)
+    int64_t price;                 // 가격
+    std::string grade;             // 등급 (일반/희귀/영웅/전설)
+    std::string desc;              // 설명
 };
 
 // 경험치/레벨 데이터

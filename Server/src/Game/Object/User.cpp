@@ -1,5 +1,9 @@
 #include "User.h"
 
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+
 #include "../DataManager.h"
 
 User::SkillBonus User::CalculateSkillBonus() const {
@@ -27,4 +31,254 @@ User::SkillBonus User::CalculateSkillBonus() const {
     }
 
     return bonus;
+}
+
+// ===== 툴 시스템 =====
+
+bool User::EquipTool(int toolId) {
+    // 보유 확인
+    if (!HasTool(toolId)) return false;
+
+    // 이미 장착 중인지 확인
+    for (int id : equippedTools_) {
+        if (id == toolId) return false;
+    }
+
+    // 슬롯 여유 확인
+    if (static_cast<int>(equippedTools_.size()) >= GetMaxToolSlots()) return false;
+
+    equippedTools_.push_back(toolId);
+    return true;
+}
+
+bool User::UnequipTool(int toolId) {
+    auto it = std::find(equippedTools_.begin(), equippedTools_.end(), toolId);
+    if (it == equippedTools_.end()) return false;
+
+    equippedTools_.erase(it);
+    return true;
+}
+
+int User::GetMaxToolSlots() const {
+    int slots = BASE_TOOL_SLOTS;
+
+    // 레벨에 따른 슬롯 증가 (exp.csv 기준)
+    if (level_ >= 100) slots = 7;
+    else if (level_ >= 50) slots = 6;
+    else if (level_ >= 25) slots = 5;
+    else if (level_ >= 10) slots = 4;
+
+    // 장착 툴의 MAX_TOOL_SLOT_ADD 보너스
+    for (int toolId : equippedTools_) {
+        const ToolData* tool = DataManager::Instance().GetTool(toolId);
+        if (tool && tool->effectType == ToolEffectType::MAX_TOOL_SLOT_ADD) {
+            slots += static_cast<int>(tool->effectValue);
+        }
+    }
+
+    return slots;
+}
+
+User::ToolBonus User::CalculateToolBonus() const {
+    ToolBonus bonus;
+
+    // 1차: 시너지 부스트 합산 (SYNERGY_TOOL_BOOST, STAT_ALL_BOOST)
+    double synergyMul = 0.0;
+    double statAllMul = 0.0;
+
+    for (int toolId : equippedTools_) {
+        const ToolData* tool = DataManager::Instance().GetTool(toolId);
+        if (!tool) continue;
+
+        if (tool->effectType == ToolEffectType::SYNERGY_TOOL_BOOST) {
+            synergyMul += tool->effectValue;
+        } else if (tool->effectType == ToolEffectType::STAT_ALL_BOOST) {
+            statAllMul += tool->effectValue;
+        }
+    }
+
+    double boostMultiplier = 1.0 + synergyMul + statAllMul;
+
+    // 2차: 각 툴 효과 합산 (시너지 배율 적용)
+    for (int toolId : equippedTools_) {
+        const ToolData* tool = DataManager::Instance().GetTool(toolId);
+        if (!tool) continue;
+
+        double val = tool->effectValue;
+
+        // 시너지/스탯올은 자기 자신에게 적용하지 않음
+        if (tool->effectType == ToolEffectType::SYNERGY_TOOL_BOOST) {
+            bonus.synergyBoost += val;
+            continue;
+        }
+        if (tool->effectType == ToolEffectType::STAT_ALL_BOOST) {
+            bonus.statAllBoost += val;
+            continue;
+        }
+
+        // 시너지 배율 적용
+        double boostedVal = val * boostMultiplier;
+
+        switch (tool->effectType) {
+            // 클릭
+            case ToolEffectType::CLICK_DMG_PER:
+            case ToolEffectType::DMG_CLICK_PER:
+                bonus.clickDmgPer += boostedVal;
+                break;
+            case ToolEffectType::AUTO_CLICK_CPS:
+                bonus.autoClickCps += val;  // CPS는 시너지 미적용 (정수값)
+                break;
+
+            // 하드웨어 효율
+            case ToolEffectType::HW_CPU_EFFICIENCY:
+                bonus.hwCpuEff += boostedVal;
+                break;
+            case ToolEffectType::HW_RAM_EFFICIENCY:
+                bonus.hwRamEff += boostedVal;
+                break;
+            case ToolEffectType::HW_NET_EFFICIENCY:
+                bonus.hwNetEff += boostedVal;
+                break;
+            case ToolEffectType::HW_ALL_EFFICIENCY:
+                bonus.hwCpuEff += boostedVal;
+                bonus.hwRamEff += boostedVal;
+                bonus.hwNetEff += boostedVal;
+                break;
+            case ToolEffectType::HW_CPU_RAM_DUAL:
+                bonus.hwCpuEff += boostedVal;
+                bonus.hwRamEff += boostedVal;
+                break;
+            case ToolEffectType::HW_CPU_NET_DUAL:
+                bonus.hwCpuEff += boostedVal;
+                bonus.hwNetEff += boostedVal;
+                break;
+
+            // 하드웨어 레벨
+            case ToolEffectType::HW_CPU_LEVEL_ADD:
+                bonus.hwCpuLevelAdd += static_cast<int>(val);
+                break;
+            case ToolEffectType::HW_RAM_LEVEL_ADD:
+                bonus.hwRamLevelAdd += static_cast<int>(val);
+                break;
+            case ToolEffectType::HW_NET_LEVEL_ADD:
+                bonus.hwNetLevelAdd += static_cast<int>(val);
+                break;
+
+            // 데미지
+            case ToolEffectType::DMG_PER:
+                bonus.dmgPer += boostedVal;
+                break;
+            case ToolEffectType::DMG_BOSS_PER:
+                bonus.dmgBossPer += boostedVal;
+                break;
+            case ToolEffectType::DMG_SECTOR_BIO:
+                bonus.dmgSectorBio += boostedVal;
+                break;
+            case ToolEffectType::DMG_SECTOR_FINANCE:
+                bonus.dmgSectorFinance += boostedVal;
+                break;
+            case ToolEffectType::DMG_SECTOR_MILITARY:
+                bonus.dmgSectorMilitary += boostedVal;
+                break;
+            case ToolEffectType::DMG_SECTOR_INDUSTRY:
+                bonus.dmgSectorIndustry += boostedVal;
+                break;
+            case ToolEffectType::DMG_SECTOR_ALL:
+                bonus.dmgSectorBio += boostedVal;
+                bonus.dmgSectorFinance += boostedVal;
+                bonus.dmgSectorMilitary += boostedVal;
+                bonus.dmgSectorIndustry += boostedVal;
+                break;
+
+            // 수입
+            case ToolEffectType::INCOME_CREDIT_PER:
+                bonus.incomeCreditPer += boostedVal;
+                break;
+            case ToolEffectType::INCOME_EXP_PER:
+                bonus.incomeExpPer += boostedVal;
+                break;
+            case ToolEffectType::INCOME_ALL_PER:
+                bonus.incomeCreditPer += boostedVal;
+                bonus.incomeExpPer += boostedVal;
+                break;
+
+            // 보상
+            case ToolEffectType::REWARD_OFFLINE_EFFICIENCY:
+                bonus.rewardOffline += boostedVal;
+                break;
+            case ToolEffectType::REWARD_BOSS_CREDIT_PER:
+                bonus.rewardBossCredit += boostedVal;
+                break;
+
+            // 보스전
+            case ToolEffectType::BATTLE_BOSS_TIME_ADD:
+                bonus.bossTimeAdd += val;  // 시간은 시너지 미적용
+                break;
+            case ToolEffectType::BOSS_MAX_HP_MINUS:
+                bonus.bossHpMinus += val;  // HP감소는 시너지 미적용
+                break;
+
+            // 유틸리티
+            case ToolEffectType::MAX_TOOL_SLOT_ADD:
+                bonus.toolSlotAdd += static_cast<int>(val);
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    return bonus;
+}
+
+double User::GetSectorDamageMultiplier(const std::string& theme) const {
+    ToolBonus bonus = CalculateToolBonus();
+
+    // 전체 데미지 배율 + 섹터별 배율
+    double sectorBonus = 0.0;
+    if (theme == "Bio") sectorBonus = bonus.dmgSectorBio;
+    else if (theme == "Finance") sectorBonus = bonus.dmgSectorFinance;
+    else if (theme == "Military") sectorBonus = bonus.dmgSectorMilitary;
+    else if (theme == "Industry") sectorBonus = bonus.dmgSectorIndustry;
+
+    // (1 + 전체데미지%) * (1 + 섹터데미지%)
+    return (1.0 + bonus.dmgPer) * (1.0 + sectorBonus);
+}
+
+// ===== 위협도 계산 =====
+
+int64_t User::CalculateThreatLevel() const {
+    ToolBonus toolBonus = CalculateToolBonus();
+    SkillBonus skillBonus = CalculateSkillBonus();
+
+    // 1. Hardware Score (MegaCorpSystem DPS 공식과 동일, 섹터/보스 보너스 제외)
+    int32_t effectiveCpu = cpuLevel_ + toolBonus.hwCpuLevelAdd;
+    int32_t effectiveRam = ramLevel_ + toolBonus.hwRamLevelAdd;
+    int32_t effectiveNet = networkLevel_ + toolBonus.hwNetLevelAdd;
+
+    double cpuScore = (100.0 * effectiveCpu * 1.2 + skillBonus.cpuAdd)
+                      * (1.0 + skillBonus.cpuMul)
+                      * (1.0 + toolBonus.hwCpuEff);
+
+    double ramFactor = (1.0 + effectiveRam * 0.1 + skillBonus.ramAdd)
+                       * (1.0 + skillBonus.ramMul)
+                       * (1.0 + toolBonus.hwRamEff);
+
+    double netFactor = (1.0 + effectiveNet * 0.05 + skillBonus.netAdd)
+                       * (1.0 + skillBonus.netMul)
+                       * (1.0 + toolBonus.hwNetEff);
+
+    double hwScore = cpuScore * ramFactor * netFactor;
+
+    // 전체 데미지 보너스 적용
+    hwScore *= (1.0 + toolBonus.dmgPer);
+
+    // 2. XP Factor (레벨 + 누적 경험치)
+    double xpFactor = 1.0 + (level_ * 0.1) + (std::log1p(static_cast<double>(exp_)) * 0.2);
+
+    // 3. Infamy Multiplier (악명 레벨당 +50%)
+    double infamyMultiplier = 1.0 + (infamyLevel_ * 0.5);
+
+    // 4. Final
+    return std::max<int64_t>(0, static_cast<int64_t>(hwScore * xpFactor * infamyMultiplier));
 }

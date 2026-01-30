@@ -13,6 +13,7 @@
 #include "Systems/GrowthSystem.h"
 #include "Systems/LevelSystem.h"
 #include "Systems/MegaCorpSystem.h"
+#include "Systems/InfamySystem.h"
 #include "Systems/SocialSystem.h"
 
 extern Server* g_Server;
@@ -28,6 +29,11 @@ GameLogic::GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue) : i
     growthSystem_ = std::make_unique<GrowthSystem>();
     socialSystem_ = std::make_unique<SocialSystem>();
     megaCorpSystem_ = std::make_unique<MegaCorpSystem>();
+    infamySystem_ = std::make_unique<InfamySystem>();
+
+    // 3. 시스템 간 연결 설정
+    megaCorpSystem_->SetEconomySystem(economySystem_.get());
+    megaCorpSystem_->SetSocialSystem(socialSystem_.get());
 
     std::cout << "[GameLogic] Managers and Systems created." << std::endl;
 }

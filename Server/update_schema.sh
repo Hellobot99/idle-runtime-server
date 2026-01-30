@@ -1,0 +1,197 @@
+#!/bin/bash
+
+# ==========================================
+# 환경 설정 (DevContainer 내부용)
+# ==========================================
+DB_HOST="db"
+DB_NAME="game_db"
+DB_USER="root"
+# docker-compose.yml에 설정된 비밀번호와 일치해야 합니다.
+DB_PASS="MyHardPassword123!@#" 
+
+echo "========================================================"
+echo "🛠️  Updating Database Schema on host '$DB_HOST'..."
+echo "========================================================"
+
+if ! command -v mysql &> /dev/null; then
+    echo "❌ Error: 'mysql' command not found."
+    echo "   Run 'sudo apt-get update && sudo apt-get install default-mysql-client -y' to install it."
+    exit 1
+fi
+
+mysql -h $DB_HOST -u$DB_USER -p$DB_PASS $DB_NAME <<EOF
+
+-- [0] users 테이블 생성 (없으면 만들기)
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL DEFAULT 'Unknown',
+    credits BIGINT DEFAULT 1000,  -- [수정] gold -> credits
+    dia BIGINT DEFAULT 0,
+    level INT DEFAULT 1,
+    exp BIGINT DEFAULT 0,
+    crew_id INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- [1] users 테이블 수정 (기존 테이블 마이그레이션)
+-- 1-1. password 컬럼이 있다면 삭제
+SET @exist := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'password' AND table_schema = '$DB_NAME');
+SET @sql := IF(@exist > 0, 'ALTER TABLE users DROP COLUMN password', 'SELECT "Password column already dropped"');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-2. username 컬럼 속성 확실하게 맞추기
+ALTER TABLE users MODIFY username VARCHAR(50) NOT NULL DEFAULT 'Unknown';
+
+-- 1-3. crew_id 컬럼 추가 (없으면 추가)
+SET @exist_crew := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'crew_id' AND table_schema = '$DB_NAME');
+SET @sql_crew := IF(@exist_crew = 0, 'ALTER TABLE users ADD COLUMN crew_id INT DEFAULT 0', 'SELECT "crew_id already exists"');
+PREPARE stmt FROM @sql_crew;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-4. credits 컬럼 추가 [NEW] (기존 gold 대체)
+SET @exist_credits := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'credits' AND table_schema = '$DB_NAME');
+SET @sql_credits := IF(@exist_credits = 0, 'ALTER TABLE users ADD COLUMN credits BIGINT DEFAULT 1000', 'SELECT "credits already exists"');
+PREPARE stmt FROM @sql_credits;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- (참고) 만약 기존에 gold 컬럼이 만들어져 있다면 삭제하거나 이름을 바꾸는 로직이 필요할 수 있습니다.
+-- 필요하다면 아래 주석을 해제하여 사용하세요.
+-- SET @exist_old_gold := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'gold' AND table_schema = '$DB_NAME');
+-- SET @sql_old_gold := IF(@exist_old_gold > 0, 'ALTER TABLE users CHANGE COLUMN gold credits BIGINT DEFAULT 1000', 'SELECT "No gold column to rename"');
+-- PREPARE stmt FROM @sql_old_gold;
+-- EXECUTE stmt;
+-- DEALLOCATE PREPARE stmt;
+
+-- 1-5. dia 컬럼 추가 [NEW]
+SET @exist_dia := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'dia' AND table_schema = '$DB_NAME');
+SET @sql_dia := IF(@exist_dia = 0, 'ALTER TABLE users ADD COLUMN dia BIGINT DEFAULT 0', 'SELECT "dia already exists"');
+PREPARE stmt FROM @sql_dia;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-6. level 컬럼 추가 [NEW]
+SET @exist_level := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'level' AND table_schema = '$DB_NAME');
+SET @sql_level := IF(@exist_level = 0, 'ALTER TABLE users ADD COLUMN level INT DEFAULT 1', 'SELECT "level already exists"');
+PREPARE stmt FROM @sql_level;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-7. exp 컬럼 추가 [NEW]
+SET @exist_exp := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'exp' AND table_schema = '$DB_NAME');
+SET @sql_exp := IF(@exist_exp = 0, 'ALTER TABLE users ADD COLUMN exp BIGINT DEFAULT 0', 'SELECT "exp already exists"');
+PREPARE stmt FROM @sql_exp;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+
+-- [2] user_auth 테이블 생성
+CREATE TABLE IF NOT EXISTS user_auth (
+    auth_type VARCHAR(20) NOT NULL,
+    auth_key VARCHAR(255) NOT NULL,
+    user_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (auth_type, auth_key),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [3] user_progress 테이블 (삭제됨 - users 테이블로 통합)
+-- 레거시 테이블이므로 [7]에서 DROP 처리
+
+-- [4] user_hardware 테이블 생성 및 수정
+CREATE TABLE IF NOT EXISTS user_hardware (
+    user_id BIGINT PRIMARY KEY,
+    cpu_level INT DEFAULT 1,
+    ram_level INT DEFAULT 1,
+    network_level INT DEFAULT 1,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 기본값 강제 적용 (기존 테이블이 있어도 속성 변경)
+ALTER TABLE user_hardware ALTER COLUMN cpu_level SET DEFAULT 1;
+ALTER TABLE user_hardware ALTER COLUMN ram_level SET DEFAULT 1;
+ALTER TABLE user_hardware ALTER COLUMN network_level SET DEFAULT 1;
+
+-- [5] chat_logs 테이블 생성 (누락 방지)
+CREATE TABLE IF NOT EXISTS chat_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    session_id BIGINT NOT NULL,
+    room_id INT NOT NULL DEFAULT 0,
+    nickname VARCHAR(50),
+    message TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- [6] crews (길드) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS crews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(30) NOT NULL UNIQUE,
+    leader_uid BIGINT NOT NULL,
+    notice TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- [7] user_progress 테이블 삭제 (레거시 - users 테이블로 대체됨)
+DROP TABLE IF EXISTS user_progress;
+
+-- [8] user_megacorp (메가코프 진행) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_megacorp (
+    user_id BIGINT PRIMARY KEY,
+    current_stage_id INT DEFAULT 7001,         -- 현재 도전 가능한 스테이지 (첫 스테이지부터 시작)
+    max_cleared_id INT DEFAULT 0,              -- 최고 클리어 스테이지 (0 = 아직 클리어 없음)
+    entry_time TIMESTAMP NULL,                 -- 입장 시간 (클리어 시간 검증용)
+    total_credit_per_sec DOUBLE DEFAULT 0.0,   -- 점령 보상 합계 (초당 크레딧)
+    last_reward_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- 마지막 점령 보상 수령 시간
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [9] user_tools (유저 보유 툴) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_tools (
+    user_id BIGINT NOT NULL,
+    tool_id INT NOT NULL,
+    acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, tool_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [10] user_equipped_tools (유저 장착 툴) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_equipped_tools (
+    user_id BIGINT NOT NULL,
+    slot_index INT NOT NULL,
+    tool_id INT NOT NULL,
+    PRIMARY KEY (user_id, slot_index),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [11] 악명 시스템: users 테이블에 infamy 컬럼 추가 [NEW]
+SET @exist_infamy_level := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'infamy_level' AND table_schema = '$DB_NAME');
+SET @sql_infamy_level := IF(@exist_infamy_level = 0, 'ALTER TABLE users ADD COLUMN infamy_level INT DEFAULT 0', 'SELECT "infamy_level already exists"');
+PREPARE stmt FROM @sql_infamy_level;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @exist_infamy_points := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'infamy_points' AND table_schema = '$DB_NAME');
+SET @sql_infamy_points := IF(@exist_infamy_points = 0, 'ALTER TABLE users ADD COLUMN infamy_points BIGINT DEFAULT 0', 'SELECT "infamy_points already exists"');
+PREPARE stmt FROM @sql_infamy_points;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- [12] user_skills (악명 스킬) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_skills (
+    user_id BIGINT NOT NULL,
+    skill_id INT NOT NULL,
+    acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, skill_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+EOF
+
+if [ $? -eq 0 ]; then
+    echo "✅ Database schema updated successfully!"
+else
+    echo "❌ Failed to update schema. Check your DB password."
+fi

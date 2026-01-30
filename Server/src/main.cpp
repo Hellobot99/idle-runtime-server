@@ -6,6 +6,8 @@
 
 #include "Game/GameLogic.h"
 #include "Game/Object/RoomManager.h"
+#include "Game/Object/User.h"         // [추가] 유저 객체
+#include "Game/Object/UserManager.h"  // [추가] 유저 관리자
 #include "Network/Server.h"
 
 Server* g_Server = nullptr;
@@ -18,7 +20,9 @@ int main() {
 
         if (g_Server->Start(7777)) {
             std::cout << "Server Started on port 7777" << std::endl;
-            std::cout << "Type '/room', '/notice [msg]', '/quit' to control server." << std::endl;
+            std::cout
+                << "Type '/room', '/users', '/notice [msg]', '/credit [nick] [amt]', '/level [nick] [lv]', '/quit'"
+                << std::endl;
 
             while (true) {
                 std::cout << "Server> ";
@@ -70,8 +74,63 @@ void ProcessConsoleCommand(const std::string& line) {
         int count = logic->GetUserManager()->GetUserCount();
         std::cout << "\n=== [Current User Stats] ===" << std::endl;
         std::cout << "Online Users (Logged In): " << count << std::endl;
-
         std::cout << "============================\n" << std::endl;
+    }
+
+    // [추가] 크레딧 조작 명령어
+    else if (cmd == "/credit" || cmd == "/gold") {
+        std::string nickname;
+        uint64_t amount;
+
+        // 닉네임과 금액 파싱
+        ss >> nickname >> amount;
+
+        if (nickname.empty()) {
+            std::cout << "Usage: /credit [nickname] [amount]" << std::endl;
+            return;
+        }
+
+        auto user = logic->GetUserManager()->FindUserByNickname(nickname);
+        if (user) {
+            user->SetCredits(amount);
+            std::cout << "[Success] Set " << nickname << "'s credit to " << amount << std::endl;
+
+            // 유저에게 알림 전송 (S_Notice 활용)
+            Protocol::S_Notice pkt;
+            pkt.set_notice_text("Admin changed your credits to " + std::to_string(amount));
+            pkt.set_notice_type(0);
+            user->Send(Protocol::PacketId::S_NOTICE, pkt);
+        } else {
+            std::cout << "[Error] User not found: " << nickname << std::endl;
+        }
+    }
+
+    // [추가] 레벨 조작 명령어
+    else if (cmd == "/level" || cmd == "/lv") {
+        std::string nickname;
+        int32_t level;
+
+        // 닉네임과 레벨 파싱
+        ss >> nickname >> level;
+
+        if (nickname.empty()) {
+            std::cout << "Usage: /level [nickname] [level]" << std::endl;
+            return;
+        }
+
+        auto user = logic->GetUserManager()->FindUserByNickname(nickname);
+        if (user) {
+            user->SetLevel(level);
+            std::cout << "[Success] Set " << nickname << "'s level to " << level << std::endl;
+
+            // 유저에게 알림 전송
+            Protocol::S_Notice pkt;
+            pkt.set_notice_text("Admin changed your level to " + std::to_string(level));
+            pkt.set_notice_type(0);
+            user->Send(Protocol::PacketId::S_NOTICE, pkt);
+        } else {
+            std::cout << "[Error] User not found: " << nickname << std::endl;
+        }
     }
 
     else if (cmd == "/notice") {
@@ -97,6 +156,6 @@ void ProcessConsoleCommand(const std::string& line) {
         g_Server->Stop();
         exit(0);
     } else {
-        std::cout << "Unknown Command. Try: /room, /users, /notice [msg], /quit" << std::endl;
+        std::cout << "Unknown Command. Try: /room, /users, /credit, /level, /notice, /quit" << std::endl;
     }
 }

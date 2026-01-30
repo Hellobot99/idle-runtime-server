@@ -49,7 +49,21 @@ class PersistenceManager {
     void UpdateUserCrewId(uint64_t userId, int32_t crewId);
     void RemoveCrewMember(uint64_t userId);
 
-      private:
+    // ===== 메가코프 관련 =====
+    void SaveMegaCorpEntryTime(int64_t userId, int64_t entryTime);
+    void SaveMegaCorpClear(int64_t userId, int32_t clearedId, int32_t nextStageId, double addCreditPerSec);
+
+    // ===== 툴 시스템 =====
+    void AddUserTool(int64_t userId, int toolId);
+    void RemoveUserTool(int64_t userId, int toolId);
+    void SaveEquippedTools(int64_t userId, const std::vector<int>& equippedTools);
+
+    // ===== 악명 시스템 =====
+    void AddUserSkill(int64_t userId, int skillId);
+    void SaveInfamyFormat(int64_t userId, int32_t newInfamyLevel, int64_t newInfamyPoints, int32_t startLevel);
+    void SaveInfamyPoints(int64_t userId, int64_t infamyPoints);
+
+   private:
     PersistenceManager() = default;
     ~PersistenceManager();
 

@@ -218,17 +218,23 @@ void DataManager::LoadToolFile(const std::string& path) {
         // 새로운 CSV 파서 사용 (따옴표 처리)
         std::vector<std::string> row = ParseCSVLine(line);
 
-        // 컬럼: [0]ID, [1]툴명, [2]효과, [3]획득방법, [4]가격, [5]등급, [6]설명
-        if (row.size() >= 7) {
+        // 컬럼: [0]ID, [1]Name, [2]effectdesc, [3]effect, [4]value, [5]Method, [6]Price, [7]Grade, [8]Description
+        if (row.size() >= 9) {
             try {
                 ToolData data;
                 data.id = std::stoi(row[0]);
                 data.name = row[1];
-                data.effect = row[2];
-                data.method = row[3];
-                data.price = ParsePrice(row[4]);
-                data.grade = row[5];
-                data.desc = row[6];
+                data.effectDesc = row[2];
+                data.effectType = ParseToolEffectType(row[3]);
+                data.effectValue = ParseToolEffectValue(row[4]);
+                data.method = row[5];
+                data.price = ParsePrice(row[6]);
+                data.grade = row[7];
+                data.desc = row[8];
+
+                if (data.effectType == ToolEffectType::NONE) {
+                    std::cerr << "[Tool] Unknown effect type '" << row[3] << "' at line " << lineNum << std::endl;
+                }
 
                 tools_[data.id] = data;
             } catch (const std::exception& e) {
@@ -236,7 +242,7 @@ void DataManager::LoadToolFile(const std::string& path) {
                 std::cerr << "  Raw line: " << line << std::endl;
             }
         } else {
-            std::cerr << "[Tool] Invalid column count at line " << lineNum << ": expected 7, got " << row.size()
+            std::cerr << "[Tool] Invalid column count at line " << lineNum << ": expected 9, got " << row.size()
                       << std::endl;
         }
     }

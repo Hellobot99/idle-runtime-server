@@ -32,4 +32,24 @@ class UserDAO {
     static bool SaveHardware(sql::Connection* con, int64_t userId, const HardwareInfo& hw);
     static bool SaveUserCredits(sql::Connection* con, int64_t userId, uint64_t credits);
     static bool SaveUserLevelExp(sql::Connection* con, int64_t userId, int32_t level, int64_t exp);
+
+    // ===== 메가코프 관련 =====
+    static bool LoadMegaCorpProgress(sql::Connection* con, int64_t userId, MegaCorpProgress& outData);
+    static bool SaveMegaCorpProgress(sql::Connection* con, int64_t userId, const MegaCorpProgress& data);
+    static bool UpdateMegaCorpEntryTime(sql::Connection* con, int64_t userId, int64_t entryTime);
+    static bool UpdateMegaCorpClear(sql::Connection* con, int64_t userId, int32_t clearedId,
+                                     int32_t nextStageId, double addCreditPerSec);
+
+    // ===== 툴 시스템 =====
+    static bool LoadUserTools(sql::Connection* con, int64_t userId,
+                              std::vector<int>& outOwned, std::vector<int>& outEquipped);
+    static bool AddUserTool(sql::Connection* con, int64_t userId, int toolId);
+    static bool RemoveUserTool(sql::Connection* con, int64_t userId, int toolId);
+    static bool SaveEquippedTools(sql::Connection* con, int64_t userId, const std::vector<int>& equippedTools);
+
+    // ===== 악명 시스템 =====
+    static bool LoadUserSkills(sql::Connection* con, int64_t userId, std::vector<int>& outSkills);
+    static bool AddUserSkill(sql::Connection* con, int64_t userId, int skillId);
+    static bool SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t newInfamyLevel,
+                                  int64_t newInfamyPoints, int32_t startLevel);
 };

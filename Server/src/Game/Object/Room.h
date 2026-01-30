@@ -29,7 +29,7 @@ class Room {
     // 방 퇴장
     void Leave(uint32_t sessionId);
 
-    // [핵심] 방 내부 브로드캐스트
+    // 방 내부 브로드캐스트
     void Broadcast(uint16_t id, const google::protobuf::Message& msg) {
         std::lock_guard<std::mutex> lock(mutex_);
         for (auto& pair : sessions_) {
@@ -44,6 +44,5 @@ class Room {
     int32_t roomId_;
     std::string title_;
     std::mutex mutex_;
-    // 이 방에 있는 세션들 관리 (SessionID -> Session)
     std::map<uint32_t, std::shared_ptr<ClientSession>> sessions_;
 };

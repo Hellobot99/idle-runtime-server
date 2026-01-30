@@ -16,6 +16,7 @@ class GrowthSystem;
 class LevelSystem;
 class SocialSystem;
 class MegaCorpSystem;
+class InfamySystem;
 
 class GameLogic {
    public:
@@ -59,6 +60,14 @@ class GameLogic {
         return megaCorpSystem_.get();
     }
 
+    SocialSystem* GetSocialSystem() {
+        return socialSystem_.get();
+    }
+
+    InfamySystem* GetInfamySystem() {
+        return infamySystem_.get();
+    }
+
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
     std::atomic<bool> running_;
@@ -72,4 +81,5 @@ class GameLogic {
     std::unique_ptr<LevelSystem> levelSystem_;
     std::unique_ptr<SocialSystem> socialSystem_;
     std::unique_ptr<MegaCorpSystem> megaCorpSystem_;
+    std::unique_ptr<InfamySystem> infamySystem_;
 };

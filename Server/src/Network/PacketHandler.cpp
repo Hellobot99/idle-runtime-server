@@ -111,6 +111,57 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             break;
         }
 
+        // --- 메가코프 ---
+        case Protocol::PacketId::C_ENTER_MEGACORP: {
+            Protocol::C_EnterMegaCorp pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleEnterMegaCorpReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CLEAR_MEGACORP: {
+            Protocol::C_ClearMegaCorp pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleClearMegaCorpReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_MEGACORP_INFO: {
+            Protocol::C_MegaCorpInfo pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleMegaCorpInfoReq(session, pkt);
+            break;
+        }
+
+        // --- 툴 ---
+        case Protocol::PacketId::C_TOOL_LIST: {
+            Protocol::C_ToolList pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleToolListReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_BUY_TOOL: {
+            Protocol::C_BuyTool pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleBuyToolReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_EQUIP_TOOL: {
+            Protocol::C_EquipTool pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleEquipToolReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_UNEQUIP_TOOL: {
+            Protocol::C_UnequipTool pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleUnequipToolReq(session, pkt);
+            break;
+        }
+
+        // --- 악명 (신분 세탁) ---
+        case Protocol::PacketId::C_FORMAT: {
+            Protocol::C_Format pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleFormatReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_BUY_SKILL: {
+            Protocol::C_BuySkill pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleBuySkillReq(session, pkt);
+            break;
+        }
+
         default:
             std::cout << "Unknown Packet ID: " << packetId << std::endl;
             break;
@@ -182,7 +233,7 @@ void PacketHandler::HandleEnterGameReq(std::shared_ptr<ClientSession> session, c
             }
         });
 }
-// [수정] 일반 채팅 (타입/타겟 포함)
+// 일반 채팅 (타입/타겟 포함)
 void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Chat& pkt) {
     if (session->GetPlayerId() == 0) return;
 
@@ -192,7 +243,7 @@ void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const 
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
-// [신규] 귓속말
+// 귓속말
 void PacketHandler::HandleWhisperReq(std::shared_ptr<ClientSession> session, const Protocol::C_Whisper& pkt) {
     if (session->GetPlayerId() == 0) return;
 
@@ -285,5 +336,82 @@ void PacketHandler::HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> sess
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<UpgradeHardwareCommand>(session->GetSessionId(), pkt.hardware_type());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 메가코프 관련
+// =============================================================
+
+void PacketHandler::HandleEnterMegaCorpReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_EnterMegaCorp& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<EnterMegaCorpCommand>(session->GetSessionId(), pkt.stage_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleClearMegaCorpReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_ClearMegaCorp& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<ClearMegaCorpCommand>(session->GetSessionId(), pkt.stage_id(), pkt.damage_dealt());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleMegaCorpInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_MegaCorpInfo& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<MegaCorpInfoCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 툴 관련
+// =============================================================
+
+void PacketHandler::HandleToolListReq(std::shared_ptr<ClientSession> session, const Protocol::C_ToolList& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<ToolListCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleBuyToolReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuyTool& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<BuyToolCommand>(session->GetSessionId(), pkt.tool_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleEquipToolReq(std::shared_ptr<ClientSession> session, const Protocol::C_EquipTool& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<EquipToolCommand>(session->GetSessionId(), pkt.tool_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleUnequipToolReq(std::shared_ptr<ClientSession> session, const Protocol::C_UnequipTool& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<UnequipToolCommand>(session->GetSessionId(), pkt.tool_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 악명 (신분 세탁) 관련
+// =============================================================
+
+void PacketHandler::HandleFormatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Format& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<FormatCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleBuySkillReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuySkill& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<BuySkillCommand>(session->GetSessionId(), pkt.skill_id());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

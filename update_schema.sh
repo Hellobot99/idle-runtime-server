@@ -166,6 +166,28 @@ CREATE TABLE IF NOT EXISTS user_equipped_tools (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- [11] 악명 시스템: users 테이블에 infamy 컬럼 추가 [NEW]
+SET @exist_infamy_level := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'infamy_level' AND table_schema = '$DB_NAME');
+SET @sql_infamy_level := IF(@exist_infamy_level = 0, 'ALTER TABLE users ADD COLUMN infamy_level INT DEFAULT 0', 'SELECT "infamy_level already exists"');
+PREPARE stmt FROM @sql_infamy_level;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @exist_infamy_points := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'infamy_points' AND table_schema = '$DB_NAME');
+SET @sql_infamy_points := IF(@exist_infamy_points = 0, 'ALTER TABLE users ADD COLUMN infamy_points BIGINT DEFAULT 0', 'SELECT "infamy_points already exists"');
+PREPARE stmt FROM @sql_infamy_points;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- [12] user_skills (악명 스킬) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_skills (
+    user_id BIGINT NOT NULL,
+    skill_id INT NOT NULL,
+    acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, skill_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 EOF
 
 if [ $? -eq 0 ]; then

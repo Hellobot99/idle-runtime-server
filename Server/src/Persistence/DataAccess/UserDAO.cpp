@@ -2,6 +2,7 @@
 
 #include <cppconn/exception.h>
 
+#include <ctime>
 #include <iostream>
 
 UserDAO::UserLoginInfo UserDAO::FindUserByAuthKey(sql::Connection* con, const std::string& authType,
@@ -90,6 +91,8 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("SELECT u.id, u.username, u.credits, u.dia, u.level, u.exp, "
+                                  "IFNULL(u.infamy_level, 0) as infamy_level, "
+                                  "IFNULL(u.infamy_points, 0) as infamy_points, "
                                   "h.cpu_level, h.ram_level, h.network_level "
                                   "FROM users u "
                                   "LEFT JOIN user_hardware h ON u.id = h.user_id "
@@ -104,10 +107,22 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
             outData.dia = res->getUInt64("dia");
             outData.level = res->getInt("level");
             outData.exp = res->getUInt64("exp");
+            outData.infamyLevel = res->getInt("infamy_level");
+            outData.infamyPoints = res->getInt64("infamy_points");
 
             outData.hardware.cpuLevel = res->getInt("cpu_level");
             outData.hardware.ramLevel = res->getInt("ram_level");
             outData.hardware.networkLevel = res->getInt("network_level");
+
+            // 메가코프 진행 정보 로드
+            LoadMegaCorpProgress(con, userId, outData.megaCorp);
+
+            // 툴 정보 로드
+            LoadUserTools(con, userId, outData.ownedTools, outData.equippedTools);
+
+            // 악명 스킬 로드
+            LoadUserSkills(con, userId, outData.skills);
+
             return true;
         }
         return false;
@@ -341,4 +356,317 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
     }
 
     return crews;
+}
+
+// =============================================================
+// 메가코프 관련 DAO 함수들
+// =============================================================
+
+bool UserDAO::LoadMegaCorpProgress(sql::Connection* con, int64_t userId, MegaCorpProgress& outData) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "SELECT current_stage_id, max_cleared_id, "
+            "UNIX_TIMESTAMP(entry_time) as entry_time, "
+            "total_credit_per_sec, "
+            "UNIX_TIMESTAMP(last_reward_time) as last_reward_time "
+            "FROM user_megacorp WHERE user_id = ?"));
+        pstmt->setInt64(1, userId);
+
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+
+        if (res->next()) {
+            outData.currentStageId = res->getInt("current_stage_id");
+            outData.maxClearedId = res->getInt("max_cleared_id");
+            outData.entryTime = res->getInt64("entry_time");
+            outData.totalCreditPerSec = res->getDouble("total_credit_per_sec");
+            outData.lastRewardTime = res->getInt64("last_reward_time");
+            return true;
+        }
+
+        // 데이터가 없으면 기본값으로 새로 생성
+        outData = MegaCorpProgress{};
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadMegaCorpProgress Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveMegaCorpProgress(sql::Connection* con, int64_t userId, const MegaCorpProgress& data) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "INSERT INTO user_megacorp (user_id, current_stage_id, max_cleared_id, "
+            "entry_time, total_credit_per_sec, last_reward_time) "
+            "VALUES (?, ?, ?, FROM_UNIXTIME(?), ?, FROM_UNIXTIME(?)) "
+            "ON DUPLICATE KEY UPDATE "
+            "current_stage_id = VALUES(current_stage_id), "
+            "max_cleared_id = VALUES(max_cleared_id), "
+            "entry_time = VALUES(entry_time), "
+            "total_credit_per_sec = VALUES(total_credit_per_sec), "
+            "last_reward_time = VALUES(last_reward_time)"));
+
+        pstmt->setInt64(1, userId);
+        pstmt->setInt(2, data.currentStageId);
+        pstmt->setInt(3, data.maxClearedId);
+        if (data.entryTime > 0) {
+            pstmt->setInt64(4, data.entryTime);
+        } else {
+            pstmt->setNull(4, 0);
+        }
+        pstmt->setDouble(5, data.totalCreditPerSec);
+        pstmt->setInt64(6, data.lastRewardTime > 0 ? data.lastRewardTime : std::time(nullptr));
+
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveMegaCorpProgress Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::UpdateMegaCorpEntryTime(sql::Connection* con, int64_t userId, int64_t entryTime) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "INSERT INTO user_megacorp (user_id, entry_time) "
+            "VALUES (?, FROM_UNIXTIME(?)) "
+            "ON DUPLICATE KEY UPDATE entry_time = FROM_UNIXTIME(?)"));
+
+        pstmt->setInt64(1, userId);
+        pstmt->setInt64(2, entryTime);
+        pstmt->setInt64(3, entryTime);
+
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] UpdateMegaCorpEntryTime Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::UpdateMegaCorpClear(sql::Connection* con, int64_t userId, int32_t clearedId,
+                                   int32_t nextStageId, double addCreditPerSec) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "INSERT INTO user_megacorp (user_id, current_stage_id, max_cleared_id, "
+            "entry_time, total_credit_per_sec) "
+            "VALUES (?, ?, ?, NULL, ?) "
+            "ON DUPLICATE KEY UPDATE "
+            "current_stage_id = ?, "
+            "max_cleared_id = GREATEST(max_cleared_id, ?), "
+            "entry_time = NULL, "
+            "total_credit_per_sec = total_credit_per_sec + ?"));
+
+        pstmt->setInt64(1, userId);
+        pstmt->setInt(2, nextStageId);
+        pstmt->setInt(3, clearedId);
+        pstmt->setDouble(4, addCreditPerSec);
+        pstmt->setInt(5, nextStageId);
+        pstmt->setInt(6, clearedId);
+        pstmt->setDouble(7, addCreditPerSec);
+
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] UpdateMegaCorpClear Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// =============================================================
+// 툴 시스템 DAO 함수들
+// =============================================================
+
+bool UserDAO::LoadUserTools(sql::Connection* con, int64_t userId,
+                            std::vector<int>& outOwned, std::vector<int>& outEquipped) {
+    if (!con) return false;
+
+    try {
+        // 1. 보유 툴 로드
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT tool_id FROM user_tools WHERE user_id = ?"));
+        pstmt->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+
+        while (res->next()) {
+            outOwned.push_back(res->getInt("tool_id"));
+        }
+
+        // 2. 장착 툴 로드 (슬롯 순서대로)
+        std::unique_ptr<sql::PreparedStatement> pstmt2(
+            con->prepareStatement("SELECT tool_id FROM user_equipped_tools "
+                                  "WHERE user_id = ? ORDER BY slot_index ASC"));
+        pstmt2->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res2(pstmt2->executeQuery());
+
+        while (res2->next()) {
+            outEquipped.push_back(res2->getInt("tool_id"));
+        }
+
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadUserTools Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::AddUserTool(sql::Connection* con, int64_t userId, int toolId) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT IGNORE INTO user_tools (user_id, tool_id) VALUES (?, ?)"));
+        pstmt->setInt64(1, userId);
+        pstmt->setInt(2, toolId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] AddUserTool Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::RemoveUserTool(sql::Connection* con, int64_t userId, int toolId) {
+    if (!con) return false;
+
+    try {
+        // 1. 장착 해제 (장착 중이면)
+        std::unique_ptr<sql::PreparedStatement> pstmt1(
+            con->prepareStatement("DELETE FROM user_equipped_tools WHERE user_id = ? AND tool_id = ?"));
+        pstmt1->setInt64(1, userId);
+        pstmt1->setInt(2, toolId);
+        pstmt1->executeUpdate();
+
+        // 2. 보유 목록에서 삭제
+        std::unique_ptr<sql::PreparedStatement> pstmt2(
+            con->prepareStatement("DELETE FROM user_tools WHERE user_id = ? AND tool_id = ?"));
+        pstmt2->setInt64(1, userId);
+        pstmt2->setInt(2, toolId);
+        pstmt2->executeUpdate();
+
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] RemoveUserTool Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveEquippedTools(sql::Connection* con, int64_t userId, const std::vector<int>& equippedTools) {
+    if (!con) return false;
+
+    try {
+        // 1. 기존 장착 정보 전부 삭제
+        std::unique_ptr<sql::PreparedStatement> pstmtDel(
+            con->prepareStatement("DELETE FROM user_equipped_tools WHERE user_id = ?"));
+        pstmtDel->setInt64(1, userId);
+        pstmtDel->executeUpdate();
+
+        // 2. 새 장착 정보 삽입 (슬롯 인덱스 순서대로)
+        if (!equippedTools.empty()) {
+            std::unique_ptr<sql::PreparedStatement> pstmtIns(
+                con->prepareStatement("INSERT INTO user_equipped_tools (user_id, slot_index, tool_id) "
+                                      "VALUES (?, ?, ?)"));
+            for (int i = 0; i < static_cast<int>(equippedTools.size()); ++i) {
+                pstmtIns->setInt64(1, userId);
+                pstmtIns->setInt(2, i);
+                pstmtIns->setInt(3, equippedTools[i]);
+                pstmtIns->executeUpdate();
+            }
+        }
+
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveEquippedTools Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// =============================================================
+// 악명 시스템 DAO 함수들
+// =============================================================
+
+bool UserDAO::LoadUserSkills(sql::Connection* con, int64_t userId, std::vector<int>& outSkills) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT skill_id FROM user_skills WHERE user_id = ?"));
+        pstmt->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+
+        while (res->next()) {
+            outSkills.push_back(res->getInt("skill_id"));
+        }
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadUserSkills Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::AddUserSkill(sql::Connection* con, int64_t userId, int skillId) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT IGNORE INTO user_skills (user_id, skill_id) VALUES (?, ?)"));
+        pstmt->setInt64(1, userId);
+        pstmt->setInt(2, skillId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] AddUserSkill Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t newInfamyLevel,
+                                int64_t newInfamyPoints, int32_t startLevel) {
+    if (!con) return false;
+
+    try {
+        con->setAutoCommit(false);
+
+        // 1. users: 크레딧 초기화, 레벨/경험치 리셋, 악명 레벨/포인트 갱신
+        std::unique_ptr<sql::PreparedStatement> pstmt1(con->prepareStatement(
+            "UPDATE users SET credits = 0, level = ?, exp = 0, "
+            "infamy_level = ?, infamy_points = ? WHERE id = ?"));
+        pstmt1->setInt(1, startLevel);
+        pstmt1->setInt(2, newInfamyLevel);
+        pstmt1->setInt64(3, newInfamyPoints);
+        pstmt1->setInt64(4, userId);
+        pstmt1->executeUpdate();
+
+        // 2. user_hardware: 하드웨어 초기화
+        std::unique_ptr<sql::PreparedStatement> pstmt2(con->prepareStatement(
+            "UPDATE user_hardware SET cpu_level = 1, ram_level = 1, network_level = 1 "
+            "WHERE user_id = ?"));
+        pstmt2->setInt64(1, userId);
+        pstmt2->executeUpdate();
+
+        // 3. user_megacorp: 진행도 초기화
+        std::unique_ptr<sql::PreparedStatement> pstmt3(con->prepareStatement(
+            "UPDATE user_megacorp SET current_stage_id = 7001, max_cleared_id = 0, "
+            "entry_time = NULL, total_credit_per_sec = 0.0 WHERE user_id = ?"));
+        pstmt3->setInt64(1, userId);
+        pstmt3->executeUpdate();
+
+        con->commit();
+        con->setAutoCommit(true);
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveInfamyFormat Error: " << e.what() << std::endl;
+        try {
+            con->rollback();
+            con->setAutoCommit(true);
+        } catch (...) {}
+        return false;
+    }
 }
