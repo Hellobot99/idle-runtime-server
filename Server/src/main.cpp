@@ -78,7 +78,7 @@ void ProcessConsoleCommand(const std::string& line) {
     }
 
     // [추가] 크레딧 조작 명령어
-    else if (cmd == "/credit" || cmd == "/gold") {
+    else if (cmd == "/credit") {
         std::string nickname;
         uint64_t amount;
 

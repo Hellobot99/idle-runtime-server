@@ -29,11 +29,19 @@ void CrewManager::Initialize() {
             // Crew 객체 생성
             auto crew = std::make_shared<Crew>(crewData.crewId, crewData.name, crewData.leaderId);
             crew->SetNotice(crewData.notice);
+            crew->SetCrewLevel(crewData.crewLevel);
+            crew->SetCrewExp(crewData.crewExp);
+            crew->SetTotalDonations(crewData.totalDonations);
 
             // 멤버 추가 (리더는 생성자에서 자동 추가되므로, 나머지 멤버들만 추가)
             for (uint64_t memberId : crewData.memberIds) {
                 if (memberId != crewData.leaderId) {
-                    crew->AddMember(memberId);
+                    auto roleIt = crewData.memberRoles.find(memberId);
+                    Protocol::CrewRole role = Protocol::ROLE_MEMBER;
+                    if (roleIt != crewData.memberRoles.end()) {
+                        role = static_cast<Protocol::CrewRole>(roleIt->second);
+                    }
+                    crew->AddMember(memberId, role);
                 }
             }
 

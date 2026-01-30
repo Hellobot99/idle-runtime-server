@@ -195,6 +195,17 @@ void PersistenceManager::SaveEquippedTools(int64_t userId, const std::vector<int
 }
 
 // =============================================================
+// 일일 던전
+// =============================================================
+
+void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonType,
+                                                int32_t newClearCount, const std::string& dateStr) {
+    PushTask([userId, dungeonType, newClearCount, dateStr](sql::Connection* con) {
+        UserDAO::SaveDailyDungeonClear(con, userId, dungeonType, newClearCount, dateStr);
+    });
+}
+
+// =============================================================
 // 악명 시스템
 // =============================================================
 
@@ -222,6 +233,39 @@ void PersistenceManager::SaveInfamyPoints(int64_t userId, int64_t infamyPoints) 
         } catch (sql::SQLException& e) {
             std::cerr << "[Persistence] SaveInfamyPoints Error: " << e.what() << std::endl;
         }
+    });
+}
+
+// =============================================================
+// 크루 기부
+// =============================================================
+
+void PersistenceManager::SaveCrewDonation(int32_t crewId, int32_t crewLevel,
+                                           int64_t crewExp, int64_t totalDonations) {
+    PushTask([crewId, crewLevel, crewExp, totalDonations](sql::Connection* con) {
+        UserDAO::SaveCrewDonation(con, crewId, crewLevel, crewExp, totalDonations);
+    });
+}
+
+void PersistenceManager::SaveUserTotalDonated(int64_t userId, int64_t totalDonated) {
+    PushTask([userId, totalDonated](sql::Connection* con) {
+        UserDAO::SaveUserTotalDonated(con, userId, totalDonated);
+    });
+}
+
+// =============================================================
+// 크루 관리
+// =============================================================
+
+void PersistenceManager::SaveCrewNotice(int32_t crewId, const std::string& notice) {
+    PushTask([crewId, notice](sql::Connection* con) {
+        UserDAO::SaveCrewNotice(con, crewId, notice);
+    });
+}
+
+void PersistenceManager::UpdateUserCrewRole(uint64_t userId, int32_t role) {
+    PushTask([userId, role](sql::Connection* con) {
+        UserDAO::UpdateUserCrewRole(con, userId, role);
     });
 }
 

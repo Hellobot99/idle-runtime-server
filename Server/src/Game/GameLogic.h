@@ -17,6 +17,8 @@ class LevelSystem;
 class SocialSystem;
 class MegaCorpSystem;
 class InfamySystem;
+class DailyDungeonSystem;
+class WorldEventSystem;
 
 class GameLogic {
    public:
@@ -68,6 +70,14 @@ class GameLogic {
         return infamySystem_.get();
     }
 
+    DailyDungeonSystem* GetDailyDungeonSystem() {
+        return dailyDungeonSystem_.get();
+    }
+
+    WorldEventSystem* GetWorldEventSystem() {
+        return worldEventSystem_.get();
+    }
+
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
     std::atomic<bool> running_;
@@ -82,4 +92,6 @@ class GameLogic {
     std::unique_ptr<SocialSystem> socialSystem_;
     std::unique_ptr<MegaCorpSystem> megaCorpSystem_;
     std::unique_ptr<InfamySystem> infamySystem_;
+    std::unique_ptr<DailyDungeonSystem> dailyDungeonSystem_;
+    std::unique_ptr<WorldEventSystem> worldEventSystem_;
 };

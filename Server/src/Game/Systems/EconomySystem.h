@@ -5,6 +5,7 @@
 #include "../Object/UserManager.h"
 
 class LevelSystem;
+class WorldEventSystem;
 
 class EconomySystem {
    public:
@@ -14,6 +15,9 @@ class EconomySystem {
     // [메인 루프] GameLogic에서 매 프레임 호출
     // dt: 지난 프레임과의 시간 차 (Delta Time)
     void Update(float dt, UserManager& userMgr);
+
+    // 월드 이벤트 시스템 연결
+    void SetWorldEventSystem(WorldEventSystem* wes) { worldEventSystem_ = wes; }
 
     // [공용 API] 돈 벌기 (퀘스트 완료, 아이템 판매 등)
     // return: 성공 시 true, 현재 소지 한도 초과 등 실패 시 false
@@ -39,4 +43,7 @@ class EconomySystem {
 
     // 레벨 시스템 참조 (경험치 지급용)
     LevelSystem* levelSystem_ = nullptr;
+
+    // 월드 이벤트 시스템 참조 (배율 적용용)
+    WorldEventSystem* worldEventSystem_ = nullptr;
 };

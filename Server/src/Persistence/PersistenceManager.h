@@ -58,10 +58,21 @@ class PersistenceManager {
     void RemoveUserTool(int64_t userId, int toolId);
     void SaveEquippedTools(int64_t userId, const std::vector<int>& equippedTools);
 
+    // ===== 일일 던전 =====
+    void SaveDailyDungeonClear(int64_t userId, int32_t dungeonType, int32_t newClearCount, const std::string& dateStr);
+
     // ===== 악명 시스템 =====
     void AddUserSkill(int64_t userId, int skillId);
     void SaveInfamyFormat(int64_t userId, int32_t newInfamyLevel, int64_t newInfamyPoints, int32_t startLevel);
     void SaveInfamyPoints(int64_t userId, int64_t infamyPoints);
+
+    // ===== 크루 기부 =====
+    void SaveCrewDonation(int32_t crewId, int32_t crewLevel, int64_t crewExp, int64_t totalDonations);
+    void SaveUserTotalDonated(int64_t userId, int64_t totalDonated);
+
+    // ===== 크루 관리 =====
+    void SaveCrewNotice(int32_t crewId, const std::string& notice);
+    void UpdateUserCrewRole(uint64_t userId, int32_t role);
 
    private:
     PersistenceManager() = default;

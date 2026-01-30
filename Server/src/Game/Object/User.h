@@ -219,6 +219,24 @@ class User : public std::enable_shared_from_this<User> {
     int64_t GetLastRewardTime() const { return megaCorpLastRewardTime_; }
     void SetLastRewardTime(int64_t time) { megaCorpLastRewardTime_ = time; }
 
+    // ===== 일일 던전 =====
+    int32_t GetDailyCreditClears() const { return dailyCreditClears_; }
+    int32_t GetDailyToolClears() const { return dailyToolClears_; }
+    void SetDailyCreditClears(int32_t count) { dailyCreditClears_ = count; }
+    void SetDailyToolClears(int32_t count) { dailyToolClears_ = count; }
+    void AddDailyCreditClear() { dailyCreditClears_++; }
+    void AddDailyToolClear() { dailyToolClears_++; }
+
+    const std::string& GetLastDungeonDate() const { return lastDungeonDate_; }
+    void SetLastDungeonDate(const std::string& date) { lastDungeonDate_ = date; }
+
+    bool IsInDailyDungeon() const { return inDailyDungeon_; }
+    void SetInDailyDungeon(bool val) { inDailyDungeon_ = val; }
+    int32_t GetDailyDungeonType() const { return dailyDungeonType_; }
+    void SetDailyDungeonType(int32_t type) { dailyDungeonType_ = type; }
+    int32_t GetDailyDungeonDifficulty() const { return dailyDungeonDifficulty_; }
+    void SetDailyDungeonDifficulty(int32_t diff) { dailyDungeonDifficulty_ = diff; }
+
     // ===== 악명 시스템 =====
     int32_t GetInfamyLevel() const { return infamyLevel_; }
     void SetInfamyLevel(int32_t level) { infamyLevel_ = level; }
@@ -249,6 +267,14 @@ class User : public std::enable_shared_from_this<User> {
     std::set<int> ownedTools_;          // 보유 툴 ID 목록
     std::vector<int> equippedTools_;    // 장착 중인 툴 ID 목록 (슬롯 순서)
     static constexpr int BASE_TOOL_SLOTS = 3;  // 기본 툴 슬롯 수
+
+    // 일일 던전
+    int32_t dailyCreditClears_ = 0;
+    int32_t dailyToolClears_ = 0;
+    std::string lastDungeonDate_;       // YYYY-MM-DD (KST)
+    bool inDailyDungeon_ = false;
+    int32_t dailyDungeonType_ = 0;
+    int32_t dailyDungeonDifficulty_ = 0;
 
     // 악명 시스템
     int32_t infamyLevel_ = 0;

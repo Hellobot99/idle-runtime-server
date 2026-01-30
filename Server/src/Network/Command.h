@@ -217,6 +217,62 @@ class LeaveCrewCommand : public ICommand {
     uint32_t sessionId_;
 };
 
+// 8. 크루 기부
+class CrewDonateCommand : public ICommand {
+   public:
+    CrewDonateCommand(uint32_t sessionId, int64_t amount) : sessionId_(sessionId), amount_(amount) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int64_t amount_;
+};
+
+// 9. 크루 상세 정보 조회
+class CrewInfoCommand : public ICommand {
+   public:
+    CrewInfoCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// 10. 크루 랭킹
+class CrewRankingCommand : public ICommand {
+   public:
+    CrewRankingCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// 11. 크루 공지 수정
+class UpdateCrewNoticeCommand : public ICommand {
+   public:
+    UpdateCrewNoticeCommand(uint32_t sessionId, std::string notice)
+        : sessionId_(sessionId), notice_(notice) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    std::string notice_;
+};
+
+// 12. 크루 역할 변경
+class ChangeCrewRoleCommand : public ICommand {
+   public:
+    ChangeCrewRoleCommand(uint32_t sessionId, uint64_t targetUid, int32_t newRole)
+        : sessionId_(sessionId), targetUid_(targetUid), newRole_(newRole) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    uint64_t targetUid_;
+    int32_t newRole_;
+};
+
 // =============================================================
 // [5] 성장 시스템
 // =============================================================
@@ -340,4 +396,58 @@ class BuySkillCommand : public ICommand {
    private:
     uint32_t sessionId_;
     int32_t skillId_;
+};
+
+// =============================================================
+// [9] 일일 던전 시스템
+// =============================================================
+
+// 1. 던전 정보 조회
+class DailyDungeonInfoCommand : public ICommand {
+   public:
+    DailyDungeonInfoCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// 2. 던전 입장
+class EnterDailyDungeonCommand : public ICommand {
+   public:
+    EnterDailyDungeonCommand(uint32_t sessionId, int32_t dungeonType, int32_t difficulty)
+        : sessionId_(sessionId), dungeonType_(dungeonType), difficulty_(difficulty) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t dungeonType_;
+    int32_t difficulty_;
+};
+
+// 3. 던전 클리어
+class ClearDailyDungeonCommand : public ICommand {
+   public:
+    ClearDailyDungeonCommand(uint32_t sessionId, int32_t dungeonType, int32_t difficulty)
+        : sessionId_(sessionId), dungeonType_(dungeonType), difficulty_(difficulty) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t dungeonType_;
+    int32_t difficulty_;
+};
+
+// =============================================================
+// [10] 월드 이벤트 시스템
+// =============================================================
+
+// 1. 활성 이벤트 조회
+class WorldEventInfoCommand : public ICommand {
+   public:
+    WorldEventInfoCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
 };

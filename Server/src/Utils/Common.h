@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -17,6 +18,13 @@ struct MegaCorpProgress {
     int64_t entryTime = 0;           // 입장 시간 (Unix timestamp, 0 = 미입장)
     double totalCreditPerSec = 0.0;  // 점령 보상 합계 (초당 크레딧)
     int64_t lastRewardTime = 0;      // 마지막 점령 보상 수령 시간
+};
+
+// 일일 던전 진행 정보
+struct DailyDungeonProgress {
+    int32_t creditClearCount = 0;    // 크레딧 던전 오늘 클리어 횟수
+    int32_t toolClearCount = 0;      // 툴 던전 오늘 클리어 횟수
+    std::string lastClearDate;       // 마지막 클리어 날짜 (YYYY-MM-DD KST)
 };
 
 // 유저 전체 정보 (DB 스키마와 일치시킴)
@@ -41,6 +49,9 @@ struct PlayerData {
     int32_t infamyLevel = 0;          // 악명 레벨 (신분 세탁 횟수)
     int64_t infamyPoints = 0;         // 악명 포인트
     std::vector<int> skills;          // 보유 악명 스킬 ID 목록
+
+    // 일일 던전
+    DailyDungeonProgress dailyDungeon;
 };
 
 // 메가코프(보스/던전) 데이터
@@ -215,4 +226,8 @@ struct CrewData {
     uint64_t leaderId;
     std::string notice;
     std::vector<uint64_t> memberIds;
+    std::map<uint64_t, int32_t> memberRoles;  // memberId -> CrewRole
+    int32_t crewLevel = 1;
+    int64_t crewExp = 0;
+    int64_t totalDonations = 0;
 };

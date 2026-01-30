@@ -18,29 +18,50 @@ echo "========================================================"
 echo "📊 [MySQL] Checking Game Data..."
 echo "========================================================"
 
-# mysql 명령어가 있는지 확인
 if ! command -v mysql &> /dev/null; then
-    echo "⚠️  'mysql' command not found. (sudo apt-get install default-mysql-client)"
+    echo "⚠️  'mysql' command not found."
 else
-    # 1. 유저 테이블
-    echo ">> Table: users (Account Info)"
-    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM users;" 2>/dev/null
-    if [ $? -ne 0 ]; then echo "   (Connection failed or table missing)"; fi
+    # 1. 유저 기본 정보 (계정, 재화, 악명)
+    echo ">> [1] Users (Account & Economy)"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT id, username, credits, dia, level, exp, infamy_level, infamy_points FROM users;" 2>/dev/null
     echo ""
 
-    # 2. 하드웨어 정보
-    echo ">> Table: user_hardware (Growth System)"
+    # 2. 성장 시스템 (하드웨어)
+    echo ">> [2] Hardware (Growth)"
     mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_hardware;" 2>/dev/null
     echo ""
 
-    # [NEW] 3. 크루(길드) 정보 추가됨
-    echo ">> Table: crews (Guild Info)"
+    # 3. 메가코프 진행도
+    echo ">> [3] MegaCorp Progress"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_megacorp;" 2>/dev/null
+    echo ""
+
+    # 4. 보유 툴 및 장착 상태
+    echo ">> [4] Tools (Inventory & Equipped)"
+    echo "   -- Inventory (Limit 5) --"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_tools LIMIT 5;" 2>/dev/null
+    echo "   -- Equipped Slots --"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_equipped_tools;" 2>/dev/null
+    echo ""
+
+    # 5. 악명 스킬
+    echo ">> [5] Infamy Skills"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_skills;" 2>/dev/null
+    echo ""
+
+    # 6. 일일 던전 (신규)
+    echo ">> [6] Daily Dungeon Usage"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM user_daily_dungeon;" 2>/dev/null
+    echo ""
+
+    # 7. 크루(길드)
+    echo ">> [7] Crews"
     mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM crews;" 2>/dev/null
     echo ""
 
-    # 4. 채팅 로그 (최신 10개)
-    echo ">> Table: chat_logs (Logs - Latest 10)"
-    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT * FROM chat_logs ORDER BY id DESC LIMIT 10;" 2>/dev/null
+    # 8. 채팅 로그
+    echo ">> [8] Chat Logs (Latest 5)"
+    mysql -h $DB_HOST -u $DB_USER -p$DB_PASS -D $DB_NAME -e "SELECT id, nickname, message, created_at FROM chat_logs ORDER BY id DESC LIMIT 5;" 2>/dev/null
     echo ""
 fi
 
@@ -51,39 +72,31 @@ echo "========================================================"
 echo "🚀 [Redis] Checking Cache Data..."
 echo "========================================================"
 
-# redis-cli 명령어가 있는지 확인
 if ! command -v redis-cli &> /dev/null; then
-    echo "❌ Error: 'redis-cli' not found. Please install it:"
-    echo "   sudo apt-get update && sudo apt-get install redis-tools"
-    exit 1
-fi
-
-# 모든 키 조회
-KEYS=$(redis-cli -h $REDIS_HOST -p $REDIS_PORT keys "*")
-
-if [ -z "$KEYS" ]; then
-    echo "  (Redis is empty)"
+    echo "⚠️  'redis-cli' not found."
 else
-    # 각 키 순회 및 조회
-    for KEY in $KEYS; do
-        TYPE=$(redis-cli -h $REDIS_HOST -p $REDIS_PORT type "$KEY")
-        echo ">> Key: $KEY ($TYPE)"
-        
-        if [ "$TYPE" == "string" ]; then
-            # 단순 문자열
-            redis-cli -h $REDIS_HOST -p $REDIS_PORT get "$KEY"
-        elif [ "$TYPE" == "list" ]; then
-            # 리스트 (모든 요소 출력)
-            redis-cli -h $REDIS_HOST -p $REDIS_PORT lrange "$KEY" 0 -1
-        elif [ "$TYPE" == "set" ]; then
-            # 셋
-            redis-cli -h $REDIS_HOST -p $REDIS_PORT smembers "$KEY"
-        elif [ "$TYPE" == "hash" ]; then
-            # 해시
-            redis-cli -h $REDIS_HOST -p $REDIS_PORT hgetall "$KEY"
-        fi
-        echo "-----------------------------------"
-    done
+    # 모든 키 조회
+    KEYS=$(redis-cli -h $REDIS_HOST -p $REDIS_PORT keys "*")
+
+    if [ -z "$KEYS" ]; then
+        echo "  (Redis is empty)"
+    else
+        for KEY in $KEYS; do
+            TYPE=$(redis-cli -h $REDIS_HOST -p $REDIS_PORT type "$KEY")
+            echo ">> Key: $KEY ($TYPE)"
+            
+            if [ "$TYPE" == "string" ]; then
+                redis-cli -h $REDIS_HOST -p $REDIS_PORT get "$KEY"
+            elif [ "$TYPE" == "list" ]; then
+                redis-cli -h $REDIS_HOST -p $REDIS_PORT lrange "$KEY" 0 -1
+            elif [ "$TYPE" == "set" ]; then
+                redis-cli -h $REDIS_HOST -p $REDIS_PORT smembers "$KEY"
+            elif [ "$TYPE" == "hash" ]; then
+                redis-cli -h $REDIS_HOST -p $REDIS_PORT hgetall "$KEY"
+            fi
+            echo "-----------------------------------"
+        done
+    fi
 fi
 
 echo ""

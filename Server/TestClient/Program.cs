@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net.Sockets;
 using System.IO;
 using System.Threading.Tasks;
@@ -44,11 +44,16 @@ class Program
         C_LEAVE_CREW = 58, S_LEAVE_CREW = 59,
         C_KICK_CREW_MEMBER = 60, S_KICK_CREW_MEMBER = 61,
         C_CREW_MEMBER_LIST = 62, S_CREW_MEMBER_LIST = 63,
+        C_CREW_DONATE = 64, S_CREW_DONATE = 65,
+        C_CREW_INFO = 66, S_CREW_INFO = 67,
+        C_CREW_RANKING = 68, S_CREW_RANKING = 69,
+        C_UPDATE_CREW_NOTICE = 70, S_UPDATE_CREW_NOTICE = 71,
+        C_CHANGE_CREW_ROLE = 72, S_CHANGE_CREW_ROLE = 73,
 
         // MegaCorp
-        C_ENTER_MEGACORP = 70, S_ENTER_MEGACORP = 71,
-        C_CLEAR_MEGACORP = 72, S_CLEAR_MEGACORP = 73,
-        C_MEGACORP_INFO = 74, S_MEGACORP_INFO = 75,
+        C_ENTER_MEGACORP = 120, S_ENTER_MEGACORP = 121,
+        C_CLEAR_MEGACORP = 122, S_CLEAR_MEGACORP = 123,
+        C_MEGACORP_INFO = 124, S_MEGACORP_INFO = 125,
 
         // Tool
         C_TOOL_LIST = 80, S_TOOL_LIST = 81,
@@ -56,11 +61,20 @@ class Program
         C_EQUIP_TOOL = 84, S_EQUIP_TOOL = 85,
         C_UNEQUIP_TOOL = 86, S_UNEQUIP_TOOL = 87,
 
-        // [수정] Infamy (악명/신분세탁)
+        // Infamy (악명/신분세탁)
         C_FORMAT = 90, S_FORMAT = 91,
         C_BUY_SKILL = 92, S_BUY_SKILL = 93,
 
-        C_PING = 99, S_PONG = 100, S_ERROR = 101
+        C_PING = 99, S_PONG = 100, S_ERROR = 101,
+
+        // Daily Dungeon (일일 던전)
+        C_DAILY_DUNGEON_INFO = 102, S_DAILY_DUNGEON_INFO = 103,
+        C_ENTER_DAILY_DUNGEON = 104, S_ENTER_DAILY_DUNGEON = 105,
+        C_CLEAR_DAILY_DUNGEON = 106, S_CLEAR_DAILY_DUNGEON = 107,
+
+        // World Event (월드 이벤트)
+        C_WORLD_EVENT_INFO = 110, S_WORLD_EVENT_INFO = 111,
+        S_WORLD_EVENT_START = 112, S_WORLD_EVENT_END = 113,
     }
 
     static void GenerateRandomDeviceId()
@@ -81,6 +95,10 @@ class Program
         Console.WriteLine("이제 '2. 로그인'을 진행하세요.");
     }
 
+    // =========================================================
+    // 메인 루프
+    // =========================================================
+
     static void Main(string[] args)
     {
         try
@@ -91,57 +109,27 @@ class Program
             _client = new TcpClient("127.0.0.1", 7777);
             _stream = _client.GetStream();
             _isConnected = true;
-            Console.WriteLine("[Client] Connected!");
+            Console.WriteLine("[Client] Connected!\n");
 
             Task.Run(() => ReceiveLoop());
 
             while (_isConnected)
             {
-                PrintMenu();
+                PrintMainMenu();
                 var key = Console.ReadKey(intercept: true).Key;
                 Console.WriteLine();
 
                 switch (key)
                 {
-                    case ConsoleKey.D1: SendRegister(); break;
-                    case ConsoleKey.D2: SendLogin(); break;
-                    case ConsoleKey.D3: SendChat(); break;
-                    case ConsoleKey.U: SendUpgradeHardware(); break;
-
-                    // Room
-                    case ConsoleKey.D4: SendRoomList(); break;
-                    case ConsoleKey.D5: SendCreateRoom(); break;
-                    case ConsoleKey.D6: SendEnterRoom(); break;
-                    case ConsoleKey.D7: SendLeaveRoom(); break;
-
-                    // Crew
-                    case ConsoleKey.D8: SendCreateCrew(); break;
-                    case ConsoleKey.D9: SendCrewList(); break;
-                    case ConsoleKey.D0: SendJoinCrewReq(); break;
-                    case ConsoleKey.A: SendJoinCrewAccept(); break;
-                    case ConsoleKey.M: SendCrewMemberList(); break;
-                    case ConsoleKey.L: SendLeaveCrew(); break;
-                    case ConsoleKey.K: SendKickCrewMember(); break;
-
-                    // MegaCorp
-                    case ConsoleKey.E: SendEnterMegaCorp(); break;
-                    case ConsoleKey.C: SendClearMegaCorp(); break;
-                    case ConsoleKey.I: SendMegaCorpInfo(); break;
-
-                    // Tool
-                    case ConsoleKey.T: SendToolList(); break;
-                    case ConsoleKey.B: SendBuyTool(); break;
-                    case ConsoleKey.P: SendEquipTool(); break;
-                    case ConsoleKey.X: SendUnequipTool(); break;
-
-                    // [수정] Infamy (악명)
-                    case ConsoleKey.Z: SendFormat(); break;
-                    case ConsoleKey.V: SendBuySkill(); break;
-
-                    // ID Control
-                    case ConsoleKey.R: GenerateRandomDeviceId(); break;
-                    case ConsoleKey.F: ResetToFixedDeviceId(); break;
-
+                    case ConsoleKey.D1: SubMenuAccount(); break;
+                    case ConsoleKey.D2: SubMenuRoom(); break;
+                    case ConsoleKey.D3: SubMenuCrew(); break;
+                    case ConsoleKey.D4: SubMenuMegaCorp(); break;
+                    case ConsoleKey.D5: SubMenuTool(); break;
+                    case ConsoleKey.D6: SubMenuInfamy(); break;
+                    case ConsoleKey.D7: SubMenuDailyDungeon(); break;
+                    case ConsoleKey.D8: SubMenuWorldEvent(); break;
+                    case ConsoleKey.D9: SendChat(); break;
                     case ConsoleKey.Q:
                         _isConnected = false;
                         _client.Close();
@@ -156,31 +144,192 @@ class Program
         }
     }
 
-    static void PrintMenu()
+    // =========================================================
+    // 메인 메뉴 & 서브 메뉴
+    // =========================================================
+
+    static void PrintMainMenu()
     {
-        Console.WriteLine("\n================ TEST MENU ================");
-        Console.WriteLine($"[ID: {_deviceId}] [Nick: {_myNickname}] [UID: {_myPlayerId}]");
-        Console.WriteLine("[1] 회원가입   [2] 로그인 (자동 진입)   [3] 채팅");
-        Console.WriteLine("[U] 하드웨어 업그레이드 (성장)");
-        Console.WriteLine("---------------- [ Room ] -----------------");
-        Console.WriteLine("[4] 방 목록    [5] 방 생성");
-        Console.WriteLine("[6] 방 입장    [7] 방 퇴장");
-        Console.WriteLine("---------------- [ Crew ] -----------------");
-        Console.WriteLine("[8] 크루 생성  [9] 크루 목록");
-        Console.WriteLine("[0] 가입 신청  [A] 가입 승인");
-        Console.WriteLine("[M] 멤버 조회  [L] 크루 탈퇴 / [K] 추방");
-        Console.WriteLine("-------------- [ MegaCorp ] ---------------");
-        Console.WriteLine("[E] 스테이지 입장  [C] 클리어  [I] 정보 조회");
-        Console.WriteLine("---------------- [ Tool ] -----------------");
-        Console.WriteLine("[T] 툴 목록  [B] 툴 구매  [P] 장착  [X] 해제");
-        Console.WriteLine("--------------- [ Infamy ] ----------------");
-        Console.WriteLine("[Z] 신분 세탁 (Format)    [V] 악명 스킬 구매");
-        Console.WriteLine("---------------- [ Other ] ----------------");
-        Console.WriteLine("[R] 랜덤 ID  [F] 고정 ID  [Q] 종료");
-        Console.Write("명령 선택: ");
+        Console.WriteLine("\n========== GAME TEST CLIENT ==========");
+        Console.WriteLine($" ID: {_deviceId}");
+        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}");
+        Console.WriteLine("---------------------------------------");
+        Console.WriteLine(" [1] 계정        가입 / 로그인 / ID");
+        Console.WriteLine(" [2] 방          생성 / 입장 / 목록");
+        Console.WriteLine(" [3] 크루        생성 / 가입 / 관리");
+        Console.WriteLine(" [4] 메가코프    입장 / 클리어 / 조회");
+        Console.WriteLine(" [5] 툴          목록 / 구매 / 장착");
+        Console.WriteLine(" [6] 악명        신분세탁 / 스킬");
+        Console.WriteLine(" [7] 일일 던전   조회 / 입장 / 클리어");
+        Console.WriteLine(" [8] 월드 이벤트 활성 이벤트 조회");
+        Console.WriteLine(" [9] 채팅        메시지 전송");
+        Console.WriteLine(" [Q] 종료");
+        Console.Write(" > ");
     }
 
-    // --- [전송 함수들] ---
+    // ---- 1. 계정 ----
+    static void SubMenuAccount()
+    {
+        Console.WriteLine("\n--- [ 계정 관리 ] ---");
+        Console.WriteLine(" [1] 회원가입   [2] 로그인");
+        Console.WriteLine(" [3] 하드웨어 업그레이드");
+        Console.WriteLine(" [R] 랜덤 ID   [F] 고정 ID");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendRegister(); break;
+            case ConsoleKey.D2: SendLogin(); break;
+            case ConsoleKey.D3: SendUpgradeHardware(); break;
+            case ConsoleKey.R: GenerateRandomDeviceId(); break;
+            case ConsoleKey.F: ResetToFixedDeviceId(); break;
+        }
+    }
+
+    // ---- 2. 방 ----
+    static void SubMenuRoom()
+    {
+        Console.WriteLine("\n--- [ 방 ] ---");
+        Console.WriteLine(" [1] 방 목록   [2] 방 생성");
+        Console.WriteLine(" [3] 방 입장   [4] 방 퇴장");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendRoomList(); break;
+            case ConsoleKey.D2: SendCreateRoom(); break;
+            case ConsoleKey.D3: SendEnterRoom(); break;
+            case ConsoleKey.D4: SendLeaveRoom(); break;
+        }
+    }
+
+    // ---- 3. 크루 ----
+    static void SubMenuCrew()
+    {
+        Console.WriteLine("\n--- [ 크루 ] ---");
+        Console.WriteLine(" [1] 크루 생성   [2] 크루 목록");
+        Console.WriteLine(" [3] 가입 신청   [4] 가입 승인");
+        Console.WriteLine(" [5] 멤버 조회   [6] 크루 탈퇴");
+        Console.WriteLine(" [7] 멤버 추방   [8] 크레딧 기부");
+        Console.WriteLine(" [9] 크루 정보   [0] 크루 랭킹");
+        Console.WriteLine(" [A] 공지 수정   [B] 역할 변경");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendCreateCrew(); break;
+            case ConsoleKey.D2: SendCrewList(); break;
+            case ConsoleKey.D3: SendJoinCrewReq(); break;
+            case ConsoleKey.D4: SendJoinCrewAccept(); break;
+            case ConsoleKey.D5: SendCrewMemberList(); break;
+            case ConsoleKey.D6: SendLeaveCrew(); break;
+            case ConsoleKey.D7: SendKickCrewMember(); break;
+            case ConsoleKey.D8: SendCrewDonate(); break;
+            case ConsoleKey.D9: SendCrewInfo(); break;
+            case ConsoleKey.D0: SendCrewRanking(); break;
+            case ConsoleKey.A: SendUpdateCrewNotice(); break;
+            case ConsoleKey.B: SendChangeCrewRole(); break;
+        }
+    }
+
+    // ---- 4. 메가코프 ----
+    static void SubMenuMegaCorp()
+    {
+        Console.WriteLine("\n--- [ 메가코프 ] ---");
+        Console.WriteLine(" [1] 스테이지 입장   [2] 클리어");
+        Console.WriteLine(" [3] 정보 조회");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendEnterMegaCorp(); break;
+            case ConsoleKey.D2: SendClearMegaCorp(); break;
+            case ConsoleKey.D3: SendMegaCorpInfo(); break;
+        }
+    }
+
+    // ---- 5. 툴 ----
+    static void SubMenuTool()
+    {
+        Console.WriteLine("\n--- [ 툴 ] ---");
+        Console.WriteLine(" [1] 툴 목록   [2] 툴 구매");
+        Console.WriteLine(" [3] 장착      [4] 해제");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendToolList(); break;
+            case ConsoleKey.D2: SendBuyTool(); break;
+            case ConsoleKey.D3: SendEquipTool(); break;
+            case ConsoleKey.D4: SendUnequipTool(); break;
+        }
+    }
+
+    // ---- 6. 악명 ----
+    static void SubMenuInfamy()
+    {
+        Console.WriteLine("\n--- [ 악명 ] ---");
+        Console.WriteLine(" [1] 신분 세탁 (Format)");
+        Console.WriteLine(" [2] 악명 스킬 구매");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendFormat(); break;
+            case ConsoleKey.D2: SendBuySkill(); break;
+        }
+    }
+
+    // ---- 7. 일일 던전 ----
+    static void SubMenuDailyDungeon()
+    {
+        Console.WriteLine("\n--- [ 일일 던전 ] ---");
+        Console.WriteLine(" [1] 남은 횟수 조회");
+        Console.WriteLine(" [2] 던전 입장");
+        Console.WriteLine(" [3] 던전 클리어");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendDailyDungeonInfo(); break;
+            case ConsoleKey.D2: SendEnterDailyDungeon(); break;
+            case ConsoleKey.D3: SendClearDailyDungeon(); break;
+        }
+    }
+
+    // ---- 8. 월드 이벤트 ----
+    static void SubMenuWorldEvent()
+    {
+        Console.WriteLine("\n--- [ 월드 이벤트 ] ---");
+        Console.WriteLine(" [1] 활성 이벤트 조회");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendWorldEventInfo(); break;
+        }
+    }
+
+    // =========================================================
+    // 전송 함수들
+    // =========================================================
+
     static void SendRegister()
     {
         Console.Write("닉네임 입력 (엔터=랜덤): ");
@@ -206,23 +355,19 @@ class Program
         Console.WriteLine($"[Send] 게임 진입 요청 (UID: {_myPlayerId})");
     }
 
-    static void SendChat() { Console.Write("메시지: "); string msg = Console.ReadLine(); if (string.IsNullOrEmpty(msg)) return; C_Chat pkt = new C_Chat { Message = msg, Type = ChatType.Normal }; SendPacket(pkt, (ushort)MsgId.C_CHAT); }
-    static void SendRoomList() { SendPacket(new C_RoomList(), (ushort)MsgId.C_ROOM_LIST); Console.WriteLine("[Send] 방 목록 요청"); }
-    static void SendCreateRoom() { Console.Write("방 제목: "); string title = Console.ReadLine(); C_CreateRoom pkt = new C_CreateRoom { Title = title, MaxUserCount = 4 }; SendPacket(pkt, (ushort)MsgId.C_CREATE_ROOM); }
-    static void SendEnterRoom() { Console.Write("방 번호: "); int.TryParse(Console.ReadLine(), out int id); C_EnterRoom pkt = new C_EnterRoom { RoomId = id }; SendPacket(pkt, (ushort)MsgId.C_ENTER_ROOM); }
-    static void SendLeaveRoom() { SendPacket(new C_LeaveRoom(), (ushort)MsgId.C_LEAVE_ROOM); Console.WriteLine("[Send] 퇴장 요청"); }
-    static void SendCreateCrew() { Console.Write("크루명: "); string name = Console.ReadLine(); string notice = "Welcome!"; C_CreateCrew pkt = new C_CreateCrew { Name = name, Notice = notice }; SendPacket(pkt, (ushort)MsgId.C_CREATE_CREW); Console.WriteLine($"[Send] 크루 생성 요청"); }
-    static void SendCrewList() { SendPacket(new C_CrewList { SearchKeyword = "" }, (ushort)MsgId.C_CREW_LIST); Console.WriteLine("[Send] 크루 목록 요청"); }
-    static void SendJoinCrewReq() { Console.Write("크루ID: "); int.TryParse(Console.ReadLine(), out int id); SendPacket(new C_JoinCrewReq { CrewId = id }, (ushort)MsgId.C_JOIN_CREW_REQ); }
-    static void SendJoinCrewAccept() { Console.Write("타겟UID: "); ulong.TryParse(Console.ReadLine(), out ulong uid); SendPacket(new C_JoinCrewAccept { TargetUid = uid, IsAccept = true }, (ushort)MsgId.C_JOIN_CREW_ACCEPT); }
-    static void SendCrewMemberList() { SendPacket(new C_CrewMemberList(), (ushort)MsgId.C_CREW_MEMBER_LIST); }
-    static void SendLeaveCrew() { SendPacket(new C_LeaveCrew(), (ushort)MsgId.C_LEAVE_CREW); }
-    static void SendKickCrewMember() { Console.Write("타겟UID: "); ulong.TryParse(Console.ReadLine(), out ulong uid); SendPacket(new C_KickCrewMember { TargetUid = uid }, (ushort)MsgId.C_KICK_CREW_MEMBER); }
+    static void SendChat()
+    {
+        Console.Write("메시지: ");
+        string msg = Console.ReadLine();
+        if (string.IsNullOrEmpty(msg)) return;
+        C_Chat pkt = new C_Chat { Message = msg, Type = ChatType.Normal };
+        SendPacket(pkt, (ushort)MsgId.C_CHAT);
+    }
 
     static void SendUpgradeHardware()
     {
-        Console.WriteLine("1: CPU  |  2: RAM  |  3: Network");
-        Console.Write("업그레이드 타입 입력: ");
+        Console.WriteLine(" 1: CPU  |  2: RAM  |  3: Network");
+        Console.Write(" 업그레이드 타입: ");
         if (int.TryParse(Console.ReadLine(), out int type))
         {
             SendPacket(new C_UpgradeHardware { HardwareType = type }, (ushort)MsgId.C_UPGRADE_HARDWARE);
@@ -230,10 +375,46 @@ class Program
         }
     }
 
+    // --- Room ---
+    static void SendRoomList() { SendPacket(new C_RoomList(), (ushort)MsgId.C_ROOM_LIST); Console.WriteLine("[Send] 방 목록 요청"); }
+    static void SendCreateRoom() { Console.Write(" 방 제목: "); string title = Console.ReadLine(); C_CreateRoom pkt = new C_CreateRoom { Title = title, MaxUserCount = 4 }; SendPacket(pkt, (ushort)MsgId.C_CREATE_ROOM); }
+    static void SendEnterRoom() { Console.Write(" 방 번호: "); int.TryParse(Console.ReadLine(), out int id); C_EnterRoom pkt = new C_EnterRoom { RoomId = id }; SendPacket(pkt, (ushort)MsgId.C_ENTER_ROOM); }
+    static void SendLeaveRoom() { SendPacket(new C_LeaveRoom(), (ushort)MsgId.C_LEAVE_ROOM); Console.WriteLine("[Send] 퇴장 요청"); }
+
+    // --- Crew ---
+    static void SendCreateCrew() { Console.Write(" 크루명: "); string name = Console.ReadLine(); C_CreateCrew pkt = new C_CreateCrew { Name = name, Notice = "Welcome!" }; SendPacket(pkt, (ushort)MsgId.C_CREATE_CREW); Console.WriteLine("[Send] 크루 생성 요청"); }
+    static void SendCrewList() { SendPacket(new C_CrewList { SearchKeyword = "" }, (ushort)MsgId.C_CREW_LIST); Console.WriteLine("[Send] 크루 목록 요청"); }
+    static void SendJoinCrewReq() { Console.Write(" 크루ID: "); int.TryParse(Console.ReadLine(), out int id); SendPacket(new C_JoinCrewReq { CrewId = id }, (ushort)MsgId.C_JOIN_CREW_REQ); }
+    static void SendJoinCrewAccept() { Console.Write(" 타겟UID: "); ulong.TryParse(Console.ReadLine(), out ulong uid); SendPacket(new C_JoinCrewAccept { TargetUid = uid, IsAccept = true }, (ushort)MsgId.C_JOIN_CREW_ACCEPT); }
+    static void SendCrewMemberList() { SendPacket(new C_CrewMemberList(), (ushort)MsgId.C_CREW_MEMBER_LIST); }
+    static void SendLeaveCrew() { SendPacket(new C_LeaveCrew(), (ushort)MsgId.C_LEAVE_CREW); }
+    static void SendKickCrewMember() { Console.Write(" 타겟UID: "); ulong.TryParse(Console.ReadLine(), out ulong uid); SendPacket(new C_KickCrewMember { TargetUid = uid }, (ushort)MsgId.C_KICK_CREW_MEMBER); }
+    static void SendCrewDonate() { Console.Write(" 기부 크레딧: "); long.TryParse(Console.ReadLine(), out long amount); SendPacket(new C_CrewDonate { Amount = amount }, (ushort)MsgId.C_CREW_DONATE); }
+    static void SendCrewInfo() { SendPacket(new C_CrewInfo(), (ushort)MsgId.C_CREW_INFO); Console.WriteLine("[Send] 크루 정보 요청"); }
+    static void SendCrewRanking() { SendPacket(new C_CrewRanking(), (ushort)MsgId.C_CREW_RANKING); Console.WriteLine("[Send] 크루 랭킹 요청"); }
+    static void SendUpdateCrewNotice()
+    {
+        Console.Write(" 새 공지사항: ");
+        string notice = Console.ReadLine();
+        if (string.IsNullOrEmpty(notice)) return;
+        SendPacket(new C_UpdateCrewNotice { Notice = notice }, (ushort)MsgId.C_UPDATE_CREW_NOTICE);
+        Console.WriteLine("[Send] 공지 수정 요청");
+    }
+    static void SendChangeCrewRole()
+    {
+        Console.Write(" 대상 UID: ");
+        ulong.TryParse(Console.ReadLine(), out ulong uid);
+        Console.WriteLine(" 역할:  1=일반  2=간부");
+        Console.Write(" 역할: ");
+        int.TryParse(Console.ReadLine(), out int role);
+        SendPacket(new C_ChangeCrewRole { TargetUid = uid, NewRole = (CrewRole)role }, (ushort)MsgId.C_CHANGE_CREW_ROLE);
+        Console.WriteLine($"[Send] 역할 변경 요청 (UID:{uid}, Role:{role})");
+    }
+
     // --- MegaCorp ---
     static void SendEnterMegaCorp()
     {
-        Console.Write("스테이지 ID (기본 7001): ");
+        Console.Write(" 스테이지 ID (엔터=7001): ");
         string input = Console.ReadLine();
         int stageId = string.IsNullOrEmpty(input) ? 7001 : int.Parse(input);
         SendPacket(new C_EnterMegaCorp { StageId = stageId }, (ushort)MsgId.C_ENTER_MEGACORP);
@@ -241,42 +422,83 @@ class Program
     }
     static void SendClearMegaCorp()
     {
-        Console.Write("스테이지 ID: "); int.TryParse(Console.ReadLine(), out int stageId);
-        Console.Write("딜량 (엔터=999999): "); string dmgInput = Console.ReadLine();
+        Console.Write(" 스테이지 ID: "); int.TryParse(Console.ReadLine(), out int stageId);
+        Console.Write(" 딜량 (엔터=999999): "); string dmgInput = Console.ReadLine();
         long damage = string.IsNullOrEmpty(dmgInput) ? 999999 : long.Parse(dmgInput);
         SendPacket(new C_ClearMegaCorp { StageId = stageId, DamageDealt = damage }, (ushort)MsgId.C_CLEAR_MEGACORP);
         Console.WriteLine($"[Send] 메가코프 클리어 요청");
     }
-    static void SendMegaCorpInfo() { SendPacket(new C_MegaCorpInfo(), (ushort)MsgId.C_MEGACORP_INFO); Console.WriteLine("[Send] 정보 요청"); }
+    static void SendMegaCorpInfo() { SendPacket(new C_MegaCorpInfo(), (ushort)MsgId.C_MEGACORP_INFO); Console.WriteLine("[Send] 메가코프 정보 요청"); }
 
     // --- Tool ---
     static void SendToolList() { SendPacket(new C_ToolList(), (ushort)MsgId.C_TOOL_LIST); Console.WriteLine("[Send] 툴 목록 요청"); }
-    static void SendBuyTool() { Console.Write("구매할 툴 ID: "); int.TryParse(Console.ReadLine(), out int toolId); SendPacket(new C_BuyTool { ToolId = toolId }, (ushort)MsgId.C_BUY_TOOL); Console.WriteLine($"[Send] 구매 요청"); }
-    static void SendEquipTool() { Console.Write("장착할 툴 ID: "); int.TryParse(Console.ReadLine(), out int toolId); SendPacket(new C_EquipTool { ToolId = toolId }, (ushort)MsgId.C_EQUIP_TOOL); Console.WriteLine($"[Send] 장착 요청"); }
-    static void SendUnequipTool() { Console.Write("해제할 툴 ID: "); int.TryParse(Console.ReadLine(), out int toolId); SendPacket(new C_UnequipTool { ToolId = toolId }, (ushort)MsgId.C_UNEQUIP_TOOL); Console.WriteLine($"[Send] 해제 요청"); }
+    static void SendBuyTool() { Console.Write(" 구매할 툴 ID: "); int.TryParse(Console.ReadLine(), out int toolId); SendPacket(new C_BuyTool { ToolId = toolId }, (ushort)MsgId.C_BUY_TOOL); }
+    static void SendEquipTool() { Console.Write(" 장착할 툴 ID: "); int.TryParse(Console.ReadLine(), out int toolId); SendPacket(new C_EquipTool { ToolId = toolId }, (ushort)MsgId.C_EQUIP_TOOL); }
+    static void SendUnequipTool() { Console.Write(" 해제할 툴 ID: "); int.TryParse(Console.ReadLine(), out int toolId); SendPacket(new C_UnequipTool { ToolId = toolId }, (ushort)MsgId.C_UNEQUIP_TOOL); }
 
-    // --- [수정] Infamy (악명) ---
+    // --- Infamy ---
     static void SendFormat()
     {
-        Console.WriteLine("!!! 경고 !!! 모든 레벨과 재화가 초기화됩니다 (포맷).");
-        Console.Write("정말 신분 세탁을 진행합니까? (y/n): ");
+        Console.WriteLine(" !!! 경고 !!! 모든 레벨과 재화가 초기화됩니다.");
+        Console.Write(" 정말 신분 세탁을 진행합니까? (y/n): ");
         if (Console.ReadLine().ToLower() == "y")
         {
             SendPacket(new C_Format(), (ushort)MsgId.C_FORMAT);
             Console.WriteLine("[Send] 신분 세탁(Format) 요청");
         }
     }
-
     static void SendBuySkill()
     {
-        Console.WriteLine("1: 빠른 부팅 (50pt) | 2: 금수저 (100pt)");
-        Console.Write("구매할 스킬 ID: ");
+        Console.WriteLine(" 1: 빠른 부팅 (50pt) | 2: 금수저 (100pt)");
+        Console.Write(" 구매할 스킬 ID: ");
         if (int.TryParse(Console.ReadLine(), out int skillId))
         {
             SendPacket(new C_BuySkill { SkillId = skillId }, (ushort)MsgId.C_BUY_SKILL);
             Console.WriteLine($"[Send] 악명 스킬 구매 요청 (ID: {skillId})");
         }
     }
+
+    // --- Daily Dungeon ---
+    static void SendDailyDungeonInfo()
+    {
+        SendPacket(new C_DailyDungeonInfo(), (ushort)MsgId.C_DAILY_DUNGEON_INFO);
+        Console.WriteLine("[Send] 일일 던전 정보 요청");
+    }
+    static void SendEnterDailyDungeon()
+    {
+        Console.WriteLine(" 던전 타입:  0=크레딧  1=툴");
+        Console.Write(" 타입: ");
+        int.TryParse(Console.ReadLine(), out int dungeonType);
+        Console.WriteLine(" 난이도:  0=쉬움  1=보통  2=어려움  3=극악");
+        Console.Write(" 난이도: ");
+        int.TryParse(Console.ReadLine(), out int difficulty);
+        SendPacket(new C_EnterDailyDungeon { DungeonType = dungeonType, Difficulty = difficulty },
+                   (ushort)MsgId.C_ENTER_DAILY_DUNGEON);
+        Console.WriteLine($"[Send] 던전 입장 요청 (타입: {dungeonType}, 난이도: {difficulty})");
+    }
+    static void SendClearDailyDungeon()
+    {
+        Console.WriteLine(" 던전 타입:  0=크레딧  1=툴");
+        Console.Write(" 타입: ");
+        int.TryParse(Console.ReadLine(), out int dungeonType);
+        Console.WriteLine(" 난이도:  0=쉬움  1=보통  2=어려움  3=극악");
+        Console.Write(" 난이도: ");
+        int.TryParse(Console.ReadLine(), out int difficulty);
+        SendPacket(new C_ClearDailyDungeon { DungeonType = dungeonType, Difficulty = difficulty },
+                   (ushort)MsgId.C_CLEAR_DAILY_DUNGEON);
+        Console.WriteLine($"[Send] 던전 클리어 요청 (타입: {dungeonType}, 난이도: {difficulty})");
+    }
+
+    // --- World Event ---
+    static void SendWorldEventInfo()
+    {
+        SendPacket(new C_WorldEventInfo(), (ushort)MsgId.C_WORLD_EVENT_INFO);
+        Console.WriteLine("[Send] 월드 이벤트 정보 요청");
+    }
+
+    // =========================================================
+    // 패킷 송수신
+    // =========================================================
 
     static void SendPacket(IMessage packet, ushort packetId)
     {
@@ -323,6 +545,10 @@ class Program
         return true;
     }
 
+    // =========================================================
+    // 수신 핸들러
+    // =========================================================
+
     static void HandlePacket(MsgId id, byte[] data)
     {
         switch (id)
@@ -341,82 +567,237 @@ class Program
             case MsgId.S_PLAYER_INFO:
                 var info = S_PlayerInfo.Parser.ParseFrom(data);
                 _myNickname = info.Nickname; _myPlayerId = info.PlayerUid;
-                Console.WriteLine("\n[MyInfo Recv] ===================================");
-                Console.WriteLine($" 닉네임: {info.Nickname} (UID: {info.PlayerUid})");
-                Console.WriteLine($" 재화: {info.Gold} Gold, {info.Dia} Dia");
-                // [수정] 악명 정보 반영
-                Console.WriteLine($" 악명: Lv.{info.InfamyLevel} | 포인트: {info.InfamyPoints}pt");
+                Console.WriteLine("\n[MyInfo] =======================================");
+                Console.WriteLine($"  닉네임: {info.Nickname} (UID: {info.PlayerUid})");
+                Console.WriteLine($"  재화: {info.Credits} Credits, {info.Dia} Dia");
+                Console.WriteLine($"  악명: Lv.{info.InfamyLevel} | 포인트: {info.InfamyPoints}pt");
                 if (info.Skills.Count > 0)
-                    Console.WriteLine($" 악명 스킬: [{string.Join(", ", info.Skills)}]");
-
-                Console.WriteLine($" 레벨: {info.Level} (Exp: {info.Exp})");
-                Console.WriteLine($" 스펙: CPU Lv.{info.CpuLevel} | RAM Lv.{info.RamLevel} | Net Lv.{info.NetworkLevel}");
-                Console.WriteLine("=================================================");
+                    Console.WriteLine($"  악명 스킬: [{string.Join(", ", info.Skills)}]");
+                Console.WriteLine($"  레벨: {info.Level} (Exp: {info.Exp})");
+                Console.WriteLine($"  스펙: CPU Lv.{info.CpuLevel} | RAM Lv.{info.RamLevel} | Net Lv.{info.NetworkLevel}");
+                Console.WriteLine("================================================");
                 break;
 
             case MsgId.S_UPGRADE_HARDWARE:
                 var upgrade = S_UpgradeHardware.Parser.ParseFrom(data);
-                Console.WriteLine(upgrade.Success ? $"[Upgrade SUCCESS] Lv.{upgrade.NewLevel}" : $"[Upgrade FAILED] {upgrade.Message}");
+                Console.WriteLine(upgrade.Success ? $"[Upgrade] Lv.{upgrade.NewLevel}" : $"[Upgrade] 실패: {upgrade.Message}");
                 break;
 
-            // ... 기존 Room, Crew, MegaCorp, Tool 핸들러들 ...
+            // Room
             case MsgId.S_ROOM_LIST:
                 var roomList = S_RoomList.Parser.ParseFrom(data);
                 Console.WriteLine($"\n[Room List] {roomList.Rooms.Count}개");
-                foreach (var r in roomList.Rooms) Console.WriteLine($" - [{r.RoomId}] {r.Title}");
+                foreach (var r in roomList.Rooms) Console.WriteLine($"  - [{r.RoomId}] {r.Title}");
                 break;
-            case MsgId.S_CREATE_ROOM: Console.WriteLine(S_CreateRoom.Parser.ParseFrom(data).Success ? "[Create] 성공" : "[Create] 실패"); break;
-            case MsgId.S_ENTER_ROOM: Console.WriteLine(S_EnterRoom.Parser.ParseFrom(data).Success ? "[Enter] 성공" : "[Enter] 실패"); break;
-            case MsgId.S_LEAVE_ROOM: Console.WriteLine(S_LeaveRoom.Parser.ParseFrom(data).Success ? "[Leave] 성공" : "[Leave] 실패"); break;
+            case MsgId.S_CREATE_ROOM: Console.WriteLine(S_CreateRoom.Parser.ParseFrom(data).Success ? "[Room] 생성 성공" : "[Room] 생성 실패"); break;
+            case MsgId.S_ENTER_ROOM: Console.WriteLine(S_EnterRoom.Parser.ParseFrom(data).Success ? "[Room] 입장 성공" : "[Room] 입장 실패"); break;
+            case MsgId.S_LEAVE_ROOM: Console.WriteLine(S_LeaveRoom.Parser.ParseFrom(data).Success ? "[Room] 퇴장 성공" : "[Room] 퇴장 실패"); break;
             case MsgId.S_SPAWN_USER:
                 var spawn = S_SpawnUser.Parser.ParseFrom(data);
                 string infamyBadge = spawn.InfamyLevel > 0 ? $"[I:{spawn.InfamyLevel}]" : "";
                 Console.WriteLine($"[Spawn] {infamyBadge}{spawn.Nickname} 입장");
                 break;
             case MsgId.S_DESPAWN_USER: Console.WriteLine($"[Despawn] UID {S_DespawnUser.Parser.ParseFrom(data).PlayerUid} 퇴장"); break;
+
+            // Chat
             case MsgId.S_CHAT:
                 var chat = S_Chat.Parser.ParseFrom(data);
                 string chatBadge = chat.InfamyLevel > 0 ? $"[I:{chat.InfamyLevel}] " : "";
                 Console.WriteLine($"[Chat] {chatBadge}{chat.Nickname}: {chat.Message}");
                 break;
-            case MsgId.S_NOTICE: Console.WriteLine($"[공지] {S_Notice.Parser.ParseFrom(data).NoticeText}"); break;
+            case MsgId.S_NOTICE: Console.WriteLine($"[Notice] {S_Notice.Parser.ParseFrom(data).NoticeText}"); break;
 
-            case MsgId.S_ENTER_MEGACORP: var em = S_EnterMegaCorp.Parser.ParseFrom(data); Console.WriteLine(em.Success ? $"[MegaCorp] 입장: {em.StageName}" : $"[MegaCorp] 실패: {em.Message}"); break;
-            case MsgId.S_CLEAR_MEGACORP: var cm = S_ClearMegaCorp.Parser.ParseFrom(data); Console.WriteLine(cm.Success ? $"[MegaCorp] 클리어! 보상: {cm.RewardCredit}G" : $"[MegaCorp] 실패: {cm.Message}"); break;
-            case MsgId.S_MEGACORP_INFO: var mi = S_MegaCorpInfo.Parser.ParseFrom(data); Console.WriteLine($"[MegaCorp Info] 현재 스테이지: {mi.CurrentStageId}"); break;
+            // Crew
+            case MsgId.S_CREATE_CREW: Console.WriteLine(S_CreateCrew.Parser.ParseFrom(data).Success ? "[Crew] 생성 성공" : "[Crew] 생성 실패"); break;
+            case MsgId.S_CREW_LIST:
+                var crewList = S_CrewList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Crew List] {crewList.Crews.Count}개");
+                foreach (var c in crewList.Crews) Console.WriteLine($"  - [{c.CrewId}] {c.Name} ({c.MemberCount}명)");
+                break;
+            case MsgId.S_JOIN_CREW_REQ:
+                var joinReq = S_JoinCrewReq.Parser.ParseFrom(data);
+                Console.WriteLine(joinReq.Success ? "[Crew] 가입 신청 완료" : $"[Crew] 가입 신청 실패: {joinReq.Message}");
+                break;
+            case MsgId.S_JOIN_CREW_ACCEPT:
+                var joinAccept = S_JoinCrewAccept.Parser.ParseFrom(data);
+                Console.WriteLine(joinAccept.Success ? $"[Crew] 가입 승인 완료: {joinAccept.TargetNickname}" : "[Crew] 가입 승인 실패");
+                break;
+            case MsgId.S_LEAVE_CREW: Console.WriteLine(S_LeaveCrew.Parser.ParseFrom(data).Success ? "[Crew] 탈퇴 완료" : "[Crew] 탈퇴 실패"); break;
+            case MsgId.S_KICK_CREW_MEMBER: Console.WriteLine(S_KickCrewMember.Parser.ParseFrom(data).Success ? "[Crew] 추방 완료" : "[Crew] 추방 실패"); break;
+            case MsgId.S_CREW_MEMBER_LIST:
+                var memberList = S_CrewMemberList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Crew Members] {memberList.Members.Count}명");
+                foreach (var m in memberList.Members)
+                    Console.WriteLine($"  - {m.Nickname} (UID:{m.PlayerUid}) Role:{m.Role}");
+                break;
+            case MsgId.S_CREW_DONATE:
+                var donate = S_CrewDonate.Parser.ParseFrom(data);
+                if (donate.Success)
+                    Console.WriteLine($"[Crew] {donate.Message} | 크루 Lv.{donate.CrewLevel} (EXP: {donate.CrewExp})");
+                else
+                    Console.WriteLine($"[Crew] 기부 실패: {donate.Message}");
+                break;
+            case MsgId.S_CREW_INFO:
+                var crewInfo = S_CrewInfo.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[CrewInfo] =============================");
+                Console.WriteLine($"  이름: {crewInfo.Name} (ID: {crewInfo.CrewId})");
+                Console.WriteLine($"  레벨: Lv.{crewInfo.CrewLevel} (EXP: {crewInfo.CrewExp}/{crewInfo.ExpToNext})");
+                Console.WriteLine($"  인원: {crewInfo.MemberCount}/{crewInfo.MaxMemberCount}");
+                Console.WriteLine($"  총 기부: {crewInfo.TotalDonations}");
+                Console.WriteLine($"  공지: {crewInfo.Notice}");
+                if (crewInfo.Buffs != null)
+                {
+                    Console.WriteLine($"  [버프] 해킹속도 +{crewInfo.Buffs.HackingSpeedBonus:P1}");
+                    Console.WriteLine($"         CPS +{crewInfo.Buffs.CpsBonus:P1}");
+                    Console.WriteLine($"         크레딧 +{crewInfo.Buffs.CreditBonus:P1}");
+                    Console.WriteLine($"         드랍률 +{crewInfo.Buffs.DropRateBonus:P1}");
+                }
+                Console.WriteLine($"====================================");
+                break;
+            case MsgId.S_CREW_RANKING:
+                var ranking = S_CrewRanking.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[CrewRanking] 전체 {ranking.Rankings.Count}개");
+                foreach (var r in ranking.Rankings)
+                    Console.WriteLine($"  #{r.Rank} [{r.CrewId}] {r.CrewName} Lv.{r.CrewLevel} ({r.MemberCount}명, 기부:{r.TotalDonations})");
+                break;
+            case MsgId.S_UPDATE_CREW_NOTICE:
+                var noticeRes = S_UpdateCrewNotice.Parser.ParseFrom(data);
+                Console.WriteLine(noticeRes.Success ? "[Crew] 공지 수정 완료" : $"[Crew] 공지 수정 실패: {noticeRes.Message}");
+                break;
+            case MsgId.S_CHANGE_CREW_ROLE:
+                var roleRes = S_ChangeCrewRole.Parser.ParseFrom(data);
+                Console.WriteLine(roleRes.Success ? "[Crew] 역할 변경 완료" : $"[Crew] 역할 변경 실패: {roleRes.Message}");
+                break;
 
-            case MsgId.S_TOOL_LIST: var tl = S_ToolList.Parser.ParseFrom(data); Console.WriteLine($"[Tool] 보유 {tl.Tools.Count}개"); break;
-            case MsgId.S_BUY_TOOL: Console.WriteLine(S_BuyTool.Parser.ParseFrom(data).Success ? "[Tool] 구매 성공" : "[Tool] 구매 실패"); break;
-            case MsgId.S_EQUIP_TOOL: Console.WriteLine(S_EquipTool.Parser.ParseFrom(data).Success ? "[Tool] 장착 성공" : "[Tool] 장착 실패"); break;
-            case MsgId.S_UNEQUIP_TOOL: Console.WriteLine(S_UnequipTool.Parser.ParseFrom(data).Success ? "[Tool] 해제 성공" : "[Tool] 해제 실패"); break;
+            // MegaCorp
+            case MsgId.S_ENTER_MEGACORP:
+                var em = S_EnterMegaCorp.Parser.ParseFrom(data);
+                Console.WriteLine(em.Success ? $"[MegaCorp] 입장: {em.StageName}" : $"[MegaCorp] 실패: {em.Message}");
+                break;
+            case MsgId.S_CLEAR_MEGACORP:
+                var cm = S_ClearMegaCorp.Parser.ParseFrom(data);
+                Console.WriteLine(cm.Success ? $"[MegaCorp] 클리어! 보상: {cm.RewardCredit}G" : $"[MegaCorp] 실패: {cm.Message}");
+                break;
+            case MsgId.S_MEGACORP_INFO:
+                var mi = S_MegaCorpInfo.Parser.ParseFrom(data);
+                Console.WriteLine($"[MegaCorp] 현재 스테이지: {mi.CurrentStageId}");
+                break;
 
-            // [수정] Infamy 핸들러 (C_FORMAT / C_BUY_SKILL)
+            // Tool
+            case MsgId.S_TOOL_LIST:
+                var tl = S_ToolList.Parser.ParseFrom(data);
+                Console.WriteLine($"[Tool] 보유 {tl.Tools.Count}개");
+                foreach (var t in tl.Tools)
+                    Console.WriteLine($"  - [{t.ToolId}] {(t.IsEquipped ? "<장착>" : "")}");
+                break;
+            case MsgId.S_BUY_TOOL:
+                var bt = S_BuyTool.Parser.ParseFrom(data);
+                Console.WriteLine(bt.Success ? "[Tool] 구매 성공" : $"[Tool] 구매 실패: {bt.Message}");
+                break;
+            case MsgId.S_EQUIP_TOOL:
+                var et = S_EquipTool.Parser.ParseFrom(data);
+                Console.WriteLine(et.Success ? "[Tool] 장착 성공" : $"[Tool] 장착 실패: {et.Message}");
+                break;
+            case MsgId.S_UNEQUIP_TOOL:
+                var ut = S_UnequipTool.Parser.ParseFrom(data);
+                Console.WriteLine(ut.Success ? "[Tool] 해제 성공" : $"[Tool] 해제 실패: {ut.Message}");
+                break;
+
+            // Infamy
             case MsgId.S_FORMAT:
                 var fmt = S_Format.Parser.ParseFrom(data);
                 if (fmt.Success)
                 {
-                    Console.WriteLine("\n🎉 [Format SUCCESS] 신분 세탁 완료!");
-                    Console.WriteLine($"   새 악명 레벨: {fmt.NewInfamyLevel}");
-                    Console.WriteLine($"   획득 포인트: {fmt.EarnedPoints} (총 {fmt.TotalPoints})");
-                    Console.WriteLine($"   {fmt.Message}");
+                    Console.WriteLine("\n[Format] 신분 세탁 완료!");
+                    Console.WriteLine($"  새 악명 레벨: {fmt.NewInfamyLevel}");
+                    Console.WriteLine($"  획득 포인트: {fmt.EarnedPoints} (총 {fmt.TotalPoints})");
+                    Console.WriteLine($"  {fmt.Message}");
                 }
                 else
                 {
-                    Console.WriteLine($"\n⚠️ [Format FAILED] {fmt.Message}");
+                    Console.WriteLine($"[Format] 실패: {fmt.Message}");
+                }
+                break;
+            case MsgId.S_BUY_SKILL:
+                var skill = S_BuySkill.Parser.ParseFrom(data);
+                Console.WriteLine(skill.Success
+                    ? $"[Skill] 구매 성공! 남은 포인트: {skill.RemainPoints}"
+                    : $"[Skill] 구매 실패: {skill.Message}");
+                break;
+
+            // Daily Dungeon
+            case MsgId.S_DAILY_DUNGEON_INFO:
+                var di = S_DailyDungeonInfo.Parser.ParseFrom(data);
+                Console.WriteLine("\n[DailyDungeon] 남은 클리어 횟수");
+                Console.WriteLine($"  크레딧 던전: {di.CreditClearsLeft}/{di.MaxClears}");
+                Console.WriteLine($"  툴 던전:     {di.ToolClearsLeft}/{di.MaxClears}");
+                break;
+            case MsgId.S_ENTER_DAILY_DUNGEON:
+                var ed = S_EnterDailyDungeon.Parser.ParseFrom(data);
+                if (ed.Success)
+                {
+                    string typeName = ed.DungeonType == 0 ? "크레딧" : "툴";
+                    string[] diffNames = { "쉬움", "보통", "어려움", "극악" };
+                    string diffName = ed.Difficulty >= 0 && ed.Difficulty < diffNames.Length ? diffNames[ed.Difficulty] : "???";
+                    Console.WriteLine($"[DailyDungeon] {typeName} 던전 입장 ({diffName})");
+                }
+                else
+                {
+                    Console.WriteLine($"[DailyDungeon] 입장 실패: {ed.Message}");
+                }
+                break;
+            case MsgId.S_CLEAR_DAILY_DUNGEON:
+                var cd = S_ClearDailyDungeon.Parser.ParseFrom(data);
+                if (cd.Success)
+                {
+                    Console.WriteLine("\n[DailyDungeon] 클리어!");
+                    if (cd.RewardCredit > 0)
+                        Console.WriteLine($"  보상 크레딧: {cd.RewardCredit}");
+                    if (cd.RewardTools.Count > 0)
+                        Console.WriteLine($"  획득 툴: [{string.Join(", ", cd.RewardTools)}]");
+                    Console.WriteLine($"  남은 횟수: {cd.RemainingClears}");
+                }
+                else
+                {
+                    Console.WriteLine($"[DailyDungeon] 클리어 실패: {cd.Message}");
                 }
                 break;
 
-            case MsgId.S_BUY_SKILL:
-                var skill = S_BuySkill.Parser.ParseFrom(data);
-                if (skill.Success)
-                    Console.WriteLine($"[Skill] 구매 성공! 남은 포인트: {skill.RemainPoints}");
+            // World Event
+            case MsgId.S_WORLD_EVENT_INFO:
+                var wei = S_WorldEventInfo.Parser.ParseFrom(data);
+                if (wei.ActiveEvents.Count == 0)
+                {
+                    Console.WriteLine("\n[WorldEvent] 현재 활성 이벤트 없음");
+                }
                 else
-                    Console.WriteLine($"[Skill] 구매 실패: {skill.Message}");
+                {
+                    Console.WriteLine($"\n[WorldEvent] 활성 이벤트 {wei.ActiveEvents.Count}개");
+                    foreach (var ev in wei.ActiveEvents)
+                    {
+                        Console.WriteLine($"  [{ev.EventId}] {ev.EventName} (크레딧 {ev.CreditMultiplier}x, 드랍 {ev.DropRateMultiplier}x, 남은시간 {ev.RemainingSeconds}s)");
+                        Console.WriteLine($"        {ev.Description}");
+                    }
+                }
+                break;
+            case MsgId.S_WORLD_EVENT_START:
+                var wes = S_WorldEventStart.Parser.ParseFrom(data);
+                Console.WriteLine($"\n{wes.AlertMessage}");
+                if (wes.EventData != null)
+                {
+                    Console.WriteLine($"  이벤트: {wes.EventData.EventName} ({wes.EventData.RemainingSeconds}s)");
+                    Console.WriteLine($"  크레딧 {wes.EventData.CreditMultiplier}x | 드랍 {wes.EventData.DropRateMultiplier}x");
+                }
+                break;
+            case MsgId.S_WORLD_EVENT_END:
+                var wee = S_WorldEventEnd.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[WorldEvent] 이벤트 종료: {wee.Message}");
                 break;
 
+            // Error
             case MsgId.S_ERROR:
                 var err = S_Error.Parser.ParseFrom(data);
-                Console.WriteLine($"[Server Error] {err.ErrorMsg} (Code: {err.ErrorCode})");
+                Console.WriteLine($"[Error] {err.ErrorMsg} (Code: {err.ErrorCode})");
                 break;
 
             default:

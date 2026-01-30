@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS users (
     level INT DEFAULT 1,
     exp BIGINT DEFAULT 0,
     crew_id INT DEFAULT 0,
+    crew_role INT DEFAULT 0,           -- 크루 역할 (0=없음, 1=일반, 2=간부, 3=크루장)
+    total_donated BIGINT DEFAULT 0,    -- 크루 기부 누적 크레딧
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -50,6 +52,9 @@ CREATE TABLE IF NOT EXISTS crews (
     name VARCHAR(30) NOT NULL UNIQUE,  -- 크루 이름 중복 불가
     leader_uid BIGINT NOT NULL,        -- 길드장 UID
     notice TEXT,                       -- 공지사항
+    crew_level INT DEFAULT 1,          -- 크루 레벨
+    crew_exp BIGINT DEFAULT 0,         -- 크루 경험치
+    total_donations BIGINT DEFAULT 0,  -- 총 기부 크레딧
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

@@ -78,7 +78,7 @@ void GrowthSystem::HandleUpgradeSuccess(std::shared_ptr<User> user, int32_t type
     res.set_success(true);
     res.set_hardware_type(type);
     res.set_new_level(newLevel);
-    res.set_remain_gold(user->GetCredits());  // 남은 크레딧 동기화
+    res.set_remain_credits(user->GetCredits());  // 남은 크레딧 동기화
     res.set_message("업그레이드 성공!");
 
     user->Send(Protocol::PacketId::S_UPGRADE_HARDWARE, res);
@@ -92,7 +92,7 @@ void GrowthSystem::SendFailure(std::shared_ptr<User> user, int32_t type, const s
     res.set_success(false);
     res.set_hardware_type(type);
     res.set_new_level(0);
-    res.set_remain_gold(user->GetCredits());
+    res.set_remain_credits(user->GetCredits());
     res.set_message(msg);
 
     user->Send(Protocol::PacketId::S_UPGRADE_HARDWARE, res);

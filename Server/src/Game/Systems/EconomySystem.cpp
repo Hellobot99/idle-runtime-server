@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "LevelSystem.h"
+#include "WorldEventSystem.h"
 
 EconomySystem::EconomySystem(LevelSystem* levelSystem) : levelSystem_(levelSystem) {}
 
@@ -77,6 +78,11 @@ int64_t EconomySystem::CalculateIncomePerTick(std::shared_ptr<User> user) {
 
     // 크레딧 획득량 % 보너스 (INCOME_CREDIT_PER)
     finalIncome *= (1.0 + toolBonus.incomeCreditPer);
+
+    // 월드 이벤트 배율 적용
+    if (worldEventSystem_) {
+        finalIncome *= worldEventSystem_->GetCreditMultiplier();
+    }
 
     return static_cast<int64_t>(finalIncome);
 }

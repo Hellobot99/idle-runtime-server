@@ -47,9 +47,24 @@ class UserDAO {
     static bool RemoveUserTool(sql::Connection* con, int64_t userId, int toolId);
     static bool SaveEquippedTools(sql::Connection* con, int64_t userId, const std::vector<int>& equippedTools);
 
+    // ===== 일일 던전 =====
+    static bool LoadDailyDungeon(sql::Connection* con, int64_t userId, DailyDungeonProgress& outData);
+    static bool SaveDailyDungeonClear(sql::Connection* con, int64_t userId, int32_t dungeonType,
+                                       int32_t newClearCount, const std::string& dateStr);
+
     // ===== 악명 시스템 =====
     static bool LoadUserSkills(sql::Connection* con, int64_t userId, std::vector<int>& outSkills);
     static bool AddUserSkill(sql::Connection* con, int64_t userId, int skillId);
     static bool SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t newInfamyLevel,
                                   int64_t newInfamyPoints, int32_t startLevel);
+
+    // ===== 크루 기부 =====
+    static bool SaveCrewDonation(sql::Connection* con, int32_t crewId, int32_t crewLevel,
+                                  int64_t crewExp, int64_t totalDonations);
+    static bool SaveUserTotalDonated(sql::Connection* con, int64_t userId, int64_t totalDonated);
+    static int64_t LoadUserTotalDonated(sql::Connection* con, int64_t userId);
+
+    // ===== 크루 관리 =====
+    static bool SaveCrewNotice(sql::Connection* con, int32_t crewId, const std::string& notice);
+    static bool UpdateUserCrewRole(sql::Connection* con, uint64_t userId, int32_t role);
 };

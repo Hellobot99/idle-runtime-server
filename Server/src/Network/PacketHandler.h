@@ -35,6 +35,11 @@ class PacketHandler {
     static void HandleCrewMemberListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewMemberList& pkt);
     static void HandleKickCrewMemberReq(std::shared_ptr<ClientSession> session, const Protocol::C_KickCrewMember& pkt);
     static void HandleLeaveCrewReq(std::shared_ptr<ClientSession> session, const Protocol::C_LeaveCrew& pkt);
+    static void HandleCrewDonateReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewDonate& pkt);
+    static void HandleCrewInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewInfo& pkt);
+    static void HandleCrewRankingReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewRanking& pkt);
+    static void HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session, const Protocol::C_UpdateCrewNotice& pkt);
+    static void HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeCrewRole& pkt);
     static void HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
                                          const Protocol::C_UpgradeHardware& pkt);
 
@@ -52,4 +57,12 @@ class PacketHandler {
     // [8] 악명 관련 핸들러
     static void HandleFormatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Format& pkt);
     static void HandleBuySkillReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuySkill& pkt);
+
+    // [9] 일일 던전 관련 핸들러
+    static void HandleDailyDungeonInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_DailyDungeonInfo& pkt);
+    static void HandleEnterDailyDungeonReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterDailyDungeon& pkt);
+    static void HandleClearDailyDungeonReq(std::shared_ptr<ClientSession> session, const Protocol::C_ClearDailyDungeon& pkt);
+
+    // [10] 월드 이벤트 관련 핸들러
+    static void HandleWorldEventInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_WorldEventInfo& pkt);
 };

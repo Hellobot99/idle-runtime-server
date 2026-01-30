@@ -110,6 +110,31 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             if (pkt.ParseFromArray(buffer, len)) HandleLeaveCrewReq(session, pkt);
             break;
         }
+        case Protocol::PacketId::C_CREW_DONATE: {
+            Protocol::C_CrewDonate pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleCrewDonateReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CREW_INFO: {
+            Protocol::C_CrewInfo pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleCrewInfoReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CREW_RANKING: {
+            Protocol::C_CrewRanking pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleCrewRankingReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_UPDATE_CREW_NOTICE: {
+            Protocol::C_UpdateCrewNotice pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleUpdateCrewNoticeReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CHANGE_CREW_ROLE: {
+            Protocol::C_ChangeCrewRole pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleChangeCrewRoleReq(session, pkt);
+            break;
+        }
 
         // --- 메가코프 ---
         case Protocol::PacketId::C_ENTER_MEGACORP: {
@@ -159,6 +184,30 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
         case Protocol::PacketId::C_BUY_SKILL: {
             Protocol::C_BuySkill pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleBuySkillReq(session, pkt);
+            break;
+        }
+
+        // --- 일일 던전 ---
+        case Protocol::PacketId::C_DAILY_DUNGEON_INFO: {
+            Protocol::C_DailyDungeonInfo pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleDailyDungeonInfoReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_ENTER_DAILY_DUNGEON: {
+            Protocol::C_EnterDailyDungeon pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleEnterDailyDungeonReq(session, pkt);
+            break;
+        }
+        case Protocol::PacketId::C_CLEAR_DAILY_DUNGEON: {
+            Protocol::C_ClearDailyDungeon pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleClearDailyDungeonReq(session, pkt);
+            break;
+        }
+
+        // --- 월드 이벤트 ---
+        case Protocol::PacketId::C_WORLD_EVENT_INFO: {
+            Protocol::C_WorldEventInfo pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleWorldEventInfoReq(session, pkt);
             break;
         }
 
@@ -331,6 +380,41 @@ void PacketHandler::HandleLeaveCrewReq(std::shared_ptr<ClientSession> session, c
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
+// 8. 크루 기부
+void PacketHandler::HandleCrewDonateReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewDonate& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CrewDonateCommand>(session->GetSessionId(), pkt.amount());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 9. 크루 상세 정보
+void PacketHandler::HandleCrewInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewInfo& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CrewInfoCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 10. 크루 랭킹
+void PacketHandler::HandleCrewRankingReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewRanking& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CrewRankingCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 11. 크루 공지 수정
+void PacketHandler::HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session, const Protocol::C_UpdateCrewNotice& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<UpdateCrewNoticeCommand>(session->GetSessionId(), pkt.notice());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// 12. 크루 역할 변경
+void PacketHandler::HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeCrewRole& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<ChangeCrewRoleCommand>(session->GetSessionId(), pkt.target_uid(), static_cast<int32_t>(pkt.new_role()));
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
 void PacketHandler::HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
                                              const Protocol::C_UpgradeHardware& pkt) {
     if (session->GetPlayerId() == 0) return;
@@ -413,5 +497,47 @@ void PacketHandler::HandleBuySkillReq(std::shared_ptr<ClientSession> session, co
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<BuySkillCommand>(session->GetSessionId(), pkt.skill_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 일일 던전 관련
+// =============================================================
+
+void PacketHandler::HandleDailyDungeonInfoReq(std::shared_ptr<ClientSession> session,
+                                               const Protocol::C_DailyDungeonInfo& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<DailyDungeonInfoCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleEnterDailyDungeonReq(std::shared_ptr<ClientSession> session,
+                                                const Protocol::C_EnterDailyDungeon& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<EnterDailyDungeonCommand>(
+        session->GetSessionId(), pkt.dungeon_type(), pkt.difficulty());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleClearDailyDungeonReq(std::shared_ptr<ClientSession> session,
+                                                const Protocol::C_ClearDailyDungeon& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<ClearDailyDungeonCommand>(
+        session->GetSessionId(), pkt.dungeon_type(), pkt.difficulty());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 월드 이벤트 관련
+// =============================================================
+
+void PacketHandler::HandleWorldEventInfoReq(std::shared_ptr<ClientSession> session,
+                                             const Protocol::C_WorldEventInfo& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<WorldEventInfoCommand>(session->GetSessionId());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

@@ -1,5 +1,6 @@
 #include "Command.h"
 
+#include <algorithm>
 #include <iostream>
 
 #include "../Game/GameLogic.h"
@@ -122,12 +123,17 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
         user->AddSkill(skillId);
     }
 
+    // 일일 던전 데이터 반영
+    user->SetDailyCreditClears(data_.dailyDungeon.creditClearCount);
+    user->SetDailyToolClears(data_.dailyDungeon.toolClearCount);
+    user->SetLastDungeonDate(data_.dailyDungeon.lastClearDate);
+
     // 2. 응답 패킷 생성 (S_PLAYER_INFO)
     Protocol::S_PlayerInfo res;
     res.set_player_uid(user->GetPlayerId());
     res.set_nickname(user->GetNickname());
 
-    res.set_gold(user->GetCredits());
+    res.set_credits(user->GetCredits());
     res.set_dia(0);
     res.set_level(user->GetLevel());
     res.set_exp(user->GetExp());
@@ -394,8 +400,6 @@ void CreateCrewCommand::Execute(GameLogic& logic) {
 
     // 이미 크루에 가입되어 있는지 확인
     if (user->GetCrewId() != 0) {
-        std::cout << "[CreateCrewCommand] User already in crew - PlayerID: " << user->GetPlayerId()
-                  << ", CurrentCrewID: " << user->GetCrewId() << std::endl;
         Protocol::S_CreateCrew res;
         res.set_success(false);
         res.set_message("이미 가입된 크루가 있습니다.");
@@ -403,8 +407,29 @@ void CreateCrewCommand::Execute(GameLogic& logic) {
         return;
     }
 
+    // 생성 조건: 레벨 10 이상
+    if (user->GetLevel() < 10) {
+        Protocol::S_CreateCrew res;
+        res.set_success(false);
+        res.set_message("크루 생성은 레벨 10 이상부터 가능합니다.");
+        user->Send(Protocol::PacketId::S_CREATE_CREW, res);
+        return;
+    }
+
+    // 생성 조건: 크레딧 10,000 소모
+    if (user->GetCredits() < 10000) {
+        Protocol::S_CreateCrew res;
+        res.set_success(false);
+        res.set_message("크루 생성에 10,000 크레딧이 필요합니다.");
+        user->Send(Protocol::PacketId::S_CREATE_CREW, res);
+        return;
+    }
+
+    // 크레딧 차감
+    user->SpendCredits(10000);
+    PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
+
     // 크루 매니저를 통해 실제 생성 (비동기 처리)
-    // 패킷 전송과 User의 crewId 설정은 CrewManager의 콜백에서 처리됨
     std::cout << "[CreateCrewCommand] Forwarding to CrewManager - Name: " << name_ << std::endl;
     logic.GetCrewManager()->CreateCrew(name_, user->GetPlayerId(), notice_, sessionId_, logic.GetUserManager());
 }
@@ -507,10 +532,8 @@ void JoinCrewAcceptCommand::Execute(GameLogic& logic) {
         return;
     }
 
-    // 크루장 권한 확인
-    if (crew->GetLeaderId() != masterUser->GetPlayerId()) {
-        std::cout << "[JoinCrewAcceptCommand] Permission denied - User " << masterUser->GetPlayerId()
-                  << " is not the crew leader. Leader: " << crew->GetLeaderId() << std::endl;
+    // 크루장/간부 권한 확인
+    if (!crew->IsLeaderOrSubMaster(masterUser->GetPlayerId())) {
         Protocol::S_JoinCrewAccept res;
         res.set_success(false);
         res.set_is_accept(false);
@@ -520,8 +543,15 @@ void JoinCrewAcceptCommand::Execute(GameLogic& logic) {
     }
 
     if (isAccept_ && crew) {
-        std::cout << "[JoinCrewAcceptCommand] Processing acceptance - CrewID: " << crewId
-                  << ", CrewName: " << crew->GetName() << std::endl;
+        // 정원 체크
+        if (crew->GetMemberCount() >= crew->GetMaxMemberCount()) {
+            Protocol::S_JoinCrewAccept res;
+            res.set_success(false);
+            res.set_is_accept(false);
+            res.set_target_nickname("");
+            masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+            return;
+        }
 
         // 신청한 유저 찾기
         auto targetUser = logic.GetUserManager()->FindUser(targetUid_);
@@ -583,38 +613,19 @@ void CrewMemberListCommand::Execute(GameLogic& logic) {
     for (uint64_t memberId : memberIds) {
         auto* memberInfo = res.add_members();
         memberInfo->set_player_uid(memberId);
+        memberInfo->set_role(crew->GetMemberRole(memberId));
 
         // UserManager에서 온라인 여부 확인
         auto memberUser = logic.GetUserManager()->FindUser(memberId);
         if (memberUser) {
-            // 온라인 사용자
             memberInfo->set_nickname(memberUser->GetNickname());
             memberInfo->set_is_online(true);
-            memberInfo->set_level(1);  // TODO: 실제 레벨 정보 가져오기
-
-            // 리더 여부 확인
-            if (memberId == crew->GetLeaderId()) {
-                memberInfo->set_role(Protocol::ROLE_MASTER);
-            } else {
-                memberInfo->set_role(Protocol::ROLE_MEMBER);
-            }
-
-            std::cout << "[CrewMemberListCommand] Member - UID: " << memberId << ", Nick: " << memberUser->GetNickname()
-                      << ", Online: true, Role: " << memberInfo->role() << std::endl;
+            memberInfo->set_level(memberUser->GetLevel());
+            memberInfo->set_infamy_level(memberUser->GetInfamyLevel());
         } else {
-            // 오프라인 사용자 (TODO: DB에서 닉네임 조회 필요)
             memberInfo->set_nickname("Offline User");
             memberInfo->set_is_online(false);
-            memberInfo->set_level(1);
-
-            if (memberId == crew->GetLeaderId()) {
-                memberInfo->set_role(Protocol::ROLE_MASTER);
-            } else {
-                memberInfo->set_role(Protocol::ROLE_MEMBER);
-            }
-
-            std::cout << "[CrewMemberListCommand] Member - UID: " << memberId << ", Offline (nickname unavailable)"
-                      << std::endl;
+            memberInfo->set_level(0);
         }
     }
 
@@ -639,13 +650,12 @@ void KickCrewMemberCommand::Execute(GameLogic& logic) {
         return;
     }
 
-    // 크루장 권한 확인
-    if (crew->GetLeaderId() != masterUser->GetPlayerId()) {
-        std::cout << "[KickCrewMemberCommand] Permission denied - User " << masterUser->GetPlayerId()
-                  << " is not the crew leader. Leader: " << crew->GetLeaderId() << std::endl;
+    // 크루장/간부 권한 확인
+    if (!crew->IsLeaderOrSubMaster(masterUser->GetPlayerId())) {
         Protocol::S_KickCrewMember res;
         res.set_success(false);
         res.set_target_uid(targetUid_);
+        res.set_message("추방 권한이 없습니다.");
         masterUser->Send(Protocol::PacketId::S_KICK_CREW_MEMBER, res);
         return;
     }
@@ -735,6 +745,88 @@ void LeaveCrewCommand::Execute(GameLogic& logic) {
     }
 }
 
+// 8. 크루 기부
+void CrewDonateCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_CrewDonate res;
+
+    // 크루 소속 확인
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        res.set_success(false);
+        res.set_message("소속된 크루가 없습니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    // 최소 기부 금액 체크
+    if (amount_ < 100) {
+        res.set_success(false);
+        res.set_message("최소 기부 금액은 100 크레딧입니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    // 크레딧 부족 체크
+    if (user->GetCredits() < static_cast<uint64_t>(amount_)) {
+        res.set_success(false);
+        res.set_message("크레딧이 부족합니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    auto crew = logic.GetCrewManager()->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("크루 정보를 찾을 수 없습니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    // 1. 크레딧 차감
+    user->SpendCredits(amount_);
+
+    // 2. 크루 경험치/레벨 갱신
+    int32_t levelUps = crew->AddDonation(amount_);
+
+    // 3. 유저 누적 기부 추적 (메모리에서는 별도 변수 없이 DB만 갱신)
+    // DB 비동기 저장
+    PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
+    PersistenceManager::Instance().SaveCrewDonation(
+        crewId, crew->GetCrewLevel(), crew->GetCrewExp(), crew->GetTotalDonations());
+
+    // 4. 응답 전송
+    res.set_success(true);
+    res.set_message("기부 완료! +" + std::to_string(amount_) + " 크레딧");
+    res.set_my_total_donated(amount_);  // 이번 기부액 (누적은 DB에서 관리)
+    res.set_crew_level(crew->GetCrewLevel());
+    res.set_crew_exp(crew->GetCrewExp());
+    user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+
+    std::cout << "[CrewDonate] PlayerID: " << user->GetPlayerId()
+              << " donated " << amount_ << " credits to CrewID: " << crewId
+              << " (Level: " << crew->GetCrewLevel()
+              << ", Exp: " << crew->GetCrewExp()
+              << "/" << crew->GetExpToNext() << ")" << std::endl;
+
+    // 5. 레벨업 시 크루 전체에 알림
+    if (levelUps > 0) {
+        Protocol::S_Chat notice;
+        notice.set_nickname("SYSTEM");
+        notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 "
+                          + std::to_string(crew->GetCrewLevel()) + "로 상승했습니다!");
+        notice.set_type(Protocol::CHAT_TYPE_CREW);
+        crew->Broadcast(Protocol::PacketId::S_CHAT, notice, logic.GetUserManager());
+        std::cout << "[CrewDonate] Crew level up! CrewID: " << crewId
+                  << " -> Level " << crew->GetCrewLevel() << std::endl;
+    }
+}
+
 void UpgradeHardwareCommand::Execute(GameLogic& logic) {
     auto session = g_Server->GetSession(sessionId_);
     if (session) {
@@ -743,6 +835,211 @@ void UpgradeHardwareCommand::Execute(GameLogic& logic) {
             logic.GetGrowthSystem()->TryUpgrade(user, type_);
         }
     }
+}
+
+// 9. 크루 상세 정보 조회
+void CrewInfoCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        // 크루 미소속 시 빈 응답
+        Protocol::S_CrewInfo res;
+        res.set_crew_id(0);
+        user->Send(Protocol::PacketId::S_CREW_INFO, res);
+        return;
+    }
+
+    auto crew = logic.GetCrewManager()->GetCrew(crewId);
+    if (!crew) return;
+
+    Protocol::S_CrewInfo res;
+    res.set_crew_id(crew->GetCrewId());
+    res.set_name(crew->GetName());
+    res.set_crew_level(crew->GetCrewLevel());
+    res.set_crew_exp(crew->GetCrewExp());
+    res.set_exp_to_next(crew->GetExpToNext());
+    res.set_total_donations(crew->GetTotalDonations());
+    res.set_member_count(crew->GetMemberCount());
+    res.set_max_member_count(crew->GetMaxMemberCount());
+    res.set_notice(crew->GetNotice());
+
+    auto* buffs = res.mutable_buffs();
+    auto crewBuffs = crew->CalculateBuffs();
+    buffs->set_hacking_speed_bonus(crewBuffs.hacking_speed_bonus());
+    buffs->set_cps_bonus(crewBuffs.cps_bonus());
+    buffs->set_credit_bonus(crewBuffs.credit_bonus());
+    buffs->set_drop_rate_bonus(crewBuffs.drop_rate_bonus());
+
+    user->Send(Protocol::PacketId::S_CREW_INFO, res);
+}
+
+// 10. 크루 랭킹
+void CrewRankingCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto allCrews = logic.GetCrewManager()->GetAllCrews();
+
+    // 레벨 내림차순, 같으면 총 기부 내림차순 정렬
+    std::sort(allCrews.begin(), allCrews.end(),
+              [](const std::shared_ptr<Crew>& a, const std::shared_ptr<Crew>& b) {
+                  if (a->GetCrewLevel() != b->GetCrewLevel())
+                      return a->GetCrewLevel() > b->GetCrewLevel();
+                  return a->GetTotalDonations() > b->GetTotalDonations();
+              });
+
+    Protocol::S_CrewRanking res;
+    int rank = 1;
+    for (const auto& crew : allCrews) {
+        if (rank > 50) break;  // 상위 50개만
+        auto* info = res.add_rankings();
+        info->set_rank(rank++);
+        info->set_crew_id(crew->GetCrewId());
+        info->set_crew_name(crew->GetName());
+        info->set_crew_level(crew->GetCrewLevel());
+        info->set_member_count(crew->GetMemberCount());
+        info->set_total_donations(crew->GetTotalDonations());
+    }
+
+    user->Send(Protocol::PacketId::S_CREW_RANKING, res);
+}
+
+// 11. 크루 공지 수정
+void UpdateCrewNoticeCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_UpdateCrewNotice res;
+
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        res.set_success(false);
+        res.set_message("소속된 크루가 없습니다.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    auto crew = logic.GetCrewManager()->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("크루 정보를 찾을 수 없습니다.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    // 크루장/간부만 공지 수정 가능
+    if (!crew->IsLeaderOrSubMaster(user->GetPlayerId())) {
+        res.set_success(false);
+        res.set_message("공지 수정 권한이 없습니다.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    // 공지 길이 제한
+    if (notice_.length() > 200) {
+        res.set_success(false);
+        res.set_message("공지는 200자 이하로 입력해주세요.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    // 메모리 업데이트
+    crew->SetNotice(notice_);
+
+    // DB 비동기 저장
+    PersistenceManager::Instance().SaveCrewNotice(crewId, notice_);
+
+    res.set_success(true);
+    res.set_message("공지가 수정되었습니다.");
+    user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+
+    std::cout << "[CrewNotice] CrewID: " << crewId << " notice updated by " << user->GetNickname() << std::endl;
+}
+
+// 12. 크루 역할 변경
+void ChangeCrewRoleCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_ChangeCrewRole res;
+
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        res.set_success(false);
+        res.set_message("소속된 크루가 없습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    auto crew = logic.GetCrewManager()->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("크루 정보를 찾을 수 없습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    // 크루장만 역할 변경 가능
+    if (crew->GetLeaderId() != user->GetPlayerId()) {
+        res.set_success(false);
+        res.set_message("역할 변경은 크루장만 가능합니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    // 자기 자신의 역할은 변경 불가
+    if (targetUid_ == user->GetPlayerId()) {
+        res.set_success(false);
+        res.set_message("자신의 역할은 변경할 수 없습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    // 대상이 크루원인지 확인
+    if (!crew->IsMember(targetUid_)) {
+        res.set_success(false);
+        res.set_message("해당 유저는 크루원이 아닙니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    // MEMBER 또는 SUB_MASTER만 설정 가능 (MASTER는 변경 불가)
+    if (newRole_ != Protocol::ROLE_MEMBER && newRole_ != Protocol::ROLE_SUB_MASTER) {
+        res.set_success(false);
+        res.set_message("일반/간부 역할만 지정할 수 있습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    auto newRole = static_cast<Protocol::CrewRole>(newRole_);
+
+    // 메모리 업데이트
+    crew->SetMemberRole(targetUid_, newRole);
+
+    // DB 비동기 저장
+    PersistenceManager::Instance().UpdateUserCrewRole(targetUid_, newRole_);
+
+    std::string roleName = (newRole_ == Protocol::ROLE_SUB_MASTER) ? "간부" : "일반";
+    res.set_success(true);
+    res.set_message("역할이 " + roleName + "(으)로 변경되었습니다.");
+    user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+
+    std::cout << "[CrewRole] TargetUID: " << targetUid_ << " -> " << roleName
+              << " by " << user->GetNickname() << std::endl;
 }
 
 // =============================================================
@@ -1043,4 +1340,118 @@ void BuySkillCommand::Execute(GameLogic& logic) {
     res.set_message(result.message);
 
     user->Send(Protocol::PacketId::S_BUY_SKILL, res);
+}
+
+// =============================================================
+// [9] 일일 던전 시스템
+// =============================================================
+
+#include "../Game/Systems/DailyDungeonSystem.h"
+
+// 1. 던전 정보 조회
+void DailyDungeonInfoCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto system = logic.GetDailyDungeonSystem();
+    if (!system) return;
+
+    system->CheckAndResetDaily(user);
+
+    Protocol::S_DailyDungeonInfo res;
+    res.set_credit_clears_left(system->GetRemainingClears(user, DailyDungeonSystem::DUNGEON_CREDIT));
+    res.set_tool_clears_left(system->GetRemainingClears(user, DailyDungeonSystem::DUNGEON_TOOL));
+    res.set_max_clears(DailyDungeonSystem::MAX_DAILY_CLEARS);
+
+    user->Send(Protocol::PacketId::S_DAILY_DUNGEON_INFO, res);
+}
+
+// 2. 던전 입장
+void EnterDailyDungeonCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto system = logic.GetDailyDungeonSystem();
+    if (!system) return;
+
+    auto result = system->EnterDungeon(user, dungeonType_, difficulty_);
+
+    Protocol::S_EnterDailyDungeon res;
+    res.set_success(result.success);
+    res.set_dungeon_type(dungeonType_);
+    res.set_difficulty(difficulty_);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_ENTER_DAILY_DUNGEON, res);
+}
+
+// 3. 던전 클리어
+void ClearDailyDungeonCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto system = logic.GetDailyDungeonSystem();
+    if (!system) return;
+
+    auto result = system->ClearDungeon(user, dungeonType_, difficulty_);
+
+    Protocol::S_ClearDailyDungeon res;
+    res.set_success(result.success);
+    res.set_dungeon_type(result.dungeonType);
+    res.set_difficulty(result.difficulty);
+    res.set_reward_credit(result.rewardCredit);
+    for (int toolId : result.rewardTools) {
+        res.add_reward_tools(toolId);
+    }
+    res.set_remaining_clears(result.remainingClears);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_CLEAR_DAILY_DUNGEON, res);
+}
+
+// =============================================================
+// [10] 월드 이벤트 시스템
+// =============================================================
+
+#include "../Game/Systems/WorldEventSystem.h"
+
+// 1. 활성 이벤트 조회
+void WorldEventInfoCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto system = logic.GetWorldEventSystem();
+    if (!system) return;
+
+    auto events = system->GetActiveEvents();
+
+    Protocol::S_WorldEventInfo res;
+    auto now = std::chrono::steady_clock::now();
+    for (const auto& event : events) {
+        auto* data = res.add_active_events();
+        data->set_event_id(event.eventId);
+        data->set_event_type(event.eventType);
+        data->set_event_name(event.eventName);
+        data->set_description(event.description);
+        data->set_credit_multiplier(event.creditMultiplier);
+        data->set_drop_rate_multiplier(event.dropRateMultiplier);
+
+        auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(now - event.startTime).count();
+        int32_t remaining = event.durationSeconds - static_cast<int32_t>(elapsed);
+        data->set_remaining_seconds(remaining > 0 ? remaining : 0);
+    }
+
+    user->Send(Protocol::PacketId::S_WORLD_EVENT_INFO, res);
 }

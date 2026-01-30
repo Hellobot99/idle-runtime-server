@@ -92,7 +92,7 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
     Protocol::S_PlayerInfo infoUpdate;
     infoUpdate.set_player_uid(user->GetPlayerId());
     infoUpdate.set_nickname(user->GetNickname());
-    infoUpdate.set_gold(user->GetCredits());
+    infoUpdate.set_credits(user->GetCredits());
     infoUpdate.set_level(user->GetLevel());
     infoUpdate.set_exp(user->GetExp());
     infoUpdate.set_cpu_level(user->GetCpuLevel());

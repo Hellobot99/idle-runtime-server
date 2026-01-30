@@ -14,7 +14,9 @@
 #include "Systems/LevelSystem.h"
 #include "Systems/MegaCorpSystem.h"
 #include "Systems/InfamySystem.h"
+#include "Systems/DailyDungeonSystem.h"
 #include "Systems/SocialSystem.h"
+#include "Systems/WorldEventSystem.h"
 
 extern Server* g_Server;
 
@@ -30,10 +32,13 @@ GameLogic::GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue) : i
     socialSystem_ = std::make_unique<SocialSystem>();
     megaCorpSystem_ = std::make_unique<MegaCorpSystem>();
     infamySystem_ = std::make_unique<InfamySystem>();
+    dailyDungeonSystem_ = std::make_unique<DailyDungeonSystem>();
+    worldEventSystem_ = std::make_unique<WorldEventSystem>();
 
     // 3. 시스템 간 연결 설정
     megaCorpSystem_->SetEconomySystem(economySystem_.get());
     megaCorpSystem_->SetSocialSystem(socialSystem_.get());
+    economySystem_->SetWorldEventSystem(worldEventSystem_.get());
 
     std::cout << "[GameLogic] Managers and Systems created." << std::endl;
 }
@@ -88,6 +93,11 @@ void GameLogic::Run() {
         // 경제 시스템: 5초마다 돈 지급 체크
         if (economySystem_) {
             economySystem_->Update(dt, *userManager_);
+        }
+
+        // 월드 이벤트 시스템: 이벤트 스케줄링 및 만료 체크
+        if (worldEventSystem_) {
+            worldEventSystem_->Update(dt, *userManager_);
         }
     }
 }

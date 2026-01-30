@@ -58,13 +58,12 @@ PREPARE stmt FROM @sql_credits;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
--- (참고) 만약 기존에 gold 컬럼이 만들어져 있다면 삭제하거나 이름을 바꾸는 로직이 필요할 수 있습니다.
--- 필요하다면 아래 주석을 해제하여 사용하세요.
--- SET @exist_old_gold := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'gold' AND table_schema = '$DB_NAME');
--- SET @sql_old_gold := IF(@exist_old_gold > 0, 'ALTER TABLE users CHANGE COLUMN gold credits BIGINT DEFAULT 1000', 'SELECT "No gold column to rename"');
--- PREPARE stmt FROM @sql_old_gold;
--- EXECUTE stmt;
--- DEALLOCATE PREPARE stmt;
+-- 1-4b. 기존 gold 컬럼이 있다면 credits로 이름 변경 (데이터 보존)
+SET @exist_old_gold := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'gold' AND table_schema = '$DB_NAME');
+SET @sql_old_gold := IF(@exist_old_gold > 0, 'ALTER TABLE users CHANGE COLUMN gold credits BIGINT DEFAULT 1000', 'SELECT "No gold column to rename"');
+PREPARE stmt FROM @sql_old_gold;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
 
 -- 1-5. dia 컬럼 추가 [NEW]
 SET @exist_dia := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'dia' AND table_schema = '$DB_NAME');
@@ -131,8 +130,46 @@ CREATE TABLE IF NOT EXISTS crews (
     name VARCHAR(30) NOT NULL UNIQUE,
     leader_uid BIGINT NOT NULL,
     notice TEXT,
+    crew_level INT DEFAULT 1,
+    crew_exp BIGINT DEFAULT 0,
+    total_donations BIGINT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 6-1. crews 테이블에 crew_level 컬럼 추가 (기존 테이블 마이그레이션)
+SET @exist_crew_level := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'crews' AND column_name = 'crew_level' AND table_schema = '$DB_NAME');
+SET @sql_crew_level := IF(@exist_crew_level = 0, 'ALTER TABLE crews ADD COLUMN crew_level INT DEFAULT 1', 'SELECT "crew_level already exists"');
+PREPARE stmt FROM @sql_crew_level;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 6-2. crews 테이블에 crew_exp 컬럼 추가
+SET @exist_crew_exp := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'crews' AND column_name = 'crew_exp' AND table_schema = '$DB_NAME');
+SET @sql_crew_exp := IF(@exist_crew_exp = 0, 'ALTER TABLE crews ADD COLUMN crew_exp BIGINT DEFAULT 0', 'SELECT "crew_exp already exists"');
+PREPARE stmt FROM @sql_crew_exp;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 6-3. crews 테이블에 total_donations 컬럼 추가
+SET @exist_crew_donations := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'crews' AND column_name = 'total_donations' AND table_schema = '$DB_NAME');
+SET @sql_crew_donations := IF(@exist_crew_donations = 0, 'ALTER TABLE crews ADD COLUMN total_donations BIGINT DEFAULT 0', 'SELECT "total_donations already exists"');
+PREPARE stmt FROM @sql_crew_donations;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-8. total_donated 컬럼 추가 (크루 기부 누적) [NEW]
+SET @exist_total_donated := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'total_donated' AND table_schema = '$DB_NAME');
+SET @sql_total_donated := IF(@exist_total_donated = 0, 'ALTER TABLE users ADD COLUMN total_donated BIGINT DEFAULT 0', 'SELECT "total_donated already exists"');
+PREPARE stmt FROM @sql_total_donated;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-9. crew_role 컬럼 추가 (크루 역할: 0=없음, 1=일반, 2=간부, 3=크루장) [NEW]
+SET @exist_crew_role := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'crew_role' AND table_schema = '$DB_NAME');
+SET @sql_crew_role := IF(@exist_crew_role = 0, 'ALTER TABLE users ADD COLUMN crew_role INT DEFAULT 0', 'SELECT "crew_role already exists"');
+PREPARE stmt FROM @sql_crew_role;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
 
 -- [7] user_progress 테이블 삭제 (레거시 - users 테이블로 대체됨)
 DROP TABLE IF EXISTS user_progress;
@@ -185,6 +222,16 @@ CREATE TABLE IF NOT EXISTS user_skills (
     skill_id INT NOT NULL,
     acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (user_id, skill_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [13] user_daily_dungeon (일일 던전 진행) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_daily_dungeon (
+    user_id BIGINT NOT NULL,
+    dungeon_type TINYINT NOT NULL,   -- 0=크레딧, 1=툴
+    clear_count INT DEFAULT 0,
+    last_clear_date DATE,
+    PRIMARY KEY (user_id, dungeon_type),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 

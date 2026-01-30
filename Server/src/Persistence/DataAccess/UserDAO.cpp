@@ -123,6 +123,9 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
             // 악명 스킬 로드
             LoadUserSkills(con, userId, outData.skills);
 
+            // 일일 던전 로드
+            LoadDailyDungeon(con, userId, outData.dailyDungeon);
+
             return true;
         }
         return false;
@@ -303,7 +306,7 @@ bool UserDAO::RemoveCrewMember(sql::Connection* con, uint64_t userId) {
 
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
-            con->prepareStatement("UPDATE users SET crew_id = 0 WHERE id = ?"));
+            con->prepareStatement("UPDATE users SET crew_id = 0, crew_role = 0 WHERE id = ?"));
         pstmt->setUInt64(1, userId);
         int updatedRows = pstmt->executeUpdate();
         std::cout << "[UserDAO] RemoveCrewMember SUCCESS - UserID: " << userId << ", AffectedRows: " << updatedRows
@@ -327,7 +330,11 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
     try {
         // 1. crews 테이블에서 모든 크루 정보 가져오기
         std::unique_ptr<sql::PreparedStatement> pstmt(
-            con->prepareStatement("SELECT id, name, leader_uid, notice FROM crews"));
+            con->prepareStatement("SELECT id, name, leader_uid, notice, "
+                                  "IFNULL(crew_level, 1) as crew_level, "
+                                  "IFNULL(crew_exp, 0) as crew_exp, "
+                                  "IFNULL(total_donations, 0) as total_donations "
+                                  "FROM crews"));
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
 
         while (res->next()) {
@@ -336,15 +343,21 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
             crew.name = res->getString("name");
             crew.leaderId = res->getUInt64("leader_uid");
             crew.notice = res->getString("notice");
+            crew.crewLevel = res->getInt("crew_level");
+            crew.crewExp = res->getInt64("crew_exp");
+            crew.totalDonations = res->getInt64("total_donations");
 
-            // 2. 이 크루에 속한 모든 멤버 ID 가져오기
+            // 2. 이 크루에 속한 모든 멤버 ID + 역할 가져오기
             std::unique_ptr<sql::PreparedStatement> pstmtMembers(
-                con->prepareStatement("SELECT id FROM users WHERE crew_id = ?"));
+                con->prepareStatement("SELECT id, IFNULL(crew_role, 1) as crew_role FROM users WHERE crew_id = ?"));
             pstmtMembers->setInt(1, crew.crewId);
             std::unique_ptr<sql::ResultSet> resMembers(pstmtMembers->executeQuery());
 
             while (resMembers->next()) {
-                crew.memberIds.push_back(resMembers->getUInt64("id"));
+                uint64_t memberId = resMembers->getUInt64("id");
+                int32_t role = resMembers->getInt("crew_role");
+                crew.memberIds.push_back(memberId);
+                crew.memberRoles[memberId] = role;
             }
 
             crews.push_back(crew);
@@ -589,6 +602,64 @@ bool UserDAO::SaveEquippedTools(sql::Connection* con, int64_t userId, const std:
 }
 
 // =============================================================
+// 일일 던전 DAO 함수들
+// =============================================================
+
+bool UserDAO::LoadDailyDungeon(sql::Connection* con, int64_t userId, DailyDungeonProgress& outData) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "SELECT dungeon_type, clear_count, DATE_FORMAT(last_clear_date, '%Y-%m-%d') as lcd "
+            "FROM user_daily_dungeon WHERE user_id = ?"));
+        pstmt->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+
+        while (res->next()) {
+            int32_t type = res->getInt("dungeon_type");
+            int32_t count = res->getInt("clear_count");
+            std::string date = res->getString("lcd");
+
+            if (type == 0) {
+                outData.creditClearCount = count;
+            } else if (type == 1) {
+                outData.toolClearCount = count;
+            }
+            if (!date.empty()) {
+                outData.lastClearDate = date;
+            }
+        }
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadDailyDungeon Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveDailyDungeonClear(sql::Connection* con, int64_t userId, int32_t dungeonType,
+                                     int32_t newClearCount, const std::string& dateStr) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "INSERT INTO user_daily_dungeon (user_id, dungeon_type, clear_count, last_clear_date) "
+            "VALUES (?, ?, ?, ?) "
+            "ON DUPLICATE KEY UPDATE clear_count = ?, last_clear_date = ?"));
+        pstmt->setInt64(1, userId);
+        pstmt->setInt(2, dungeonType);
+        pstmt->setInt(3, newClearCount);
+        pstmt->setString(4, dateStr);
+        pstmt->setInt(5, newClearCount);
+        pstmt->setString(6, dateStr);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveDailyDungeonClear Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// =============================================================
 // 악명 시스템 DAO 함수들
 // =============================================================
 
@@ -624,6 +695,63 @@ bool UserDAO::AddUserSkill(sql::Connection* con, int64_t userId, int skillId) {
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] AddUserSkill Error: " << e.what() << std::endl;
         return false;
+    }
+}
+
+// =============================================================
+// 크루 기부 DAO 함수들
+// =============================================================
+
+bool UserDAO::SaveCrewDonation(sql::Connection* con, int32_t crewId, int32_t crewLevel,
+                                int64_t crewExp, int64_t totalDonations) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "UPDATE crews SET crew_level = ?, crew_exp = ?, total_donations = ? WHERE id = ?"));
+        pstmt->setInt(1, crewLevel);
+        pstmt->setInt64(2, crewExp);
+        pstmt->setInt64(3, totalDonations);
+        pstmt->setInt(4, crewId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveCrewDonation Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveUserTotalDonated(sql::Connection* con, int64_t userId, int64_t totalDonated) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "UPDATE users SET total_donated = ? WHERE id = ?"));
+        pstmt->setInt64(1, totalDonated);
+        pstmt->setInt64(2, userId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveUserTotalDonated Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+int64_t UserDAO::LoadUserTotalDonated(sql::Connection* con, int64_t userId) {
+    if (!con) return 0;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "SELECT IFNULL(total_donated, 0) as td FROM users WHERE id = ?"));
+        pstmt->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+        if (res->next()) {
+            return res->getInt64("td");
+        }
+        return 0;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadUserTotalDonated Error: " << e.what() << std::endl;
+        return 0;
     }
 }
 
@@ -667,6 +795,42 @@ bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t new
             con->rollback();
             con->setAutoCommit(true);
         } catch (...) {}
+        return false;
+    }
+}
+
+// =============================================================
+// 크루 관리 DAO 함수들
+// =============================================================
+
+bool UserDAO::SaveCrewNotice(sql::Connection* con, int32_t crewId, const std::string& notice) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "UPDATE crews SET notice = ? WHERE id = ?"));
+        pstmt->setString(1, notice);
+        pstmt->setInt(2, crewId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveCrewNotice Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::UpdateUserCrewRole(sql::Connection* con, uint64_t userId, int32_t role) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
+            "UPDATE users SET crew_role = ? WHERE id = ?"));
+        pstmt->setInt(1, role);
+        pstmt->setUInt64(2, userId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] UpdateUserCrewRole Error: " << e.what() << std::endl;
         return false;
     }
 }
