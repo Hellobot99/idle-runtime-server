@@ -7,10 +7,14 @@
 #include "../DataManager.h"
 #include "../Object/User.h"
 
+class EconomySystem;
+
 class InfamySystem {
    public:
     InfamySystem() = default;
     ~InfamySystem() = default;
+
+    void SetEconomySystem(EconomySystem* eco) { economySystem_ = eco; }
 
     // 신분 세탁 (포맷)
     struct FormatResult {
@@ -32,6 +36,8 @@ class InfamySystem {
     BuySkillResult BuySkill(std::shared_ptr<User> user, int32_t skillId);
 
    private:
+    EconomySystem* economySystem_ = nullptr;
+
     // START_LV_ADD 스킬 효과 합산
     int32_t CalculateStartLevel(std::shared_ptr<User> user);
 

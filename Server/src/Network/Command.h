@@ -251,8 +251,7 @@ class CrewRankingCommand : public ICommand {
 // 11. 크루 공지 수정
 class UpdateCrewNoticeCommand : public ICommand {
    public:
-    UpdateCrewNoticeCommand(uint32_t sessionId, std::string notice)
-        : sessionId_(sessionId), notice_(notice) {}
+    UpdateCrewNoticeCommand(uint32_t sessionId, std::string notice) : sessionId_(sessionId), notice_(notice) {}
     void Execute(GameLogic& logic) override;
 
    private:
@@ -363,7 +362,18 @@ class ClearMegaCorpCommand : public ICommand {
     int64_t damageDealt_;
 };
 
-// 3. 메가코프 정보 조회
+// 3. 메가코프 실패/중단
+class FailMegaCorpCommand : public ICommand {
+   public:
+    FailMegaCorpCommand(uint32_t sessionId, int32_t stageId) : sessionId_(sessionId), stageId_(stageId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t stageId_;
+};
+
+// 4. 메가코프 정보 조회
 class MegaCorpInfoCommand : public ICommand {
    public:
     MegaCorpInfoCommand(uint32_t sessionId) : sessionId_(sessionId) {}
@@ -450,4 +460,29 @@ class WorldEventInfoCommand : public ICommand {
 
    private:
     uint32_t sessionId_;
+};
+
+// =============================================================
+// [11] 업적 시스템
+// =============================================================
+
+class AchievementListCommand : public ICommand {
+   public:
+    AchievementListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+class ChangeNicknameCommand : public ICommand {
+   public:
+    ChangeNicknameCommand(uint32_t sessionId, std::string newNickname)
+        : sessionId_(sessionId), newNickname_(std::move(newNickname)) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    std::string newNickname_;
 };

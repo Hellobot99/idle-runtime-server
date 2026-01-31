@@ -38,7 +38,8 @@ class PacketHandler {
     static void HandleCrewDonateReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewDonate& pkt);
     static void HandleCrewInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewInfo& pkt);
     static void HandleCrewRankingReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewRanking& pkt);
-    static void HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session, const Protocol::C_UpdateCrewNotice& pkt);
+    static void HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session,
+                                          const Protocol::C_UpdateCrewNotice& pkt);
     static void HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeCrewRole& pkt);
     static void HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
                                          const Protocol::C_UpgradeHardware& pkt);
@@ -46,6 +47,7 @@ class PacketHandler {
     // [6] 메가코프 관련 핸들러
     static void HandleEnterMegaCorpReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterMegaCorp& pkt);
     static void HandleClearMegaCorpReq(std::shared_ptr<ClientSession> session, const Protocol::C_ClearMegaCorp& pkt);
+    static void HandleFailMegaCorpReq(std::shared_ptr<ClientSession> session, const Protocol::C_FailMegaCorp& pkt);
     static void HandleMegaCorpInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_MegaCorpInfo& pkt);
 
     // [7] 툴 관련 핸들러
@@ -59,10 +61,19 @@ class PacketHandler {
     static void HandleBuySkillReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuySkill& pkt);
 
     // [9] 일일 던전 관련 핸들러
-    static void HandleDailyDungeonInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_DailyDungeonInfo& pkt);
-    static void HandleEnterDailyDungeonReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterDailyDungeon& pkt);
-    static void HandleClearDailyDungeonReq(std::shared_ptr<ClientSession> session, const Protocol::C_ClearDailyDungeon& pkt);
+    static void HandleDailyDungeonInfoReq(std::shared_ptr<ClientSession> session,
+                                          const Protocol::C_DailyDungeonInfo& pkt);
+    static void HandleEnterDailyDungeonReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_EnterDailyDungeon& pkt);
+    static void HandleClearDailyDungeonReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_ClearDailyDungeon& pkt);
 
     // [10] 월드 이벤트 관련 핸들러
     static void HandleWorldEventInfoReq(std::shared_ptr<ClientSession> session, const Protocol::C_WorldEventInfo& pkt);
+
+    // [11] 업적 관련 핸들러
+    static void HandleAchievementListReq(std::shared_ptr<ClientSession> session,
+                                         const Protocol::C_AchievementList& pkt);
+
+    static void HandleChangeNicknameReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeNickname& pkt);
 };

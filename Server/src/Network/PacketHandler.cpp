@@ -147,6 +147,11 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             if (pkt.ParseFromArray(buffer, len)) HandleClearMegaCorpReq(session, pkt);
             break;
         }
+        case Protocol::PacketId::C_FAIL_MEGACORP: {
+            Protocol::C_FailMegaCorp pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleFailMegaCorpReq(session, pkt);
+            break;
+        }
         case Protocol::PacketId::C_MEGACORP_INFO: {
             Protocol::C_MegaCorpInfo pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleMegaCorpInfoReq(session, pkt);
@@ -208,6 +213,19 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
         case Protocol::PacketId::C_WORLD_EVENT_INFO: {
             Protocol::C_WorldEventInfo pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleWorldEventInfoReq(session, pkt);
+            break;
+        }
+
+        // --- 업적 ---
+        case Protocol::PacketId::C_ACHIEVEMENT_LIST: {
+            Protocol::C_AchievementList pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleAchievementListReq(session, pkt);
+            break;
+        }
+
+        case Protocol::PacketId::C_CHANGE_NICKNAME: {
+            Protocol::C_ChangeNickname pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleChangeNicknameReq(session, pkt);
             break;
         }
 
@@ -402,16 +420,19 @@ void PacketHandler::HandleCrewRankingReq(std::shared_ptr<ClientSession> session,
 }
 
 // 11. 크루 공지 수정
-void PacketHandler::HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session, const Protocol::C_UpdateCrewNotice& pkt) {
+void PacketHandler::HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session,
+                                              const Protocol::C_UpdateCrewNotice& pkt) {
     if (session->GetPlayerId() == 0) return;
     auto cmd = std::make_unique<UpdateCrewNoticeCommand>(session->GetSessionId(), pkt.notice());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
 // 12. 크루 역할 변경
-void PacketHandler::HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeCrewRole& pkt) {
+void PacketHandler::HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> session,
+                                            const Protocol::C_ChangeCrewRole& pkt) {
     if (session->GetPlayerId() == 0) return;
-    auto cmd = std::make_unique<ChangeCrewRoleCommand>(session->GetSessionId(), pkt.target_uid(), static_cast<int32_t>(pkt.new_role()));
+    auto cmd = std::make_unique<ChangeCrewRoleCommand>(session->GetSessionId(), pkt.target_uid(),
+                                                       static_cast<int32_t>(pkt.new_role()));
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
@@ -440,6 +461,14 @@ void PacketHandler::HandleClearMegaCorpReq(std::shared_ptr<ClientSession> sessio
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<ClearMegaCorpCommand>(session->GetSessionId(), pkt.stage_id(), pkt.damage_dealt());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleFailMegaCorpReq(std::shared_ptr<ClientSession> session,
+                                          const Protocol::C_FailMegaCorp& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<FailMegaCorpCommand>(session->GetSessionId(), pkt.stage_id());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
@@ -505,7 +534,7 @@ void PacketHandler::HandleBuySkillReq(std::shared_ptr<ClientSession> session, co
 // =============================================================
 
 void PacketHandler::HandleDailyDungeonInfoReq(std::shared_ptr<ClientSession> session,
-                                               const Protocol::C_DailyDungeonInfo& pkt) {
+                                              const Protocol::C_DailyDungeonInfo& pkt) {
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<DailyDungeonInfoCommand>(session->GetSessionId());
@@ -513,20 +542,20 @@ void PacketHandler::HandleDailyDungeonInfoReq(std::shared_ptr<ClientSession> ses
 }
 
 void PacketHandler::HandleEnterDailyDungeonReq(std::shared_ptr<ClientSession> session,
-                                                const Protocol::C_EnterDailyDungeon& pkt) {
+                                               const Protocol::C_EnterDailyDungeon& pkt) {
     if (session->GetPlayerId() == 0) return;
 
-    auto cmd = std::make_unique<EnterDailyDungeonCommand>(
-        session->GetSessionId(), pkt.dungeon_type(), pkt.difficulty());
+    auto cmd =
+        std::make_unique<EnterDailyDungeonCommand>(session->GetSessionId(), pkt.dungeon_type(), pkt.difficulty());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
 void PacketHandler::HandleClearDailyDungeonReq(std::shared_ptr<ClientSession> session,
-                                                const Protocol::C_ClearDailyDungeon& pkt) {
+                                               const Protocol::C_ClearDailyDungeon& pkt) {
     if (session->GetPlayerId() == 0) return;
 
-    auto cmd = std::make_unique<ClearDailyDungeonCommand>(
-        session->GetSessionId(), pkt.dungeon_type(), pkt.difficulty());
+    auto cmd =
+        std::make_unique<ClearDailyDungeonCommand>(session->GetSessionId(), pkt.dungeon_type(), pkt.difficulty());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
@@ -535,9 +564,26 @@ void PacketHandler::HandleClearDailyDungeonReq(std::shared_ptr<ClientSession> se
 // =============================================================
 
 void PacketHandler::HandleWorldEventInfoReq(std::shared_ptr<ClientSession> session,
-                                             const Protocol::C_WorldEventInfo& pkt) {
+                                            const Protocol::C_WorldEventInfo& pkt) {
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<WorldEventInfoCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// --- 업적 ---
+void PacketHandler::HandleAchievementListReq(std::shared_ptr<ClientSession> session,
+                                             const Protocol::C_AchievementList& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<AchievementListCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleChangeNicknameReq(std::shared_ptr<ClientSession> session,
+                                            const Protocol::C_ChangeNickname& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<ChangeNicknameCommand>(session->GetSessionId(), pkt.new_nickname());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

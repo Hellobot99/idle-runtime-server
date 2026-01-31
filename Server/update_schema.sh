@@ -171,6 +171,13 @@ PREPARE stmt FROM @sql_crew_role;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
+-- 1-10. last_cps_calc_time 컬럼 추가 (CPS 온디맨드 계산용) [NEW]
+SET @exist_last_cps := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'last_cps_calc_time' AND table_schema = '$DB_NAME');
+SET @sql_last_cps := IF(@exist_last_cps = 0, 'ALTER TABLE users ADD COLUMN last_cps_calc_time BIGINT DEFAULT 0', 'SELECT "last_cps_calc_time already exists"');
+PREPARE stmt FROM @sql_last_cps;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
 -- [7] user_progress 테이블 삭제 (레거시 - users 테이블로 대체됨)
 DROP TABLE IF EXISTS user_progress;
 
@@ -232,6 +239,24 @@ CREATE TABLE IF NOT EXISTS user_daily_dungeon (
     clear_count INT DEFAULT 0,
     last_clear_date DATE,
     PRIMARY KEY (user_id, dungeon_type),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [14] user_achievements (업적 완료) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_achievements (
+    user_id BIGINT NOT NULL,
+    achievement_id INT NOT NULL,
+    completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, achievement_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- [15] user_counters (범용 카운터) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS user_counters (
+    user_id BIGINT NOT NULL,
+    counter_key VARCHAR(50) NOT NULL,
+    counter_value BIGINT DEFAULT 0,
+    PRIMARY KEY (user_id, counter_key),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 

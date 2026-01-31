@@ -125,6 +125,19 @@ enum PacketId {
   S_CLEAR_MEGACORP = 123;
   C_MEGACORP_INFO = 124;
   S_MEGACORP_INFO = 125;
+  C_FAIL_MEGACORP = 126;
+  S_FAIL_MEGACORP = 127;
+
+ // 업적
+
+  C_ACHIEVEMENT_LIST = 130;    // 업적 목록 요청
+  S_ACHIEVEMENT_LIST = 131;    // 업적 목록 응답
+  S_ACHIEVEMENT_COMPLETE = 132; // 업적 달성 알림 (서버 → 클라 푸시)
+
+// 닉네임 변경
+
+  C_CHANGE_NICKNAME = 140;
+  S_CHANGE_NICKNAME = 141;
 
 }
 
@@ -505,7 +518,14 @@ message S_MegaCorpInfo {
     double total_credit_per_sec = 3;  // 총 점령 보상
 }
 
+message C_FailMegaCorp {
+  int32 stage_id = 1;
+}
 
+message S_FailMegaCorp {
+  bool success = 1;
+  string message = 2;
+}
 // ==================== 악명 (신분 세탁) ====================
 
 // 신분 세탁 (포맷)
@@ -662,4 +682,47 @@ message S_WorldEventStart {
 message S_WorldEventEnd {
     int32  event_id = 1;
     string message  = 2;             // 종료 메시지
+}
+
+// 업적
+
+// 개별 업적 정보
+message AchievementInfo {
+  int32 id = 1;
+  string name = 2;
+  string description = 3;
+  bool completed = 4;
+  int64 current_value = 5;   // 현재 진행도
+  int64 target_value = 6;    // 달성 목표
+  string reward_type = 7;    // CREDIT / GEM / TITLE
+  int64 reward_value = 8;
+}
+
+// 목록 요청/응답
+message C_AchievementList {}
+message S_AchievementList {
+  repeated AchievementInfo achievements = 1;
+}
+
+// 달성 알림 (푸시)
+message S_AchievementComplete {
+  int32 achievement_id = 1;
+  string name = 2;
+  string description = 3;
+  string reward_type = 4;
+  int64 reward_value = 5;
+}
+
+// 닉네임 변경
+
+// 닉네임 변경 요청
+message C_ChangeNickname {
+  string new_nickname = 1;
+}
+
+// 닉네임 변경 응답
+message S_ChangeNickname {
+  bool success = 1;
+  string message = 2;       // 실패 사유 (중복, 금칙어 등)
+  string new_nickname = 3;  // 변경 성공 시 확정된 닉네임 (클라이언트 UI 갱신용)
 }

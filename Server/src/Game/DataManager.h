@@ -1,6 +1,7 @@
 #pragma once
 #include <map>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "../Utils/Common.h"
@@ -44,6 +45,13 @@ class DataManager {
         return skillTrees_;
     }
 
+    // 업적 데이터 조회
+    const AchievementData* GetAchievement(int id);
+    const std::vector<int>& GetAchievementsByTrigger(const std::string& trigger);
+    const std::unordered_map<int, AchievementData>& GetAllAchievements() {
+        return achievements_;
+    }
+
    private:
     DataManager() = default;
     ~DataManager() = default;
@@ -56,6 +64,7 @@ class DataManager {
     void LoadToolFile(const std::string& path);
     void LoadExpFile(const std::string& path);
     void LoadSkillTreeFile(const std::string& path);
+    void LoadAchievementFile(const std::string& path);
 
     int GetKey(int type, int level);
 
@@ -74,4 +83,10 @@ class DataManager {
 
     // 5. 스킬 트리 (ID -> 데이터)
     std::map<int, SkillTreeData> skillTrees_;
+
+    // 6. 업적 데이터 (ID -> 데이터)
+    std::unordered_map<int, AchievementData> achievements_;
+    // 트리거별 업적 ID 목록 (빠른 조회용)
+    std::unordered_map<std::string, std::vector<int>> achievementsByTrigger_;
+    static inline const std::vector<int> emptyAchievementList_;
 };

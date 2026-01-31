@@ -95,6 +95,12 @@ void PersistenceManager::SaveUserCredits(int64_t userId, int64_t credits) {
     PushTask([userId, credits](sql::Connection* con) { UserDAO::SaveUserCredits(con, userId, credits); });
 }
 
+void PersistenceManager::SaveUserCreditsAndTime(int64_t userId, int64_t credits, int64_t lastCpsCalcTime) {
+    PushTask([userId, credits, lastCpsCalcTime](sql::Connection* con) {
+        UserDAO::SaveUserCreditsAndTime(con, userId, credits, lastCpsCalcTime);
+    });
+}
+
 void PersistenceManager::SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp) {
     PushTask([userId, level, exp](sql::Connection* con) { UserDAO::SaveUserLevelExp(con, userId, level, exp); });
 }
@@ -160,13 +166,11 @@ void PersistenceManager::RemoveCrewMember(uint64_t userId) {
 // =============================================================
 
 void PersistenceManager::SaveMegaCorpEntryTime(int64_t userId, int64_t entryTime) {
-    PushTask([userId, entryTime](sql::Connection* con) {
-        UserDAO::UpdateMegaCorpEntryTime(con, userId, entryTime);
-    });
+    PushTask([userId, entryTime](sql::Connection* con) { UserDAO::UpdateMegaCorpEntryTime(con, userId, entryTime); });
 }
 
 void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, int32_t nextStageId,
-                                            double addCreditPerSec) {
+                                           double addCreditPerSec) {
     PushTask([userId, clearedId, nextStageId, addCreditPerSec](sql::Connection* con) {
         UserDAO::UpdateMegaCorpClear(con, userId, clearedId, nextStageId, addCreditPerSec);
     });
@@ -177,29 +181,23 @@ void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, in
 // =============================================================
 
 void PersistenceManager::AddUserTool(int64_t userId, int toolId) {
-    PushTask([userId, toolId](sql::Connection* con) {
-        UserDAO::AddUserTool(con, userId, toolId);
-    });
+    PushTask([userId, toolId](sql::Connection* con) { UserDAO::AddUserTool(con, userId, toolId); });
 }
 
 void PersistenceManager::RemoveUserTool(int64_t userId, int toolId) {
-    PushTask([userId, toolId](sql::Connection* con) {
-        UserDAO::RemoveUserTool(con, userId, toolId);
-    });
+    PushTask([userId, toolId](sql::Connection* con) { UserDAO::RemoveUserTool(con, userId, toolId); });
 }
 
 void PersistenceManager::SaveEquippedTools(int64_t userId, const std::vector<int>& equippedTools) {
-    PushTask([userId, equippedTools](sql::Connection* con) {
-        UserDAO::SaveEquippedTools(con, userId, equippedTools);
-    });
+    PushTask([userId, equippedTools](sql::Connection* con) { UserDAO::SaveEquippedTools(con, userId, equippedTools); });
 }
 
 // =============================================================
 // 일일 던전
 // =============================================================
 
-void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonType,
-                                                int32_t newClearCount, const std::string& dateStr) {
+void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonType, int32_t newClearCount,
+                                               const std::string& dateStr) {
     PushTask([userId, dungeonType, newClearCount, dateStr](sql::Connection* con) {
         UserDAO::SaveDailyDungeonClear(con, userId, dungeonType, newClearCount, dateStr);
     });
@@ -210,13 +208,11 @@ void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonTy
 // =============================================================
 
 void PersistenceManager::AddUserSkill(int64_t userId, int skillId) {
-    PushTask([userId, skillId](sql::Connection* con) {
-        UserDAO::AddUserSkill(con, userId, skillId);
-    });
+    PushTask([userId, skillId](sql::Connection* con) { UserDAO::AddUserSkill(con, userId, skillId); });
 }
 
-void PersistenceManager::SaveInfamyFormat(int64_t userId, int32_t newInfamyLevel,
-                                           int64_t newInfamyPoints, int32_t startLevel) {
+void PersistenceManager::SaveInfamyFormat(int64_t userId, int32_t newInfamyLevel, int64_t newInfamyPoints,
+                                          int32_t startLevel) {
     PushTask([userId, newInfamyLevel, newInfamyPoints, startLevel](sql::Connection* con) {
         UserDAO::SaveInfamyFormat(con, userId, newInfamyLevel, newInfamyPoints, startLevel);
     });
@@ -240,17 +236,15 @@ void PersistenceManager::SaveInfamyPoints(int64_t userId, int64_t infamyPoints) 
 // 크루 기부
 // =============================================================
 
-void PersistenceManager::SaveCrewDonation(int32_t crewId, int32_t crewLevel,
-                                           int64_t crewExp, int64_t totalDonations) {
+void PersistenceManager::SaveCrewDonation(int32_t crewId, int32_t crewLevel, int64_t crewExp, int64_t totalDonations) {
     PushTask([crewId, crewLevel, crewExp, totalDonations](sql::Connection* con) {
         UserDAO::SaveCrewDonation(con, crewId, crewLevel, crewExp, totalDonations);
     });
 }
 
 void PersistenceManager::SaveUserTotalDonated(int64_t userId, int64_t totalDonated) {
-    PushTask([userId, totalDonated](sql::Connection* con) {
-        UserDAO::SaveUserTotalDonated(con, userId, totalDonated);
-    });
+    PushTask(
+        [userId, totalDonated](sql::Connection* con) { UserDAO::SaveUserTotalDonated(con, userId, totalDonated); });
 }
 
 // =============================================================
@@ -258,14 +252,32 @@ void PersistenceManager::SaveUserTotalDonated(int64_t userId, int64_t totalDonat
 // =============================================================
 
 void PersistenceManager::SaveCrewNotice(int32_t crewId, const std::string& notice) {
-    PushTask([crewId, notice](sql::Connection* con) {
-        UserDAO::SaveCrewNotice(con, crewId, notice);
-    });
+    PushTask([crewId, notice](sql::Connection* con) { UserDAO::SaveCrewNotice(con, crewId, notice); });
 }
 
 void PersistenceManager::UpdateUserCrewRole(uint64_t userId, int32_t role) {
-    PushTask([userId, role](sql::Connection* con) {
-        UserDAO::UpdateUserCrewRole(con, userId, role);
+    PushTask([userId, role](sql::Connection* con) { UserDAO::UpdateUserCrewRole(con, userId, role); });
+}
+
+// =============================================================
+// 업적 시스템
+// =============================================================
+
+void PersistenceManager::SaveAchievement(int64_t userId, int achievementId) {
+    PushTask(
+        [userId, achievementId](sql::Connection* con) { UserDAO::SaveUserAchievement(con, userId, achievementId); });
+}
+
+void PersistenceManager::SaveCounter(int64_t userId, const std::string& key, int64_t value) {
+    PushTask([userId, key, value](sql::Connection* con) { UserDAO::SaveUserCounter(con, userId, key, value); });
+}
+
+void PersistenceManager::UpdateNickname(int64_t userId, const std::string& newNickname,
+                                        std::function<void(bool)> callback) {
+    PushTask([this, userId, newNickname, callback](sql::Connection* con) {
+        bool success = UserDAO::UpdateNickname(con, userId, newNickname);
+
+        if (callback) callback(success);
     });
 }
 

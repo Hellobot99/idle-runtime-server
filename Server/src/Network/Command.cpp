@@ -1,11 +1,15 @@
 #include "Command.h"
 
 #include <algorithm>
+#include <chrono>
 #include <iostream>
 
+#include "../Game/DataManager.h"
 #include "../Game/GameLogic.h"
 #include "../Game/Object/RoomManager.h"
 #include "../Game/Object/UserManager.h"
+#include "../Game/Systems/AchievementSystem.h"
+#include "../Game/Systems/EconomySystem.h"
 #include "../Game/Systems/GrowthSystem.h"
 #include "../Game/Systems/LevelSystem.h"
 #include "../Gen/Protocol.pb.h"
@@ -99,6 +103,17 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
     user->SetNetworkLevel(data_.hardware.networkLevel);
     user->SetLevel(data_.level);
     user->SetExp(data_.exp);
+    user->SetDia(data_.dia);
+
+    // CPS 계산 시각 초기화 (0이면 현재 시각으로 설정)
+    if (data_.lastCpsCalcTime == 0) {
+        auto now = std::chrono::system_clock::now();
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count();
+        user->SetLastCpsCalcTime(ms);
+        PersistenceManager::Instance().SaveUserCreditsAndTime(user->GetPlayerId(), user->GetCredits(), ms);
+    } else {
+        user->SetLastCpsCalcTime(data_.lastCpsCalcTime);
+    }
 
     // 메가코프 데이터 반영
     user->SetCurrentStageId(data_.megaCorp.currentStageId);
@@ -128,7 +143,27 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
     user->SetDailyToolClears(data_.dailyDungeon.toolClearCount);
     user->SetLastDungeonDate(data_.dailyDungeon.lastClearDate);
 
+    // 업적 데이터 반영
+    for (int achId : data_.completedAchievements) {
+        user->AddCompletedAchievement(achId);
+    }
+    for (auto& [key, val] : data_.counters) {
+        user->SetCounter(key, val);
+    }
+
+    // 로그인 카운터 증가 + 업적 체크
+    user->AddCounter("LOGIN_COUNT", 1);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "LOGIN_COUNT", user->GetCounter("LOGIN_COUNT"));
+    if (logic.GetAchievementSystem()) {
+        logic.GetAchievementSystem()->OnEvent(user, "ON_LOGIN");
+    }
+
     // 2. 응답 패킷 생성 (S_PLAYER_INFO)
+    // CPS 누적 크레딧 먼저 적용
+    if (logic.GetEconomySystem()) {
+        logic.GetEconomySystem()->ApplyAccumulatedCredits(user);
+    }
+
     Protocol::S_PlayerInfo res;
     res.set_player_uid(user->GetPlayerId());
     res.set_nickname(user->GetNickname());
@@ -240,6 +275,13 @@ void ChatCommand::Execute(GameLogic& logic) {
 
         default:
             break;
+    }
+
+    // 업적: 채팅 카운터
+    user->AddCounter("TOTAL_CHATS", 1);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "TOTAL_CHATS", user->GetCounter("TOTAL_CHATS"));
+    if (logic.GetAchievementSystem()) {
+        logic.GetAchievementSystem()->OnEvent(user, "ON_CHAT");
     }
 }
 
@@ -417,17 +459,13 @@ void CreateCrewCommand::Execute(GameLogic& logic) {
     }
 
     // 생성 조건: 크레딧 10,000 소모
-    if (user->GetCredits() < 10000) {
+    if (!logic.GetEconomySystem()->SpendMoney(user, 10000)) {
         Protocol::S_CreateCrew res;
         res.set_success(false);
         res.set_message("크루 생성에 10,000 크레딧이 필요합니다.");
         user->Send(Protocol::PacketId::S_CREATE_CREW, res);
         return;
     }
-
-    // 크레딧 차감
-    user->SpendCredits(10000);
-    PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
 
     // 크루 매니저를 통해 실제 생성 (비동기 처리)
     std::cout << "[CreateCrewCommand] Forwarding to CrewManager - Name: " << name_ << std::endl;
@@ -572,6 +610,11 @@ void JoinCrewAcceptCommand::Execute(GameLogic& logic) {
             res.set_is_accept(true);
             res.set_target_nickname(targetUser->GetNickname());
             targetUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+
+            // 업적: 크루 가입
+            if (logic.GetAchievementSystem()) {
+                logic.GetAchievementSystem()->OnEvent(targetUser, "ON_CREW_JOIN");
+            }
         } else {
             std::cout << "[JoinCrewAcceptCommand] Target user not found - TargetUID: " << targetUid_ << std::endl;
         }
@@ -772,14 +815,6 @@ void CrewDonateCommand::Execute(GameLogic& logic) {
         return;
     }
 
-    // 크레딧 부족 체크
-    if (user->GetCredits() < static_cast<uint64_t>(amount_)) {
-        res.set_success(false);
-        res.set_message("크레딧이 부족합니다.");
-        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
-        return;
-    }
-
     auto crew = logic.GetCrewManager()->GetCrew(crewId);
     if (!crew) {
         res.set_success(false);
@@ -788,17 +823,20 @@ void CrewDonateCommand::Execute(GameLogic& logic) {
         return;
     }
 
-    // 1. 크레딧 차감
-    user->SpendCredits(amount_);
+    // 1. 크레딧 차감 (CPS 누적 크레딧 포함)
+    if (!logic.GetEconomySystem()->SpendMoney(user, amount_)) {
+        res.set_success(false);
+        res.set_message("크레딧이 부족합니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
 
     // 2. 크루 경험치/레벨 갱신
     int32_t levelUps = crew->AddDonation(amount_);
 
-    // 3. 유저 누적 기부 추적 (메모리에서는 별도 변수 없이 DB만 갱신)
-    // DB 비동기 저장
-    PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
-    PersistenceManager::Instance().SaveCrewDonation(
-        crewId, crew->GetCrewLevel(), crew->GetCrewExp(), crew->GetTotalDonations());
+    // 3. 크루 기부 정보 DB 저장 (크레딧은 EconomySystem::SpendMoney에서 이미 저장됨)
+    PersistenceManager::Instance().SaveCrewDonation(crewId, crew->GetCrewLevel(), crew->GetCrewExp(),
+                                                    crew->GetTotalDonations());
 
     // 4. 응답 전송
     res.set_success(true);
@@ -808,22 +846,35 @@ void CrewDonateCommand::Execute(GameLogic& logic) {
     res.set_crew_exp(crew->GetCrewExp());
     user->Send(Protocol::PacketId::S_CREW_DONATE, res);
 
-    std::cout << "[CrewDonate] PlayerID: " << user->GetPlayerId()
-              << " donated " << amount_ << " credits to CrewID: " << crewId
-              << " (Level: " << crew->GetCrewLevel()
-              << ", Exp: " << crew->GetCrewExp()
-              << "/" << crew->GetExpToNext() << ")" << std::endl;
+    std::cout << "[CrewDonate] PlayerID: " << user->GetPlayerId() << " donated " << amount_
+              << " credits to CrewID: " << crewId << " (Level: " << crew->GetCrewLevel()
+              << ", Exp: " << crew->GetCrewExp() << "/" << crew->GetExpToNext() << ")" << std::endl;
 
     // 5. 레벨업 시 크루 전체에 알림
     if (levelUps > 0) {
         Protocol::S_Chat notice;
         notice.set_nickname("SYSTEM");
-        notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 "
-                          + std::to_string(crew->GetCrewLevel()) + "로 상승했습니다!");
+        notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 " +
+                           std::to_string(crew->GetCrewLevel()) + "로 상승했습니다!");
         notice.set_type(Protocol::CHAT_TYPE_CREW);
         crew->Broadcast(Protocol::PacketId::S_CHAT, notice, logic.GetUserManager());
-        std::cout << "[CrewDonate] Crew level up! CrewID: " << crewId
-                  << " -> Level " << crew->GetCrewLevel() << std::endl;
+        std::cout << "[CrewDonate] Crew level up! CrewID: " << crewId << " -> Level " << crew->GetCrewLevel()
+                  << std::endl;
+
+        // 업적: 크루 레벨업
+        if (logic.GetAchievementSystem()) {
+            logic.GetAchievementSystem()->OnEvent(user, "ON_CREW_LEVELUP");
+        }
+    }
+
+    // 업적: 기부 카운터
+    user->AddCounter("DONATE_COUNT", 1);
+    user->AddCounter("TOTAL_DONATION", amount_);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "DONATE_COUNT", user->GetCounter("DONATE_COUNT"));
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "TOTAL_DONATION",
+                                               user->GetCounter("TOTAL_DONATION"));
+    if (logic.GetAchievementSystem()) {
+        logic.GetAchievementSystem()->OnEvent(user, "ON_CREW_DONATE");
     }
 }
 
@@ -832,7 +883,16 @@ void UpgradeHardwareCommand::Execute(GameLogic& logic) {
     if (session) {
         auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
         if (user) {
+            int32_t prevLevel = (type_ == 1)   ? user->GetCpuLevel()
+                                : (type_ == 2) ? user->GetRamLevel()
+                                               : user->GetNetworkLevel();
             logic.GetGrowthSystem()->TryUpgrade(user, type_);
+            int32_t newLevel = (type_ == 1)   ? user->GetCpuLevel()
+                               : (type_ == 2) ? user->GetRamLevel()
+                                              : user->GetNetworkLevel();
+            if (newLevel > prevLevel && logic.GetAchievementSystem()) {
+                logic.GetAchievementSystem()->OnEvent(user, "ON_UPGRADE_HW");
+            }
         }
     }
 }
@@ -889,12 +949,10 @@ void CrewRankingCommand::Execute(GameLogic& logic) {
     auto allCrews = logic.GetCrewManager()->GetAllCrews();
 
     // 레벨 내림차순, 같으면 총 기부 내림차순 정렬
-    std::sort(allCrews.begin(), allCrews.end(),
-              [](const std::shared_ptr<Crew>& a, const std::shared_ptr<Crew>& b) {
-                  if (a->GetCrewLevel() != b->GetCrewLevel())
-                      return a->GetCrewLevel() > b->GetCrewLevel();
-                  return a->GetTotalDonations() > b->GetTotalDonations();
-              });
+    std::sort(allCrews.begin(), allCrews.end(), [](const std::shared_ptr<Crew>& a, const std::shared_ptr<Crew>& b) {
+        if (a->GetCrewLevel() != b->GetCrewLevel()) return a->GetCrewLevel() > b->GetCrewLevel();
+        return a->GetTotalDonations() > b->GetTotalDonations();
+    });
 
     Protocol::S_CrewRanking res;
     int rank = 1;
@@ -1038,8 +1096,8 @@ void ChangeCrewRoleCommand::Execute(GameLogic& logic) {
     res.set_message("역할이 " + roleName + "(으)로 변경되었습니다.");
     user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
 
-    std::cout << "[CrewRole] TargetUID: " << targetUid_ << " -> " << roleName
-              << " by " << user->GetNickname() << std::endl;
+    std::cout << "[CrewRole] TargetUID: " << targetUid_ << " -> " << roleName << " by " << user->GetNickname()
+              << std::endl;
 }
 
 // =============================================================
@@ -1109,8 +1167,8 @@ void BuyToolCommand::Execute(GameLogic& logic) {
         return;
     }
 
-    // 크레딧 확인
-    if (static_cast<int64_t>(user->GetCredits()) < toolData->price) {
+    // 구매 처리 (CPS 누적 크레딧 포함하여 차감)
+    if (!logic.GetEconomySystem()->SpendMoney(user, toolData->price)) {
         res.set_success(false);
         res.set_remain_credits(user->GetCredits());
         res.set_message("크레딧이 부족합니다.");
@@ -1118,8 +1176,6 @@ void BuyToolCommand::Execute(GameLogic& logic) {
         return;
     }
 
-    // 구매 처리
-    user->SetCredits(user->GetCredits() - toolData->price);
     user->AddOwnedTool(toolId_);
 
     // DB 저장
@@ -1131,6 +1187,11 @@ void BuyToolCommand::Execute(GameLogic& logic) {
     user->Send(Protocol::PacketId::S_BUY_TOOL, res);
 
     std::cout << "[Tool] User " << user->GetNickname() << " bought Tool " << toolId_ << std::endl;
+
+    // 업적: 툴 획득
+    if (logic.GetAchievementSystem()) {
+        logic.GetAchievementSystem()->OnEvent(user, "ON_OBTAIN_TOOL");
+    }
 }
 
 // 3. 툴 장착
@@ -1162,8 +1223,7 @@ void EquipToolCommand::Execute(GameLogic& logic) {
 
     // DB 저장
     PersistenceManager::Instance().SaveEquippedTools(
-        user->GetPlayerId(),
-        std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+        user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
 
     res.set_success(true);
     res.set_message("장착 완료!");
@@ -1196,8 +1256,7 @@ void UnequipToolCommand::Execute(GameLogic& logic) {
 
     // DB 저장
     PersistenceManager::Instance().SaveEquippedTools(
-        user->GetPlayerId(),
-        std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+        user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
 
     res.set_success(true);
     res.set_message("장착 해제 완료!");
@@ -1266,9 +1325,36 @@ void ClearMegaCorpCommand::Execute(GameLogic& logic) {
     res.set_message(result.message);
 
     user->Send(Protocol::PacketId::S_CLEAR_MEGACORP, res);
+
+    // 업적: 스테이지 클리어
+    if (result.success && logic.GetAchievementSystem()) {
+        logic.GetAchievementSystem()->OnEvent(user, "ON_STAGE_CLEAR");
+    }
 }
 
-// 3. 메가코프 정보 조회
+// 3. 메가코프 실패/중단
+void FailMegaCorpCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto megaCorpSystem = logic.GetMegaCorpSystem();
+    if (!megaCorpSystem) return;
+
+    // 실패 처리
+    auto result = megaCorpSystem->FailStage(user, stageId_);
+
+    // 응답 전송
+    Protocol::S_FailMegaCorp res;
+    res.set_success(result.success);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_FAIL_MEGACORP, res);
+}
+
+// 4. 메가코프 정보 조회
 void MegaCorpInfoCommand::Execute(GameLogic& logic) {
     auto session = g_Server->GetSession(sessionId_);
     if (!session) return;
@@ -1318,6 +1404,14 @@ void FormatCommand::Execute(GameLogic& logic) {
     res.set_message(result.message);
 
     user->Send(Protocol::PacketId::S_FORMAT, res);
+
+    // 업적: 신분 세탁(환생)
+    if (result.success && logic.GetAchievementSystem()) {
+        user->AddCounter("PRESTIGE_COUNT", 1);
+        PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "PRESTIGE_COUNT",
+                                                   user->GetCounter("PRESTIGE_COUNT"));
+        logic.GetAchievementSystem()->OnEvent(user, "ON_PRESTIGE");
+    }
 }
 
 // 2. 악명 스킬 구매
@@ -1454,4 +1548,88 @@ void WorldEventInfoCommand::Execute(GameLogic& logic) {
     }
 
     user->Send(Protocol::PacketId::S_WORLD_EVENT_INFO, res);
+}
+
+// =============================================================
+// [11] 업적 시스템
+// =============================================================
+
+void AchievementListCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto achSystem = logic.GetAchievementSystem();
+    if (!achSystem) return;
+
+    auto& dm = DataManager::Instance();
+    const auto& allAch = dm.GetAllAchievements();
+
+    Protocol::S_AchievementList res;
+    for (const auto& [id, ach] : allAch) {
+        auto* info = res.add_achievements();
+        info->set_id(ach.id);
+        info->set_name(ach.name);
+        info->set_description(ach.description);
+        info->set_completed(user->IsAchievementCompleted(ach.id));
+        info->set_current_value(achSystem->EvaluateCheckKey(user, ach.checkKey));
+        info->set_target_value(static_cast<int64_t>(ach.targetValue));
+        info->set_reward_type(ach.rewardType);
+        info->set_reward_value(ach.rewardValue);
+    }
+
+    user->Send(Protocol::PacketId::S_ACHIEVEMENT_LIST, res);
+}
+
+void ChangeNicknameCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    // 1. 유효성 검사 (2~12글자)
+    if (newNickname_.length() < 2 || newNickname_.length() > 12) {
+        Protocol::S_ChangeNickname res;
+        res.set_success(false);
+        res.set_message("닉네임은 2~12자 사이여야 합니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
+        return;
+    }
+
+    // 2. 비용 검사 (현재 0 다이아 설정)
+    int32_t cost = 0;
+    if (user->GetDia() < cost) {
+        Protocol::S_ChangeNickname res;
+        res.set_success(false);
+        res.set_message("다이아가 부족합니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
+        return;
+    }
+
+    // 3. DB에 변경 요청 (비동기)
+    // 람다 캡처로 user(shared_ptr)를 잡아두어 안전하게 처리
+    PersistenceManager::Instance().UpdateNickname(user->GetPlayerId(), newNickname_,
+                                                  [user, newNickname = newNickname_, cost](bool success) {
+                                                      if (!user) return;
+
+                                                      Protocol::S_ChangeNickname res;
+                                                      if (success) {
+                                                          // [성공]
+                                                          if (cost > 0)
+                                                              user->SetDia(user->GetDia() - cost);  // 비용 차감
+                                                          user->SetNickname(newNickname);  // 메모리상 닉네임 변경
+
+                                                          res.set_success(true);
+                                                          res.set_new_nickname(newNickname);
+                                                          res.set_message("닉네임이 변경되었습니다.");
+                                                      } else {
+                                                          // [실패] (중복 등)
+                                                          res.set_success(false);
+                                                          res.set_message("이미 존재하는 닉네임입니다.");
+                                                      }
+                                                      user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
+                                                  });
 }

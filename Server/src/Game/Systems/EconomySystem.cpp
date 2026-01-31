@@ -1,5 +1,6 @@
 #include "EconomySystem.h"
 
+#include <chrono>
 #include <iostream>
 
 #include "LevelSystem.h"
@@ -7,16 +8,82 @@
 
 EconomySystem::EconomySystem(LevelSystem* levelSystem) : levelSystem_(levelSystem) {}
 
+// 현재 시각을 밀리초로 반환
+static int64_t GetCurrentTimeMs() {
+    auto now = std::chrono::system_clock::now();
+    auto duration = now.time_since_epoch();
+    return std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+}
+
 // 매 프레임 호출되는 메인 업데이트 루프
 void EconomySystem::Update(float dt, UserManager& userMgr) {
-    // 1. 시간 누적
-    incomeTimer_ += dt;
+    // [변경] CPS 온디맨드 계산 방식으로 전환
+    // 기존 5초 주기 자동 지급 로직은 제거됨
+    // 크레딧은 필요한 시점(사용/조회)에 User::GetCurrentCredits()로 실시간 계산
+    (void)dt;       // unused
+    (void)userMgr;  // unused
+}
 
-    // 2. 주기(5초)가 되었는지 체크
-    if (incomeTimer_ >= INCOME_INTERVAL) {
-        ProcessPassiveIncome(userMgr);
-        incomeTimer_ = 0.0f;  // 타이머 초기화
+// [CPS 온디맨드] 현재까지 누적된 크레딧을 계산하여 적용
+uint64_t EconomySystem::ApplyAccumulatedCredits(std::shared_ptr<User> user) {
+    if (!user) return 0;
+
+    int64_t now = GetCurrentTimeMs();
+    int64_t lastTime = user->GetLastCpsCalcTime();
+
+    // 초기화 안됨 또는 시간 이상
+    if (lastTime == 0 || now < lastTime) {
+        user->SetLastCpsCalcTime(now);
+        PersistenceManager::Instance().SaveUserCreditsAndTime(user->GetPlayerId(), user->GetCredits(), now);
+        return 0;
     }
+
+    double elapsedSec = (now - lastTime) / 1000.0;
+
+    // 경과 시간이 너무 크면 (24시간 = 86400초)
+    if (elapsedSec > 86400.0) {
+        elapsedSec = 86400.0;
+    }
+
+    if (elapsedSec <= 0.0) {
+        return 0;  // 시간이 안 지났으면 아무것도 안 함
+    }
+
+    // CPS 계산 (User 클래스의 CalculateCPS 활용)
+    double cps = user->CalculateCPS();
+
+    // 월드 이벤트 배율 적용
+    if (worldEventSystem_) {
+        cps *= worldEventSystem_->GetCreditMultiplier();
+    }
+
+    uint64_t earnedCredits = static_cast<uint64_t>(cps * elapsedSec);
+
+    if (earnedCredits > 0) {
+        // 크레딧 추가
+        uint64_t newCredits = user->GetCredits() + earnedCredits;
+        user->SetCredits(newCredits);
+
+        // 시각 갱신
+        user->SetLastCpsCalcTime(now);
+
+        // DB 저장
+        PersistenceManager::Instance().SaveUserCreditsAndTime(user->GetPlayerId(), newCredits, now);
+
+        // 경험치 지급 (크레딧 100당 경험치 1)
+        if (levelSystem_) {
+            user->AddPendingExp(static_cast<double>(earnedCredits));
+            double pending = user->GetPendingExp();
+            if (pending >= 100.0) {
+                int64_t expToGain = static_cast<int64_t>(pending / 100.0);
+                double remainder = pending - (expToGain * 100.0);
+                user->SetPendingExp(remainder);
+                levelSystem_->GainExp(user, expToGain);
+            }
+        }
+    }
+
+    return earnedCredits;
 }
 
 // 접속 중인 모든 유저에게 자원 지급
@@ -91,7 +158,10 @@ int64_t EconomySystem::CalculateIncomePerTick(std::shared_ptr<User> user) {
 bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
     if (!user || amount <= 0) return false;
 
-    // 1. 메모리 업데이트 (User.h의 변수명도 credits_로 변경되었다고 가정)
+    // [CPS 온디맨드] 누적 크레딧 먼저 적용
+    ApplyAccumulatedCredits(user);
+
+    // 1. 메모리 업데이트
     uint64_t current = user->GetCredits();
     user->SetCredits(current + amount);
 
@@ -120,6 +190,9 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
 // 돈 쓰기 (메모리 + DB 저장)
 bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
     if (!user || amount <= 0) return false;
+
+    // [CPS 온디맨드] 누적 크레딧 먼저 적용
+    ApplyAccumulatedCredits(user);
 
     // 1. 잔액 체크
     if (user->GetCredits() < static_cast<uint64_t>(amount)) {

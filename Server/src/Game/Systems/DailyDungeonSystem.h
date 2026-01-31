@@ -1,15 +1,23 @@
 #pragma once
+
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
 
 class User;
+class EconomySystem;
 
 class DailyDungeonSystem {
    public:
+    DailyDungeonSystem() = default;
+    ~DailyDungeonSystem() = default;
+
+    void SetEconomySystem(EconomySystem* eco) { economySystem_ = eco; }
+
     // 던전 타입
-    static constexpr int32_t DUNGEON_CREDIT = 0;
-    static constexpr int32_t DUNGEON_TOOL = 1;
+    static constexpr int32_t DUNGEON_CREDIT = 1;  // 크레딧 던전
+    static constexpr int32_t DUNGEON_TOOL = 2;    // 툴 던전
 
     // 난이도
     static constexpr int32_t DIFF_EASY = 0;
@@ -17,19 +25,13 @@ class DailyDungeonSystem {
     static constexpr int32_t DIFF_HARD = 2;
     static constexpr int32_t DIFF_EXTREME = 3;
 
-    // 제한
-    static constexpr int32_t MAX_DAILY_CLEARS = 3;
-
-    // 크레딧 보상: level * BASE_CREDIT * 난이도배율
-    static constexpr int64_t BASE_CREDIT_PER_LEVEL = 100;
-
-    // === 결과 구조체 ===
-
+    // 던전 입장 결과
     struct EnterResult {
         bool success = false;
         std::string message;
     };
 
+    // 던전 클리어 결과
     struct ClearResult {
         bool success = false;
         int32_t dungeonType = 0;
@@ -40,27 +42,29 @@ class DailyDungeonSystem {
         std::string message;
     };
 
-    // === 공개 메서드 ===
-
-    // 날짜가 바뀌었으면 자동 리셋
-    void CheckAndResetDaily(std::shared_ptr<User> user);
-
     // 던전 입장
     EnterResult EnterDungeon(std::shared_ptr<User> user, int32_t dungeonType, int32_t difficulty);
 
-    // 던전 클리어 (보상 지급)
+    // 던전 클리어
     ClearResult ClearDungeon(std::shared_ptr<User> user, int32_t dungeonType, int32_t difficulty);
 
     // 남은 클리어 횟수 조회
     int32_t GetRemainingClears(std::shared_ptr<User> user, int32_t dungeonType);
 
+    // 일일 리셋 체크 (외부에서도 사용 가능)
+    void CheckAndResetDaily(std::shared_ptr<User> user);
+
+    // 상수
+    static constexpr int32_t MAX_DAILY_CLEARS = 3;
+    static constexpr int64_t BASE_CREDIT_PER_LEVEL = 100;
+
    private:
-    // 오늘 날짜 (KST, YYYY-MM-DD)
-    static std::string GetTodayDateKST();
+    EconomySystem* economySystem_ = nullptr;
 
-    // 난이도별 크레딧 배율
-    static double GetDifficultyMultiplier(int32_t difficulty);
+    // 유틸리티
+    std::string GetTodayDateKST();
+    double GetDifficultyMultiplier(int32_t difficulty);
 
-    // 툴 드랍 (등급 확률 기반)
+    // 툴 드랍 로직
     int RollToolDrop(std::shared_ptr<User> user, int32_t difficulty);
 };

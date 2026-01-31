@@ -1,10 +1,18 @@
 #include "User.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <iostream>
 
 #include "../DataManager.h"
+
+// 현재 시각을 밀리초로 반환
+static int64_t GetCurrentTimeMs() {
+    auto now = std::chrono::system_clock::now();
+    auto duration = now.time_since_epoch();
+    return std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+}
 
 User::SkillBonus User::CalculateSkillBonus() const {
     SkillBonus bonus;
@@ -281,4 +289,68 @@ int64_t User::CalculateThreatLevel() const {
 
     // 4. Final
     return std::max<int64_t>(0, static_cast<int64_t>(hwScore * xpFactor * infamyMultiplier));
+}
+
+// ===== CPS 온디맨드 계산 =====
+
+// CPS 계산 (EconomySystem::CalculateIncomePerTick 로직과 동일)
+double User::CalculateCPS() const {
+    // === 스킬 보너스 계산 ===
+    SkillBonus skillBonus = CalculateSkillBonus();
+
+    // === 툴 보너스 계산 ===
+    ToolBonus toolBonus = CalculateToolBonus();
+
+    // === 하드웨어 시너지 계산 (스킬 + 툴 보너스 적용) ===
+    // 1. CPU: 기본 수입 결정
+    int32_t cpuLevel = cpuLevel_ + toolBonus.hwCpuLevelAdd;
+    if (cpuLevel < 1) cpuLevel = 1;
+    double baseCpuIncome = 10.0 * cpuLevel * 1.1;
+    double finalCpuIncome =
+        (baseCpuIncome + skillBonus.cpuAdd) * (1.0 + skillBonus.cpuMul) * (1.0 + toolBonus.hwCpuEff);
+
+    // 2. RAM: 해킹 라인 수
+    int32_t ramLevel = ramLevel_ + toolBonus.hwRamLevelAdd;
+    if (ramLevel < 1) ramLevel = 1;
+    double baseRamLines = 1.0 + (ramLevel / 2.0);
+    double finalRamLines = (baseRamLines + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul) * (1.0 + toolBonus.hwRamEff);
+
+    // 3. Network: 속도 가속 배율
+    int32_t networkLevel = networkLevel_ + toolBonus.hwNetLevelAdd;
+    if (networkLevel < 1) networkLevel = 1;
+    double baseNetworkMul = 1.0 + (networkLevel * 0.15);
+    double finalNetworkMul =
+        (baseNetworkMul + skillBonus.netAdd) * (1.0 + skillBonus.netMul) * (1.0 + toolBonus.hwNetEff);
+
+    // === 최종 수입 계산 ===
+    double finalIncome = finalCpuIncome * finalRamLines * finalNetworkMul;
+
+    // 크레딧 획득량 % 보너스
+    finalIncome *= (1.0 + toolBonus.incomeCreditPer);
+
+    // 주의: 월드 이벤트 배율은 서버에서만 적용 가능 (클라는 모름)
+    // 클라이언트는 이 값으로 근사치만 계산
+
+    return finalIncome;
+}
+
+// 실시간 크레딧 계산 (경과 시간 기반 CPS 적용)
+uint64_t User::GetCurrentCredits() const {
+    if (lastCpsCalcTime_ == 0) {
+        // 아직 초기화 안됨 (로그인 직후 등)
+        return credits_;
+    }
+
+    int64_t now = GetCurrentTimeMs();
+    double elapsedSec = (now - lastCpsCalcTime_) / 1000.0;
+
+    // 경과 시간이 음수이거나 너무 크면 (버그 방지)
+    if (elapsedSec < 0.0 || elapsedSec > 86400.0) {
+        return credits_;
+    }
+
+    double cps = CalculateCPS();
+    uint64_t earnedCredits = static_cast<uint64_t>(cps * elapsedSec);
+
+    return credits_ + earnedCredits;
 }

@@ -33,6 +33,7 @@ class PersistenceManager {
     // 2. 하드웨어 업그레이드 저장 (Write-Back)
     void SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network);
     void SaveUserCredits(int64_t userId, int64_t credits);
+    void SaveUserCreditsAndTime(int64_t userId, int64_t credits, int64_t lastCpsCalcTime);
     void SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp);
 
     // 3. 채팅 저장
@@ -73,6 +74,12 @@ class PersistenceManager {
     // ===== 크루 관리 =====
     void SaveCrewNotice(int32_t crewId, const std::string& notice);
     void UpdateUserCrewRole(uint64_t userId, int32_t role);
+
+    // ===== 업적 시스템 =====
+    void SaveAchievement(int64_t userId, int achievementId);
+    void SaveCounter(int64_t userId, const std::string& key, int64_t value);
+
+    void UpdateNickname(int64_t userId, const std::string& newNickname, std::function<void(bool)> callback);
 
    private:
     PersistenceManager() = default;

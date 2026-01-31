@@ -37,6 +37,7 @@ struct PlayerData {
     int64_t dia = 0;      // 다이아
     int32_t level = 1;    // 플레이어 레벨
     int64_t exp = 0;      // 경험치
+    int64_t lastCpsCalcTime = 0;  // CPS 마지막 계산 시각 (milliseconds)
 
     HardwareInfo hardware;
     MegaCorpProgress megaCorp;  // 메가코프 진행 정보
@@ -52,6 +53,10 @@ struct PlayerData {
 
     // 일일 던전
     DailyDungeonProgress dailyDungeon;
+
+    // 업적 시스템
+    std::vector<int> completedAchievements;                  // 완료된 업적 ID 목록
+    std::vector<std::pair<std::string, int64_t>> counters;   // 범용 카운터
 };
 
 // 메가코프(보스/던전) 데이터
@@ -139,6 +144,7 @@ inline ToolEffectType ParseToolEffectType(const std::string& str) {
     if (str == "DMG_SECTOR_INDUSTRY") return ToolEffectType::DMG_SECTOR_INDUSTRY;
     if (str == "DMG_SECTOR_ALL") return ToolEffectType::DMG_SECTOR_ALL;
     if (str == "INCOME_CREDIT_PER") return ToolEffectType::INCOME_CREDIT_PER;
+    if (str == "CREDIT_BONUS") return ToolEffectType::INCOME_CREDIT_PER;  // 별칭
     if (str == "INCOME_EXP_PER") return ToolEffectType::INCOME_EXP_PER;
     if (str == "INCOME_ALL_PER") return ToolEffectType::INCOME_ALL_PER;
     if (str == "REWARD_OFFLINE_EFFICIENCY") return ToolEffectType::REWARD_OFFLINE_EFFICIENCY;
@@ -208,6 +214,18 @@ struct SkillTreeData {
     std::string effect;  // 효과 타입 (CPU_ADD, CPU_MUL, RAM_ADD, RAM_MUL, NET_ADD, NET_MUL, START_LV_ADD)
     double value;        // 효과 값
     std::string desc;    // 설명
+};
+
+// 업적 데이터
+struct AchievementData {
+    int id;                    // 업적 ID (6001~)
+    std::string name;          // 업적 이름
+    std::string description;   // 설명
+    std::string eventTrigger;  // 트리거 이벤트 (ON_LOGIN, ON_UPGRADE_HW 등)
+    std::string checkKey;      // 체크 키 (CPU_LEVEL, TOTAL_CREDIT 등)
+    double targetValue;        // 달성 목표값
+    std::string rewardType;    // 보상 타입 (CREDIT, GEM, TITLE)
+    int64_t rewardValue;       // 보상 수량
 };
 
 // 로그 데이터

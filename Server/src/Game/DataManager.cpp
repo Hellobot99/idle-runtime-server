@@ -56,6 +56,7 @@ void DataManager::Initialize() {
     LoadToolFile("Server/data/tool.csv");
     LoadExpFile("Server/data/exp.csv");
     LoadSkillTreeFile("Server/data/skilltree.csv");
+    LoadAchievementFile("Server/data/achievement.csv");
 
     std::cout << "[DataManager] Init Complete." << std::endl;
     std::cout << " - Hardware Names: " << hardwareNames_.size() << std::endl;
@@ -63,6 +64,7 @@ void DataManager::Initialize() {
     std::cout << " - Tools: " << tools_.size() << std::endl;
     std::cout << " - Exp Table: " << expTable_.size() << std::endl;
     std::cout << " - Skill Trees: " << skillTrees_.size() << std::endl;
+    std::cout << " - Achievements: " << achievements_.size() << std::endl;
 
     // 3. 데이터 검증
     if (!Validate()) {
@@ -112,6 +114,14 @@ bool DataManager::Validate() const {
         isValid = false;
     } else {
         std::cout << "[DataManager] Validation: Skill Trees OK (" << skillTrees_.size() << " entries)" << std::endl;
+    }
+
+    // 6. 업적 검증
+    if (achievements_.empty()) {
+        std::cerr << "[DataManager] WARNING: No Achievements loaded!" << std::endl;
+        isValid = false;
+    } else {
+        std::cout << "[DataManager] Validation: Achievements OK (" << achievements_.size() << " entries)" << std::endl;
     }
 
     return isValid;
@@ -207,7 +217,6 @@ void DataManager::LoadToolFile(const std::string& path) {
     }
 
     std::string line;
-    std::getline(file, line);  // 빈 열 스킵
     std::getline(file, line);  // 헤더 스킵
 
     int lineNum = 2;
@@ -366,4 +375,59 @@ void DataManager::LoadSkillTreeFile(const std::string& path) {
                       << std::endl;
         }
     }
+}
+
+// 업적 로딩
+void DataManager::LoadAchievementFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file,
+                 line);  // 헤더 스킵 (ID,Name,Description,EventTrigger,CheckKey,TargetValue,RewardType,RewardValue)
+
+    int lineNum = 1;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        auto row = ParseCSVLine(line);
+
+        // 컬럼: [0]ID, [1]Name, [2]Description, [3]EventTrigger, [4]CheckKey, [5]TargetValue, [6]RewardType,
+        // [7]RewardValue
+        if (row.size() >= 8) {
+            try {
+                AchievementData data;
+                data.id = std::stoi(row[0]);
+                data.name = row[1];
+                data.description = row[2];
+                data.eventTrigger = row[3];
+                data.checkKey = row[4];
+                data.targetValue = std::stod(row[5]);
+                data.rewardType = row[6];
+                data.rewardValue = static_cast<int64_t>(std::stod(row[7]));
+
+                achievements_[data.id] = data;
+                achievementsByTrigger_[data.eventTrigger].push_back(data.id);
+            } catch (const std::exception& e) {
+                std::cerr << "[Achievement] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        }
+    }
+}
+
+const AchievementData* DataManager::GetAchievement(int id) {
+    auto it = achievements_.find(id);
+    if (it != achievements_.end()) return &it->second;
+    return nullptr;
+}
+
+const std::vector<int>& DataManager::GetAchievementsByTrigger(const std::string& trigger) {
+    auto it = achievementsByTrigger_.find(trigger);
+    if (it != achievementsByTrigger_.end()) return it->second;
+    return emptyAchievementList_;
 }

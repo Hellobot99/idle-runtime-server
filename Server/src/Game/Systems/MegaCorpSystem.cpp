@@ -20,9 +20,12 @@ MegaCorpSystem::EnterResult MegaCorpSystem::EnterStage(std::shared_ptr<User> use
         return result;
     }
 
-    // 2. 입장 가능 여부 확인 (현재 스테이지 ID와 일치하는지)
+    // 2. 입장 가능 여부 확인 (클리어한 스테이지까지만 입장 가능)
     int32_t currentStageId = user->GetCurrentStageId();
-    if (stageId != currentStageId) {
+    int32_t maxClearedId = user->GetMaxClearedId();
+
+    // 현재 도전 중인 스테이지 또는 이미 클리어한 스테이지만 입장 가능
+    if (stageId > currentStageId || (stageId < currentStageId && stageId > maxClearedId)) {
         result.message = "Cannot enter this stage. Current stage: " + std::to_string(currentStageId);
         return result;
     }
@@ -55,7 +58,7 @@ MegaCorpSystem::EnterResult MegaCorpSystem::EnterStage(std::shared_ptr<User> use
 }
 
 MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> user, int32_t stageId,
-                                                        int64_t damageDealt) {
+                                                       int64_t damageDealt) {
     ClearResult result;
 
     if (!user) {
@@ -89,6 +92,7 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     int64_t elapsedTime = now - entryTime;
 
     if (elapsedTime < MIN_CLEAR_TIME_SECONDS) {
+        user->SetMegaCorpEntryTime(0);
         result.message = "Clear too fast. Suspicious activity detected.";
         std::cerr << "[MegaCorp] SUSPICIOUS: User " << user->GetNickname() << " cleared stage " << stageId << " in "
                   << elapsedTime << " seconds" << std::endl;
@@ -97,7 +101,6 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
 
     int32_t effectiveTimeLimit = GetEffectiveTimeLimit(user);
     if (elapsedTime > effectiveTimeLimit) {
-        // 시간 초과 - 입장 시간 초기화하고 실패 반환
         user->SetMegaCorpEntryTime(0);
         result.message = "Time limit exceeded";
         return result;
@@ -108,6 +111,7 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     int64_t maxPossibleDamage = userDPS * elapsedTime;
 
     if (damageDealt > maxPossibleDamage * 1.1) {  // 10% 여유 허용
+        user->SetMegaCorpEntryTime(0);
         result.message = "Damage exceeds possible amount. Suspicious activity.";
         std::cerr << "[MegaCorp] SUSPICIOUS: User " << user->GetNickname() << " dealt " << damageDealt
                   << " damage but max possible is " << maxPossibleDamage << std::endl;
@@ -117,6 +121,7 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     // 6. 실제 클리어 가능 여부 확인 (보스 HP에 툴 효과 반영)
     int64_t effectiveBossHp = GetEffectiveBossHp(user, stageData->maxHp);
     if (damageDealt < effectiveBossHp) {
+        user->SetMegaCorpEntryTime(0);
         result.message = "Not enough damage to clear";
         return result;
     }
@@ -139,7 +144,7 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
 
     // 10. DB 저장
     PersistenceManager::Instance().SaveMegaCorpClear(user->GetPlayerId(), stageId, nextStageId,
-                                                      isFirstClear ? stageData->creditPerSec : 0.0);
+                                                     isFirstClear ? stageData->creditPerSec : 0.0);
 
     // 11. 보상 지급 (REWARD_BOSS_CREDIT_PER 툴 효과 적용)
     int64_t rewardCredit = 0;
@@ -156,8 +161,7 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
             economySystem_->EarnMoney(user, rewardCredit);
         } else {
             // EconomySystem 없으면 직접 지급
-            user->SetCredits(user->GetCredits() + rewardCredit);
-            PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
+            if (economySystem_) economySystem_->EarnMoney(user, rewardCredit);
         }
     }
 
@@ -216,7 +220,8 @@ int64_t MegaCorpSystem::CalculateUserDPS(std::shared_ptr<User> user, const std::
     int32_t ramLevel = user->GetRamLevel() + toolBonus.hwRamLevelAdd;
     if (ramLevel < 1) ramLevel = 1;
     double baseMultiplier = 1.0 + (ramLevel * 0.1);
-    double finalMultiplier = (baseMultiplier + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul) * (1.0 + toolBonus.hwRamEff);
+    double finalMultiplier =
+        (baseMultiplier + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul) * (1.0 + toolBonus.hwRamEff);
 
     // Network 기반 추가 배율 (툴 레벨 보너스 적용)
     int32_t networkLevel = user->GetNetworkLevel() + toolBonus.hwNetLevelAdd;
@@ -233,10 +238,14 @@ int64_t MegaCorpSystem::CalculateUserDPS(std::shared_ptr<User> user, const std::
     // 섹터 테마별 데미지 보너스
     if (!theme.empty()) {
         double sectorBonus = 0.0;
-        if (theme == "Bio") sectorBonus = toolBonus.dmgSectorBio;
-        else if (theme == "Finance") sectorBonus = toolBonus.dmgSectorFinance;
-        else if (theme == "Military") sectorBonus = toolBonus.dmgSectorMilitary;
-        else if (theme == "Industry") sectorBonus = toolBonus.dmgSectorIndustry;
+        if (theme == "Bio")
+            sectorBonus = toolBonus.dmgSectorBio;
+        else if (theme == "Finance")
+            sectorBonus = toolBonus.dmgSectorFinance;
+        else if (theme == "Military")
+            sectorBonus = toolBonus.dmgSectorMilitary;
+        else if (theme == "Industry")
+            sectorBonus = toolBonus.dmgSectorIndustry;
         dps *= (1.0 + sectorBonus);
     }
 
@@ -304,4 +313,43 @@ int32_t MegaCorpSystem::GetNextStageId(int32_t currentId) {
 
     // 다음 스테이지가 없으면 현재 스테이지 유지 (마지막 스테이지)
     return currentId;
+}
+
+MegaCorpSystem::FailResult MegaCorpSystem::FailStage(std::shared_ptr<User> user, int32_t stageId) {
+    FailResult result;
+
+    if (!user) {
+        result.message = "Invalid user";
+        return result;
+    }
+
+    // 1. 현재 도전 중인 스테이지인지 확인 (선택 사항이지만 안전장치로 추천)
+    int32_t currentStageId = user->GetCurrentStageId();
+    // (이슈 1 해결을 위해 stageId > currentStageId 체크로 유연하게 할 수도 있음)
+    if (stageId > currentStageId) {
+        result.message = "Invalid stage ID";
+        return result;
+    }
+
+    // 2. 입장 상태 확인
+    int64_t entryTime = user->GetMegaCorpEntryTime();
+    if (entryTime <= 0) {
+        // 이미 전투 중이 아님 (중복 요청일 수 있으므로 성공으로 처리해도 무방)
+        result.success = true;
+        result.message = "Not in battle";
+        return result;
+    }
+
+    // 3. 전투 상태 해제 (가장 중요!)
+    user->SetMegaCorpEntryTime(0);
+
+    // 4. (선택) DB에 실패 로그 남기기?
+    // PersistenceManager::Instance().SaveLog(...)
+
+    result.success = true;
+    result.message = "Stage failed/aborted successfully.";
+
+    std::cout << "[MegaCorp] User " << user->GetNickname() << " failed/aborted stage " << stageId << std::endl;
+
+    return result;
 }

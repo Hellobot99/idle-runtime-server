@@ -7,6 +7,7 @@
 
 #include "../DataManager.h"
 #include "../Object/User.h"
+#include "EconomySystem.h"
 #include "../../Persistence/PersistenceManager.h"
 
 // ============================================================
@@ -154,7 +155,7 @@ DailyDungeonSystem::ClearResult DailyDungeonSystem::ClearDungeon(
         // 크레딧 던전: level * BASE * 난이도배율
         double multiplier = GetDifficultyMultiplier(difficulty);
         int64_t reward = static_cast<int64_t>(user->GetLevel() * BASE_CREDIT_PER_LEVEL * multiplier);
-        user->SetCredits(user->GetCredits() + reward);
+        if (economySystem_) economySystem_->EarnMoney(user, reward);
         result.rewardCredit = reward;
 
         // DB 저장

@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "../../Persistence/PersistenceManager.h"
+#include "EconomySystem.h"
 
 // 경험치 획득 (자동 레벨업 체크 포함)
 void LevelSystem::GainExp(std::shared_ptr<User> user, int64_t amount) {
@@ -55,16 +56,14 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
     // 1. 레벨 갱신
     user->SetLevel(newLevel);
 
-    // 2. 보상 지급 (크레딧)
-    if (expData->rewardCredit > 0) {
-        uint64_t currentCredits = user->GetCredits();
-        user->SetCredits(currentCredits + expData->rewardCredit);
+    // 2. 보상 지급 (크레딧) - EconomySystem 사용
+    if (expData->rewardCredit > 0 && economySystem_) {
+        economySystem_->EarnMoney(user, expData->rewardCredit);
         std::cout << "[LevelSystem] User " << user->GetNickname() << " received " << expData->rewardCredit
                   << " credits as level up reward" << std::endl;
     }
 
-    // 3. DB 저장 (비동기)
-    PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
+    // 3. DB 저장 (비동기) - 크레딧은 EconomySystem::EarnMoney에서 이미 저장됨
     PersistenceManager::Instance().SaveUserLevelExp(user->GetPlayerId(), user->GetLevel(), user->GetExp());
 
     // 4. 클라이언트에 레벨업 알림 전송

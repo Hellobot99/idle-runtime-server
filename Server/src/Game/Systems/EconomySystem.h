@@ -27,6 +27,10 @@ class EconomySystem {
     // return: 잔액이 충분하면 차감 후 true, 부족하면 false
     bool SpendMoney(std::shared_ptr<User> user, int64_t amount);
 
+    // [CPS 온디맨드] 현재까지 누적된 크레딧을 계산하여 적용
+    // return: 적용된 크레딧 증가량
+    uint64_t ApplyAccumulatedCredits(std::shared_ptr<User> user);
+
    private:
     // [내부 로직] 접속 중인 유저들에게 자원 지급 (자동 채굴)
     void ProcessPassiveIncome(UserManager& userMgr);

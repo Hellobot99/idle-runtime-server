@@ -19,6 +19,7 @@ class MegaCorpSystem;
 class InfamySystem;
 class DailyDungeonSystem;
 class WorldEventSystem;
+class AchievementSystem;
 
 class GameLogic {
    public:
@@ -78,6 +79,12 @@ class GameLogic {
         return worldEventSystem_.get();
     }
 
+    AchievementSystem* GetAchievementSystem() {
+        return achievementSystem_.get();
+    }
+
+    void HandleChangeNickname(uint32_t sessionId, const std::string& newNickname);
+
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
     std::atomic<bool> running_;
@@ -94,4 +101,5 @@ class GameLogic {
     std::unique_ptr<InfamySystem> infamySystem_;
     std::unique_ptr<DailyDungeonSystem> dailyDungeonSystem_;
     std::unique_ptr<WorldEventSystem> worldEventSystem_;
+    std::unique_ptr<AchievementSystem> achievementSystem_;
 };

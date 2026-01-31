@@ -17,6 +17,7 @@
 #include "Systems/DailyDungeonSystem.h"
 #include "Systems/SocialSystem.h"
 #include "Systems/WorldEventSystem.h"
+#include "Systems/AchievementSystem.h"
 
 extern Server* g_Server;
 
@@ -34,11 +35,17 @@ GameLogic::GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue) : i
     infamySystem_ = std::make_unique<InfamySystem>();
     dailyDungeonSystem_ = std::make_unique<DailyDungeonSystem>();
     worldEventSystem_ = std::make_unique<WorldEventSystem>();
+    achievementSystem_ = std::make_unique<AchievementSystem>();
 
     // 3. 시스템 간 연결 설정
     megaCorpSystem_->SetEconomySystem(economySystem_.get());
     megaCorpSystem_->SetSocialSystem(socialSystem_.get());
     economySystem_->SetWorldEventSystem(worldEventSystem_.get());
+    growthSystem_->SetEconomySystem(economySystem_.get());
+    levelSystem_->SetEconomySystem(economySystem_.get());
+    dailyDungeonSystem_->SetEconomySystem(economySystem_.get());
+    achievementSystem_->SetEconomySystem(economySystem_.get());
+    infamySystem_->SetEconomySystem(economySystem_.get());
 
     std::cout << "[GameLogic] Managers and Systems created." << std::endl;
 }

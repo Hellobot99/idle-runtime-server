@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net.Sockets;
 using System.IO;
 using System.Threading.Tasks;
@@ -54,6 +54,7 @@ class Program
         C_ENTER_MEGACORP = 120, S_ENTER_MEGACORP = 121,
         C_CLEAR_MEGACORP = 122, S_CLEAR_MEGACORP = 123,
         C_MEGACORP_INFO = 124, S_MEGACORP_INFO = 125,
+        C_FAIL_MEGACORP = 126, S_FAIL_MEGACORP = 127,
 
         // Tool
         C_TOOL_LIST = 80, S_TOOL_LIST = 81,
@@ -75,6 +76,13 @@ class Program
         // World Event (월드 이벤트)
         C_WORLD_EVENT_INFO = 110, S_WORLD_EVENT_INFO = 111,
         S_WORLD_EVENT_START = 112, S_WORLD_EVENT_END = 113,
+
+        // Achievement (업적)
+        C_ACHIEVEMENT_LIST = 130, S_ACHIEVEMENT_LIST = 131,
+        S_ACHIEVEMENT_COMPLETE = 132,
+
+        C_CHANGE_NICKNAME = 140,
+        S_CHANGE_NICKNAME = 141,
     }
 
     static void GenerateRandomDeviceId()
@@ -130,6 +138,7 @@ class Program
                     case ConsoleKey.D7: SubMenuDailyDungeon(); break;
                     case ConsoleKey.D8: SubMenuWorldEvent(); break;
                     case ConsoleKey.D9: SendChat(); break;
+                    case ConsoleKey.D0: SendAchievementList(); break;
                     case ConsoleKey.Q:
                         _isConnected = false;
                         _client.Close();
@@ -163,6 +172,7 @@ class Program
         Console.WriteLine(" [7] 일일 던전   조회 / 입장 / 클리어");
         Console.WriteLine(" [8] 월드 이벤트 활성 이벤트 조회");
         Console.WriteLine(" [9] 채팅        메시지 전송");
+        Console.WriteLine(" [0] 업적        업적 목록 조회");
         Console.WriteLine(" [Q] 종료");
         Console.Write(" > ");
     }
@@ -173,6 +183,7 @@ class Program
         Console.WriteLine("\n--- [ 계정 관리 ] ---");
         Console.WriteLine(" [1] 회원가입   [2] 로그인");
         Console.WriteLine(" [3] 하드웨어 업그레이드");
+        Console.WriteLine(" [4] 닉네임 변경");
         Console.WriteLine(" [R] 랜덤 ID   [F] 고정 ID");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
@@ -183,6 +194,7 @@ class Program
             case ConsoleKey.D1: SendRegister(); break;
             case ConsoleKey.D2: SendLogin(); break;
             case ConsoleKey.D3: SendUpgradeHardware(); break;
+            case ConsoleKey.D4: SendChangeNickname(); break;
             case ConsoleKey.R: GenerateRandomDeviceId(); break;
             case ConsoleKey.F: ResetToFixedDeviceId(); break;
         }
@@ -243,7 +255,7 @@ class Program
     {
         Console.WriteLine("\n--- [ 메가코프 ] ---");
         Console.WriteLine(" [1] 스테이지 입장   [2] 클리어");
-        Console.WriteLine(" [3] 정보 조회");
+        Console.WriteLine(" [3] 정보 조회       [4] 실패/중단");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
         var key = Console.ReadKey(intercept: true).Key;
@@ -253,6 +265,7 @@ class Program
             case ConsoleKey.D1: SendEnterMegaCorp(); break;
             case ConsoleKey.D2: SendClearMegaCorp(); break;
             case ConsoleKey.D3: SendMegaCorpInfo(); break;
+            case ConsoleKey.D4: SendFailMegaCorp(); break;
         }
     }
 
@@ -375,6 +388,19 @@ class Program
         }
     }
 
+    static void SendChangeNickname()
+    {
+        Console.WriteLine("\n[닉네임 변경]");
+        Console.Write(" 새 닉네임 입력 (2~12자): ");
+        string newNick = Console.ReadLine();
+
+        if (string.IsNullOrEmpty(newNick)) return;
+
+        var pkt = new C_ChangeNickname { NewNickname = newNick };
+        SendPacket(pkt, (ushort)MsgId.C_CHANGE_NICKNAME);
+        Console.WriteLine($"[Send] 닉네임 변경 요청 -> {newNick}");
+    }
+
     // --- Room ---
     static void SendRoomList() { SendPacket(new C_RoomList(), (ushort)MsgId.C_ROOM_LIST); Console.WriteLine("[Send] 방 목록 요청"); }
     static void SendCreateRoom() { Console.Write(" 방 제목: "); string title = Console.ReadLine(); C_CreateRoom pkt = new C_CreateRoom { Title = title, MaxUserCount = 4 }; SendPacket(pkt, (ushort)MsgId.C_CREATE_ROOM); }
@@ -429,6 +455,13 @@ class Program
         Console.WriteLine($"[Send] 메가코프 클리어 요청");
     }
     static void SendMegaCorpInfo() { SendPacket(new C_MegaCorpInfo(), (ushort)MsgId.C_MEGACORP_INFO); Console.WriteLine("[Send] 메가코프 정보 요청"); }
+    static void SendFailMegaCorp()
+    {
+        Console.Write(" 스테이지 ID: ");
+        int.TryParse(Console.ReadLine(), out int stageId);
+        SendPacket(new C_FailMegaCorp { StageId = stageId }, (ushort)MsgId.C_FAIL_MEGACORP);
+        Console.WriteLine($"[Send] 메가코프 실패/중단 요청 (Stage: {stageId})");
+    }
 
     // --- Tool ---
     static void SendToolList() { SendPacket(new C_ToolList(), (ushort)MsgId.C_TOOL_LIST); Console.WriteLine("[Send] 툴 목록 요청"); }
@@ -466,7 +499,7 @@ class Program
     }
     static void SendEnterDailyDungeon()
     {
-        Console.WriteLine(" 던전 타입:  0=크레딧  1=툴");
+        Console.WriteLine(" 던전 타입:  1=크레딧  2=툴");
         Console.Write(" 타입: ");
         int.TryParse(Console.ReadLine(), out int dungeonType);
         Console.WriteLine(" 난이도:  0=쉬움  1=보통  2=어려움  3=극악");
@@ -478,7 +511,7 @@ class Program
     }
     static void SendClearDailyDungeon()
     {
-        Console.WriteLine(" 던전 타입:  0=크레딧  1=툴");
+        Console.WriteLine(" 던전 타입:  1=크레딧  2=툴");
         Console.Write(" 타입: ");
         int.TryParse(Console.ReadLine(), out int dungeonType);
         Console.WriteLine(" 난이도:  0=쉬움  1=보통  2=어려움  3=극악");
@@ -487,6 +520,13 @@ class Program
         SendPacket(new C_ClearDailyDungeon { DungeonType = dungeonType, Difficulty = difficulty },
                    (ushort)MsgId.C_CLEAR_DAILY_DUNGEON);
         Console.WriteLine($"[Send] 던전 클리어 요청 (타입: {dungeonType}, 난이도: {difficulty})");
+    }
+
+    // --- Achievement ---
+    static void SendAchievementList()
+    {
+        SendPacket(new C_AchievementList(), (ushort)MsgId.C_ACHIEVEMENT_LIST);
+        Console.WriteLine("[Send] 업적 목록 요청");
     }
 
     // --- World Event ---
@@ -682,6 +722,10 @@ class Program
                 var mi = S_MegaCorpInfo.Parser.ParseFrom(data);
                 Console.WriteLine($"[MegaCorp] 현재 스테이지: {mi.CurrentStageId}");
                 break;
+            case MsgId.S_FAIL_MEGACORP:
+                var fm = S_FailMegaCorp.Parser.ParseFrom(data);
+                Console.WriteLine(fm.Success ? "[MegaCorp] 전투 중단됨" : $"[MegaCorp] 중단 실패: {fm.Message}");
+                break;
 
             // Tool
             case MsgId.S_TOOL_LIST:
@@ -736,7 +780,7 @@ class Program
                 var ed = S_EnterDailyDungeon.Parser.ParseFrom(data);
                 if (ed.Success)
                 {
-                    string typeName = ed.DungeonType == 0 ? "크레딧" : "툴";
+                    string typeName = ed.DungeonType == 1 ? "크레딧" : "툴";
                     string[] diffNames = { "쉬움", "보통", "어려움", "극악" };
                     string diffName = ed.Difficulty >= 0 && ed.Difficulty < diffNames.Length ? diffNames[ed.Difficulty] : "???";
                     Console.WriteLine($"[DailyDungeon] {typeName} 던전 입장 ({diffName})");
@@ -794,10 +838,41 @@ class Program
                 Console.WriteLine($"\n[WorldEvent] 이벤트 종료: {wee.Message}");
                 break;
 
+            // Achievement
+            case MsgId.S_ACHIEVEMENT_LIST:
+                var achList = S_AchievementList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Achievement] 전체 {achList.Achievements.Count}개");
+                foreach (var a in achList.Achievements)
+                {
+                    string status = a.Completed ? "★완료" : $"{a.CurrentValue}/{a.TargetValue}";
+                    Console.WriteLine($"  [{a.Id}] {a.Name} ({status}) - 보상: {a.RewardValue} {a.RewardType}");
+                }
+                break;
+            case MsgId.S_ACHIEVEMENT_COMPLETE:
+                var achComp = S_AchievementComplete.Parser.ParseFrom(data);
+                Console.WriteLine($"\n★★★ [업적 달성!] {achComp.Name} ★★★");
+                Console.WriteLine($"  {achComp.Description}");
+                Console.WriteLine($"  보상: +{achComp.RewardValue} {achComp.RewardType}");
+                break;
+
             // Error
             case MsgId.S_ERROR:
                 var err = S_Error.Parser.ParseFrom(data);
                 Console.WriteLine($"[Error] {err.ErrorMsg} (Code: {err.ErrorCode})");
+                break;
+
+            case MsgId.S_CHANGE_NICKNAME:
+                var changeNick = S_ChangeNickname.Parser.ParseFrom(data);
+                if (changeNick.Success)
+                {
+                    Console.WriteLine($"\n[Account] 닉네임 변경 성공!");
+                    Console.WriteLine($"  변경 전: {_myNickname} -> 변경 후: {changeNick.NewNickname}");
+                    _myNickname = changeNick.NewNickname; // 내 닉네임 갱신
+                }
+                else
+                {
+                    Console.WriteLine($"[Account] 닉네임 변경 실패: {changeNick.Message}");
+                }
                 break;
 
             default:

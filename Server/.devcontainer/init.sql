@@ -75,3 +75,21 @@ CREATE TABLE IF NOT EXISTS user_equipped_tools (
     PRIMARY KEY (user_id, slot_index),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- 8. 유저 업적 완료 테이블
+CREATE TABLE IF NOT EXISTS user_achievements (
+    user_id BIGINT NOT NULL,
+    achievement_id INT NOT NULL,
+    completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, achievement_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 9. 유저 범용 카운터 테이블
+CREATE TABLE IF NOT EXISTS user_counters (
+    user_id BIGINT NOT NULL,
+    counter_key VARCHAR(50) NOT NULL,
+    counter_value BIGINT DEFAULT 0,
+    PRIMARY KEY (user_id, counter_key),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

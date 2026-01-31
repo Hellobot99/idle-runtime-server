@@ -17,10 +17,14 @@ class MegaCorpSystem {
     ~MegaCorpSystem() = default;
 
     // EconomySystem 연결 (클리어 보상 지급용)
-    void SetEconomySystem(EconomySystem* ecoSystem) { economySystem_ = ecoSystem; }
+    void SetEconomySystem(EconomySystem* ecoSystem) {
+        economySystem_ = ecoSystem;
+    }
 
     // SocialSystem 연결 (최초 클리어 브로드캐스트용)
-    void SetSocialSystem(SocialSystem* socialSystem) { socialSystem_ = socialSystem; }
+    void SetSocialSystem(SocialSystem* socialSystem) {
+        socialSystem_ = socialSystem;
+    }
 
     // 스테이지 입장 처리
     // 반환: success, stageId, stageName, bossHp, timeLimit, message
@@ -46,6 +50,12 @@ class MegaCorpSystem {
         std::string message;
     };
     ClearResult ClearStage(std::shared_ptr<User> user, int32_t stageId, int64_t damageDealt);
+
+    struct FailResult {
+        bool success = false;
+        std::string message;
+    };
+    FailResult FailStage(std::shared_ptr<User> user, int32_t stageId);
 
     // 메가코프 정보 조회
     struct InfoResult {
@@ -77,5 +87,5 @@ class MegaCorpSystem {
     // 시간 제한 상수 (초)
     static constexpr int32_t TIME_LIMIT_SECONDS = 60;
     // 최소 클리어 시간 (스피드핵 방지, 초)
-    static constexpr int32_t MIN_CLEAR_TIME_SECONDS = 3;
+    static constexpr int32_t MIN_CLEAR_TIME_SECONDS = 0;
 };

@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+#include "EconomySystem.h"
+
 uint64_t GrowthSystem::CalculateCost(int32_t type, int32_t currentLevel) {
     // 부품별 기본 가격 결정
     uint64_t baseCost = CPU_BASE_COST;  // 기본값
@@ -47,14 +49,13 @@ void GrowthSystem::TryUpgrade(std::shared_ptr<User> user, int32_t type) {
     // 2. 비용 계산 (타입에 따라 기본 가격이 다름)
     uint64_t cost = CalculateCost(type, currentLevel);
 
-    // 3. 크레딧이 충분한지 확인
-    if (user->GetCredits() < cost) {
+    // 3. 크레딧 차감 (CPS 누적 크레딧 포함)
+    if (!economySystem_ || !economySystem_->SpendMoney(user, cost)) {
         SendFailure(user, type, "크레딧이 부족합니다.");
         return;
     }
 
-    // 4. [성공 처리] 크레딧 차감 및 레벨 증가
-    user->SpendCredits(cost);
+    // 4. [성공 처리] 레벨 증가
 
     int32_t newLevel = currentLevel + 1;
     if (type == 1)

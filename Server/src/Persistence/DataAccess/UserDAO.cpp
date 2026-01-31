@@ -93,6 +93,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
             con->prepareStatement("SELECT u.id, u.username, u.credits, u.dia, u.level, u.exp, "
                                   "IFNULL(u.infamy_level, 0) as infamy_level, "
                                   "IFNULL(u.infamy_points, 0) as infamy_points, "
+                                  "IFNULL(u.last_cps_calc_time, 0) as last_cps_calc_time, "
                                   "h.cpu_level, h.ram_level, h.network_level "
                                   "FROM users u "
                                   "LEFT JOIN user_hardware h ON u.id = h.user_id "
@@ -109,6 +110,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
             outData.exp = res->getUInt64("exp");
             outData.infamyLevel = res->getInt("infamy_level");
             outData.infamyPoints = res->getInt64("infamy_points");
+            outData.lastCpsCalcTime = res->getInt64("last_cps_calc_time");
 
             outData.hardware.cpuLevel = res->getInt("cpu_level");
             outData.hardware.ramLevel = res->getInt("ram_level");
@@ -125,6 +127,12 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
 
             // 일일 던전 로드
             LoadDailyDungeon(con, userId, outData.dailyDungeon);
+
+            // 업적 로드
+            LoadUserAchievements(con, userId, outData.completedAchievements);
+
+            // 카운터 로드
+            LoadUserCounters(con, userId, outData.counters);
 
             return true;
         }
@@ -172,6 +180,22 @@ bool UserDAO::SaveUserCredits(sql::Connection* con, int64_t userId, uint64_t cre
         pstmt->executeUpdate();
         return true;
     } catch (sql::SQLException& e) {
+        return false;
+    }
+}
+
+bool UserDAO::SaveUserCreditsAndTime(sql::Connection* con, int64_t userId, uint64_t credits, int64_t lastCpsCalcTime) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET credits = ?, last_cps_calc_time = ? WHERE id = ?"));
+        pstmt->setUInt64(1, credits);
+        pstmt->setInt64(2, lastCpsCalcTime);
+        pstmt->setInt64(3, userId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveUserCreditsAndTime Error: " << e.what() << std::endl;
         return false;
     }
 }
@@ -379,12 +403,12 @@ bool UserDAO::LoadMegaCorpProgress(sql::Connection* con, int64_t userId, MegaCor
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "SELECT current_stage_id, max_cleared_id, "
-            "UNIX_TIMESTAMP(entry_time) as entry_time, "
-            "total_credit_per_sec, "
-            "UNIX_TIMESTAMP(last_reward_time) as last_reward_time "
-            "FROM user_megacorp WHERE user_id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT current_stage_id, max_cleared_id, "
+                                  "UNIX_TIMESTAMP(entry_time) as entry_time, "
+                                  "total_credit_per_sec, "
+                                  "UNIX_TIMESTAMP(last_reward_time) as last_reward_time "
+                                  "FROM user_megacorp WHERE user_id = ?"));
         pstmt->setInt64(1, userId);
 
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
@@ -411,16 +435,16 @@ bool UserDAO::SaveMegaCorpProgress(sql::Connection* con, int64_t userId, const M
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "INSERT INTO user_megacorp (user_id, current_stage_id, max_cleared_id, "
-            "entry_time, total_credit_per_sec, last_reward_time) "
-            "VALUES (?, ?, ?, FROM_UNIXTIME(?), ?, FROM_UNIXTIME(?)) "
-            "ON DUPLICATE KEY UPDATE "
-            "current_stage_id = VALUES(current_stage_id), "
-            "max_cleared_id = VALUES(max_cleared_id), "
-            "entry_time = VALUES(entry_time), "
-            "total_credit_per_sec = VALUES(total_credit_per_sec), "
-            "last_reward_time = VALUES(last_reward_time)"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT INTO user_megacorp (user_id, current_stage_id, max_cleared_id, "
+                                  "entry_time, total_credit_per_sec, last_reward_time) "
+                                  "VALUES (?, ?, ?, FROM_UNIXTIME(?), ?, FROM_UNIXTIME(?)) "
+                                  "ON DUPLICATE KEY UPDATE "
+                                  "current_stage_id = VALUES(current_stage_id), "
+                                  "max_cleared_id = VALUES(max_cleared_id), "
+                                  "entry_time = VALUES(entry_time), "
+                                  "total_credit_per_sec = VALUES(total_credit_per_sec), "
+                                  "last_reward_time = VALUES(last_reward_time)"));
 
         pstmt->setInt64(1, userId);
         pstmt->setInt(2, data.currentStageId);
@@ -445,10 +469,10 @@ bool UserDAO::UpdateMegaCorpEntryTime(sql::Connection* con, int64_t userId, int6
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "INSERT INTO user_megacorp (user_id, entry_time) "
-            "VALUES (?, FROM_UNIXTIME(?)) "
-            "ON DUPLICATE KEY UPDATE entry_time = FROM_UNIXTIME(?)"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT INTO user_megacorp (user_id, entry_time) "
+                                  "VALUES (?, FROM_UNIXTIME(?)) "
+                                  "ON DUPLICATE KEY UPDATE entry_time = FROM_UNIXTIME(?)"));
 
         pstmt->setInt64(1, userId);
         pstmt->setInt64(2, entryTime);
@@ -462,20 +486,20 @@ bool UserDAO::UpdateMegaCorpEntryTime(sql::Connection* con, int64_t userId, int6
     }
 }
 
-bool UserDAO::UpdateMegaCorpClear(sql::Connection* con, int64_t userId, int32_t clearedId,
-                                   int32_t nextStageId, double addCreditPerSec) {
+bool UserDAO::UpdateMegaCorpClear(sql::Connection* con, int64_t userId, int32_t clearedId, int32_t nextStageId,
+                                  double addCreditPerSec) {
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "INSERT INTO user_megacorp (user_id, current_stage_id, max_cleared_id, "
-            "entry_time, total_credit_per_sec) "
-            "VALUES (?, ?, ?, NULL, ?) "
-            "ON DUPLICATE KEY UPDATE "
-            "current_stage_id = ?, "
-            "max_cleared_id = GREATEST(max_cleared_id, ?), "
-            "entry_time = NULL, "
-            "total_credit_per_sec = total_credit_per_sec + ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT INTO user_megacorp (user_id, current_stage_id, max_cleared_id, "
+                                  "entry_time, total_credit_per_sec) "
+                                  "VALUES (?, ?, ?, NULL, ?) "
+                                  "ON DUPLICATE KEY UPDATE "
+                                  "current_stage_id = ?, "
+                                  "max_cleared_id = GREATEST(max_cleared_id, ?), "
+                                  "entry_time = NULL, "
+                                  "total_credit_per_sec = total_credit_per_sec + ?"));
 
         pstmt->setInt64(1, userId);
         pstmt->setInt(2, nextStageId);
@@ -497,8 +521,8 @@ bool UserDAO::UpdateMegaCorpClear(sql::Connection* con, int64_t userId, int32_t 
 // 툴 시스템 DAO 함수들
 // =============================================================
 
-bool UserDAO::LoadUserTools(sql::Connection* con, int64_t userId,
-                            std::vector<int>& outOwned, std::vector<int>& outEquipped) {
+bool UserDAO::LoadUserTools(sql::Connection* con, int64_t userId, std::vector<int>& outOwned,
+                            std::vector<int>& outEquipped) {
     if (!con) return false;
 
     try {
@@ -609,9 +633,9 @@ bool UserDAO::LoadDailyDungeon(sql::Connection* con, int64_t userId, DailyDungeo
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "SELECT dungeon_type, clear_count, DATE_FORMAT(last_clear_date, '%Y-%m-%d') as lcd "
-            "FROM user_daily_dungeon WHERE user_id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT dungeon_type, clear_count, DATE_FORMAT(last_clear_date, '%Y-%m-%d') as lcd "
+                                  "FROM user_daily_dungeon WHERE user_id = ?"));
         pstmt->setInt64(1, userId);
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
 
@@ -636,8 +660,8 @@ bool UserDAO::LoadDailyDungeon(sql::Connection* con, int64_t userId, DailyDungeo
     }
 }
 
-bool UserDAO::SaveDailyDungeonClear(sql::Connection* con, int64_t userId, int32_t dungeonType,
-                                     int32_t newClearCount, const std::string& dateStr) {
+bool UserDAO::SaveDailyDungeonClear(sql::Connection* con, int64_t userId, int32_t dungeonType, int32_t newClearCount,
+                                    const std::string& dateStr) {
     if (!con) return false;
 
     try {
@@ -702,13 +726,13 @@ bool UserDAO::AddUserSkill(sql::Connection* con, int64_t userId, int skillId) {
 // 크루 기부 DAO 함수들
 // =============================================================
 
-bool UserDAO::SaveCrewDonation(sql::Connection* con, int32_t crewId, int32_t crewLevel,
-                                int64_t crewExp, int64_t totalDonations) {
+bool UserDAO::SaveCrewDonation(sql::Connection* con, int32_t crewId, int32_t crewLevel, int64_t crewExp,
+                               int64_t totalDonations) {
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "UPDATE crews SET crew_level = ?, crew_exp = ?, total_donations = ? WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE crews SET crew_level = ?, crew_exp = ?, total_donations = ? WHERE id = ?"));
         pstmt->setInt(1, crewLevel);
         pstmt->setInt64(2, crewExp);
         pstmt->setInt64(3, totalDonations);
@@ -725,8 +749,8 @@ bool UserDAO::SaveUserTotalDonated(sql::Connection* con, int64_t userId, int64_t
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "UPDATE users SET total_donated = ? WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET total_donated = ? WHERE id = ?"));
         pstmt->setInt64(1, totalDonated);
         pstmt->setInt64(2, userId);
         pstmt->executeUpdate();
@@ -741,8 +765,8 @@ int64_t UserDAO::LoadUserTotalDonated(sql::Connection* con, int64_t userId) {
     if (!con) return 0;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "SELECT IFNULL(total_donated, 0) as td FROM users WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT IFNULL(total_donated, 0) as td FROM users WHERE id = ?"));
         pstmt->setInt64(1, userId);
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
         if (res->next()) {
@@ -755,17 +779,17 @@ int64_t UserDAO::LoadUserTotalDonated(sql::Connection* con, int64_t userId) {
     }
 }
 
-bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t newInfamyLevel,
-                                int64_t newInfamyPoints, int32_t startLevel) {
+bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t newInfamyLevel, int64_t newInfamyPoints,
+                               int32_t startLevel) {
     if (!con) return false;
 
     try {
         con->setAutoCommit(false);
 
         // 1. users: 크레딧 초기화, 레벨/경험치 리셋, 악명 레벨/포인트 갱신
-        std::unique_ptr<sql::PreparedStatement> pstmt1(con->prepareStatement(
-            "UPDATE users SET credits = 0, level = ?, exp = 0, "
-            "infamy_level = ?, infamy_points = ? WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt1(
+            con->prepareStatement("UPDATE users SET credits = 0, level = ?, exp = 0, "
+                                  "infamy_level = ?, infamy_points = ? WHERE id = ?"));
         pstmt1->setInt(1, startLevel);
         pstmt1->setInt(2, newInfamyLevel);
         pstmt1->setInt64(3, newInfamyPoints);
@@ -773,16 +797,16 @@ bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t new
         pstmt1->executeUpdate();
 
         // 2. user_hardware: 하드웨어 초기화
-        std::unique_ptr<sql::PreparedStatement> pstmt2(con->prepareStatement(
-            "UPDATE user_hardware SET cpu_level = 1, ram_level = 1, network_level = 1 "
-            "WHERE user_id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt2(
+            con->prepareStatement("UPDATE user_hardware SET cpu_level = 1, ram_level = 1, network_level = 1 "
+                                  "WHERE user_id = ?"));
         pstmt2->setInt64(1, userId);
         pstmt2->executeUpdate();
 
         // 3. user_megacorp: 진행도 초기화
-        std::unique_ptr<sql::PreparedStatement> pstmt3(con->prepareStatement(
-            "UPDATE user_megacorp SET current_stage_id = 7001, max_cleared_id = 0, "
-            "entry_time = NULL, total_credit_per_sec = 0.0 WHERE user_id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt3(
+            con->prepareStatement("UPDATE user_megacorp SET current_stage_id = 7001, max_cleared_id = 0, "
+                                  "entry_time = NULL, total_credit_per_sec = 0.0 WHERE user_id = ?"));
         pstmt3->setInt64(1, userId);
         pstmt3->executeUpdate();
 
@@ -794,7 +818,8 @@ bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t new
         try {
             con->rollback();
             con->setAutoCommit(true);
-        } catch (...) {}
+        } catch (...) {
+        }
         return false;
     }
 }
@@ -807,8 +832,8 @@ bool UserDAO::SaveCrewNotice(sql::Connection* con, int32_t crewId, const std::st
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "UPDATE crews SET notice = ? WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE crews SET notice = ? WHERE id = ?"));
         pstmt->setString(1, notice);
         pstmt->setInt(2, crewId);
         pstmt->executeUpdate();
@@ -823,14 +848,100 @@ bool UserDAO::UpdateUserCrewRole(sql::Connection* con, uint64_t userId, int32_t 
     if (!con) return false;
 
     try {
-        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement(
-            "UPDATE users SET crew_role = ? WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET crew_role = ? WHERE id = ?"));
         pstmt->setInt(1, role);
         pstmt->setUInt64(2, userId);
         pstmt->executeUpdate();
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] UpdateUserCrewRole Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// ===== 업적 시스템 =====
+
+bool UserDAO::LoadUserAchievements(sql::Connection* con, int64_t userId, std::vector<int>& out) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT achievement_id FROM user_achievements WHERE user_id = ?"));
+        pstmt->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+        while (res->next()) {
+            out.push_back(res->getInt("achievement_id"));
+        }
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadUserAchievements Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveUserAchievement(sql::Connection* con, int64_t userId, int achievementId) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT IGNORE INTO user_achievements (user_id, achievement_id) VALUES (?, ?)"));
+        pstmt->setInt64(1, userId);
+        pstmt->setInt(2, achievementId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveUserAchievement Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::LoadUserCounters(sql::Connection* con, int64_t userId,
+                               std::vector<std::pair<std::string, int64_t>>& out) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT counter_key, counter_value FROM user_counters WHERE user_id = ?"));
+        pstmt->setInt64(1, userId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+        while (res->next()) {
+            out.emplace_back(res->getString("counter_key"), res->getInt64("counter_value"));
+        }
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadUserCounters Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveUserCounter(sql::Connection* con, int64_t userId, const std::string& key, int64_t value) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT INTO user_counters (user_id, counter_key, counter_value) VALUES (?, ?, ?) "
+                                  "ON DUPLICATE KEY UPDATE counter_value = ?"));
+        pstmt->setInt64(1, userId);
+        pstmt->setString(2, key);
+        pstmt->setInt64(3, value);
+        pstmt->setInt64(4, value);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveUserCounter Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::UpdateNickname(sql::Connection* con, int64_t userId, const std::string& newNickname) {
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET username = ? WHERE id = ?"));
+        pstmt->setString(1, newNickname);
+        pstmt->setInt64(2, userId);
+
+        int updatedRows = pstmt->executeUpdate();
+
+        return updatedRows > 0;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] UpdateNickname Error: " << e.what() << std::endl;
         return false;
     }
 }
