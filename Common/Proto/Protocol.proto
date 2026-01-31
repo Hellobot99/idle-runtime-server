@@ -19,17 +19,18 @@ enum PacketId {
   // [2] 게임 진입 & 데이터
   C_ENTER_GAME = 5;
   S_PLAYER_INFO = 6;
+  S_UPDATE_GOODS = 7;
 
   // [3] 채팅 & 알림
-  C_CHAT = 7;
-  S_CHAT = 8;
-  S_NOTICE = 9;
-  C_WHISPER = 12; // 귓속말 별도 분리
-  S_WHISPER = 13;
+  C_CHAT = 8;
+  S_CHAT = 9;
+  S_NOTICE = 10;
+  C_WHISPER = 13; // 귓속말 별도 분리
+  S_WHISPER = 14;
 
   // [4] 성장 (하드웨어 업그레이드)
-  C_UPGRADE_HARDWARE = 10;
-  S_UPGRADE_HARDWARE = 11;
+  C_UPGRADE_HARDWARE = 11;
+  S_UPGRADE_HARDWARE = 12;
 
   // [5] 룸 & 유저 관리
   C_ENTER_ROOM = 20; 
@@ -210,6 +211,11 @@ message S_PlayerInfo {
   int32 infamy_level = 15;               // 악명 레벨
   int64 infamy_points = 16;              // 악명 포인트
   repeated int32 skills = 17;            // 보유 악명 스킬 ID 목록
+}
+
+message S_UpdateGoods {
+  uint64 current_credits = 1; // 변경 후 총 크레딧
+  uint64 current_dia = 2;     // 변경 후 총 다이아
 }
 
 // ---------------------------------------------------------

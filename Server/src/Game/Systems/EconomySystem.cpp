@@ -184,6 +184,11 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
         }
     }
 
+    Protocol::S_UpdateGoods pkt;
+    pkt.set_current_credits(user->GetCredits());
+    pkt.set_current_dia(user->GetDia());
+    user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
+
     return true;
 }
 
@@ -203,6 +208,12 @@ bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
     if (user->SpendCredits(amount)) {
         // 3. DB 비동기 저장
         PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
+
+        Protocol::S_UpdateGoods pkt;
+        pkt.set_current_credits(user->GetCredits());
+        pkt.set_current_dia(user->GetDia());
+        user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
+
         return true;
     }
 

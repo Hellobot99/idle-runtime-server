@@ -24,11 +24,11 @@ class Program
         PKT_NONE = 0,
         C_LOGIN = 1, S_LOGIN = 2,
         C_REGISTER = 3, S_REGISTER = 4,
-        C_ENTER_GAME = 5, S_PLAYER_INFO = 6,
-        C_CHAT = 7, S_CHAT = 8,
-        S_NOTICE = 9,
-        C_UPGRADE_HARDWARE = 10, S_UPGRADE_HARDWARE = 11,
-        C_WHISPER = 12, S_WHISPER = 13,
+        C_ENTER_GAME = 5, S_PLAYER_INFO = 6, S_UPDATE_GOODS = 7,
+        C_CHAT = 8, S_CHAT = 9,
+        S_NOTICE = 10,
+        C_UPGRADE_HARDWARE = 11, S_UPGRADE_HARDWARE = 12,
+        C_WHISPER = 13, S_WHISPER = 14,
 
         C_ENTER_ROOM = 20, S_ENTER_ROOM = 21,
         C_LEAVE_ROOM = 22, S_LEAVE_ROOM = 23,
@@ -873,6 +873,11 @@ class Program
                 {
                     Console.WriteLine($"[Account] 닉네임 변경 실패: {changeNick.Message}");
                 }
+                break;
+
+            case MsgId.S_UPDATE_GOODS:
+                var goods = S_UpdateGoods.Parser.ParseFrom(data);
+                Console.WriteLine($"[Sync] 크레딧 갱신: {goods.CurrentCredits} G / 다이아: {goods.CurrentDia}");
                 break;
 
             default:
