@@ -38,6 +38,7 @@ struct PlayerData {
     int32_t level = 1;    // 플레이어 레벨
     int64_t exp = 0;      // 경험치
     int64_t lastCpsCalcTime = 0;  // CPS 마지막 계산 시각 (milliseconds)
+    int64_t lastLogoutTime = 0;   // 마지막 로그아웃 시각 (seconds, Unix timestamp)
 
     HardwareInfo hardware;
     MegaCorpProgress megaCorp;  // 메가코프 진행 정보

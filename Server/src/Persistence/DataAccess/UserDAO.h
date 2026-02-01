@@ -33,6 +33,7 @@ class UserDAO {
     static bool SaveUserCredits(sql::Connection* con, int64_t userId, uint64_t credits);
     static bool SaveUserCreditsAndTime(sql::Connection* con, int64_t userId, uint64_t credits, int64_t lastCpsCalcTime);
     static bool SaveUserLevelExp(sql::Connection* con, int64_t userId, int32_t level, int64_t exp);
+    static bool SaveLastLogoutTime(sql::Connection* con, int64_t userId, int64_t logoutTime);
 
     // ===== 메가코프 관련 =====
     static bool LoadMegaCorpProgress(sql::Connection* con, int64_t userId, MegaCorpProgress& outData);

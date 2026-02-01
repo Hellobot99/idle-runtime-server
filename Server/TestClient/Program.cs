@@ -83,6 +83,10 @@ class Program
 
         C_CHANGE_NICKNAME = 140,
         S_CHANGE_NICKNAME = 141,
+
+        // Manual Click & Offline Reward
+        S_OFFLINE_REWARD = 150,
+        C_MANUAL_CLICK = 151, S_MANUAL_CLICK = 152,
     }
 
     static void GenerateRandomDeviceId()
@@ -139,6 +143,7 @@ class Program
                     case ConsoleKey.D8: SubMenuWorldEvent(); break;
                     case ConsoleKey.D9: SendChat(); break;
                     case ConsoleKey.D0: SendAchievementList(); break;
+                    case ConsoleKey.M: SubMenuManualClick(); break;
                     case ConsoleKey.Q:
                         _isConnected = false;
                         _client.Close();
@@ -173,6 +178,7 @@ class Program
         Console.WriteLine(" [8] 월드 이벤트 활성 이벤트 조회");
         Console.WriteLine(" [9] 채팅        메시지 전송");
         Console.WriteLine(" [0] 업적        업적 목록 조회");
+        Console.WriteLine(" [M] 수동 클릭   클릭 테스트");
         Console.WriteLine(" [Q] 종료");
         Console.Write(" > ");
     }
@@ -336,6 +342,29 @@ class Program
         switch (key)
         {
             case ConsoleKey.D1: SendWorldEventInfo(); break;
+        }
+    }
+
+    // ---- M. 수동 클릭 ----
+    static void SubMenuManualClick()
+    {
+        Console.WriteLine("\n--- [ 수동 클릭 테스트 ] ---");
+        Console.WriteLine(" [1] 클릭 10회");
+        Console.WriteLine(" [2] 클릭 30회");
+        Console.WriteLine(" [3] 클릭 50회 (최대)");
+        Console.WriteLine(" [4] 클릭 100회 (초과 테스트)");
+        Console.WriteLine(" [5] 커스텀 클릭 횟수");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendManualClick(10); break;
+            case ConsoleKey.D2: SendManualClick(30); break;
+            case ConsoleKey.D3: SendManualClick(50); break;
+            case ConsoleKey.D4: SendManualClick(100); break;
+            case ConsoleKey.D5: SendManualClickCustom(); break;
         }
     }
 
@@ -534,6 +563,23 @@ class Program
     {
         SendPacket(new C_WorldEventInfo(), (ushort)MsgId.C_WORLD_EVENT_INFO);
         Console.WriteLine("[Send] 월드 이벤트 정보 요청");
+    }
+
+    // --- Manual Click ---
+    static void SendManualClick(int clickCount)
+    {
+        var pkt = new C_ManualClick { ClickCount = clickCount };
+        SendPacket(pkt, (ushort)MsgId.C_MANUAL_CLICK);
+        Console.WriteLine($"[Send] 수동 클릭 요청 ({clickCount}회)");
+    }
+
+    static void SendManualClickCustom()
+    {
+        Console.Write(" 클릭 횟수 (1~999): ");
+        if (int.TryParse(Console.ReadLine(), out int count))
+        {
+            SendManualClick(count);
+        }
     }
 
     // =========================================================
@@ -878,6 +924,38 @@ class Program
             case MsgId.S_UPDATE_GOODS:
                 var goods = S_UpdateGoods.Parser.ParseFrom(data);
                 Console.WriteLine($"[Sync] 크레딧 갱신: {goods.CurrentCredits} G / 다이아: {goods.CurrentDia}");
+                break;
+
+            // Manual Click
+            case MsgId.S_MANUAL_CLICK:
+                var manualClick = S_ManualClick.Parser.ParseFrom(data);
+                if (manualClick.Success)
+                {
+                    Console.WriteLine("\n[ManualClick] 클릭 처리 완료!");
+                    Console.WriteLine($"  처리된 클릭: {manualClick.ProcessedClicks}회");
+                    Console.WriteLine($"  획득 크레딧: {manualClick.EarnedCredits}");
+                    if (!string.IsNullOrEmpty(manualClick.Message))
+                        Console.WriteLine($"  메시지: {manualClick.Message}");
+                }
+                else
+                {
+                    Console.WriteLine($"[ManualClick] 실패: {manualClick.Message}");
+                }
+                break;
+
+            // Offline Reward
+            case MsgId.S_OFFLINE_REWARD:
+                var offlineReward = S_OfflineReward.Parser.ParseFrom(data);
+                if (offlineReward.OfflineSeconds > 0)
+                {
+                    Console.WriteLine("\n========== 오프라인 보상 ==========");
+                    Console.WriteLine($"  오프라인 시간: {offlineReward.OfflineSeconds}초");
+                    Console.WriteLine($"  획득 크레딧: {offlineReward.EarnedCredits}");
+                    Console.WriteLine($"  사용된 CPS: {offlineReward.CpsUsed:F2}");
+                    Console.WriteLine($"  효율: {offlineReward.Efficiency * 100:F1}%");
+                    Console.WriteLine($"  메시지: {offlineReward.Message}");
+                    Console.WriteLine("===================================");
+                }
                 break;
 
             default:

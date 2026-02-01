@@ -302,31 +302,65 @@ double User::CalculateCPS() const {
     ToolBonus toolBonus = CalculateToolBonus();
 
     // === 하드웨어 시너지 계산 (스킬 + 툴 보너스 적용) ===
+    // [밸런스 패치 v2.0] 툴 효율을 덧셈으로 변경, 효율 캡 추가
+
     // 1. CPU: 기본 수입 결정
     int32_t cpuLevel = cpuLevel_ + toolBonus.hwCpuLevelAdd;
     if (cpuLevel < 1) cpuLevel = 1;
     double baseCpuIncome = 10.0 * cpuLevel * 1.1;
-    double finalCpuIncome =
-        (baseCpuIncome + skillBonus.cpuAdd) * (1.0 + skillBonus.cpuMul) * (1.0 + toolBonus.hwCpuEff);
+
+    // 스킬 보너스 적용 (곱셈)
+    double cpuAfterSkill = (baseCpuIncome + skillBonus.cpuAdd) * (1.0 + skillBonus.cpuMul);
+
+    // 툴 효율은 덧셈 (기본값의 % 만큼 추가, 최대 300% 캡)
+    double toolCpuEff = toolBonus.hwCpuEff;
+    if (toolCpuEff > 3.0) toolCpuEff = 3.0;  // 300% 캡
+    double finalCpuIncome = cpuAfterSkill + (baseCpuIncome * toolCpuEff);
 
     // 2. RAM: 해킹 라인 수
     int32_t ramLevel = ramLevel_ + toolBonus.hwRamLevelAdd;
     if (ramLevel < 1) ramLevel = 1;
     double baseRamLines = 1.0 + (ramLevel / 2.0);
-    double finalRamLines = (baseRamLines + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul) * (1.0 + toolBonus.hwRamEff);
+
+    // 스킬 보너스 적용
+    double ramAfterSkill = (baseRamLines + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul);
+
+    // 툴 효율 덧셈 (최대 300% 캡)
+    double toolRamEff = toolBonus.hwRamEff;
+    if (toolRamEff > 3.0) toolRamEff = 3.0;
+    double finalRamLines = ramAfterSkill + (baseRamLines * toolRamEff);
 
     // 3. Network: 속도 가속 배율
     int32_t networkLevel = networkLevel_ + toolBonus.hwNetLevelAdd;
     if (networkLevel < 1) networkLevel = 1;
     double baseNetworkMul = 1.0 + (networkLevel * 0.15);
-    double finalNetworkMul =
-        (baseNetworkMul + skillBonus.netAdd) * (1.0 + skillBonus.netMul) * (1.0 + toolBonus.hwNetEff);
+
+    // 스킬 보너스 적용
+    double netAfterSkill = (baseNetworkMul + skillBonus.netAdd) * (1.0 + skillBonus.netMul);
+
+    // 툴 효율 덧셈 (최대 300% 캡)
+    double toolNetEff = toolBonus.hwNetEff;
+    if (toolNetEff > 3.0) toolNetEff = 3.0;
+    double finalNetworkMul = netAfterSkill + (baseNetworkMul * toolNetEff);
 
     // === 최종 수입 계산 ===
     double finalIncome = finalCpuIncome * finalRamLines * finalNetworkMul;
 
-    // 크레딧 획득량 % 보너스
-    finalIncome *= (1.0 + toolBonus.incomeCreditPer);
+    // 크레딧 획득량 % 보너스 (최대 300% 캡)
+    double creditBonus = toolBonus.incomeCreditPer;
+    if (creditBonus > 3.0) creditBonus = 3.0;
+    finalIncome *= (1.0 + creditBonus);
+
+    // === 로그 스케일링 소프트 캡 (극단적 배율 방지) ===
+    // 기본값 대비 10배를 초과하면 로그 스케일 적용
+    double baseIncome = baseCpuIncome * baseRamLines * baseNetworkMul;
+    double totalMultiplier = finalIncome / baseIncome;
+
+    if (totalMultiplier > 10.0) {
+        // 10배 이후부터는 로그 증가 (예: 100배 → 10 + log10(91) ≈ 12배)
+        totalMultiplier = 10.0 + std::log10(totalMultiplier - 9.0);
+        finalIncome = baseIncome * totalMultiplier;
+    }
 
     // 주의: 월드 이벤트 배율은 서버에서만 적용 가능 (클라는 모름)
     // 클라이언트는 이 값으로 근사치만 계산

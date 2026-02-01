@@ -219,3 +219,130 @@ bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
 
     return false;
 }
+
+// ============================================================
+// 오프라인 보상 처리
+// ============================================================
+
+EconomySystem::OfflineRewardResult EconomySystem::ProcessOfflineReward(std::shared_ptr<User> user) {
+    OfflineRewardResult result;
+
+    if (!user) {
+        result.message = "Invalid user";
+        return result;
+    }
+
+    int64_t lastLogout = user->GetLastLogoutTime();
+    if (lastLogout <= 0) {
+        // 최초 로그인 또는 로그아웃 기록 없음
+        result.message = "No logout record";
+        return result;
+    }
+
+    int64_t now = std::time(nullptr);
+    int64_t offlineSeconds = now - lastLogout;
+
+    // 최소 오프라인 시간 체크 (10초 미만은 무시)
+    if (offlineSeconds < 10) {
+        result.message = "Offline time too short";
+        return result;
+    }
+
+    // 최대 12시간 (43200초) 제한
+    const int64_t MAX_OFFLINE_SECONDS = 12 * 60 * 60;
+    if (offlineSeconds > MAX_OFFLINE_SECONDS) {
+        offlineSeconds = MAX_OFFLINE_SECONDS;
+    }
+
+    // CPS 계산
+    double cps = user->CalculateCPS();
+
+    // 월드 이벤트 배율 적용
+    if (worldEventSystem_) {
+        cps *= worldEventSystem_->GetCreditMultiplier();
+    }
+
+    // 오프라인 효율 계산 (기본 50%, 툴로 최대 100%까지 가능)
+    double efficiency = 0.5;
+    User::ToolBonus toolBonus = user->CalculateToolBonus();
+    if (toolBonus.rewardOffline > 0.0) {
+        efficiency += toolBonus.rewardOffline;
+        if (efficiency > 1.0) efficiency = 1.0;  // 최대 100%
+    }
+
+    // 오프라인 크레딧 = CPS * 시간 * 효율
+    uint64_t offlineCredits = static_cast<uint64_t>(cps * offlineSeconds * efficiency);
+
+    if (offlineCredits > 0) {
+        EarnMoney(user, offlineCredits);
+    }
+
+    result.hasReward = true;
+    result.offlineSeconds = offlineSeconds;
+    result.earnedCredits = offlineCredits;
+    result.cpsUsed = cps;
+    result.efficiency = efficiency;
+    result.message = "Offline reward processed";
+
+    std::cout << "[Economy] User " << user->GetNickname() << " offline reward: "
+              << offlineCredits << " credits (" << offlineSeconds << "s, "
+              << static_cast<int>(efficiency * 100) << "% efficiency)" << std::endl;
+
+    return result;
+}
+
+// ============================================================
+// 수동 클릭 배치 처리
+// ============================================================
+
+EconomySystem::ManualClickResult EconomySystem::ProcessManualClickBatch(
+    std::shared_ptr<User> user, int32_t clickCount) {
+
+    ManualClickResult result;
+
+    if (!user) {
+        result.message = "Invalid user";
+        return result;
+    }
+
+    // 검증: 5초 동안 최대 50회 (초당 10회)
+    const int32_t MAX_CLICKS_PER_5SEC = 50;
+
+    if (clickCount <= 0) {
+        result.message = "Invalid click count";
+        return result;
+    }
+
+    if (clickCount > MAX_CLICKS_PER_5SEC) {
+        result.message = "Too many clicks detected";
+        std::cerr << "[Economy] SUSPICIOUS: User " << user->GetNickname()
+                  << " sent " << clickCount << " clicks (max: "
+                  << MAX_CLICKS_PER_5SEC << ")" << std::endl;
+        return result;
+    }
+
+    // CPS 계산
+    double cps = user->CalculateCPS();
+
+    // 월드 이벤트 배율 적용
+    if (worldEventSystem_) {
+        cps *= worldEventSystem_->GetCreditMultiplier();
+    }
+
+    // 총 획득 크레딧 = CPS * 클릭 횟수
+    uint64_t totalReward = static_cast<uint64_t>(cps * clickCount);
+
+    if (totalReward > 0) {
+        EarnMoney(user, totalReward);
+    }
+
+    result.success = true;
+    result.earnedCredits = totalReward;
+    result.processedClicks = clickCount;
+    result.message = "Clicks processed";
+
+    std::cout << "[Economy] User " << user->GetNickname() << " manual clicks: "
+              << clickCount << " → " << totalReward << " credits" << std::endl;
+
+    return result;
+}

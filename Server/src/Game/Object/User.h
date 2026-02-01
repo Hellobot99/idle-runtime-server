@@ -364,6 +364,14 @@ class User : public std::enable_shared_from_this<User> {
         infamyPoints_ += points;
     }
 
+    // ===== 오프라인 보상 =====
+    int64_t GetLastLogoutTime() const {
+        return lastLogoutTime_;
+    }
+    void SetLastLogoutTime(int64_t time) {
+        lastLogoutTime_ = time;
+    }
+
    private:
     uint64_t playerId_;
     std::string nickname_;
@@ -404,6 +412,9 @@ class User : public std::enable_shared_from_this<User> {
     // 업적 시스템
     std::set<int> completedAchievements_;
     std::unordered_map<std::string, int64_t> counters_;
+
+    // 오프라인 보상
+    int64_t lastLogoutTime_ = 0;  // Unix timestamp (초)
 
     // 메가코프 진행 정보
     int32_t megaCorpCurrentStageId_ = 7001;   // 현재 도전 가능한 스테이지

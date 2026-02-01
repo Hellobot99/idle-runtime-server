@@ -486,3 +486,19 @@ class ChangeNicknameCommand : public ICommand {
     uint32_t sessionId_;
     std::string newNickname_;
 };
+
+// =============================================================
+// [12] 수동 클릭 시스템
+// =============================================================
+
+class ManualClickCommand : public ICommand {
+   public:
+    ManualClickCommand(uint32_t sessionId, int32_t clickCount)
+        : sessionId_(sessionId), clickCount_(clickCount) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t clickCount_;
+};

@@ -105,6 +105,10 @@ void PersistenceManager::SaveUserLevelExp(int64_t userId, int32_t level, int64_t
     PushTask([userId, level, exp](sql::Connection* con) { UserDAO::SaveUserLevelExp(con, userId, level, exp); });
 }
 
+void PersistenceManager::SaveLastLogoutTime(int64_t userId, int64_t logoutTime) {
+    PushTask([userId, logoutTime](sql::Connection* con) { UserDAO::SaveLastLogoutTime(con, userId, logoutTime); });
+}
+
 void PersistenceManager::SaveChat(int roomId, int64_t sessionId, const std::string& nick, const std::string& msg) {
     // A. Redis: 채팅방별 메시지 리스트 갱신
     std::string redisKey = "room:chat:" + std::to_string(roomId);

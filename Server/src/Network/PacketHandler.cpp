@@ -223,6 +223,13 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             break;
         }
 
+        // --- 수동 클릭 ---
+        case Protocol::PacketId::C_MANUAL_CLICK: {
+            Protocol::C_ManualClick pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleManualClickReq(session, pkt);
+            break;
+        }
+
         case Protocol::PacketId::C_CHANGE_NICKNAME: {
             Protocol::C_ChangeNickname pkt;
             if (pkt.ParseFromArray(buffer, len)) HandleChangeNicknameReq(session, pkt);
@@ -585,5 +592,17 @@ void PacketHandler::HandleChangeNicknameReq(std::shared_ptr<ClientSession> sessi
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<ChangeNicknameCommand>(session->GetSessionId(), pkt.new_nickname());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 수동 클릭 관련
+// =============================================================
+
+void PacketHandler::HandleManualClickReq(std::shared_ptr<ClientSession> session,
+                                         const Protocol::C_ManualClick& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<ManualClickCommand>(session->GetSessionId(), pkt.click_count());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

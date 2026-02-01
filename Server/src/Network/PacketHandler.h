@@ -75,5 +75,8 @@ class PacketHandler {
     static void HandleAchievementListReq(std::shared_ptr<ClientSession> session,
                                          const Protocol::C_AchievementList& pkt);
 
+    // [12] 수동 클릭 관련 핸들러
+    static void HandleManualClickReq(std::shared_ptr<ClientSession> session, const Protocol::C_ManualClick& pkt);
+
     static void HandleChangeNicknameReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeNickname& pkt);
 };

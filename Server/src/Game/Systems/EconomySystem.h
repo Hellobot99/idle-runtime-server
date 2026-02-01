@@ -31,6 +31,26 @@ class EconomySystem {
     // return: 적용된 크레딧 증가량
     uint64_t ApplyAccumulatedCredits(std::shared_ptr<User> user);
 
+    // [오프라인 보상] 로그인 시 오프라인 동안의 크레딧 계산 및 지급
+    struct OfflineRewardResult {
+        bool hasReward = false;
+        int64_t offlineSeconds = 0;
+        uint64_t earnedCredits = 0;
+        double cpsUsed = 0.0;
+        double efficiency = 0.5;  // 기본 50%
+        std::string message;
+    };
+    OfflineRewardResult ProcessOfflineReward(std::shared_ptr<User> user);
+
+    // [수동 클릭] 5초 배치 처리 (최대 50회)
+    struct ManualClickResult {
+        bool success = false;
+        uint64_t earnedCredits = 0;
+        int32_t processedClicks = 0;
+        std::string message;
+    };
+    ManualClickResult ProcessManualClickBatch(std::shared_ptr<User> user, int32_t clickCount);
+
    private:
     // [내부 로직] 접속 중인 유저들에게 자원 지급 (자동 채굴)
     void ProcessPassiveIncome(UserManager& userMgr);

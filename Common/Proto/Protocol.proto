@@ -135,10 +135,17 @@ enum PacketId {
   S_ACHIEVEMENT_LIST = 131;    // 업적 목록 응답
   S_ACHIEVEMENT_COMPLETE = 132; // 업적 달성 알림 (서버 → 클라 푸시)
 
-// 닉네임 변경
+  // 닉네임 변경
 
   C_CHANGE_NICKNAME = 140;
   S_CHANGE_NICKNAME = 141;
+
+  // 오프라인 보상
+  S_OFFLINE_REWARD = 150;
+  
+  // 수동 클릭
+  C_MANUAL_CLICK = 151;
+  S_MANUAL_CLICK = 152;
 
 }
 
@@ -731,4 +738,27 @@ message S_ChangeNickname {
   bool success = 1;
   string message = 2;       // 실패 사유 (중복, 금칙어 등)
   string new_nickname = 3;  // 변경 성공 시 확정된 닉네임 (클라이언트 UI 갱신용)
+}
+
+// 서버 → 클라이언트: 오프라인 보상 지급 알림
+message S_OfflineReward {
+  int64 offline_seconds = 1;      // 오프라인 시간 (초)
+  uint64 earned_credits = 2;      // 지급된 크레딧
+  double cps_used = 3;            // 적용된 CPS 값
+  double efficiency = 4;          // 효율 (0.5 = 50%)
+  string message = 5;             // 예: "Welcome back! 2h 30m offline."
+}
+
+// ==========================================
+// 수동 클릭 (5초 배치 처리)
+// ==========================================
+message C_ManualClick {
+  int32 click_count = 1;  // 5초 동안의 클릭 횟수
+}
+
+message S_ManualClick {
+  bool success = 1;
+  uint64 earned_credits = 2;
+  int32 processed_clicks = 3;  // 실제 처리된 클릭 수
+  string message = 4;          // 실패 시 사유 (예: "Too many clicks")
 }

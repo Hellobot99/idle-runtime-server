@@ -178,6 +178,13 @@ PREPARE stmt FROM @sql_last_cps;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
+-- 1-11. last_logout_time 컬럼 추가 (오프라인 보상 계산용) [NEW]
+SET @exist_last_logout := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'last_logout_time' AND table_schema = '$DB_NAME');
+SET @sql_last_logout := IF(@exist_last_logout = 0, 'ALTER TABLE users ADD COLUMN last_logout_time BIGINT DEFAULT 0', 'SELECT "last_logout_time already exists"');
+PREPARE stmt FROM @sql_last_logout;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
 -- [7] user_progress 테이블 삭제 (레거시 - users 테이블로 대체됨)
 DROP TABLE IF EXISTS user_progress;
 

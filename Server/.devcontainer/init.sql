@@ -15,6 +15,10 @@ CREATE TABLE IF NOT EXISTS users (
     crew_id INT DEFAULT 0,
     crew_role INT DEFAULT 0,           -- 크루 역할 (0=없음, 1=일반, 2=간부, 3=크루장)
     total_donated BIGINT DEFAULT 0,    -- 크루 기부 누적 크레딧
+    infamy_level INT DEFAULT 0,        -- 악명 레벨 (환생 횟수)
+    infamy_points BIGINT DEFAULT 0,    -- 악명 포인트 (스킬 구매용)
+    last_cps_calc_time BIGINT DEFAULT 0,  -- 마지막 CPS 계산 시각 (Unix timestamp ms)
+    last_logout_time BIGINT DEFAULT 0,    -- 마지막 로그아웃 시각 (Unix timestamp 초)
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -91,5 +95,35 @@ CREATE TABLE IF NOT EXISTS user_counters (
     counter_key VARCHAR(50) NOT NULL,
     counter_value BIGINT DEFAULT 0,
     PRIMARY KEY (user_id, counter_key),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 10. 메가코프 진행 상황 테이블
+CREATE TABLE IF NOT EXISTS user_megacorp (
+    user_id BIGINT PRIMARY KEY,
+    current_stage_id INT DEFAULT 7001,
+    max_cleared_id INT DEFAULT 0,
+    entry_time TIMESTAMP NULL,
+    total_credit_per_sec DOUBLE DEFAULT 0.0,
+    last_reward_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 11. 유저 악명 스킬 테이블
+CREATE TABLE IF NOT EXISTS user_skills (
+    user_id BIGINT NOT NULL,
+    skill_id INT NOT NULL,
+    acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, skill_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 12. 일일 던전 진행 테이블
+CREATE TABLE IF NOT EXISTS user_daily_dungeon (
+    user_id BIGINT NOT NULL,
+    dungeon_type INT NOT NULL,  -- 0=크레딧, 1=툴
+    clear_count INT DEFAULT 0,
+    last_clear_date DATE,
+    PRIMARY KEY (user_id, dungeon_type),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );

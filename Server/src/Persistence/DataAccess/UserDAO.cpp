@@ -94,6 +94,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
                                   "IFNULL(u.infamy_level, 0) as infamy_level, "
                                   "IFNULL(u.infamy_points, 0) as infamy_points, "
                                   "IFNULL(u.last_cps_calc_time, 0) as last_cps_calc_time, "
+                                  "IFNULL(u.last_logout_time, 0) as last_logout_time, "
                                   "h.cpu_level, h.ram_level, h.network_level "
                                   "FROM users u "
                                   "LEFT JOIN user_hardware h ON u.id = h.user_id "
@@ -111,6 +112,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
             outData.infamyLevel = res->getInt("infamy_level");
             outData.infamyPoints = res->getInt64("infamy_points");
             outData.lastCpsCalcTime = res->getInt64("last_cps_calc_time");
+            outData.lastLogoutTime = res->getInt64("last_logout_time");
 
             outData.hardware.cpuLevel = res->getInt("cpu_level");
             outData.hardware.ramLevel = res->getInt("ram_level");
@@ -212,6 +214,21 @@ bool UserDAO::SaveUserLevelExp(sql::Connection* con, int64_t userId, int32_t lev
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] SaveUserLevelExp Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::SaveLastLogoutTime(sql::Connection* con, int64_t userId, int64_t logoutTime) {
+    if (!con) return false;
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET last_logout_time = ? WHERE id = ?"));
+        pstmt->setInt64(1, logoutTime);
+        pstmt->setInt64(2, userId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] SaveLastLogoutTime Error: " << e.what() << std::endl;
         return false;
     }
 }

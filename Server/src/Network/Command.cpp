@@ -76,14 +76,19 @@ void LogoutCommand::Execute(GameLogic& logic) {
     if (playerId != 0) {
         std::cout << "[Command] Logout Process for Player: " << playerId << std::endl;
 
-        // 1. 방 나가기 처리
+        // 1. 로그아웃 시간 저장 (오프라인 보상 계산용)
+        int64_t logoutTime = std::chrono::duration_cast<std::chrono::seconds>(
+            std::chrono::system_clock::now().time_since_epoch()).count();
+        PersistenceManager::Instance().SaveLastLogoutTime(playerId, logoutTime);
+
+        // 2. 방 나가기 처리
         int32_t roomId = session->GetRoomId();
         if (roomId != 0) {
             auto room = logic.GetRoomManager()->GetRoom(roomId);
             if (room) room->Leave(sessionId_);
         }
 
-        // 2. UserManager에서 제거 (가장 중요)
+        // 3. UserManager에서 제거 (가장 중요)
         logic.GetUserManager()->RemoveUser(playerId);
     }
 }
@@ -158,12 +163,37 @@ void EnterGameLoadedCommand::Execute(GameLogic& logic) {
         logic.GetAchievementSystem()->OnEvent(user, "ON_LOGIN");
     }
 
-    // 2. 응답 패킷 생성 (S_PLAYER_INFO)
-    // CPS 누적 크레딧 먼저 적용
+    // 2. 오프라인 보상 처리
+    user->SetLastLogoutTime(data_.lastLogoutTime);
     if (logic.GetEconomySystem()) {
+        auto offlineResult = logic.GetEconomySystem()->ProcessOfflineReward(user);
+        if (offlineResult.hasReward) {
+            // 오프라인 보상 패킷 전송
+            Protocol::S_OfflineReward offlinePkt;
+            offlinePkt.set_offline_seconds(offlineResult.offlineSeconds);
+            offlinePkt.set_earned_credits(offlineResult.earnedCredits);
+            offlinePkt.set_cps_used(offlineResult.cpsUsed);
+            offlinePkt.set_efficiency(offlineResult.efficiency);
+
+            // 시간 포맷팅 (예: "2h 30m")
+            int hours = offlineResult.offlineSeconds / 3600;
+            int minutes = (offlineResult.offlineSeconds % 3600) / 60;
+            std::string timeMsg;
+            if (hours > 0) {
+                timeMsg = std::to_string(hours) + "h " + std::to_string(minutes) + "m";
+            } else {
+                timeMsg = std::to_string(minutes) + "m";
+            }
+            offlinePkt.set_message("Welcome back! " + timeMsg + " offline.");
+
+            user->Send(Protocol::PacketId::S_OFFLINE_REWARD, offlinePkt);
+        }
+
+        // CPS 누적 크레딧 적용
         logic.GetEconomySystem()->ApplyAccumulatedCredits(user);
     }
 
+    // 3. 응답 패킷 생성 (S_PLAYER_INFO)
     Protocol::S_PlayerInfo res;
     res.set_player_uid(user->GetPlayerId());
     res.set_nickname(user->GetNickname());
@@ -1632,4 +1662,28 @@ void ChangeNicknameCommand::Execute(GameLogic& logic) {
                                                       }
                                                       user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
                                                   });
+}
+
+// =============================================================
+// [12] 수동 클릭
+// =============================================================
+
+void ManualClickCommand::Execute(GameLogic& logic) {
+    auto session = g_Server->GetSession(sessionId_);
+    if (!session) return;
+
+    auto user = logic.GetUserManager()->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    // EconomySystem에서 배치 처리
+    auto result = logic.GetEconomySystem()->ProcessManualClickBatch(user, clickCount_);
+
+    // 결과 패킷 전송
+    Protocol::S_ManualClick res;
+    res.set_success(result.success);
+    res.set_earned_credits(result.earnedCredits);
+    res.set_processed_clicks(result.processedClicks);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_MANUAL_CLICK, res);
 }

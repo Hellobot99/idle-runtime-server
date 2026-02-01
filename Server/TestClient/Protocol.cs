@@ -175,51 +175,58 @@ namespace GameClient.Network.Gen {
             "CRIUCgxyZXdhcmRfdmFsdWUYBSABKAMiKAoQQ19DaGFuZ2VOaWNrbmFtZRIU",
             "CgxuZXdfbmlja25hbWUYASABKAkiSgoQU19DaGFuZ2VOaWNrbmFtZRIPCgdz",
             "dWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkSFAoMbmV3X25pY2tuYW1l",
-            "GAMgASgJKssNCghQYWNrZXRJZBIMCghQS1RfTk9ORRAAEgsKB0NfTE9HSU4Q",
-            "ARILCgdTX0xPR0lOEAISDgoKQ19SRUdJU1RFUhADEg4KClNfUkVHSVNURVIQ",
-            "BBIQCgxDX0VOVEVSX0dBTUUQBRIRCg1TX1BMQVlFUl9JTkZPEAYSEgoOU19V",
-            "UERBVEVfR09PRFMQBxIKCgZDX0NIQVQQCBIKCgZTX0NIQVQQCRIMCghTX05P",
-            "VElDRRAKEg0KCUNfV0hJU1BFUhANEg0KCVNfV0hJU1BFUhAOEhYKEkNfVVBH",
-            "UkFERV9IQVJEV0FSRRALEhYKElNfVVBHUkFERV9IQVJEV0FSRRAMEhAKDENf",
-            "RU5URVJfUk9PTRAUEhAKDFNfRU5URVJfUk9PTRAVEhAKDENfTEVBVkVfUk9P",
-            "TRAWEhAKDFNfTEVBVkVfUk9PTRAXEhEKDUNfQ1JFQVRFX1JPT00QKBIRCg1T",
-            "X0NSRUFURV9ST09NECkSDwoLQ19ST09NX0xJU1QQKhIPCgtTX1JPT01fTElT",
-            "VBArEhAKDFNfU1BBV05fVVNFUhAYEhIKDlNfREVTUEFXTl9VU0VSEBkSEQoN",
-            "Q19DUkVBVEVfQ1JFVxAyEhEKDVNfQ1JFQVRFX0NSRVcQMxIPCgtDX0NSRVdf",
-            "TElTVBA0Eg8KC1NfQ1JFV19MSVNUEDUSEwoPQ19KT0lOX0NSRVdfUkVREDYS",
-            "EwoPU19KT0lOX0NSRVdfUkVREDcSFgoSQ19KT0lOX0NSRVdfQUNDRVBUEDgS",
-            "FgoSU19KT0lOX0NSRVdfQUNDRVBUEDkSEAoMQ19MRUFWRV9DUkVXEDoSEAoM",
-            "U19MRUFWRV9DUkVXEDsSFgoSQ19LSUNLX0NSRVdfTUVNQkVSEDwSFgoSU19L",
-            "SUNLX0NSRVdfTUVNQkVSED0SFgoSQ19DUkVXX01FTUJFUl9MSVNUED4SFgoS",
-            "U19DUkVXX01FTUJFUl9MSVNUED8SEQoNQ19DUkVXX0RPTkFURRBAEhEKDVNf",
-            "Q1JFV19ET05BVEUQQRIPCgtDX0NSRVdfSU5GTxBCEg8KC1NfQ1JFV19JTkZP",
-            "EEMSEgoOQ19DUkVXX1JBTktJTkcQRBISCg5TX0NSRVdfUkFOS0lORxBFEhgK",
-            "FENfVVBEQVRFX0NSRVdfTk9USUNFEEYSGAoUU19VUERBVEVfQ1JFV19OT1RJ",
-            "Q0UQRxIWChJDX0NIQU5HRV9DUkVXX1JPTEUQSBIWChJTX0NIQU5HRV9DUkVX",
-            "X1JPTEUQSRIPCgtDX1RPT0xfTElTVBBQEg8KC1NfVE9PTF9MSVNUEFESDgoK",
-            "Q19CVVlfVE9PTBBSEg4KClNfQlVZX1RPT0wQUxIQCgxDX0VRVUlQX1RPT0wQ",
-            "VBIQCgxTX0VRVUlQX1RPT0wQVRISCg5DX1VORVFVSVBfVE9PTBBWEhIKDlNf",
-            "VU5FUVVJUF9UT09MEFcSDAoIQ19GT1JNQVQQWhIMCghTX0ZPUk1BVBBbEg8K",
-            "C0NfQlVZX1NLSUxMEFwSDwoLU19CVVlfU0tJTEwQXRIKCgZDX1BJTkcQYxIK",
-            "CgZTX1BPTkcQZBILCgdTX0VSUk9SEGUSGAoUQ19EQUlMWV9EVU5HRU9OX0lO",
-            "Rk8QZhIYChRTX0RBSUxZX0RVTkdFT05fSU5GTxBnEhkKFUNfRU5URVJfREFJ",
-            "TFlfRFVOR0VPThBoEhkKFVNfRU5URVJfREFJTFlfRFVOR0VPThBpEhkKFUNf",
-            "Q0xFQVJfREFJTFlfRFVOR0VPThBqEhkKFVNfQ0xFQVJfREFJTFlfRFVOR0VP",
-            "ThBrEhYKEkNfV09STERfRVZFTlRfSU5GTxBuEhYKElNfV09STERfRVZFTlRf",
-            "SU5GTxBvEhcKE1NfV09STERfRVZFTlRfU1RBUlQQcBIVChFTX1dPUkxEX0VW",
-            "RU5UX0VORBBxEhQKEENfRU5URVJfTUVHQUNPUlAQeBIUChBTX0VOVEVSX01F",
-            "R0FDT1JQEHkSFAoQQ19DTEVBUl9NRUdBQ09SUBB6EhQKEFNfQ0xFQVJfTUVH",
-            "QUNPUlAQexITCg9DX01FR0FDT1JQX0lORk8QfBITCg9TX01FR0FDT1JQX0lO",
-            "Rk8QfRITCg9DX0ZBSUxfTUVHQUNPUlAQfhITCg9TX0ZBSUxfTUVHQUNPUlAQ",
-            "fxIXChJDX0FDSElFVkVNRU5UX0xJU1QQggESFwoSU19BQ0hJRVZFTUVOVF9M",
-            "SVNUEIMBEhsKFlNfQUNISUVWRU1FTlRfQ09NUExFVEUQhAESFgoRQ19DSEFO",
-            "R0VfTklDS05BTUUQjAESFgoRU19DSEFOR0VfTklDS05BTUUQjQEqiwEKCENo",
-            "YXRUeXBlEhIKDkNIQVRfVFlQRV9OT05FEAASFAoQQ0hBVF9UWVBFX05PUk1B",
-            "TBABEhQKEENIQVRfVFlQRV9HTE9CQUwQAhISCg5DSEFUX1RZUEVfQ1JFVxAD",
-            "EhUKEUNIQVRfVFlQRV9XSElTUEVSEAQSFAoQQ0hBVF9UWVBFX1NZU1RFTRAF",
-            "KlAKCENyZXdSb2xlEg0KCVJPTEVfTk9ORRAAEg8KC1JPTEVfTUVNQkVSEAES",
-            "EwoPUk9MRV9TVUJfTUFTVEVSEAISDwoLUk9MRV9NQVNURVIQA0IZqgIWR2Ft",
-            "ZUNsaWVudC5OZXR3b3JrLkdlbmIGcHJvdG8z"));
+            "GAMgASgJInkKD1NfT2ZmbGluZVJld2FyZBIXCg9vZmZsaW5lX3NlY29uZHMY",
+            "ASABKAMSFgoOZWFybmVkX2NyZWRpdHMYAiABKAQSEAoIY3BzX3VzZWQYAyAB",
+            "KAESEgoKZWZmaWNpZW5jeRgEIAEoARIPCgdtZXNzYWdlGAUgASgJIiQKDUNf",
+            "TWFudWFsQ2xpY2sSEwoLY2xpY2tfY291bnQYASABKAUiYwoNU19NYW51YWxD",
+            "bGljaxIPCgdzdWNjZXNzGAEgASgIEhYKDmVhcm5lZF9jcmVkaXRzGAIgASgE",
+            "EhgKEHByb2Nlc3NlZF9jbGlja3MYAyABKAUSDwoHbWVzc2FnZRgEIAEoCSqM",
+            "DgoIUGFja2V0SWQSDAoIUEtUX05PTkUQABILCgdDX0xPR0lOEAESCwoHU19M",
+            "T0dJThACEg4KCkNfUkVHSVNURVIQAxIOCgpTX1JFR0lTVEVSEAQSEAoMQ19F",
+            "TlRFUl9HQU1FEAUSEQoNU19QTEFZRVJfSU5GTxAGEhIKDlNfVVBEQVRFX0dP",
+            "T0RTEAcSCgoGQ19DSEFUEAgSCgoGU19DSEFUEAkSDAoIU19OT1RJQ0UQChIN",
+            "CglDX1dISVNQRVIQDRINCglTX1dISVNQRVIQDhIWChJDX1VQR1JBREVfSEFS",
+            "RFdBUkUQCxIWChJTX1VQR1JBREVfSEFSRFdBUkUQDBIQCgxDX0VOVEVSX1JP",
+            "T00QFBIQCgxTX0VOVEVSX1JPT00QFRIQCgxDX0xFQVZFX1JPT00QFhIQCgxT",
+            "X0xFQVZFX1JPT00QFxIRCg1DX0NSRUFURV9ST09NECgSEQoNU19DUkVBVEVf",
+            "Uk9PTRApEg8KC0NfUk9PTV9MSVNUECoSDwoLU19ST09NX0xJU1QQKxIQCgxT",
+            "X1NQQVdOX1VTRVIQGBISCg5TX0RFU1BBV05fVVNFUhAZEhEKDUNfQ1JFQVRF",
+            "X0NSRVcQMhIRCg1TX0NSRUFURV9DUkVXEDMSDwoLQ19DUkVXX0xJU1QQNBIP",
+            "CgtTX0NSRVdfTElTVBA1EhMKD0NfSk9JTl9DUkVXX1JFURA2EhMKD1NfSk9J",
+            "Tl9DUkVXX1JFURA3EhYKEkNfSk9JTl9DUkVXX0FDQ0VQVBA4EhYKElNfSk9J",
+            "Tl9DUkVXX0FDQ0VQVBA5EhAKDENfTEVBVkVfQ1JFVxA6EhAKDFNfTEVBVkVf",
+            "Q1JFVxA7EhYKEkNfS0lDS19DUkVXX01FTUJFUhA8EhYKElNfS0lDS19DUkVX",
+            "X01FTUJFUhA9EhYKEkNfQ1JFV19NRU1CRVJfTElTVBA+EhYKElNfQ1JFV19N",
+            "RU1CRVJfTElTVBA/EhEKDUNfQ1JFV19ET05BVEUQQBIRCg1TX0NSRVdfRE9O",
+            "QVRFEEESDwoLQ19DUkVXX0lORk8QQhIPCgtTX0NSRVdfSU5GTxBDEhIKDkNf",
+            "Q1JFV19SQU5LSU5HEEQSEgoOU19DUkVXX1JBTktJTkcQRRIYChRDX1VQREFU",
+            "RV9DUkVXX05PVElDRRBGEhgKFFNfVVBEQVRFX0NSRVdfTk9USUNFEEcSFgoS",
+            "Q19DSEFOR0VfQ1JFV19ST0xFEEgSFgoSU19DSEFOR0VfQ1JFV19ST0xFEEkS",
+            "DwoLQ19UT09MX0xJU1QQUBIPCgtTX1RPT0xfTElTVBBREg4KCkNfQlVZX1RP",
+            "T0wQUhIOCgpTX0JVWV9UT09MEFMSEAoMQ19FUVVJUF9UT09MEFQSEAoMU19F",
+            "UVVJUF9UT09MEFUSEgoOQ19VTkVRVUlQX1RPT0wQVhISCg5TX1VORVFVSVBf",
+            "VE9PTBBXEgwKCENfRk9STUFUEFoSDAoIU19GT1JNQVQQWxIPCgtDX0JVWV9T",
+            "S0lMTBBcEg8KC1NfQlVZX1NLSUxMEF0SCgoGQ19QSU5HEGMSCgoGU19QT05H",
+            "EGQSCwoHU19FUlJPUhBlEhgKFENfREFJTFlfRFVOR0VPTl9JTkZPEGYSGAoU",
+            "U19EQUlMWV9EVU5HRU9OX0lORk8QZxIZChVDX0VOVEVSX0RBSUxZX0RVTkdF",
+            "T04QaBIZChVTX0VOVEVSX0RBSUxZX0RVTkdFT04QaRIZChVDX0NMRUFSX0RB",
+            "SUxZX0RVTkdFT04QahIZChVTX0NMRUFSX0RBSUxZX0RVTkdFT04QaxIWChJD",
+            "X1dPUkxEX0VWRU5UX0lORk8QbhIWChJTX1dPUkxEX0VWRU5UX0lORk8QbxIX",
+            "ChNTX1dPUkxEX0VWRU5UX1NUQVJUEHASFQoRU19XT1JMRF9FVkVOVF9FTkQQ",
+            "cRIUChBDX0VOVEVSX01FR0FDT1JQEHgSFAoQU19FTlRFUl9NRUdBQ09SUBB5",
+            "EhQKEENfQ0xFQVJfTUVHQUNPUlAQehIUChBTX0NMRUFSX01FR0FDT1JQEHsS",
+            "EwoPQ19NRUdBQ09SUF9JTkZPEHwSEwoPU19NRUdBQ09SUF9JTkZPEH0SEwoP",
+            "Q19GQUlMX01FR0FDT1JQEH4SEwoPU19GQUlMX01FR0FDT1JQEH8SFwoSQ19B",
+            "Q0hJRVZFTUVOVF9MSVNUEIIBEhcKElNfQUNISUVWRU1FTlRfTElTVBCDARIb",
+            "ChZTX0FDSElFVkVNRU5UX0NPTVBMRVRFEIQBEhYKEUNfQ0hBTkdFX05JQ0tO",
+            "QU1FEIwBEhYKEVNfQ0hBTkdFX05JQ0tOQU1FEI0BEhUKEFNfT0ZGTElORV9S",
+            "RVdBUkQQlgESEwoOQ19NQU5VQUxfQ0xJQ0sQlwESEwoOU19NQU5VQUxfQ0xJ",
+            "Q0sQmAEqiwEKCENoYXRUeXBlEhIKDkNIQVRfVFlQRV9OT05FEAASFAoQQ0hB",
+            "VF9UWVBFX05PUk1BTBABEhQKEENIQVRfVFlQRV9HTE9CQUwQAhISCg5DSEFU",
+            "X1RZUEVfQ1JFVxADEhUKEUNIQVRfVFlQRV9XSElTUEVSEAQSFAoQQ0hBVF9U",
+            "WVBFX1NZU1RFTRAFKlAKCENyZXdSb2xlEg0KCVJPTEVfTk9ORRAAEg8KC1JP",
+            "TEVfTUVNQkVSEAESEwoPUk9MRV9TVUJfTUFTVEVSEAISDwoLUk9MRV9NQVNU",
+            "RVIQA0IZqgIWR2FtZUNsaWVudC5OZXR3b3JrLkdlbmIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::GameClient.Network.Gen.PacketId), typeof(global::GameClient.Network.Gen.ChatType), typeof(global::GameClient.Network.Gen.CrewRole), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -317,7 +324,10 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_AchievementList), global::GameClient.Network.Gen.S_AchievementList.Parser, new[]{ "Achievements" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_AchievementComplete), global::GameClient.Network.Gen.S_AchievementComplete.Parser, new[]{ "AchievementId", "Name", "Description", "RewardType", "RewardValue" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_ChangeNickname), global::GameClient.Network.Gen.C_ChangeNickname.Parser, new[]{ "NewNickname" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_ChangeNickname), global::GameClient.Network.Gen.S_ChangeNickname.Parser, new[]{ "Success", "Message", "NewNickname" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_ChangeNickname), global::GameClient.Network.Gen.S_ChangeNickname.Parser, new[]{ "Success", "Message", "NewNickname" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_OfflineReward), global::GameClient.Network.Gen.S_OfflineReward.Parser, new[]{ "OfflineSeconds", "EarnedCredits", "CpsUsed", "Efficiency", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_ManualClick), global::GameClient.Network.Gen.C_ManualClick.Parser, new[]{ "ClickCount" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_ManualClick), global::GameClient.Network.Gen.S_ManualClick.Parser, new[]{ "Success", "EarnedCredits", "ProcessedClicks", "Message" }, null, null, null, null)
           }));
     }
     #endregion
@@ -501,6 +511,15 @@ namespace GameClient.Network.Gen {
     [pbr::OriginalName("S_ACHIEVEMENT_COMPLETE")] SAchievementComplete = 132,
     [pbr::OriginalName("C_CHANGE_NICKNAME")] CChangeNickname = 140,
     [pbr::OriginalName("S_CHANGE_NICKNAME")] SChangeNickname = 141,
+    /// <summary>
+    /// 오프라인 보상
+    /// </summary>
+    [pbr::OriginalName("S_OFFLINE_REWARD")] SOfflineReward = 150,
+    /// <summary>
+    /// 수동 클릭
+    /// </summary>
+    [pbr::OriginalName("C_MANUAL_CLICK")] CManualClick = 151,
+    [pbr::OriginalName("S_MANUAL_CLICK")] SManualClick = 152,
   }
 
   /// <summary>
@@ -17482,6 +17501,621 @@ namespace GameClient.Network.Gen {
           }
           case 26: {
             NewNickname = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 서버 → 클라이언트: 오프라인 보상 지급 알림
+  /// </summary>
+  public sealed partial class S_OfflineReward : pb::IMessage<S_OfflineReward> {
+    private static readonly pb::MessageParser<S_OfflineReward> _parser = new pb::MessageParser<S_OfflineReward>(() => new S_OfflineReward());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_OfflineReward> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[95]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_OfflineReward() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_OfflineReward(S_OfflineReward other) : this() {
+      offlineSeconds_ = other.offlineSeconds_;
+      earnedCredits_ = other.earnedCredits_;
+      cpsUsed_ = other.cpsUsed_;
+      efficiency_ = other.efficiency_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_OfflineReward Clone() {
+      return new S_OfflineReward(this);
+    }
+
+    /// <summary>Field number for the "offline_seconds" field.</summary>
+    public const int OfflineSecondsFieldNumber = 1;
+    private long offlineSeconds_;
+    /// <summary>
+    /// 오프라인 시간 (초)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public long OfflineSeconds {
+      get { return offlineSeconds_; }
+      set {
+        offlineSeconds_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "earned_credits" field.</summary>
+    public const int EarnedCreditsFieldNumber = 2;
+    private ulong earnedCredits_;
+    /// <summary>
+    /// 지급된 크레딧
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ulong EarnedCredits {
+      get { return earnedCredits_; }
+      set {
+        earnedCredits_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "cps_used" field.</summary>
+    public const int CpsUsedFieldNumber = 3;
+    private double cpsUsed_;
+    /// <summary>
+    /// 적용된 CPS 값
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public double CpsUsed {
+      get { return cpsUsed_; }
+      set {
+        cpsUsed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "efficiency" field.</summary>
+    public const int EfficiencyFieldNumber = 4;
+    private double efficiency_;
+    /// <summary>
+    /// 효율 (0.5 = 50%)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public double Efficiency {
+      get { return efficiency_; }
+      set {
+        efficiency_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 5;
+    private string message_ = "";
+    /// <summary>
+    /// 예: "Welcome back! 2h 30m offline."
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_OfflineReward);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_OfflineReward other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (OfflineSeconds != other.OfflineSeconds) return false;
+      if (EarnedCredits != other.EarnedCredits) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(CpsUsed, other.CpsUsed)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Efficiency, other.Efficiency)) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (OfflineSeconds != 0L) hash ^= OfflineSeconds.GetHashCode();
+      if (EarnedCredits != 0UL) hash ^= EarnedCredits.GetHashCode();
+      if (CpsUsed != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(CpsUsed);
+      if (Efficiency != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Efficiency);
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (OfflineSeconds != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(OfflineSeconds);
+      }
+      if (EarnedCredits != 0UL) {
+        output.WriteRawTag(16);
+        output.WriteUInt64(EarnedCredits);
+      }
+      if (CpsUsed != 0D) {
+        output.WriteRawTag(25);
+        output.WriteDouble(CpsUsed);
+      }
+      if (Efficiency != 0D) {
+        output.WriteRawTag(33);
+        output.WriteDouble(Efficiency);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (OfflineSeconds != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(OfflineSeconds);
+      }
+      if (EarnedCredits != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(EarnedCredits);
+      }
+      if (CpsUsed != 0D) {
+        size += 1 + 8;
+      }
+      if (Efficiency != 0D) {
+        size += 1 + 8;
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_OfflineReward other) {
+      if (other == null) {
+        return;
+      }
+      if (other.OfflineSeconds != 0L) {
+        OfflineSeconds = other.OfflineSeconds;
+      }
+      if (other.EarnedCredits != 0UL) {
+        EarnedCredits = other.EarnedCredits;
+      }
+      if (other.CpsUsed != 0D) {
+        CpsUsed = other.CpsUsed;
+      }
+      if (other.Efficiency != 0D) {
+        Efficiency = other.Efficiency;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            OfflineSeconds = input.ReadInt64();
+            break;
+          }
+          case 16: {
+            EarnedCredits = input.ReadUInt64();
+            break;
+          }
+          case 25: {
+            CpsUsed = input.ReadDouble();
+            break;
+          }
+          case 33: {
+            Efficiency = input.ReadDouble();
+            break;
+          }
+          case 42: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// ==========================================
+  /// 수동 클릭 (5초 배치 처리)
+  /// ==========================================
+  /// </summary>
+  public sealed partial class C_ManualClick : pb::IMessage<C_ManualClick> {
+    private static readonly pb::MessageParser<C_ManualClick> _parser = new pb::MessageParser<C_ManualClick>(() => new C_ManualClick());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_ManualClick> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[96]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ManualClick() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ManualClick(C_ManualClick other) : this() {
+      clickCount_ = other.clickCount_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_ManualClick Clone() {
+      return new C_ManualClick(this);
+    }
+
+    /// <summary>Field number for the "click_count" field.</summary>
+    public const int ClickCountFieldNumber = 1;
+    private int clickCount_;
+    /// <summary>
+    /// 5초 동안의 클릭 횟수
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ClickCount {
+      get { return clickCount_; }
+      set {
+        clickCount_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_ManualClick);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_ManualClick other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ClickCount != other.ClickCount) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ClickCount != 0) hash ^= ClickCount.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (ClickCount != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(ClickCount);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (ClickCount != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ClickCount);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_ManualClick other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ClickCount != 0) {
+        ClickCount = other.ClickCount;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ClickCount = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_ManualClick : pb::IMessage<S_ManualClick> {
+    private static readonly pb::MessageParser<S_ManualClick> _parser = new pb::MessageParser<S_ManualClick>(() => new S_ManualClick());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_ManualClick> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[97]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ManualClick() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ManualClick(S_ManualClick other) : this() {
+      success_ = other.success_;
+      earnedCredits_ = other.earnedCredits_;
+      processedClicks_ = other.processedClicks_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_ManualClick Clone() {
+      return new S_ManualClick(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "earned_credits" field.</summary>
+    public const int EarnedCreditsFieldNumber = 2;
+    private ulong earnedCredits_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ulong EarnedCredits {
+      get { return earnedCredits_; }
+      set {
+        earnedCredits_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "processed_clicks" field.</summary>
+    public const int ProcessedClicksFieldNumber = 3;
+    private int processedClicks_;
+    /// <summary>
+    /// 실제 처리된 클릭 수
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int ProcessedClicks {
+      get { return processedClicks_; }
+      set {
+        processedClicks_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 4;
+    private string message_ = "";
+    /// <summary>
+    /// 실패 시 사유 (예: "Too many clicks")
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_ManualClick);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_ManualClick other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (EarnedCredits != other.EarnedCredits) return false;
+      if (ProcessedClicks != other.ProcessedClicks) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (EarnedCredits != 0UL) hash ^= EarnedCredits.GetHashCode();
+      if (ProcessedClicks != 0) hash ^= ProcessedClicks.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (EarnedCredits != 0UL) {
+        output.WriteRawTag(16);
+        output.WriteUInt64(EarnedCredits);
+      }
+      if (ProcessedClicks != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(ProcessedClicks);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (EarnedCredits != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(EarnedCredits);
+      }
+      if (ProcessedClicks != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ProcessedClicks);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_ManualClick other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.EarnedCredits != 0UL) {
+        EarnedCredits = other.EarnedCredits;
+      }
+      if (other.ProcessedClicks != 0) {
+        ProcessedClicks = other.ProcessedClicks;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            EarnedCredits = input.ReadUInt64();
+            break;
+          }
+          case 24: {
+            ProcessedClicks = input.ReadInt32();
+            break;
+          }
+          case 34: {
+            Message = input.ReadString();
             break;
           }
         }

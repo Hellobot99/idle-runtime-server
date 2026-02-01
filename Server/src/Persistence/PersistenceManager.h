@@ -81,6 +81,9 @@ class PersistenceManager {
 
     void UpdateNickname(int64_t userId, const std::string& newNickname, std::function<void(bool)> callback);
 
+    // 오프라인 보상용 lastLogoutTime 저장
+    void SaveLastLogoutTime(int64_t userId, int64_t logoutTime);
+
    private:
     PersistenceManager() = default;
     ~PersistenceManager();
