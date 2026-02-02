@@ -71,7 +71,7 @@ make proto
 git submodule update --init --recursive
 ```
 
-2. 한 번 설정 해 두면 git pull 시에 함께 업데이트하는 로컬 세팅
+2. ~~한 번 설정 해 두면 git pull 시에 함께 업데이트하는 로컬 세팅~~(작동 안 하는 듯한 느낌...)
 
 ```
 git config submodule.recurse true
