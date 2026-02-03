@@ -190,6 +190,7 @@ class Program
         Console.WriteLine(" [1] 회원가입   [2] 로그인");
         Console.WriteLine(" [3] 하드웨어 업그레이드");
         Console.WriteLine(" [4] 닉네임 변경");
+        Console.WriteLine(" [5] Google 가입  [6] Google 로그인");
         Console.WriteLine(" [R] 랜덤 ID   [F] 고정 ID");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
@@ -201,6 +202,8 @@ class Program
             case ConsoleKey.D2: SendLogin(); break;
             case ConsoleKey.D3: SendUpgradeHardware(); break;
             case ConsoleKey.D4: SendChangeNickname(); break;
+            case ConsoleKey.D5: SendGoogleRegister(); break;
+            case ConsoleKey.D6: SendGoogleLogin(); break;
             case ConsoleKey.R: GenerateRandomDeviceId(); break;
             case ConsoleKey.F: ResetToFixedDeviceId(); break;
         }
@@ -387,6 +390,32 @@ class Program
         C_Login pkt = new C_Login { AuthType = "DEVICE", AuthKey = _deviceId, ClientVersion = "1.0.0" };
         SendPacket(pkt, (ushort)MsgId.C_LOGIN);
         Console.WriteLine($"[Send] 로그인 요청");
+    }
+
+    static void SendGoogleRegister()
+    {
+        Console.Write("Google ID Token 붙여넣기: ");
+        string token = Console.ReadLine();
+        if (string.IsNullOrEmpty(token)) { Console.WriteLine("[Error] 토큰이 비어있습니다."); return; }
+
+        Console.Write("닉네임 입력 (엔터=랜덤): ");
+        string nick = Console.ReadLine();
+        if (string.IsNullOrEmpty(nick)) nick = "GUser_" + new Random().Next(100, 999);
+
+        C_Register pkt = new C_Register { AuthType = "GOOGLE", AuthKey = token, Nickname = nick };
+        SendPacket(pkt, (ushort)MsgId.C_REGISTER);
+        Console.WriteLine($"[Send] Google 회원가입 요청 (닉네임: {nick})");
+    }
+
+    static void SendGoogleLogin()
+    {
+        Console.Write("Google ID Token 붙여넣기: ");
+        string token = Console.ReadLine();
+        if (string.IsNullOrEmpty(token)) { Console.WriteLine("[Error] 토큰이 비어있습니다."); return; }
+
+        C_Login pkt = new C_Login { AuthType = "GOOGLE", AuthKey = token, ClientVersion = "1.0.0" };
+        SendPacket(pkt, (ushort)MsgId.C_LOGIN);
+        Console.WriteLine($"[Send] Google 로그인 요청");
     }
 
     static void SendEnterGame()

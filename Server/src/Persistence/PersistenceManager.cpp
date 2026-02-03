@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
+#include "Auth/GoogleAuthHelper.h"
 #include "Config/ConfigManager.h"
 #include "../Gen/Protocol.pb.h"
 #include "../Network/Server.h"
@@ -152,7 +153,19 @@ void PersistenceManager::InvalidateCache(int64_t userId) {
 void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey,
                                   std::function<void(int64_t, std::string, int32_t)> callback) {
     PushTask([authType, authKey, callback](sql::Connection* con) {
-        UserDAO::UserLoginInfo info = UserDAO::FindUserByAuthKey(con, authType, authKey);
+        std::string resolvedKey = authKey;
+
+        // Google 로그인: id_token → Google API 검증 → sub(유저 고유 ID)로 변환
+        if (authType == "GOOGLE") {
+            auto tokenInfo = GoogleAuthHelper::VerifyIdToken(authKey);
+            if (!tokenInfo.valid) {
+                if (callback) callback(-1, "", 0);
+                return;
+            }
+            resolvedKey = tokenInfo.sub;
+        }
+
+        UserDAO::UserLoginInfo info = UserDAO::FindUserByAuthKey(con, authType, resolvedKey);
         if (callback) callback(info.userId, info.nickname, info.crewId);
     });
 }
@@ -160,7 +173,19 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
 void PersistenceManager::RegisterUser(const std::string& authType, const std::string& authKey,
                                       const std::string& username, std::function<void(int64_t)> callback) {
     PushTask([authType, authKey, username, callback](sql::Connection* con) {
-        int64_t newUserId = UserDAO::CreateUser(con, authType, authKey, username);
+        std::string resolvedKey = authKey;
+
+        // Google 가입: id_token → sub로 변환하여 저장
+        if (authType == "GOOGLE") {
+            auto tokenInfo = GoogleAuthHelper::VerifyIdToken(authKey);
+            if (!tokenInfo.valid) {
+                if (callback) callback(-1);
+                return;
+            }
+            resolvedKey = tokenInfo.sub;
+        }
+
+        int64_t newUserId = UserDAO::CreateUser(con, authType, resolvedKey, username);
         if (callback) callback(newUserId);
     });
 }

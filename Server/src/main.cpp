@@ -1,3 +1,5 @@
+#include <unistd.h>
+
 #include <chrono>
 #include <iostream>
 #include <sstream>
@@ -36,7 +38,7 @@ int main() {
                 << std::endl;
 
             while (true) {
-                std::cout << "Server> ";
+                std::cout << "Server> " << std::flush;
 
                 std::string line;
                 if (!std::getline(std::cin, line)) break;
@@ -61,7 +63,13 @@ int main() {
 void ProcessConsoleCommand(const std::string& line) {
     std::stringstream ss(line);
     std::string cmd;
+
     ss >> cmd;
+
+    if (cmd == "/quit" || cmd == "/exit") {
+        std::cout << "[Server] Shutting down..." << std::endl;
+        _exit(0);
+    }
 
     auto logic = g_Server->GetGameLogic();
     if (!logic) {
@@ -163,9 +171,6 @@ void ProcessConsoleCommand(const std::string& line) {
         logic->GetUserManager()->Broadcast(Protocol::PacketId::S_NOTICE, pkt);
 
         std::cout << "[System Notice Sent] " << msg << std::endl;
-    } else if (cmd == "/quit" || cmd == "/exit") {
-        g_Server->Stop();
-        exit(0);
     } else {
         std::cout << "Unknown Command. Try: /room, /users, /credit, /level, /notice, /quit" << std::endl;
     }

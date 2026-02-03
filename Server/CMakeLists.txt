@@ -16,12 +16,15 @@ find_path(MYSQL_CONN_INCLUDE_DIR mysql_driver.h
 find_path(HIREDIS_INCLUDE_DIR hiredis/hiredis.h)
 find_library(HIREDIS_LIB hiredis)
 
+find_package(CURL REQUIRED)
+
 include_directories(
     ${CMAKE_SOURCE_DIR}/include
     ${Protobuf_INCLUDE_DIRS}
     ${Boost_INCLUDE_DIRS}
     ${MYSQL_CONN_INCLUDE_DIR}
     ${HIREDIS_INCLUDE_DIR}
+    ${CURL_INCLUDE_DIRS}
 )
 
 file(GLOB_RECURSE SOURCES "src/*.cpp")
@@ -35,6 +38,7 @@ target_link_libraries(GameServer PRIVATE
     Boost::headers
     mysqlcppconn
     hiredis
+    CURL::libcurl
 )
 
 # 빌드 후 config.ini 자동 복사

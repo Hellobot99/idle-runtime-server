@@ -147,13 +147,6 @@ bool ConfigManager::ParseINI(const std::string& filePath) {
             value.erase(0, value.find_first_not_of(" \t"));
             value.erase(value.find_last_not_of(" \t") + 1);
 
-            // 주석 제거 (값 뒤의 # 또는 ;)
-            size_t commentPos = value.find_first_of("#;");
-            if (commentPos != std::string::npos) {
-                value = value.substr(0, commentPos);
-                value.erase(value.find_last_not_of(" \t") + 1);
-            }
-
             config_[currentSection][key] = value;
         }
     }
