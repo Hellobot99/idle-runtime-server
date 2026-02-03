@@ -8,6 +8,7 @@
 #include "../Object/User.h"
 
 class EconomySystem;
+class LeaderboardManager;
 
 class InfamySystem {
    public:
@@ -15,6 +16,7 @@ class InfamySystem {
     ~InfamySystem() = default;
 
     void SetEconomySystem(EconomySystem* eco) { economySystem_ = eco; }
+    void SetLeaderboardManager(LeaderboardManager* lb) { leaderboardManager_ = lb; }
 
     // 신분 세탁 (포맷)
     struct FormatResult {
@@ -37,6 +39,7 @@ class InfamySystem {
 
    private:
     EconomySystem* economySystem_ = nullptr;
+    LeaderboardManager* leaderboardManager_ = nullptr;
 
     // START_LV_ADD 스킬 효과 합산
     int32_t CalculateStartLevel(std::shared_ptr<User> user);

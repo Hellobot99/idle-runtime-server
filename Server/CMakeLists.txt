@@ -36,3 +36,11 @@ target_link_libraries(GameServer PRIVATE
     mysqlcppconn
     hiredis
 )
+
+# 빌드 후 config.ini 자동 복사
+add_custom_command(TARGET GameServer POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_SOURCE_DIR}/config.ini
+        ${CMAKE_BINARY_DIR}/config.ini
+    COMMENT "Copying config.ini to build directory"
+)

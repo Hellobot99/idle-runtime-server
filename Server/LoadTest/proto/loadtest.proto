@@ -1,0 +1,131 @@
+syntax = "proto3";
+
+package Protocol;
+
+option csharp_namespace = "LoadTest.Proto";
+
+// 패킷 ID (서버의 Protocol.proto와 동일한 값)
+enum PacketId {
+    PACKET_NONE = 0;
+    C_LOGIN = 1;
+    S_LOGIN = 2;
+    C_REGISTER = 3;
+    S_REGISTER = 4;
+    C_ENTER_GAME = 5;
+    S_PLAYER_INFO = 6;
+    S_UPDATE_GOODS = 7;
+    C_CHAT = 8;
+    S_CHAT = 9;
+    S_NOTICE = 10;
+    C_UPGRADE_HARDWARE = 11;
+    S_UPGRADE_HARDWARE = 12;
+    S_ERROR = 101;
+    S_OFFLINE_REWARD = 150;
+    C_MANUAL_CLICK = 151;
+    S_MANUAL_CLICK = 152;
+    C_LEADERBOARD = 160;
+    S_LEADERBOARD = 161;
+}
+
+enum ChatType {
+    CHAT_TYPE_NONE = 0;
+    CHAT_TYPE_NORMAL = 1;
+    CHAT_TYPE_GLOBAL = 2;
+    CHAT_TYPE_CREW = 3;
+    CHAT_TYPE_WHISPER = 4;
+    CHAT_TYPE_SYSTEM = 5;
+}
+
+// ===== 로그인/가입 =====
+
+message C_Login {
+    string auth_type = 1;
+    string auth_key = 2;
+    string client_version = 3;
+}
+
+message S_Login {
+    bool success = 1;
+    uint64 player_uid = 2;
+    string message = 3;
+}
+
+message C_Register {
+    string auth_type = 1;
+    string auth_key = 2;
+    string nickname = 3;
+}
+
+message S_Register {
+    bool success = 1;
+    string message = 2;
+}
+
+// ===== 게임 진입 =====
+
+message C_EnterGame {
+    uint64 player_uid = 1;
+}
+
+message S_PlayerInfo {
+    uint64 player_uid = 1;
+    string nickname = 2;
+    uint64 credits = 3;
+    uint64 dia = 4;
+    int32 level = 5;
+    uint64 exp = 6;
+    int32 cpu_level = 7;
+    int32 ram_level = 8;
+    int32 network_level = 9;
+    int32 crew_id = 10;
+    string crew_name = 11;
+    repeated int32 owned_tools = 12;
+    repeated int32 equipped_tools = 13;
+    int64 threat_level = 14;
+    int32 infamy_level = 15;
+    int64 infamy_points = 16;
+    repeated int32 skills = 17;
+}
+
+// ===== 게임 액션 =====
+
+message C_Chat {
+    string message = 1;
+    ChatType type = 2;
+    uint64 target_uid = 3;
+}
+
+message S_Chat {
+    uint64 player_uid = 1;
+    string nickname = 2;
+    string message = 3;
+    ChatType type = 4;
+    int32 infamy_level = 5;
+}
+
+message C_UpgradeHardware {
+    int32 hardware_type = 1;
+}
+
+message C_ManualClick {
+    int32 click_count = 1;
+}
+
+message C_Leaderboard {
+    int32 type = 1;
+}
+
+message LeaderboardEntry {
+    int32 rank = 1;
+    int64 player_id = 2;
+    string nickname = 3;
+    int64 score = 4;
+    int32 level = 5;
+}
+
+message S_Leaderboard {
+    int32 type = 1;
+    repeated LeaderboardEntry entries = 2;
+    int32 my_rank = 3;
+    int64 my_score = 4;
+}

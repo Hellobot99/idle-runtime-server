@@ -58,14 +58,6 @@ void DataManager::Initialize() {
     LoadSkillTreeFile("Server/data/skilltree.csv");
     LoadAchievementFile("Server/data/achievement.csv");
 
-    std::cout << "[DataManager] Init Complete." << std::endl;
-    std::cout << " - Hardware Names: " << hardwareNames_.size() << std::endl;
-    std::cout << " - MegaCorps: " << megaCorps_.size() << std::endl;
-    std::cout << " - Tools: " << tools_.size() << std::endl;
-    std::cout << " - Exp Table: " << expTable_.size() << std::endl;
-    std::cout << " - Skill Trees: " << skillTrees_.size() << std::endl;
-    std::cout << " - Achievements: " << achievements_.size() << std::endl;
-
     // 3. 데이터 검증
     if (!Validate()) {
         std::cerr << "[DataManager] CRITICAL: Data validation failed!" << std::endl;
@@ -79,49 +71,36 @@ bool DataManager::Validate() const {
     if (hardwareNames_.empty()) {
         std::cerr << "[DataManager] CRITICAL: No hardware names loaded!" << std::endl;
         isValid = false;
-    } else {
-        std::cout << "[DataManager] Validation: Hardware names OK (" << hardwareNames_.size() << " entries)"
-                  << std::endl;
     }
 
     // 2. 메가코프 검증
     if (megaCorps_.empty()) {
         std::cerr << "[DataManager] WARNING: No MegaCorps loaded!" << std::endl;
         isValid = false;
-    } else {
-        std::cout << "[DataManager] Validation: MegaCorps OK (" << megaCorps_.size() << " entries)" << std::endl;
     }
 
     // 3. 툴 검증
     if (tools_.empty()) {
         std::cerr << "[DataManager] WARNING: No Tools loaded!" << std::endl;
         isValid = false;
-    } else {
-        std::cout << "[DataManager] Validation: Tools OK (" << tools_.size() << " entries)" << std::endl;
     }
 
     // 4. 경험치 테이블 검증
     if (expTable_.empty()) {
         std::cerr << "[DataManager] CRITICAL: No Exp Table loaded!" << std::endl;
         isValid = false;
-    } else {
-        std::cout << "[DataManager] Validation: Exp Table OK (" << expTable_.size() << " entries)" << std::endl;
     }
 
     // 5. 스킬 트리 검증
     if (skillTrees_.empty()) {
         std::cerr << "[DataManager] WARNING: No Skill Trees loaded!" << std::endl;
         isValid = false;
-    } else {
-        std::cout << "[DataManager] Validation: Skill Trees OK (" << skillTrees_.size() << " entries)" << std::endl;
     }
 
     // 6. 업적 검증
     if (achievements_.empty()) {
         std::cerr << "[DataManager] WARNING: No Achievements loaded!" << std::endl;
         isValid = false;
-    } else {
-        std::cout << "[DataManager] Validation: Achievements OK (" << achievements_.size() << " entries)" << std::endl;
     }
 
     return isValid;

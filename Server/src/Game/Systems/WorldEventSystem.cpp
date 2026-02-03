@@ -123,12 +123,6 @@ void WorldEventSystem::StartEvent(int32_t eventType, UserManager& userMgr) {
     pkt.set_alert_message(alertMsg);
 
     userMgr.Broadcast(Protocol::PacketId::S_WORLD_EVENT_START, pkt);
-
-    std::cout << "[WorldEvent] Started: " << event.eventName
-              << " (ID=" << event.eventId
-              << ", duration=" << event.durationSeconds << "s"
-              << ", credit=" << event.creditMultiplier << "x"
-              << ", drop=" << event.dropRateMultiplier << "x)" << std::endl;
 }
 
 // ============================================================
@@ -160,9 +154,6 @@ void WorldEventSystem::CheckExpiredEvents(UserManager& userMgr) {
         pkt.set_message(event.eventName + " has ended.");
 
         userMgr.Broadcast(Protocol::PacketId::S_WORLD_EVENT_END, pkt);
-
-        std::cout << "[WorldEvent] Ended: " << event.eventName
-                  << " (ID=" << event.eventId << ")" << std::endl;
     }
 }
 
@@ -176,8 +167,6 @@ void WorldEventSystem::ScheduleNextEvent() {
     nextEventDelay_ = static_cast<float>(dist(rng_));
     scheduleTimer_ = 0.0f;
     scheduled_ = true;
-
-    std::cout << "[WorldEvent] Next event in " << static_cast<int>(nextEventDelay_) << "s" << std::endl;
 }
 
 // ============================================================

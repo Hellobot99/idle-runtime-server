@@ -18,8 +18,6 @@ void UserManager::AddUser(std::shared_ptr<User> user) {
     // 유저 등록
     users_[playerId] = user;
     nicknameMap_[user->GetNickname()] = playerId;
-
-    std::cout << "[UserManager] 유저 입장: " << user->GetNickname() << " (Total: " << users_.size() << ")" << std::endl;
 }
 
 void UserManager::RemoveUser(uint64_t playerId) {
@@ -31,8 +29,6 @@ void UserManager::RemoveUser(uint64_t playerId) {
         nicknameMap_.erase(nickname);
 
         users_.erase(it);
-
-        std::cout << "[UserManager] 유저 퇴장: " << nickname << " (UID: " << playerId << ")" << std::endl;
     }
 }
 

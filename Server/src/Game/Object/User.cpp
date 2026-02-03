@@ -5,6 +5,8 @@
 #include <cmath>
 #include <iostream>
 
+#include "Config/ConfigManager.h"
+#include "../../Logging/LogManager.h"
 #include "../DataManager.h"
 
 // 현재 시각을 밀리초로 반환
@@ -312,9 +314,15 @@ double User::CalculateCPS() const {
     // 스킬 보너스 적용 (곱셈)
     double cpuAfterSkill = (baseCpuIncome + skillBonus.cpuAdd) * (1.0 + skillBonus.cpuMul);
 
-    // 툴 효율은 덧셈 (기본값의 % 만큼 추가, 최대 300% 캡)
+    // 툴 효율은 덧셈 (기본값의 % 만큼 추가, config에서 캡 읽기)
     double toolCpuEff = toolBonus.hwCpuEff;
-    if (toolCpuEff > 3.0) toolCpuEff = 3.0;  // 300% 캡
+    double cpuCap = ConfigManager::Instance().GetCPUEfficiencyCap();
+    if (toolCpuEff > cpuCap) {
+        // [밸런스 로그] CPU 효율 캡 도달
+        LogManager::Instance().LogBalanceWarning(playerId_, level_, "CPU_EFF_CAP", toolCpuEff, cpuCap,
+                                                 "CPU tool efficiency capped");
+        toolCpuEff = cpuCap;
+    }
     double finalCpuIncome = cpuAfterSkill + (baseCpuIncome * toolCpuEff);
 
     // 2. RAM: 해킹 라인 수
@@ -325,9 +333,15 @@ double User::CalculateCPS() const {
     // 스킬 보너스 적용
     double ramAfterSkill = (baseRamLines + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul);
 
-    // 툴 효율 덧셈 (최대 300% 캡)
+    // 툴 효율 덧셈 (config에서 캡 읽기)
     double toolRamEff = toolBonus.hwRamEff;
-    if (toolRamEff > 3.0) toolRamEff = 3.0;
+    double ramCap = ConfigManager::Instance().GetRAMEfficiencyCap();
+    if (toolRamEff > ramCap) {
+        // [밸런스 로그] RAM 효율 캡 도달
+        LogManager::Instance().LogBalanceWarning(playerId_, level_, "RAM_EFF_CAP", toolRamEff, ramCap,
+                                                 "RAM tool efficiency capped");
+        toolRamEff = ramCap;
+    }
     double finalRamLines = ramAfterSkill + (baseRamLines * toolRamEff);
 
     // 3. Network: 속도 가속 배율
@@ -338,9 +352,15 @@ double User::CalculateCPS() const {
     // 스킬 보너스 적용
     double netAfterSkill = (baseNetworkMul + skillBonus.netAdd) * (1.0 + skillBonus.netMul);
 
-    // 툴 효율 덧셈 (최대 300% 캡)
+    // 툴 효율 덧셈 (config에서 캡 읽기)
     double toolNetEff = toolBonus.hwNetEff;
-    if (toolNetEff > 3.0) toolNetEff = 3.0;
+    double netCap = ConfigManager::Instance().GetNetworkEfficiencyCap();
+    if (toolNetEff > netCap) {
+        // [밸런스 로그] NET 효율 캡 도달
+        LogManager::Instance().LogBalanceWarning(playerId_, level_, "NET_EFF_CAP", toolNetEff, netCap,
+                                                 "Network tool efficiency capped");
+        toolNetEff = netCap;
+    }
     double finalNetworkMul = netAfterSkill + (baseNetworkMul * toolNetEff);
 
     // === 최종 수입 계산 ===
@@ -348,18 +368,30 @@ double User::CalculateCPS() const {
 
     // 크레딧 획득량 % 보너스 (최대 300% 캡)
     double creditBonus = toolBonus.incomeCreditPer;
-    if (creditBonus > 3.0) creditBonus = 3.0;
+    if (creditBonus > 3.0) {
+        // [밸런스 로그] 크레딧 보너스 캡 도달
+        LogManager::Instance().LogBalanceWarning(playerId_, level_, "CREDIT_BONUS_CAP", creditBonus, 3.0,
+                                                 "Credit bonus capped at 300%");
+        creditBonus = 3.0;
+    }
     finalIncome *= (1.0 + creditBonus);
 
     // === 로그 스케일링 소프트 캡 (극단적 배율 방지) ===
-    // 기본값 대비 10배를 초과하면 로그 스케일 적용
+    // config에서 캡 값 읽기
     double baseIncome = baseCpuIncome * baseRamLines * baseNetworkMul;
     double totalMultiplier = finalIncome / baseIncome;
+    double multiplierCap = ConfigManager::Instance().GetTotalMultiplierCap();
 
-    if (totalMultiplier > 10.0) {
-        // 10배 이후부터는 로그 증가 (예: 100배 → 10 + log10(91) ≈ 12배)
-        totalMultiplier = 10.0 + std::log10(totalMultiplier - 9.0);
+    if (totalMultiplier > multiplierCap) {
+        // [밸런스 로그] 로그 스케일링 적용
+        double originalMultiplier = totalMultiplier;
+        // 캡 이후부터는 로그 증가
+        totalMultiplier = multiplierCap + std::log10(totalMultiplier - (multiplierCap - 1.0));
         finalIncome = baseIncome * totalMultiplier;
+
+        LogManager::Instance().LogBalanceWarning(
+            playerId_, level_, "LOG_SCALING", originalMultiplier, totalMultiplier,
+            "Total multiplier exceeded cap, log scaling applied");
     }
 
     // 주의: 월드 이벤트 배율은 서버에서만 적용 가능 (클라는 모름)

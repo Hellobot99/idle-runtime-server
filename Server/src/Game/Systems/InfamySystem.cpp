@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+#include "LeaderboardManager.h"
+
 InfamySystem::FormatResult InfamySystem::Format(std::shared_ptr<User> user) {
     FormatResult result;
 
@@ -54,6 +56,16 @@ InfamySystem::FormatResult InfamySystem::Format(std::shared_ptr<User> user) {
     user->SetInfamyLevel(newInfamyLevel);
     user->SetInfamyPoints(newTotalPoints);
 
+    // 리더보드 업데이트 (포맷 시 모든 리더보드 갱신)
+    if (leaderboardManager_) {
+        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(),
+                                          newInfamyLevel, newTotalPoints);
+        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(),
+                                         user->GetLevel(), user->GetExp());
+        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(),
+                                           user->GetCredits());
+    }
+
     // 7. DB 저장
     PersistenceManager::Instance().SaveInfamyFormat(
         user->GetPlayerId(), newInfamyLevel, newTotalPoints, startLevel);
@@ -64,9 +76,6 @@ InfamySystem::FormatResult InfamySystem::Format(std::shared_ptr<User> user) {
     result.earnedPoints = earnedPoints;
     result.totalPoints = newTotalPoints;
     result.message = "FORMAT C: /S /Q complete. Infamy level " + std::to_string(newInfamyLevel);
-
-    std::cout << "[Infamy] User " << user->GetNickname() << " formatted! Infamy: "
-              << newInfamyLevel << ", Earned: " << earnedPoints << " pts" << std::endl;
 
     return result;
 }
@@ -106,6 +115,12 @@ InfamySystem::BuySkillResult InfamySystem::BuySkill(std::shared_ptr<User> user, 
     user->SetInfamyPoints(user->GetInfamyPoints() - SKILL_COST);
     user->AddSkill(skillId);
 
+    // 리더보드 업데이트
+    if (leaderboardManager_) {
+        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(),
+                                          user->GetInfamyLevel(), user->GetInfamyPoints());
+    }
+
     // 5. DB 저장
     PersistenceManager::Instance().AddUserSkill(user->GetPlayerId(), skillId);
     PersistenceManager::Instance().SaveInfamyPoints(user->GetPlayerId(), user->GetInfamyPoints());
@@ -114,9 +129,6 @@ InfamySystem::BuySkillResult InfamySystem::BuySkill(std::shared_ptr<User> user, 
     result.success = true;
     result.remainPoints = user->GetInfamyPoints();
     result.message = "Skill acquired: " + skillData->name;
-
-    std::cout << "[Infamy] User " << user->GetNickname() << " bought skill " << skillId
-              << " (" << skillData->name << ")" << std::endl;
 
     return result;
 }

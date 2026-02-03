@@ -26,12 +26,6 @@ class GrowthSystem {
     void SendFailure(std::shared_ptr<User> user, int32_t type, const std::string& msg);
 
    private:
-    // 밸런스 상수
-    const uint64_t CPU_BASE_COST = 100;      // CPU 기본 가격
-    const uint64_t NETWORK_BASE_COST = 200;  // Network 기본 가격
-    const uint64_t RAM_BASE_COST = 500;      // RAM 기본 가격
-    const double COST_MULTIPLIER = 1.15;     // 레벨당 1.15배 증가
-
     // 시스템 참조
     EconomySystem* economySystem_ = nullptr;
 };

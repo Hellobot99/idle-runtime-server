@@ -127,3 +127,107 @@ CREATE TABLE IF NOT EXISTS user_daily_dungeon (
     PRIMARY KEY (user_id, dungeon_type),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- ============================================================
+-- 밸런스 모니터링 로그 테이블 (Balance Patch v2.0)
+-- ============================================================
+
+-- 13. CPS 계산 로그
+CREATE TABLE IF NOT EXISTS balance_cps_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    base_cps DOUBLE NOT NULL COMMENT '기본 CPS (하드웨어)',
+    tool_cpu_eff DOUBLE NOT NULL COMMENT 'CPU 툴 효율 합계',
+    tool_ram_eff DOUBLE NOT NULL COMMENT 'RAM 툴 효율 합계',
+    tool_net_eff DOUBLE NOT NULL COMMENT 'NET 툴 효율 합계',
+    skill_multiplier DOUBLE NOT NULL COMMENT '스킬 배율',
+    final_cps DOUBLE NOT NULL COMMENT '최종 CPS',
+    equipped_tools JSON COMMENT '장착된 툴 ID 리스트',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_level (player_level),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) COMMENT='CPS 계산 로그 - 밸런스 분석용';
+
+-- 14. 밸런스 경고 로그
+CREATE TABLE IF NOT EXISTS balance_warning_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    warning_type VARCHAR(50) NOT NULL COMMENT '경고 타입: CPU_EFF_CAP, RAM_EFF_CAP, NET_EFF_CAP, LOG_SCALING',
+    original_value DOUBLE NOT NULL COMMENT '원래 값',
+    capped_value DOUBLE NOT NULL COMMENT '캡 적용 후 값',
+    details TEXT COMMENT '추가 상세 정보',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_type (user_id, warning_type),
+    INDEX idx_type_time (warning_type, created_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) COMMENT='밸런스 경고 로그 - 캡/스케일링 적용 기록';
+
+-- 15. 레벨업 로그
+CREATE TABLE IF NOT EXISTS player_levelup_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    old_level INT NOT NULL,
+    new_level INT NOT NULL,
+    total_exp BIGINT NOT NULL COMMENT '누적 경험치',
+    credits_earned BIGINT NOT NULL COMMENT '레벨업 중 획득한 크레딧 (추정)',
+    time_spent_seconds INT COMMENT '이전 레벨에서 소요 시간 (초)',
+    current_cps DOUBLE COMMENT '레벨업 시점의 CPS',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_level (new_level),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) COMMENT='레벨업 로그 - 진행 속도 분석용';
+
+-- 16. 툴 거래 로그
+CREATE TABLE IF NOT EXISTS tool_transaction_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    tool_id INT NOT NULL COMMENT '툴 ID',
+    tool_grade VARCHAR(20) NOT NULL COMMENT '툴 등급: 일반, 희귀, 영웅, 전설',
+    transaction_type VARCHAR(20) NOT NULL COMMENT '거래 타입: BUY, DROP',
+    price BIGINT COMMENT '구매 가격 (구매 시)',
+    drop_source VARCHAR(50) COMMENT '드랍 출처: DAILY_DUNGEON, EVENT 등',
+    user_credits_after BIGINT COMMENT '거래 후 보유 크레딧',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_tool_type (tool_id, transaction_type),
+    INDEX idx_grade_type (tool_grade, transaction_type),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) COMMENT='툴 거래 로그 - 경제 분석용';
+
+-- 17. 메가코프 클리어 로그
+CREATE TABLE IF NOT EXISTS megacorp_clear_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    stage_id INT NOT NULL COMMENT '클리어한 스테이지 ID',
+    stage_tier INT NOT NULL COMMENT '스테이지 티어',
+    clear_time_seconds INT NOT NULL COMMENT '클리어 소요 시간 (초)',
+    player_dps DOUBLE NOT NULL COMMENT '플레이어 DPS',
+    boss_hp BIGINT NOT NULL COMMENT '보스 체력',
+    reward_credits BIGINT NOT NULL COMMENT '클리어 보상 크레딧',
+    reward_cps DOUBLE NOT NULL COMMENT '점령 보상 CPS',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_stage (user_id, stage_id),
+    INDEX idx_tier_time (stage_tier, created_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) COMMENT='메가코프 클리어 로그 - 난이도 분석용';
+
+-- 18. 크레딧 추이 로그
+CREATE TABLE IF NOT EXISTS credit_tracking_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    total_credits BIGINT NOT NULL COMMENT '현재 보유 크레딧',
+    credits_earned_1h BIGINT COMMENT '최근 1시간 획득량 (추정)',
+    current_cps DOUBLE NOT NULL COMMENT '현재 CPS',
+    playtime_hours DOUBLE COMMENT '총 플레이 시간 (시간)',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_time (created_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) COMMENT='크레딧 추이 로그 - 경제 추이 분석용';

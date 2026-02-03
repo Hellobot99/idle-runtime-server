@@ -79,4 +79,7 @@ class PacketHandler {
     static void HandleManualClickReq(std::shared_ptr<ClientSession> session, const Protocol::C_ManualClick& pkt);
 
     static void HandleChangeNicknameReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeNickname& pkt);
+
+    // [13] 리더보드 핸들러
+    static void HandleLeaderboardReq(std::shared_ptr<ClientSession> session, const Protocol::C_Leaderboard& pkt);
 };

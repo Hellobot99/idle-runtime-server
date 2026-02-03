@@ -2,26 +2,28 @@
 
 #include <iostream>
 
+#include "Config/ConfigManager.h"
 #include "EconomySystem.h"
 
 uint64_t GrowthSystem::CalculateCost(int32_t type, int32_t currentLevel) {
-    // 부품별 기본 가격 결정
-    uint64_t baseCost = CPU_BASE_COST;  // 기본값
+    auto& config = ConfigManager::Instance();
+
+    // 부품별 기본 가격 결정 (config에서 읽기)
+    uint64_t baseCost = config.GetCPUBaseCost();  // 기본값
     switch (type) {
         case 1:
-            baseCost = CPU_BASE_COST;  // 100
+            baseCost = config.GetCPUBaseCost();
             break;
         case 2:
-            baseCost = RAM_BASE_COST;  // 500
+            baseCost = config.GetRAMBaseCost();
             break;
         case 3:
-            baseCost = NETWORK_BASE_COST;  // 200
+            baseCost = config.GetNetworkBaseCost();
             break;
     }
 
-    // 공식: 부품별 기본 가격 * (1.15 ^ 현재레벨)
-    // 예: CPU Lv.1 -> 100 * 1.15^1 = 115원
-    double multiplier = std::pow(COST_MULTIPLIER, currentLevel);
+    // 공식: 부품별 기본 가격 * (multiplier ^ 현재레벨)
+    double multiplier = std::pow(config.GetCostMultiplier(), currentLevel);
     return static_cast<uint64_t>(baseCost * multiplier);
 }
 
@@ -83,9 +85,6 @@ void GrowthSystem::HandleUpgradeSuccess(std::shared_ptr<User> user, int32_t type
     res.set_message("업그레이드 성공!");
 
     user->Send(Protocol::PacketId::S_UPGRADE_HARDWARE, res);
-
-    std::cout << "[Growth] User " << user->GetNickname() << " upgraded Type " << type << " to Lv." << newLevel
-              << " (Cost: " << cost << ")" << std::endl;
 }
 
 void GrowthSystem::SendFailure(std::shared_ptr<User> user, int32_t type, const std::string& msg) {

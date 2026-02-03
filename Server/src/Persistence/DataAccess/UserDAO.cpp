@@ -26,11 +26,8 @@ UserDAO::UserLoginInfo UserDAO::FindUserByAuthKey(sql::Connection* con, const st
             info.nickname = res->getString("username");
             info.crewId = res->getInt("crew_id");
 
-            std::cout << "[UserDAO] FindUserByAuthKey SUCCESS - UserID: " << info.userId
-                      << ", Nickname: " << info.nickname << ", CrewID: " << info.crewId << std::endl;
             return info;
         }
-        std::cout << "[UserDAO] FindUserByAuthKey FAILED - User not found" << std::endl;
         return {-1, "", 0};  // 유저 없음
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] FindUserByAuthKey Error: " << e.what() << std::endl;
@@ -240,9 +237,6 @@ int32_t UserDAO::CreateCrew(sql::Connection* con, const std::string& name, uint6
         return -1;
     }
 
-    std::cout << "[UserDAO] CreateCrew START - Name: " << name << ", LeaderUID: " << leaderUid << ", Notice: " << notice
-              << std::endl;
-
     try {
         // 1. 크루 생성 (INSERT)
         std::unique_ptr<sql::PreparedStatement> pstmt(
@@ -251,7 +245,6 @@ int32_t UserDAO::CreateCrew(sql::Connection* con, const std::string& name, uint6
         pstmt->setUInt64(2, leaderUid);
         pstmt->setString(3, notice);
         pstmt->executeUpdate();
-        std::cout << "[UserDAO] Crew inserted into DB - Name: " << name << std::endl;
 
         // 2. 생성된 ID 가져오기 (LAST_INSERT_ID)
         std::unique_ptr<sql::PreparedStatement> pstmtId(con->prepareStatement("SELECT LAST_INSERT_ID()"));
@@ -259,7 +252,6 @@ int32_t UserDAO::CreateCrew(sql::Connection* con, const std::string& name, uint6
 
         if (res->next()) {
             int32_t newCrewId = res->getInt(1);
-            std::cout << "[UserDAO] New CrewID generated: " << newCrewId << std::endl;
 
             // 3. 길드장의 정보도 업데이트 (users 테이블의 crew_id 설정)
             std::unique_ptr<sql::PreparedStatement> pstmtUpdate(
@@ -267,10 +259,7 @@ int32_t UserDAO::CreateCrew(sql::Connection* con, const std::string& name, uint6
             pstmtUpdate->setInt(1, newCrewId);
             pstmtUpdate->setUInt64(2, leaderUid);
             pstmtUpdate->executeUpdate();
-            std::cout << "[UserDAO] Leader's crew_id updated in DB - LeaderUID: " << leaderUid
-                      << ", CrewID: " << newCrewId << std::endl;
 
-            std::cout << "[UserDAO] CreateCrew SUCCESS - CrewID: " << newCrewId << ", Name: " << name << std::endl;
             return newCrewId;  // DB에서 만든 ID 반환
         }
     } catch (sql::SQLException& e) {
@@ -287,25 +276,18 @@ bool UserDAO::DeleteCrew(sql::Connection* con, int32_t crewId) {
         return false;
     }
 
-    std::cout << "[UserDAO] DeleteCrew START - CrewID: " << crewId << std::endl;
-
     try {
         // 1. 크루에 속한 모든 유저의 crew_id를 0으로 변경
         std::unique_ptr<sql::PreparedStatement> pstmtUsers(
             con->prepareStatement("UPDATE users SET crew_id = 0 WHERE crew_id = ?"));
         pstmtUsers->setInt(1, crewId);
         int updatedRows = pstmtUsers->executeUpdate();
-        std::cout << "[UserDAO] Members' crew_id reset - CrewID: " << crewId << ", AffectedUsers: " << updatedRows
-                  << std::endl;
 
         // 2. 크루 삭제
         std::unique_ptr<sql::PreparedStatement> pstmtCrew(con->prepareStatement("DELETE FROM crews WHERE id = ?"));
         pstmtCrew->setInt(1, crewId);
         int deletedRows = pstmtCrew->executeUpdate();
-        std::cout << "[UserDAO] Crew deleted from DB - CrewID: " << crewId << ", DeletedRows: " << deletedRows
-                  << std::endl;
 
-        std::cout << "[UserDAO] DeleteCrew SUCCESS - CrewID: " << crewId << std::endl;
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] DeleteCrew Error: " << e.what() << " (CrewID: " << crewId << ")" << std::endl;
@@ -319,16 +301,13 @@ bool UserDAO::UpdateUserCrewId(sql::Connection* con, uint64_t userId, int32_t cr
         return false;
     }
 
-    std::cout << "[UserDAO] UpdateUserCrewId - UserID: " << userId << ", CrewID: " << crewId << std::endl;
-
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("UPDATE users SET crew_id = ? WHERE id = ?"));
         pstmt->setInt(1, crewId);
         pstmt->setUInt64(2, userId);
         int updatedRows = pstmt->executeUpdate();
-        std::cout << "[UserDAO] UpdateUserCrewId SUCCESS - UserID: " << userId << ", CrewID: " << crewId
-                  << ", AffectedRows: " << updatedRows << std::endl;
+
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] UpdateUserCrewId Error: " << e.what() << " (UserID: " << userId
@@ -343,15 +322,11 @@ bool UserDAO::RemoveCrewMember(sql::Connection* con, uint64_t userId) {
         return false;
     }
 
-    std::cout << "[UserDAO] RemoveCrewMember - UserID: " << userId << std::endl;
-
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("UPDATE users SET crew_id = 0, crew_role = 0 WHERE id = ?"));
         pstmt->setUInt64(1, userId);
         int updatedRows = pstmt->executeUpdate();
-        std::cout << "[UserDAO] RemoveCrewMember SUCCESS - UserID: " << userId << ", AffectedRows: " << updatedRows
-                  << std::endl;
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] RemoveCrewMember Error: " << e.what() << " (UserID: " << userId << ")" << std::endl;
@@ -365,8 +340,6 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
         std::cerr << "[UserDAO] LoadAllCrews - No DB connection!" << std::endl;
         return crews;
     }
-
-    std::cout << "[UserDAO] LoadAllCrews START" << std::endl;
 
     try {
         // 1. crews 테이블에서 모든 크루 정보 가져오기
@@ -403,8 +376,6 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
 
             crews.push_back(crew);
         }
-
-        std::cout << "[UserDAO] LoadAllCrews SUCCESS - Total crews: " << crews.size() << std::endl;
     } catch (sql::SQLException& e) {
         std::cerr << "[DAO] LoadAllCrews Error: " << e.what() << std::endl;
     }

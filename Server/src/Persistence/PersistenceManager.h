@@ -8,9 +8,13 @@
 #include <queue>
 #include <string>
 #include <thread>
+#include <vector>
 
 #include "../Utils/Common.h"
+#include "PlayerCacheSerializer.h"
+#include "RateLimiter.h"
 #include "RedisClient.h"
+#include "RedisPubSub.h"
 
 class PersistenceManager {
    public:
@@ -27,10 +31,10 @@ class PersistenceManager {
     void RegisterUser(const std::string& authType, const std::string& authKey, const std::string& username,
                       std::function<void(int64_t)> callback);
 
-    // 1. 유저 데이터 로드
+    // 1. 유저 데이터 로드 (Redis 캐시 우선, miss 시 DB fallback)
     void LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback);
 
-    // 2. 하드웨어 업그레이드 저장 (Write-Back)
+    // 2. 하드웨어 업그레이드 저장 (Write-Through: Redis + DB)
     void SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network);
     void SaveUserCredits(int64_t userId, int64_t credits);
     void SaveUserCreditsAndTime(int64_t userId, int64_t credits, int64_t lastCpsCalcTime);
@@ -84,6 +88,21 @@ class PersistenceManager {
     // 오프라인 보상용 lastLogoutTime 저장
     void SaveLastLogoutTime(int64_t userId, int64_t logoutTime);
 
+    // 캐시 무효화 (외부에서 대규모 리셋 시 호출 가능)
+    void InvalidateCache(int64_t userId);
+
+    // Redis 클라이언트 접근 (LeaderboardManager 등 외부 시스템용)
+    RedisClient& GetRedisClient() { return redis_; }
+
+    // Rate Limiter 접근
+    RateLimiter& GetRateLimiter() { return rateLimiter_; }
+
+    // Pub/Sub 접근 (채널 핸들러 등록 + 시작)
+    RedisPubSub& GetPubSub() { return pubSub_; }
+
+    // Pub/Sub 시작 (g_Server 초기화 후 호출)
+    void StartPubSub();
+
    private:
     PersistenceManager() = default;
     ~PersistenceManager();
@@ -92,8 +111,23 @@ class PersistenceManager {
     void PushTask(std::function<void(sql::Connection*)> task);
     void WorkerLoop();
 
+    // ===== Redis 캐시 헬퍼 =====
+    bool TryLoadFromCache(int64_t userId, PlayerData& outData);
+    void WriteToCache(int64_t userId, const PlayerData& data);
+    void UpdateCacheFields(int64_t userId, const std::vector<std::pair<std::string, std::string>>& fields);
+
+    static std::string PlayerCacheKey(int64_t userId) {
+        return "player:" + std::to_string(userId);
+    }
+
+    static constexpr int CACHE_TTL_SECONDS = 1800;  // 30분
+
    private:
     RedisClient redis_;
+    RateLimiter rateLimiter_;
+    RedisPubSub pubSub_;
+    std::string redisHost_;
+    int redisPort_ = 6379;
     bool running_ = false;
 
     // 워커 스레드 관련

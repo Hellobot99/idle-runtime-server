@@ -2,7 +2,9 @@
 
 #include <iostream>
 
+#include "Config/ConfigManager.h"
 #include "../Game/GameLogic.h"
+#include "../Logging/LogManager.h"
 #include "../Persistence/PersistenceManager.h"
 
 // 정적 멤버 변수 정의 (필요시)
@@ -12,10 +14,15 @@ Server::Server(int ioThreadCount, int dbThreadCount)
     : io_thread_count_(ioThreadCount),
       acceptor_(io_context_)  // Acceptor 초기화
 {
-    // [변경 1] Persistence 객체 생성 제거 -> 매니저 초기화로 대체
-    // DB 및 Redis 연결 정보는 설정 파일에서 읽거나 상수로 관리하는 것이 좋습니다.
-    // 여기서는 예시로 하드코딩합니다.
-    PersistenceManager::Instance().Initialize("tcp://db:3306", "redis");
+    auto& config = ConfigManager::Instance();
+
+    // DB 및 Redis 연결 (config에서 읽기)
+    std::string dbConnStr = config.GetDBConnectionString();
+    std::string redisHost = config.GetRedisHost();
+    PersistenceManager::Instance().Initialize(dbConnStr, redisHost);
+
+    // LogManager 초기화 (밸런스 모니터링)
+    LogManager::Instance().Initialize(dbConnStr);
 
     // [변경 2] GameLogic 생성 시 persistence 포인터 전달 제거
     // GameLogic 내부에서도 PersistenceManager::Instance()를 직접 호출해서 쓰면 됩니다.
@@ -49,6 +56,9 @@ bool Server::Start(uint16_t port) {
 
         // 4. 게임 로직 스레드 실행
         gameLogicThread_ = std::thread(&GameLogic::Run, gameLogic_.get());
+
+        // 5. Redis Pub/Sub 시작 (g_Server 초기화 완료 후)
+        PersistenceManager::Instance().StartPubSub();
 
         return true;
     } catch (std::exception& e) {

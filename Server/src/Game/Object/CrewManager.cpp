@@ -53,8 +53,6 @@ void CrewManager::Initialize() {
                 nextCrewId_ = crewData.crewId + 1;
             }
         }
-
-        std::cout << "[CrewManager] Loaded " << crews_.size() << " crews from DB." << std::endl;
     } catch (std::exception& e) {
         std::cerr << "[CrewManager] Initialize Error: " << e.what() << std::endl;
     }
@@ -64,9 +62,6 @@ void CrewManager::Initialize() {
 
 void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const std::string& notice,
                              uint64_t sessionId, UserManager* userManager) {
-    std::cout << "[CrewManager] CreateCrew Request - Name: " << name << ", LeaderID: " << leaderId << ", Notice: "
-              << notice << ", SessionID: " << sessionId << std::endl;
-
     // 1. PersistenceManager에 작업 위임 (비동기)
     //    메인 스레드는 멈추지 않고 바로 이 함수를 빠져나감.
     PersistenceManager::Instance().CreateCrew(
@@ -76,9 +71,6 @@ void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const s
             Protocol::S_CreateCrew res;
 
             if (newCrewId == -1) {
-                std::cout << "[CrewManager] CreateCrew FAILED - Name: " << name << ", LeaderID: " << leaderId
-                          << std::endl;
-
                 // 실패 패킷 전송
                 res.set_success(false);
                 res.set_message("크루 생성에 실패했습니다 (중복된 이름 등).");
@@ -96,8 +88,6 @@ void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const s
                 auto newCrew = std::make_shared<Crew>(newCrewId, name, leaderId);
                 newCrew->SetNotice(notice);
                 crews_[newCrewId] = newCrew;
-                std::cout << "[CrewManager] Crew object created in memory - ID: " << newCrewId << ", Name: " << name
-                          << std::endl;
             }
 
             // 3. User의 crewId 설정 (UserManager는 thread-safe)
@@ -105,16 +95,8 @@ void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const s
                 auto user = userManager->FindUser(leaderId);
                 if (user) {
                     user->SetCrewId(newCrewId);
-                    std::cout << "[CrewManager] Leader's crewId updated - LeaderID: " << leaderId
-                              << ", CrewID: " << newCrewId << std::endl;
-                } else {
-                    std::cout << "[CrewManager] WARNING: Leader user not found in UserManager - LeaderID: " << leaderId
-                              << std::endl;
                 }
             }
-
-            std::cout << "[CrewManager] Crew Created Successfully - Name: " << name << ", ID: " << newCrewId
-                      << ", Leader: " << leaderId << std::endl;
 
             // 4. 성공 패킷 전송
             res.set_success(true);
@@ -130,8 +112,6 @@ void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const s
 }
 
 bool CrewManager::RemoveCrew(int32_t crewId) {
-    std::cout << "[CrewManager] RemoveCrew Request - CrewID: " << crewId << std::endl;
-
     std::string crewName;
     int memberCount = 0;
 
@@ -144,19 +124,14 @@ bool CrewManager::RemoveCrew(int32_t crewId) {
             crewName = it->second->GetName();
             memberCount = it->second->GetMemberCount();
             crews_.erase(it);
-            std::cout << "[CrewManager] Crew removed from memory - ID: " << crewId << ", Name: " << crewName
-                      << ", MemberCount: " << memberCount << std::endl;
         } else {
-            std::cout << "[CrewManager] RemoveCrew FAILED - Crew not found, ID: " << crewId << std::endl;
             return false;
         }
     }
 
     // 2. DB에서도 삭제 (비동기)
     PersistenceManager::Instance().DeleteCrew(crewId);
-    std::cout << "[CrewManager] DB delete request sent for CrewID: " << crewId << std::endl;
 
-    std::cout << "[CrewManager] Removed Crew Successfully - Name: " << crewName << ", ID: " << crewId << std::endl;
     return true;
 }
 
@@ -165,11 +140,8 @@ std::shared_ptr<Crew> CrewManager::GetCrew(int32_t crewId) {
 
     auto it = crews_.find(crewId);
     if (it != crews_.end()) {
-        std::cout << "[CrewManager] GetCrew SUCCESS - ID: " << crewId << ", Name: " << it->second->GetName()
-                  << ", MemberCount: " << it->second->GetMemberCount() << std::endl;
         return it->second;
     }
-    std::cout << "[CrewManager] GetCrew FAILED - Crew not found, ID: " << crewId << std::endl;
     return nullptr;
 }
 
@@ -183,6 +155,5 @@ std::vector<std::shared_ptr<Crew>> CrewManager::GetAllCrews() {
         result.push_back(pair.second);
     }
 
-    std::cout << "[CrewManager] GetAllCrews - Returning " << result.size() << " crews" << std::endl;
     return result;
 }

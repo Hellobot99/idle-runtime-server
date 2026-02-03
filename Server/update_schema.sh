@@ -267,6 +267,110 @@ CREATE TABLE IF NOT EXISTS user_counters (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- ============================================================
+-- [16] 밸런스 모니터링 로그 테이블 (Balance Patch v2.0)
+-- ============================================================
+
+-- 16-1. CPS 계산 로그
+CREATE TABLE IF NOT EXISTS balance_cps_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    base_cps DOUBLE NOT NULL,
+    tool_cpu_eff DOUBLE NOT NULL,
+    tool_ram_eff DOUBLE NOT NULL,
+    tool_net_eff DOUBLE NOT NULL,
+    skill_multiplier DOUBLE NOT NULL,
+    final_cps DOUBLE NOT NULL,
+    equipped_tools JSON,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_level (player_level),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 16-2. 밸런스 경고 로그
+CREATE TABLE IF NOT EXISTS balance_warning_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    warning_type VARCHAR(50) NOT NULL,
+    original_value DOUBLE NOT NULL,
+    capped_value DOUBLE NOT NULL,
+    details TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_type (user_id, warning_type),
+    INDEX idx_type_time (warning_type, created_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 16-3. 레벨업 로그
+CREATE TABLE IF NOT EXISTS player_levelup_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    old_level INT NOT NULL,
+    new_level INT NOT NULL,
+    total_exp BIGINT NOT NULL,
+    credits_earned BIGINT NOT NULL,
+    time_spent_seconds INT,
+    current_cps DOUBLE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_level (new_level),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 16-4. 툴 거래 로그
+CREATE TABLE IF NOT EXISTS tool_transaction_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    tool_id INT NOT NULL,
+    tool_grade VARCHAR(20) NOT NULL,
+    transaction_type VARCHAR(20) NOT NULL,
+    price BIGINT,
+    drop_source VARCHAR(50),
+    user_credits_after BIGINT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_tool_type (tool_id, transaction_type),
+    INDEX idx_grade_type (tool_grade, transaction_type),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 16-5. 메가코프 클리어 로그
+CREATE TABLE IF NOT EXISTS megacorp_clear_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    stage_id INT NOT NULL,
+    stage_tier INT NOT NULL,
+    clear_time_seconds INT NOT NULL,
+    player_dps DOUBLE NOT NULL,
+    boss_hp BIGINT NOT NULL,
+    reward_credits BIGINT NOT NULL,
+    reward_cps DOUBLE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_stage (user_id, stage_id),
+    INDEX idx_tier_time (stage_tier, created_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 16-6. 크레딧 추이 로그
+CREATE TABLE IF NOT EXISTS credit_tracking_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    player_level INT NOT NULL,
+    total_credits BIGINT NOT NULL,
+    credits_earned_1h BIGINT,
+    current_cps DOUBLE NOT NULL,
+    playtime_hours DOUBLE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_time (user_id, created_at),
+    INDEX idx_time (created_at),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 EOF
 
 if [ $? -eq 0 ]; then

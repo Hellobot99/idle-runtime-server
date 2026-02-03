@@ -7,8 +7,9 @@
 
 #include "../DataManager.h"
 #include "../Object/User.h"
-#include "EconomySystem.h"
+#include "../../Logging/LogManager.h"
 #include "../../Persistence/PersistenceManager.h"
+#include "EconomySystem.h"
 
 // ============================================================
 // 유틸리티
@@ -169,6 +170,13 @@ DailyDungeonSystem::ClearResult DailyDungeonSystem::ClearDungeon(
 
             // DB 저장
             PersistenceManager::Instance().AddUserTool(userId, droppedToolId);
+
+            // [밸런스 로그] 툴 드랍 기록
+            const ToolData* toolData = DataManager::Instance().GetTool(droppedToolId);
+            if (toolData) {
+                LogManager::Instance().LogToolTransaction(userId, user->GetLevel(), droppedToolId, toolData->grade,
+                                                          "DROP", 0, "DAILY_DUNGEON", user->GetCredits());
+            }
         }
     }
 
@@ -178,11 +186,6 @@ DailyDungeonSystem::ClearResult DailyDungeonSystem::ClearDungeon(
     result.success = true;
     result.remainingClears = MAX_DAILY_CLEARS - newCount;
     result.message = "던전 클리어!";
-
-    std::cout << "[DailyDungeon] User " << user->GetNickname()
-              << " cleared type=" << dungeonType
-              << " diff=" << difficulty
-              << " remaining=" << result.remainingClears << std::endl;
 
     return result;
 }

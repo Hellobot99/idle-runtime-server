@@ -18,6 +18,7 @@
 #include "Systems/SocialSystem.h"
 #include "Systems/WorldEventSystem.h"
 #include "Systems/AchievementSystem.h"
+#include "Systems/LeaderboardManager.h"
 
 extern Server* g_Server;
 
@@ -36,6 +37,7 @@ GameLogic::GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue) : i
     dailyDungeonSystem_ = std::make_unique<DailyDungeonSystem>();
     worldEventSystem_ = std::make_unique<WorldEventSystem>();
     achievementSystem_ = std::make_unique<AchievementSystem>();
+    leaderboardManager_ = std::make_unique<LeaderboardManager>();
 
     // 3. 시스템 간 연결 설정
     megaCorpSystem_->SetEconomySystem(economySystem_.get());
@@ -47,7 +49,10 @@ GameLogic::GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue) : i
     achievementSystem_->SetEconomySystem(economySystem_.get());
     infamySystem_->SetEconomySystem(economySystem_.get());
 
-    std::cout << "[GameLogic] Managers and Systems created." << std::endl;
+    // 리더보드 매니저 연결
+    levelSystem_->SetLeaderboardManager(leaderboardManager_.get());
+    economySystem_->SetLeaderboardManager(leaderboardManager_.get());
+    infamySystem_->SetLeaderboardManager(leaderboardManager_.get());
 }
 
 GameLogic::~GameLogic() {
@@ -63,6 +68,9 @@ void GameLogic::Initialize() {
     roomManager_ = std::make_unique<RoomManager>();
     roomManager_->Initialize();
     crewManager_->Initialize();
+
+    // 리더보드: Redis 연결
+    leaderboardManager_->Initialize(&PersistenceManager::Instance().GetRedisClient());
 }
 
 void GameLogic::Run() {

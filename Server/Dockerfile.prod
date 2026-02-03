@@ -1,0 +1,44 @@
+# ============================================================
+# Stage 1: Build
+# ============================================================
+FROM ubuntu:22.04 AS builder
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    cmake g++ make \
+    libboost-all-dev \
+    libprotobuf-dev protobuf-compiler \
+    libhiredis-dev \
+    libmysqlcppconn-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY . .
+
+RUN mkdir -p build && cd build \
+    && cmake .. -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build . -j$(nproc)
+
+# ============================================================
+# Stage 2: Runtime
+# ============================================================
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libprotobuf23 \
+    libhiredis0.14 \
+    libmysqlcppconn7v5 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 빌드 결과물 + 설정 파일만 복사
+COPY --from=builder /src/build/GameServer .
+COPY --from=builder /src/config.ini .
+
+EXPOSE 7777
+
+CMD ["./GameServer"]

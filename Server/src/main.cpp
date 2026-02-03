@@ -4,6 +4,7 @@
 #include <string>
 #include <thread>
 
+#include "Config/ConfigManager.h"
 #include "Game/GameLogic.h"
 #include "Game/Object/RoomManager.h"
 #include "Game/Object/User.h"         // [추가] 유저 객체
@@ -16,10 +17,20 @@ void ProcessConsoleCommand(const std::string& line);
 
 int main() {
     try {
-        g_Server = new Server(2, 2);
+        // 1. Config 로드
+        if (!ConfigManager::Instance().Initialize("config.ini")) {
+            std::cerr << "Warning: Failed to load config.ini, using default values" << std::endl;
+        }
 
-        if (g_Server->Start(7777)) {
-            std::cout << "Server Started on port 7777" << std::endl;
+        auto& config = ConfigManager::Instance();
+
+        // 2. 서버 생성 (config에서 스레드 수 읽기)
+        g_Server = new Server(config.GetIOThreads(), config.GetLogicThreads());
+
+        // 3. 서버 시작 (config에서 포트 읽기)
+        uint16_t port = config.GetServerPort();
+        if (g_Server->Start(port)) {
+            std::cout << "Server Started on port " << port << std::endl;
             std::cout
                 << "Type '/room', '/users', '/notice [msg]', '/credit [nick] [amt]', '/level [nick] [lv]', '/quit'"
                 << std::endl;

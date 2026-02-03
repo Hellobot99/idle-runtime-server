@@ -55,10 +55,6 @@ void AchievementSystem::OnEvent(std::shared_ptr<User> user, const std::string& e
         noti.set_reward_value(ach->rewardValue);
         user->Send(Protocol::PacketId::S_ACHIEVEMENT_COMPLETE, noti);
 
-        std::cout << "[Achievement] User " << user->GetNickname()
-                  << " completed: [" << achId << "] " << ach->name
-                  << " (+" << ach->rewardValue << " " << ach->rewardType << ")" << std::endl;
-
         // 업적 달성 시 ON_ACHIEVEMENT_COMPLETE 트리거 (재귀 호출)
         if (eventTrigger != "ON_ACHIEVEMENT_COMPLETE") {
             OnEvent(user, "ON_ACHIEVEMENT_COMPLETE");

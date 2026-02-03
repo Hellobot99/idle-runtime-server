@@ -5,6 +5,7 @@
 #include "../Object/User.h"
 
 class EconomySystem;
+class LeaderboardManager;
 
 class LevelSystem {
    public:
@@ -12,6 +13,9 @@ class LevelSystem {
 
     // EconomySystem 연결
     void SetEconomySystem(EconomySystem* eco) { economySystem_ = eco; }
+
+    // LeaderboardManager 연결
+    void SetLeaderboardManager(LeaderboardManager* lb) { leaderboardManager_ = lb; }
 
     // 경험치 획득 (자동 레벨업 체크 포함)
     void GainExp(std::shared_ptr<User> user, int64_t amount);
@@ -28,4 +32,5 @@ class LevelSystem {
 
     // 시스템 참조
     EconomySystem* economySystem_ = nullptr;
+    LeaderboardManager* leaderboardManager_ = nullptr;
 };

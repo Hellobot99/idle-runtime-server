@@ -2,6 +2,7 @@
 
 #include <iostream>
 
+#include "../../Logging/LogManager.h"
 #include "EconomySystem.h"
 #include "SocialSystem.h"
 
@@ -50,9 +51,6 @@ MegaCorpSystem::EnterResult MegaCorpSystem::EnterStage(std::shared_ptr<User> use
     result.bossHp = GetEffectiveBossHp(user, stageData->maxHp);
     result.timeLimit = GetEffectiveTimeLimit(user);
     result.message = "Stage entered successfully";
-
-    std::cout << "[MegaCorp] User " << user->GetNickname() << " entered stage " << stageId << " (" << stageData->name
-              << ")" << std::endl;
 
     return result;
 }
@@ -174,8 +172,10 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     result.nextStageId = nextStageId;
     result.message = isFirstClear ? "First clear! Bonus reward earned." : "Stage cleared.";
 
-    std::cout << "[MegaCorp] User " << user->GetNickname() << " cleared stage " << stageId
-              << (isFirstClear ? " (First Clear!)" : "") << " -> Next: " << nextStageId << std::endl;
+    // [밸런스 로그] 메가코프 클리어 기록
+    LogManager::Instance().LogMegaCorpClear(
+        user->GetPlayerId(), user->GetLevel(), stageId, stageData->tier, static_cast<int32_t>(elapsedTime),
+        static_cast<double>(userDPS), effectiveBossHp, rewardCredit, stageData->creditPerSec);
 
     // 13. 최초 클리어 시 글로벌 브로드캐스트
     if (isFirstClear && socialSystem_) {
@@ -348,8 +348,6 @@ MegaCorpSystem::FailResult MegaCorpSystem::FailStage(std::shared_ptr<User> user,
 
     result.success = true;
     result.message = "Stage failed/aborted successfully.";
-
-    std::cout << "[MegaCorp] User " << user->GetNickname() << " failed/aborted stage " << stageId << std::endl;
 
     return result;
 }

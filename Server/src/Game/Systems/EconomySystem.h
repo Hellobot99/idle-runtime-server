@@ -6,6 +6,7 @@
 
 class LevelSystem;
 class WorldEventSystem;
+class LeaderboardManager;
 
 class EconomySystem {
    public:
@@ -18,6 +19,9 @@ class EconomySystem {
 
     // 월드 이벤트 시스템 연결
     void SetWorldEventSystem(WorldEventSystem* wes) { worldEventSystem_ = wes; }
+
+    // LeaderboardManager 연결
+    void SetLeaderboardManager(LeaderboardManager* lb) { leaderboardManager_ = lb; }
 
     // [공용 API] 돈 벌기 (퀘스트 완료, 아이템 판매 등)
     // return: 성공 시 true, 현재 소지 한도 초과 등 실패 시 false
@@ -70,4 +74,7 @@ class EconomySystem {
 
     // 월드 이벤트 시스템 참조 (배율 적용용)
     WorldEventSystem* worldEventSystem_ = nullptr;
+
+    // 리더보드 매니저 참조
+    LeaderboardManager* leaderboardManager_ = nullptr;
 };

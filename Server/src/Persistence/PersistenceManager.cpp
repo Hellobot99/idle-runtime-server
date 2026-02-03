@@ -1,10 +1,16 @@
 #include "PersistenceManager.h"
 
+#include <algorithm>
 #include <iostream>
 
+#include "Config/ConfigManager.h"
+#include "../Gen/Protocol.pb.h"
+#include "../Network/Server.h"
 #include "DBConnectionPool.h"
 #include "DataAccess/LogDAO.h"
 #include "DataAccess/UserDAO.h"
+
+extern Server* g_Server;
 
 PersistenceManager& PersistenceManager::Instance() {
     static PersistenceManager instance;
@@ -16,26 +22,81 @@ PersistenceManager::~PersistenceManager() {
 }
 
 void PersistenceManager::Initialize(const std::string& dbUrl, const std::string& redisHost) {
-    // 1. 인프라 초기화
-    DBConnectionPool::Instance().Initialize(dbUrl, "root", "MyHardPassword123!@#", 10);
+    auto& config = ConfigManager::Instance();
 
-    if (redis_.Connect(redisHost, 6379)) {
+    // DB 연결 (config에서 user, password, pool_size 읽기)
+    DBConnectionPool::Instance().Initialize(
+        dbUrl, config.GetDBUser(), config.GetDBPassword(), config.GetDBPoolSize());
+
+    // Redis 연결 (config에서 port 읽기)
+    redisHost_ = redisHost;
+    redisPort_ = config.GetRedisPort();
+    if (redis_.Connect(redisHost, redisPort_)) {
         std::cout << "[Persistence] Redis Connected." << std::endl;
+        rateLimiter_.Initialize(&redis_);
     } else {
         std::cerr << "[Persistence] Redis Connection Failed." << std::endl;
     }
 
-    // 2. 워커 스레드 시작
     running_ = true;
     workerThread_ = std::thread(&PersistenceManager::WorkerLoop, this);
     std::cout << "[Persistence] Worker Thread Started." << std::endl;
+}
+
+void PersistenceManager::StartPubSub() {
+    // 채널 핸들러 등록
+    pubSub_.Subscribe("global:notice", [](const std::string& /*channel*/, const std::string& message) {
+        if (!g_Server) return;
+
+        Protocol::S_Notice pkt;
+        pkt.set_notice_text(message);
+        pkt.set_notice_type(0);
+        g_Server->Broadcast(Protocol::PacketId::S_NOTICE, pkt);
+
+        std::cout << "[PubSub] Global Notice: " << message << std::endl;
+    });
+
+    pubSub_.Subscribe("global:maintenance", [](const std::string& /*channel*/, const std::string& message) {
+        if (!g_Server) return;
+
+        Protocol::S_Notice pkt;
+        pkt.set_notice_text("[Maintenance] " + message);
+        pkt.set_notice_type(3);  // 3 = Maintenance Notice
+        g_Server->Broadcast(Protocol::PacketId::S_NOTICE, pkt);
+
+        std::cout << "[PubSub] Maintenance: " << message << std::endl;
+    });
+
+    pubSub_.Subscribe("global:chat", [](const std::string& /*channel*/, const std::string& message) {
+        if (!g_Server) return;
+
+        // 메시지 형식: "nickname|content"
+        auto sep = message.find('|');
+        if (sep == std::string::npos) return;
+
+        std::string nick = message.substr(0, sep);
+        std::string content = message.substr(sep + 1);
+
+        Protocol::S_Chat pkt;
+        pkt.set_nickname("[Global] " + nick);
+        pkt.set_message(content);
+        pkt.set_type(Protocol::CHAT_TYPE_GLOBAL);
+        g_Server->Broadcast(Protocol::PacketId::S_CHAT, pkt);
+    });
+
+    // 구독 전용 Redis 연결 시작 + 리스너 스레드
+    if (!pubSub_.Start(redisHost_, redisPort_)) {
+        std::cerr << "[Persistence] PubSub Start Failed." << std::endl;
+    }
 }
 
 void PersistenceManager::Stop() {
     if (!running_) return;
 
     running_ = false;
-    cv_.notify_all();  // 잠자던 스레드 깨우기
+    cv_.notify_all();
+
+    pubSub_.Stop();
 
     if (workerThread_.joinable()) {
         workerThread_.join();
@@ -45,115 +106,176 @@ void PersistenceManager::Stop() {
     std::cout << "[Persistence] Stopped." << std::endl;
 }
 
+// =============================================================
+// Redis 캐시 헬퍼
+// =============================================================
+
+bool PersistenceManager::TryLoadFromCache(int64_t userId, PlayerData& outData) {
+    if (!redis_.IsConnected()) return false;
+
+    auto fields = redis_.HGetAll(PlayerCacheKey(userId));
+    if (fields.empty()) return false;
+
+    return PlayerCacheSerializer::Deserialize(fields, userId, outData);
+}
+
+void PersistenceManager::WriteToCache(int64_t userId, const PlayerData& data) {
+    if (!redis_.IsConnected()) return;
+
+    auto fields = PlayerCacheSerializer::Serialize(data);
+    std::vector<std::pair<std::string, std::string>> fieldVec(fields.begin(), fields.end());
+
+    std::string key = PlayerCacheKey(userId);
+    redis_.HMSet(key, fieldVec);
+    redis_.Expire(key, CACHE_TTL_SECONDS);
+}
+
+void PersistenceManager::UpdateCacheFields(
+    int64_t userId, const std::vector<std::pair<std::string, std::string>>& fields) {
+    if (!redis_.IsConnected()) return;
+
+    std::string key = PlayerCacheKey(userId);
+    for (const auto& [field, value] : fields) {
+        redis_.HSet(key, field, value);
+    }
+}
+
+void PersistenceManager::InvalidateCache(int64_t userId) {
+    if (!redis_.IsConnected()) return;
+    redis_.Del(PlayerCacheKey(userId));
+}
+
+// =============================================================
+// 인증
+// =============================================================
+
 void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey,
                                   std::function<void(int64_t, std::string, int32_t)> callback) {
     PushTask([authType, authKey, callback](sql::Connection* con) {
-        // DB에서 ID, 닉네임, crew_id 가져옴
         UserDAO::UserLoginInfo info = UserDAO::FindUserByAuthKey(con, authType, authKey);
-
-        // 결과 전달 (ID, Nickname, CrewID)
         if (callback) callback(info.userId, info.nickname, info.crewId);
     });
 }
 
-// [신규] 회원가입 (새 유저 생성)
 void PersistenceManager::RegisterUser(const std::string& authType, const std::string& authKey,
                                       const std::string& username, std::function<void(int64_t)> callback) {
     PushTask([authType, authKey, username, callback](sql::Connection* con) {
-        // DB 스레드에서 생성 트랜잭션 실행
         int64_t newUserId = UserDAO::CreateUser(con, authType, authKey, username);
-
-        // 생성된 ID 반환 (-1이면 실패)
         if (callback) callback(newUserId);
     });
 }
 
+// =============================================================
+// 유저 데이터 로드 (Redis 캐시 우선)
+// =============================================================
+
 void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback) {
-    // *원래는 Redis 조회를 먼저 해야 하지만, 여기선 생략하고 비동기 DB 조회만 구현*
-    PushTask([userId, callback](sql::Connection* con) {
+    // 1. Redis 캐시 확인 (즉시 반환)
+    PlayerData cachedData;
+    if (TryLoadFromCache(userId, cachedData)) {
+        std::cout << "[Persistence] Cache HIT (userId: " << userId << ")" << std::endl;
+        if (callback) callback(true, cachedData);
+        return;
+    }
+
+    // 2. Cache miss → DB에서 로드
+    std::cout << "[Persistence] Cache MISS (userId: " << userId << ")" << std::endl;
+    PushTask([this, userId, callback](sql::Connection* con) {
         PlayerData data;
         bool success = UserDAO::LoadFullPlayerData(con, userId, data);
 
-        // 주의: 이 콜백은 DB 스레드에서 실행됨.
-        // 메인 로직에서 동기화 문제가 없도록 주의하거나, 결과를 다시 메인 큐로 던져야 함.
+        // 3. DB 로드 성공 시 캐시에 저장
+        if (success) {
+            WriteToCache(userId, data);
+        }
+
         if (callback) callback(success, data);
     });
 }
 
-void PersistenceManager::SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network) {
-    // A. Redis: 즉시 업데이트 (빠른 반응성)
-    redis_.Set("user:" + std::to_string(userId) + ":cpu", std::to_string(cpu));
+// =============================================================
+// Save: 하드웨어
+// =============================================================
 
-    // B. DB: 비동기 큐에 작업 등록 (느긋하게 저장)
+void PersistenceManager::SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network) {
+    UpdateCacheFields(userId, {{"cpuLevel", std::to_string(cpu)},
+                               {"ramLevel", std::to_string(ram)},
+                               {"networkLevel", std::to_string(network)}});
+
     PushTask([userId, cpu, ram, network](sql::Connection* con) {
         HardwareInfo hw = {cpu, ram, network};
         UserDAO::SaveHardware(con, userId, hw);
     });
 }
 
+// =============================================================
+// Save: 재화/경험치
+// =============================================================
+
 void PersistenceManager::SaveUserCredits(int64_t userId, int64_t credits) {
+    UpdateCacheFields(userId, {{"credits", std::to_string(credits)}});
+
     PushTask([userId, credits](sql::Connection* con) { UserDAO::SaveUserCredits(con, userId, credits); });
 }
 
 void PersistenceManager::SaveUserCreditsAndTime(int64_t userId, int64_t credits, int64_t lastCpsCalcTime) {
+    UpdateCacheFields(userId, {{"credits", std::to_string(credits)},
+                               {"lastCpsCalcTime", std::to_string(lastCpsCalcTime)}});
+
     PushTask([userId, credits, lastCpsCalcTime](sql::Connection* con) {
         UserDAO::SaveUserCreditsAndTime(con, userId, credits, lastCpsCalcTime);
     });
 }
 
 void PersistenceManager::SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp) {
+    UpdateCacheFields(userId, {{"level", std::to_string(level)}, {"exp", std::to_string(exp)}});
+
     PushTask([userId, level, exp](sql::Connection* con) { UserDAO::SaveUserLevelExp(con, userId, level, exp); });
 }
 
+// =============================================================
+// Save: 오프라인 보상용 로그아웃 시간
+// =============================================================
+
 void PersistenceManager::SaveLastLogoutTime(int64_t userId, int64_t logoutTime) {
+    UpdateCacheFields(userId, {{"lastLogoutTime", std::to_string(logoutTime)}});
+    if (redis_.IsConnected()) {
+        redis_.Expire(PlayerCacheKey(userId), CACHE_TTL_SECONDS);
+    }
+
     PushTask([userId, logoutTime](sql::Connection* con) { UserDAO::SaveLastLogoutTime(con, userId, logoutTime); });
 }
 
+// =============================================================
+// 채팅 저장
+// =============================================================
+
 void PersistenceManager::SaveChat(int roomId, int64_t sessionId, const std::string& nick, const std::string& msg) {
-    // A. Redis: 채팅방별 메시지 리스트 갱신
     std::string redisKey = "room:chat:" + std::to_string(roomId);
     redis_.LPush(redisKey, nick + ":" + msg);
 
-    // B. DB: 로그 영구 저장 (비동기)
     PushTask([roomId, sessionId, nick, msg](sql::Connection* con) {
-        // ChataLog 구조체 (sessionId, roomId, nicknme, message, timestamp)
-        // timestamp는 0으로 넣으면 DB 쿼리의 FROM_UNIXTIME(?) 부분이나 NOW() 처리에 따라 달라질 수 있음
         ChatLog log = {sessionId, roomId, nick, msg, 0};
         LogDAO::InsertChatLog(con, log);
     });
 }
 
-void PersistenceManager::PushTask(std::function<void(sql::Connection*)> task) {
-    {
-        std::lock_guard<std::mutex> lock(queueMutex_);
-        taskQueue_.push(std::move(task));
-    }
-    cv_.notify_one();
-}
+// =============================================================
+// 크루 관련
+// =============================================================
 
 void PersistenceManager::CreateCrew(const std::string& name, uint64_t leaderId, const std::string& notice,
                                     std::function<void(int32_t)> callback) {
-    // 작업 큐에 람다 함수(Task)를 넣습니다.
     PushTask([name, leaderId, notice, callback](sql::Connection* con) {
-        // 1. UserDAO 호출 (커넥션을 인자로 전달)
-        // 주의: UserDAO::CreateCrew는 (sql::Connection*, name, leaderId, notice) 형태여야 함
         int32_t newCrewId = UserDAO::CreateCrew(con, name, leaderId, notice);
-
-        // 2. 결과 콜백 실행
-        // 주의: 이 콜백은 'Worker Thread'에서 실행됩니다.
-        // CrewManager에서 받을 때 Lock 처리가 필요할 수 있습니다.
-        if (callback) {
-            callback(newCrewId);
-        }
+        if (callback) callback(newCrewId);
     });
 }
 
 void PersistenceManager::DeleteCrew(int32_t crewId, std::function<void(bool)> callback) {
     PushTask([crewId, callback](sql::Connection* con) {
         bool success = UserDAO::DeleteCrew(con, crewId);
-        if (callback) {
-            callback(success);
-        }
+        if (callback) callback(success);
     });
 }
 
@@ -170,11 +292,16 @@ void PersistenceManager::RemoveCrewMember(uint64_t userId) {
 // =============================================================
 
 void PersistenceManager::SaveMegaCorpEntryTime(int64_t userId, int64_t entryTime) {
+    UpdateCacheFields(userId, {{"mc_entryTime", std::to_string(entryTime)}});
+
     PushTask([userId, entryTime](sql::Connection* con) { UserDAO::UpdateMegaCorpEntryTime(con, userId, entryTime); });
 }
 
 void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, int32_t nextStageId,
                                            double addCreditPerSec) {
+    UpdateCacheFields(userId, {{"mc_maxClearedId", std::to_string(clearedId)},
+                               {"mc_currentStageId", std::to_string(nextStageId)}});
+
     PushTask([userId, clearedId, nextStageId, addCreditPerSec](sql::Connection* con) {
         UserDAO::UpdateMegaCorpClear(con, userId, clearedId, nextStageId, addCreditPerSec);
     });
@@ -185,14 +312,43 @@ void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, in
 // =============================================================
 
 void PersistenceManager::AddUserTool(int64_t userId, int toolId) {
+    if (redis_.IsConnected()) {
+        std::string key = PlayerCacheKey(userId);
+        auto fields = redis_.HGetAll(key);
+        if (!fields.empty() && fields.count("_v")) {
+            std::string current = fields.count("ownedTools") ? fields["ownedTools"] : "";
+            if (!current.empty()) current += ",";
+            current += std::to_string(toolId);
+            redis_.HSet(key, "ownedTools", current);
+        }
+    }
+
     PushTask([userId, toolId](sql::Connection* con) { UserDAO::AddUserTool(con, userId, toolId); });
 }
 
 void PersistenceManager::RemoveUserTool(int64_t userId, int toolId) {
+    if (redis_.IsConnected()) {
+        std::string key = PlayerCacheKey(userId);
+        auto fields = redis_.HGetAll(key);
+        if (!fields.empty() && fields.count("_v")) {
+            auto tools = PlayerCacheSerializer::DeserializeIntVec(
+                fields.count("ownedTools") ? fields["ownedTools"] : "");
+            tools.erase(std::remove(tools.begin(), tools.end(), toolId), tools.end());
+            redis_.HSet(key, "ownedTools", PlayerCacheSerializer::SerializeIntVec(tools));
+
+            auto equipped = PlayerCacheSerializer::DeserializeIntVec(
+                fields.count("equippedTools") ? fields["equippedTools"] : "");
+            equipped.erase(std::remove(equipped.begin(), equipped.end(), toolId), equipped.end());
+            redis_.HSet(key, "equippedTools", PlayerCacheSerializer::SerializeIntVec(equipped));
+        }
+    }
+
     PushTask([userId, toolId](sql::Connection* con) { UserDAO::RemoveUserTool(con, userId, toolId); });
 }
 
 void PersistenceManager::SaveEquippedTools(int64_t userId, const std::vector<int>& equippedTools) {
+    UpdateCacheFields(userId, {{"equippedTools", PlayerCacheSerializer::SerializeIntVec(equippedTools)}});
+
     PushTask([userId, equippedTools](sql::Connection* con) { UserDAO::SaveEquippedTools(con, userId, equippedTools); });
 }
 
@@ -202,6 +358,9 @@ void PersistenceManager::SaveEquippedTools(int64_t userId, const std::vector<int
 
 void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonType, int32_t newClearCount,
                                                const std::string& dateStr) {
+    std::string field = (dungeonType == 1) ? "dd_creditClears" : "dd_toolClears";
+    UpdateCacheFields(userId, {{field, std::to_string(newClearCount)}, {"dd_lastDate", dateStr}});
+
     PushTask([userId, dungeonType, newClearCount, dateStr](sql::Connection* con) {
         UserDAO::SaveDailyDungeonClear(con, userId, dungeonType, newClearCount, dateStr);
     });
@@ -212,17 +371,33 @@ void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonTy
 // =============================================================
 
 void PersistenceManager::AddUserSkill(int64_t userId, int skillId) {
+    if (redis_.IsConnected()) {
+        std::string key = PlayerCacheKey(userId);
+        auto fields = redis_.HGetAll(key);
+        if (!fields.empty() && fields.count("_v")) {
+            std::string current = fields.count("skills") ? fields["skills"] : "";
+            if (!current.empty()) current += ",";
+            current += std::to_string(skillId);
+            redis_.HSet(key, "skills", current);
+        }
+    }
+
     PushTask([userId, skillId](sql::Connection* con) { UserDAO::AddUserSkill(con, userId, skillId); });
 }
 
 void PersistenceManager::SaveInfamyFormat(int64_t userId, int32_t newInfamyLevel, int64_t newInfamyPoints,
                                           int32_t startLevel) {
+    // 신분 세탁: 대규모 리셋이므로 캐시 전체 무효화
+    InvalidateCache(userId);
+
     PushTask([userId, newInfamyLevel, newInfamyPoints, startLevel](sql::Connection* con) {
         UserDAO::SaveInfamyFormat(con, userId, newInfamyLevel, newInfamyPoints, startLevel);
     });
 }
 
 void PersistenceManager::SaveInfamyPoints(int64_t userId, int64_t infamyPoints) {
+    UpdateCacheFields(userId, {{"infamyPoints", std::to_string(infamyPoints)}});
+
     PushTask([userId, infamyPoints](sql::Connection* con) {
         try {
             std::unique_ptr<sql::PreparedStatement> pstmt(
@@ -268,21 +443,72 @@ void PersistenceManager::UpdateUserCrewRole(uint64_t userId, int32_t role) {
 // =============================================================
 
 void PersistenceManager::SaveAchievement(int64_t userId, int achievementId) {
+    if (redis_.IsConnected()) {
+        std::string key = PlayerCacheKey(userId);
+        auto fields = redis_.HGetAll(key);
+        if (!fields.empty() && fields.count("_v")) {
+            std::string current =
+                fields.count("completedAchievements") ? fields["completedAchievements"] : "";
+            if (!current.empty()) current += ",";
+            current += std::to_string(achievementId);
+            redis_.HSet(key, "completedAchievements", current);
+        }
+    }
+
     PushTask(
         [userId, achievementId](sql::Connection* con) { UserDAO::SaveUserAchievement(con, userId, achievementId); });
 }
 
 void PersistenceManager::SaveCounter(int64_t userId, const std::string& key, int64_t value) {
+    if (redis_.IsConnected()) {
+        std::string cacheKey = PlayerCacheKey(userId);
+        auto fields = redis_.HGetAll(cacheKey);
+        if (!fields.empty() && fields.count("_v")) {
+            auto counters = PlayerCacheSerializer::DeserializeCounters(
+                fields.count("counters") ? fields["counters"] : "");
+            bool found = false;
+            for (auto& p : counters) {
+                if (p.first == key) {
+                    p.second = value;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) counters.emplace_back(key, value);
+            redis_.HSet(cacheKey, "counters", PlayerCacheSerializer::SerializeCounters(counters));
+        }
+    }
+
     PushTask([userId, key, value](sql::Connection* con) { UserDAO::SaveUserCounter(con, userId, key, value); });
 }
+
+// =============================================================
+// 닉네임 변경
+// =============================================================
 
 void PersistenceManager::UpdateNickname(int64_t userId, const std::string& newNickname,
                                         std::function<void(bool)> callback) {
     PushTask([this, userId, newNickname, callback](sql::Connection* con) {
         bool success = UserDAO::UpdateNickname(con, userId, newNickname);
 
+        if (success) {
+            UpdateCacheFields(userId, {{"nickname", newNickname}});
+        }
+
         if (callback) callback(success);
     });
+}
+
+// =============================================================
+// 작업 큐
+// =============================================================
+
+void PersistenceManager::PushTask(std::function<void(sql::Connection*)> task) {
+    {
+        std::lock_guard<std::mutex> lock(queueMutex_);
+        taskQueue_.push(std::move(task));
+    }
+    cv_.notify_one();
 }
 
 void PersistenceManager::WorkerLoop() {
@@ -290,10 +516,6 @@ void PersistenceManager::WorkerLoop() {
         std::function<void(sql::Connection*)> task;
         {
             std::unique_lock<std::mutex> lock(queueMutex_);
-
-            // 대기 진입 로그
-            // std::cout << "DEBUG: [WorkerLoop] 작업 대기 중..." << std::endl;
-
             cv_.wait(lock, [this] { return !taskQueue_.empty() || !running_; });
 
             if (!running_ && taskQueue_.empty()) {
@@ -316,7 +538,7 @@ void PersistenceManager::WorkerLoop() {
                 }
                 DBConnectionPool::Instance().Return(con);
             } else {
-                std::cerr << "ERROR: [Persistence] 커넥션 대여 실패! (NULL 반환됨)" << std::endl;
+                std::cerr << "ERROR: [Persistence] DB Connection Borrow Failed" << std::endl;
             }
         }
     }

@@ -16,8 +16,6 @@ void SocialSystem::BroadcastGlobal(BroadcastType type, const std::string& messag
     notice.set_notice_text(message);
 
     g_Server->Broadcast(Protocol::PacketId::S_NOTICE, notice);
-
-    std::cout << "[SocialSystem] Global Broadcast: " << message << std::endl;
 }
 
 void SocialSystem::BroadcastFirstClear(std::shared_ptr<User> user, const std::string& stageName) {

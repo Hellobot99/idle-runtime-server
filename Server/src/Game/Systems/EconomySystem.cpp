@@ -3,6 +3,7 @@
 #include <chrono>
 #include <iostream>
 
+#include "LeaderboardManager.h"
 #include "LevelSystem.h"
 #include "WorldEventSystem.h"
 
@@ -100,7 +101,6 @@ void EconomySystem::ProcessPassiveIncome(UserManager& userMgr) {
         // 2. 돈 지급 (수입이 있을 때만)
         if (income > 0) {
             EarnMoney(user, income);
-            std::cout << "[Economy] User " << user->GetNickname() << " earned " << income << " credits." << std::endl;
         }
     }
 }
@@ -165,6 +165,12 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
     uint64_t current = user->GetCredits();
     user->SetCredits(current + amount);
 
+    // 리더보드 업데이트
+    if (leaderboardManager_) {
+        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(),
+                                           user->GetCredits());
+    }
+
     // 2. DB 비동기 저장 (크레딧 + 경험치)
     PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
     PersistenceManager::Instance().SaveUserLevelExp(user->GetPlayerId(), user->GetLevel(), user->GetExp());
@@ -206,6 +212,12 @@ bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
 
     // 2. 메모리 차감 (User 클래스의 SpendCredits 함수 사용 권장)
     if (user->SpendCredits(amount)) {
+        // 리더보드 업데이트
+        if (leaderboardManager_) {
+            leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(),
+                                               user->GetCredits());
+        }
+
         // 3. DB 비동기 저장
         PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
 
@@ -284,10 +296,6 @@ EconomySystem::OfflineRewardResult EconomySystem::ProcessOfflineReward(std::shar
     result.efficiency = efficiency;
     result.message = "Offline reward processed";
 
-    std::cout << "[Economy] User " << user->GetNickname() << " offline reward: "
-              << offlineCredits << " credits (" << offlineSeconds << "s, "
-              << static_cast<int>(efficiency * 100) << "% efficiency)" << std::endl;
-
     return result;
 }
 
@@ -340,9 +348,6 @@ EconomySystem::ManualClickResult EconomySystem::ProcessManualClickBatch(
     result.earnedCredits = totalReward;
     result.processedClicks = clickCount;
     result.message = "Clicks processed";
-
-    std::cout << "[Economy] User " << user->GetNickname() << " manual clicks: "
-              << clickCount << " → " << totalReward << " credits" << std::endl;
 
     return result;
 }

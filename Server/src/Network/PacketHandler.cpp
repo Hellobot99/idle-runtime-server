@@ -14,6 +14,16 @@ extern Server* g_Server;
 // =============================================================
 void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_t packetId, const char* buffer,
                                  uint16_t len) {
+    // [안정성] 전체 패킷 처리를 try-catch로 보호
+    try {
+        // [검증] 버퍼 및 길이 유효성 체크
+        if (!buffer || len == 0 || len > 65535) {
+            std::cerr << "[PacketHandler] Invalid packet: buffer=" << (void*)buffer
+                      << ", len=" << len << ", packetId=" << packetId << std::endl;
+            if (session) session->Disconnect();
+            return;
+        }
+
     switch (packetId) {
         // --- 인증 ---
         case Protocol::PacketId::C_LOGIN: {
@@ -236,9 +246,34 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             break;
         }
 
-        default:
-            std::cout << "Unknown Packet ID: " << packetId << std::endl;
+        // --- 리더보드 ---
+        case Protocol::PacketId::C_LEADERBOARD: {
+            Protocol::C_Leaderboard pkt;
+            if (pkt.ParseFromArray(buffer, len)) HandleLeaderboardReq(session, pkt);
             break;
+        }
+
+        default:
+            break;
+    }
+
+    } catch (const std::exception& e) {
+        // [안정성] 패킷 처리 중 예외 발생 시 서버 크래시 방지
+        std::cerr << "[PacketHandler] Exception in HandlePacket: " << e.what()
+                  << " | PacketId: " << packetId << " | Len: " << len << std::endl;
+
+        // 해당 세션만 끊고 서버는 계속 실행
+        if (session) {
+            session->Disconnect();
+        }
+    } catch (...) {
+        // [안정성] 알 수 없는 예외
+        std::cerr << "[PacketHandler] Unknown exception in HandlePacket"
+                  << " | PacketId: " << packetId << " | Len: " << len << std::endl;
+
+        if (session) {
+            session->Disconnect();
+        }
     }
 }
 
@@ -249,6 +284,17 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
 void PacketHandler::HandleLoginReq(std::shared_ptr<ClientSession> session, const Protocol::C_Login& pkt) {
     std::string authType = pkt.auth_type();
     std::string authKey = pkt.auth_key();
+
+    // [Rate Limit] 로그인 시도: auth_key당 60초에 5회
+    auto& rl = PersistenceManager::Instance().GetRateLimiter();
+    if (!rl.AllowRequest("login", authKey, 5, 60)) {
+        Protocol::S_Login res;
+        res.set_success(false);
+        res.set_player_uid(0);
+        res.set_message("Too many login attempts. Try again later.");
+        session->Send(Protocol::PacketId::S_LOGIN, res);
+        return;
+    }
 
     // DB 스레드에 로그인 요청
     PersistenceManager::Instance().TryLogin(
@@ -275,6 +321,16 @@ void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, co
     std::string authType = pkt.auth_type();
     std::string authKey = pkt.auth_key();
     std::string nickname = pkt.nickname();
+
+    // [Rate Limit] 가입 시도: auth_key당 60초에 3회
+    auto& rl = PersistenceManager::Instance().GetRateLimiter();
+    if (!rl.AllowRequest("register", authKey, 3, 60)) {
+        Protocol::S_Register res;
+        res.set_success(false);
+        res.set_message("Too many register attempts. Try again later.");
+        session->Send(Protocol::PacketId::S_REGISTER, res);
+        return;
+    }
 
     // DB 스레드에 회원가입 요청
     PersistenceManager::Instance().RegisterUser(authType, authKey, nickname, [session](int64_t newId) {
@@ -311,6 +367,12 @@ void PacketHandler::HandleEnterGameReq(std::shared_ptr<ClientSession> session, c
 void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const Protocol::C_Chat& pkt) {
     if (session->GetPlayerId() == 0) return;
 
+    // [Rate Limit] 채팅: 플레이어당 10초에 10회
+    auto& rl = PersistenceManager::Instance().GetRateLimiter();
+    if (!rl.AllowRequest("chat", std::to_string(session->GetPlayerId()), 10, 10)) {
+        return;
+    }
+
     // Command 생성자에 type과 target_uid를 같이 넘깁니다.
     auto cmd = std::make_unique<ChatCommand>(session->GetSessionId(), pkt.message(), pkt.type(), pkt.target_uid());
 
@@ -321,6 +383,12 @@ void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const 
 void PacketHandler::HandleWhisperReq(std::shared_ptr<ClientSession> session, const Protocol::C_Whisper& pkt) {
     if (session->GetPlayerId() == 0) return;
 
+    // [Rate Limit] 귓속말: 플레이어당 10초에 10회 (채팅과 동일 윈도우)
+    auto& rl = PersistenceManager::Instance().GetRateLimiter();
+    if (!rl.AllowRequest("chat", std::to_string(session->GetPlayerId()), 10, 10)) {
+        return;
+    }
+
     // 귓속말 커맨드 생성 (상대 닉네임, 메시지)
     auto cmd = std::make_unique<WhisperCommand>(session->GetSessionId(), pkt.target_nickname(), pkt.message());
 
@@ -330,6 +398,13 @@ void PacketHandler::HandleWhisperReq(std::shared_ptr<ClientSession> session, con
 // ... (CreateRoom, RoomList 등 룸 관련 코드는 기존 유지) ...
 void PacketHandler::HandleCreateRoomReq(std::shared_ptr<ClientSession> session, const Protocol::C_CreateRoom& pkt) {
     if (session->GetPlayerId() == 0) return;
+
+    // [Rate Limit] 방 생성: 플레이어당 60초에 3회
+    auto& rl = PersistenceManager::Instance().GetRateLimiter();
+    if (!rl.AllowRequest("room", std::to_string(session->GetPlayerId()), 3, 60)) {
+        return;
+    }
+
     auto cmd = std::make_unique<CreateRoomCommand>(session->GetSessionId(), pkt.title());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
@@ -604,5 +679,17 @@ void PacketHandler::HandleManualClickReq(std::shared_ptr<ClientSession> session,
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<ManualClickCommand>(session->GetSessionId(), pkt.click_count());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 리더보드 관련
+// =============================================================
+
+void PacketHandler::HandleLeaderboardReq(std::shared_ptr<ClientSession> session,
+                                         const Protocol::C_Leaderboard& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<LeaderboardCommand>(session->GetSessionId(), pkt.type());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

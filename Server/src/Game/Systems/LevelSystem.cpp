@@ -2,8 +2,10 @@
 
 #include <iostream>
 
+#include "../../Logging/LogManager.h"
 #include "../../Persistence/PersistenceManager.h"
 #include "EconomySystem.h"
+#include "LeaderboardManager.h"
 
 // 경험치 획득 (자동 레벨업 체크 포함)
 void LevelSystem::GainExp(std::shared_ptr<User> user, int64_t amount) {
@@ -11,9 +13,6 @@ void LevelSystem::GainExp(std::shared_ptr<User> user, int64_t amount) {
 
     // 1. 경험치 추가
     user->AddExp(amount);
-
-    std::cout << "[LevelSystem] User " << user->GetNickname() << " gained " << amount << " EXP (Total: "
-              << user->GetExp() << ")" << std::endl;
 
     // 2. 레벨업 체크 (연속 레벨업 가능)
     while (TryLevelUp(user)) {
@@ -34,8 +33,6 @@ bool LevelSystem::TryLevelUp(std::shared_ptr<User> user) {
 
     if (!nextLevelData) {
         // 최대 레벨 도달
-        std::cout << "[LevelSystem] User " << user->GetNickname() << " has reached max level (" << currentLevel << ")"
-                  << std::endl;
         return false;
     }
 
@@ -56,11 +53,15 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
     // 1. 레벨 갱신
     user->SetLevel(newLevel);
 
+    // 리더보드 업데이트
+    if (leaderboardManager_) {
+        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(),
+                                         user->GetLevel(), user->GetExp());
+    }
+
     // 2. 보상 지급 (크레딧) - EconomySystem 사용
     if (expData->rewardCredit > 0 && economySystem_) {
         economySystem_->EarnMoney(user, expData->rewardCredit);
-        std::cout << "[LevelSystem] User " << user->GetNickname() << " received " << expData->rewardCredit
-                  << " credits as level up reward" << std::endl;
     }
 
     // 3. DB 저장 (비동기) - 크레딧은 EconomySystem::EarnMoney에서 이미 저장됨
@@ -79,13 +80,13 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
         unlockNotice.set_notice_text("🔓 새로운 기능 언락: " + expData->unlockFeature);
         unlockNotice.set_notice_type(2);  // 2 = Feature Unlock
         user->Send(Protocol::PacketId::S_NOTICE, unlockNotice);
-
-        std::cout << "[LevelSystem] User " << user->GetNickname() << " unlocked: " << expData->unlockFeature
-                  << std::endl;
     }
 
-    std::cout << "[LevelSystem] User " << user->GetNickname() << " leveled up to " << newLevel << " (EXP: "
-              << user->GetExp() << " / " << expData->totalExp << ")" << std::endl;
+    // [밸런스 로그] 레벨업 기록
+    int32_t oldLevel = newLevel - 1;
+    LogManager::Instance().LogLevelUp(user->GetPlayerId(), oldLevel, newLevel, user->GetExp(),
+                                      expData->rewardCredit, 0,  // time_spent_seconds는 추후 구현 가능
+                                      user->CalculateCPS());
 
     // 6. 플레이어 정보 갱신 패킷 전송
     Protocol::S_PlayerInfo infoUpdate;

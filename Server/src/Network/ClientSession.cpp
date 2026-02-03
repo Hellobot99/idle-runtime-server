@@ -34,7 +34,6 @@ void ClientSession::Disconnect()
 
     boost::system::error_code ec;
     socket_.close(ec);
-    std::cout << "[Session] Disconnected Client: " << sessionId_ << std::endl;
 }
 
 // [1] 비동기 읽기 (헤더)

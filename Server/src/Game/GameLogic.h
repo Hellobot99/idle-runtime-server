@@ -20,6 +20,7 @@ class InfamySystem;
 class DailyDungeonSystem;
 class WorldEventSystem;
 class AchievementSystem;
+class LeaderboardManager;
 
 class GameLogic {
    public:
@@ -83,6 +84,10 @@ class GameLogic {
         return achievementSystem_.get();
     }
 
+    LeaderboardManager* GetLeaderboardManager() {
+        return leaderboardManager_.get();
+    }
+
     void HandleChangeNickname(uint32_t sessionId, const std::string& newNickname);
 
    private:
@@ -102,4 +107,5 @@ class GameLogic {
     std::unique_ptr<DailyDungeonSystem> dailyDungeonSystem_;
     std::unique_ptr<WorldEventSystem> worldEventSystem_;
     std::unique_ptr<AchievementSystem> achievementSystem_;
+    std::unique_ptr<LeaderboardManager> leaderboardManager_;
 };
