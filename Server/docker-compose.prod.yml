@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  gameserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    restart: always
+    ports:
+      - "7777:7777"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./config.ini:/app/config.ini
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: MyHardPassword123!@#
+      MYSQL_DATABASE: game_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./.devcontainer/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:alpine
+    restart: always
+
+volumes:
+  mysql-data:
