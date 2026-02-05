@@ -126,7 +126,7 @@ sealed class VirtualClient : IDisposable
                 {
                     // 리더보드 조회 (15%)
                     await SendAndWaitAsync(
-                        new C_Leaderboard { Type = rng.Next(0, 3) },
+                        new C_Leaderboard { Type = rng.Next(1, 4) },
                         PKT_C_LEADERBOARD, PKT_S_LEADERBOARD, "Leaderboard");
                 }
 
