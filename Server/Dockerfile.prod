@@ -42,6 +42,9 @@ COPY --from=builder /src/build/GameServer .
 COPY --from=builder /src/config.ini .
 COPY --from=builder /src/data ./data
 
+# 코드가 Server/data/ 경로를 참조하므로 심볼릭 링크 생성
+RUN mkdir -p Server && ln -s /app/data Server/data
+
 EXPOSE 7777
 
 CMD ["./GameServer"]
