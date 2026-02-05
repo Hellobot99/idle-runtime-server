@@ -40,8 +40,14 @@ void PersistenceManager::Initialize(const std::string& dbUrl, const std::string&
     }
 
     running_ = true;
-    workerThread_ = std::thread(&PersistenceManager::WorkerLoop, this);
-    std::cout << "[Persistence] Worker Thread Started." << std::endl;
+    int workerCount = config.GetDBPoolSize();
+    if (workerCount < 1) workerCount = 1;
+    if (workerCount > 10) workerCount = 10;
+    workerThreads_.reserve(workerCount);
+    for (int i = 0; i < workerCount; ++i) {
+        workerThreads_.emplace_back(&PersistenceManager::WorkerLoop, this);
+    }
+    std::cout << "[Persistence] Worker Thread Pool Started (" << workerCount << " threads)." << std::endl;
 }
 
 void PersistenceManager::StartPubSub() {
@@ -99,9 +105,10 @@ void PersistenceManager::Stop() {
 
     pubSub_.Stop();
 
-    if (workerThread_.joinable()) {
-        workerThread_.join();
+    for (auto& t : workerThreads_) {
+        if (t.joinable()) t.join();
     }
+    workerThreads_.clear();
 
     redis_.Disconnect();
     std::cout << "[Persistence] Stopped." << std::endl;

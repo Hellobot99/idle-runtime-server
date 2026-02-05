@@ -130,8 +130,8 @@ class PersistenceManager {
     int redisPort_ = 6379;
     bool running_ = false;
 
-    // 워커 스레드 관련
-    std::thread workerThread_;
+    // 워커 스레드 풀
+    std::vector<std::thread> workerThreads_;
     std::queue<std::function<void(sql::Connection*)>> taskQueue_;
     std::mutex queueMutex_;
     std::condition_variable cv_;
