@@ -17,6 +17,7 @@ sealed class VirtualClient : IDisposable
     const ushort PKT_C_UPGRADE_HARDWARE = 11, PKT_S_UPGRADE_HARDWARE = 12;
     const ushort PKT_C_MANUAL_CLICK = 151, PKT_S_MANUAL_CLICK = 152;
     const ushort PKT_C_LEADERBOARD = 160, PKT_S_LEADERBOARD = 161;
+    const ushort PKT_S_ERROR = 101;
 
     readonly string _host;
     readonly int _port;
@@ -58,10 +59,19 @@ sealed class VirtualClient : IDisposable
             var deviceId = $"LOAD_{_index:D6}";
             var nickname = $"Bot_{_index:D4}";
 
-            // 2. 회원가입 (이미 가입된 경우 실패해도 무관)
-            await SendAndWaitAsync(
-                new C_Register { AuthType = "DEVICE", AuthKey = deviceId, Nickname = nickname },
-                PKT_C_REGISTER, PKT_S_REGISTER, "Register");
+            // 2. 회원가입 (이미 가입된 경우 실패해도 무관, 3초 timeout)
+            var regTcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _pending[PKT_S_REGISTER] = regTcs;
+            await SendPacketAsync(new C_Register { AuthType = "DEVICE", AuthKey = deviceId, Nickname = nickname }, PKT_C_REGISTER);
+            _metrics.RecordPacketSent();
+            try
+            {
+                using var regCts = CancellationTokenSource.CreateLinkedTokenSource(_ct);
+                regCts.CancelAfter(3000);
+                await regTcs.Task.WaitAsync(regCts.Token);
+            }
+            catch { }
+            finally { _pending.TryRemove(PKT_S_REGISTER, out _); }
 
             // 3. 로그인
             var loginBody = await SendAndWaitAsync(
@@ -129,7 +139,9 @@ sealed class VirtualClient : IDisposable
         {
             if (!connectSucceeded)
                 _metrics.RecordConnection(false);
-            _metrics.RecordError($"{ex.GetType().Name}: {ex.Message}");
+            var errMsg = $"Client[{_index}] {ex.GetType().Name}: {ex.Message}";
+            _metrics.RecordError(errMsg);
+            Console.WriteLine($"\n[ERROR] {errMsg}");
         }
         finally
         {
@@ -160,7 +172,9 @@ sealed class VirtualClient : IDisposable
         }
         catch (OperationCanceledException) when (!_ct.IsCancellationRequested)
         {
-            _metrics.RecordError($"{action} timeout");
+            var errMsg = $"Client[{_index}] {action} timeout";
+            _metrics.RecordError(errMsg);
+            Console.WriteLine($"\n[TIMEOUT] {errMsg}");
             return null;
         }
         finally
@@ -209,7 +223,20 @@ sealed class VirtualClient : IDisposable
 
                 _metrics.RecordPacketReceived();
 
-                if (_pending.TryRemove(id, out var tcs))
+                // S_ERROR는 대기 중인 첫 번째 TCS에 전달
+                if (id == PKT_S_ERROR)
+                {
+                    foreach (var kvp in _pending)
+                    {
+                        if (_pending.TryRemove(kvp.Key, out var errorTcs))
+                        {
+                            errorTcs.TrySetResult(Array.Empty<byte>());
+                            Console.WriteLine($"\n[S_ERROR] Client[{_index}] received server error");
+                            break;
+                        }
+                    }
+                }
+                else if (_pending.TryRemove(id, out var tcs))
                     tcs.TrySetResult(body);
             }
         }

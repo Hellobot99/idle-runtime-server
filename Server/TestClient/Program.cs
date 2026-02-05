@@ -116,9 +116,9 @@ class Program
         try
         {
             Console.WriteLine($"[Client] Current Device ID: {_deviceId}");
-            Console.WriteLine("[Client] Connecting to 3.34.181.247:7777...");
+            Console.WriteLine("[Client] Connecting to 13.209.47.57:7777...");
 
-            _client = new TcpClient("3.34.181.247", 7777);
+            _client = new TcpClient("13.209.47.57", 7777);
             _stream = _client.GetStream();
             _isConnected = true;
             Console.WriteLine("[Client] Connected!\n");

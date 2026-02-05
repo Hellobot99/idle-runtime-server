@@ -1,3 +1,4 @@
+#include <signal.h>
 #include <unistd.h>
 
 #include <chrono>
@@ -37,17 +38,31 @@ int main() {
                 << "Type '/room', '/users', '/notice [msg]', '/credit [nick] [amt]', '/level [nick] [lv]', '/quit'"
                 << std::endl;
 
-            while (true) {
-                std::cout << "Server> " << std::flush;
+            if (isatty(STDIN_FILENO)) {
+                // 터미널 모드: 콘솔 명령 입력 대기
+                while (true) {
+                    std::cout << "Server> " << std::flush;
 
-                std::string line;
-                if (!std::getline(std::cin, line)) break;
+                    std::string line;
+                    if (!std::getline(std::cin, line)) break;
 
-                if (line.empty()) continue;
+                    if (line.empty()) continue;
 
-                ProcessConsoleCommand(line);
+                    ProcessConsoleCommand(line);
 
-                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                }
+            } else {
+                // Docker/데몬 모드: SIGTERM 대기
+                std::cout << "[Server] Running in daemon mode (no TTY)" << std::endl;
+                sigset_t waitset;
+                sigemptyset(&waitset);
+                sigaddset(&waitset, SIGTERM);
+                sigaddset(&waitset, SIGINT);
+                sigprocmask(SIG_BLOCK, &waitset, nullptr);
+                int sig;
+                sigwait(&waitset, &sig);
+                std::cout << "[Server] Received signal " << sig << ", shutting down..." << std::endl;
             }
         }
 
