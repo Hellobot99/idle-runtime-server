@@ -10,8 +10,8 @@
 #include "Config/ConfigManager.h"
 #include "Game/GameLogic.h"
 #include "Game/Object/RoomManager.h"
-#include "Game/Object/User.h"         // [추가] 유저 객체
-#include "Game/Object/UserManager.h"  // [추가] 유저 관리자
+#include "Game/Object/User.h"
+#include "Game/Object/UserManager.h"
 #include "Network/Server.h"
 
 Server* g_Server = nullptr;
@@ -27,8 +27,8 @@ int main() {
 
         auto& config = ConfigManager::Instance();
 
-        // 2. 서버 생성 (config에서 스레드 수 읽기)
-        g_Server = new Server(config.GetIOThreads(), config.GetLogicThreads());
+        // 2. 서버 생성
+        g_Server = new Server(config.GetIOThreads());
 
         // 3. 서버 시작 (config에서 포트 읽기)
         uint16_t port = config.GetServerPort();

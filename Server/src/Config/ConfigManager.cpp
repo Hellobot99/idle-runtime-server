@@ -13,18 +13,16 @@ ConfigManager& ConfigManager::Instance() {
 }
 
 bool ConfigManager::Initialize(const std::string& configPath) {
-    // 현재 작업 디렉토리 출력 (디버깅용)
     char cwd[1024];
     if (getcwd(cwd, sizeof(cwd)) != nullptr) {
         std::cout << "[ConfigManager] Current working directory: " << cwd << std::endl;
     }
 
-    // 여러 경로에서 config.ini 찾기
     std::vector<std::string> searchPaths = {
-        configPath,                                    // 기본 경로
-        std::string(cwd) + "/" + configPath,          // 현재 디렉토리
-        std::string(cwd) + "/Server/build/" + configPath,  // /workspaces에서 실행 시
-        std::string(cwd) + "/build/" + configPath,    // /workspaces/Server에서 실행 시
+        configPath,
+        std::string(cwd) + "/" + configPath,
+        std::string(cwd) + "/Server/build/" + configPath,
+        std::string(cwd) + "/build/" + configPath,
     };
 
     bool loaded = false;
@@ -46,7 +44,6 @@ bool ConfigManager::Initialize(const std::string& configPath) {
     // Server
     serverPort_ = static_cast<uint16_t>(GetIntValue("Server", "port", 7777));
     ioThreads_ = GetIntValue("Server", "io_threads", 2);
-    logicThreads_ = GetIntValue("Server", "logic_threads", 2);
 
     // Database
     dbHost_ = GetValue("Database", "host", "db");
@@ -54,7 +51,7 @@ bool ConfigManager::Initialize(const std::string& configPath) {
     dbName_ = GetValue("Database", "database", "game_db");
     dbUser_ = GetValue("Database", "user", "root");
     dbPassword_ = GetValue("Database", "password", "MyHardPassword123!@#");
-    dbPoolSize_ = GetIntValue("Database", "pool_size", 10);
+    dbPoolSize_ = GetIntValue("Database", "pool_size", 4);
 
     // Redis
     redisHost_ = GetValue("Redis", "host", "redis");

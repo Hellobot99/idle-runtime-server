@@ -5,14 +5,13 @@
 #include <string>
 
 /**
- * ConfigManager: 서버 설정 관리 (Singleton)
+ * ConfigManager: 서버 설정 관리
  * config.ini 파일에서 설정을 읽어 메모리에 캐싱
  */
 class ConfigManager {
    public:
     static ConfigManager& Instance();
 
-    // 초기화 (config.ini 파일 로드)
     bool Initialize(const std::string& configPath = "Server/build/config.ini");
 
     // ============================================================
@@ -24,10 +23,6 @@ class ConfigManager {
     int GetIOThreads() const {
         return ioThreads_;
     }
-    int GetLogicThreads() const {
-        return logicThreads_;
-    }
-
     // ============================================================
     // Database 설정
     // ============================================================
@@ -180,7 +175,6 @@ class ConfigManager {
     // Server
     uint16_t serverPort_ = 7777;
     int ioThreads_ = 2;
-    int logicThreads_ = 2;
 
     // Database
     std::string dbHost_ = "db";
@@ -188,7 +182,7 @@ class ConfigManager {
     std::string dbName_ = "game_db";
     std::string dbUser_ = "root";
     std::string dbPassword_ = "MyHardPassword123!@#";
-    int dbPoolSize_ = 10;
+    int dbPoolSize_ = 4;
 
     // Redis
     std::string redisHost_ = "redis";

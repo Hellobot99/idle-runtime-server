@@ -10,7 +10,7 @@
 // 정적 멤버 변수 정의 (필요시)
 ThreadSafeQueue<std::unique_ptr<ICommand>> Server::s_gltInputQueue;
 
-Server::Server(int ioThreadCount, int dbThreadCount)
+Server::Server(int ioThreadCount)
     : io_thread_count_(ioThreadCount),
       acceptor_(io_context_)  // Acceptor 초기화
 {

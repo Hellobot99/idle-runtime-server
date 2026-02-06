@@ -3,11 +3,12 @@
 #include <memory>
 #include <thread>
 
-#include "../Network/Command.h"
+#include "../Gen/Protocol.pb.h"
+#include "../Utils/Common.h"
 #include "../Utils/ThreadSafeQueue.h"
-#include "Object/CrewManager.h"
 
 // 전방 선언
+class ICommand;
 class UserManager;
 class RoomManager;
 class CrewManager;
@@ -88,7 +89,71 @@ class GameLogic {
         return leaderboardManager_.get();
     }
 
-    void HandleChangeNickname(uint32_t sessionId, const std::string& newNickname);
+    // =============================================================
+    // [게임 로직 처리 메서드] - Command에서 호출
+    // =============================================================
+
+    // 인증/접속
+    void ProcessLoginSuccess(uint32_t sessionId, uint64_t playerId, const std::string& nickname, int32_t crewId);
+    void ProcessLogout(uint32_t sessionId);
+    void ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& data);
+
+    // 채팅
+    void ProcessChat(uint32_t sessionId, const std::string& message, Protocol::ChatType type, uint64_t targetUid);
+    void ProcessWhisper(uint32_t sessionId, const std::string& targetNick, const std::string& message);
+
+    // 룸
+    void ProcessEnterRoom(uint32_t sessionId, int32_t roomId);
+    void ProcessLeaveRoom(uint32_t sessionId);
+    void ProcessCreateRoom(uint32_t sessionId, const std::string& title);
+    void ProcessRoomList(uint32_t sessionId);
+
+    // 크루
+    void ProcessCreateCrew(uint32_t sessionId, const std::string& name, const std::string& notice);
+    void ProcessCrewList(uint32_t sessionId, const std::string& keyword);
+    void ProcessJoinCrewReq(uint32_t sessionId, int32_t crewId);
+    void ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bool isAccept);
+    void ProcessCrewMemberList(uint32_t sessionId);
+    void ProcessKickCrewMember(uint32_t sessionId, uint64_t targetUid);
+    void ProcessLeaveCrew(uint32_t sessionId);
+    void ProcessCrewDonate(uint32_t sessionId, int64_t amount);
+    void ProcessCrewInfo(uint32_t sessionId);
+    void ProcessCrewRanking(uint32_t sessionId);
+    void ProcessUpdateCrewNotice(uint32_t sessionId, const std::string& notice);
+    void ProcessChangeCrewRole(uint32_t sessionId, uint64_t targetUid, int32_t newRole);
+
+    // 성장/툴
+    void ProcessUpgradeHardware(uint32_t sessionId, int32_t type);
+    void ProcessToolList(uint32_t sessionId);
+    void ProcessBuyTool(uint32_t sessionId, int32_t toolId);
+    void ProcessEquipTool(uint32_t sessionId, int32_t toolId);
+    void ProcessUnequipTool(uint32_t sessionId, int32_t toolId);
+
+    // 메가코프
+    void ProcessEnterMegaCorp(uint32_t sessionId, int32_t stageId);
+    void ProcessClearMegaCorp(uint32_t sessionId, int32_t stageId, int64_t damageDealt);
+    void ProcessFailMegaCorp(uint32_t sessionId, int32_t stageId);
+    void ProcessMegaCorpInfo(uint32_t sessionId);
+
+    // 악명
+    void ProcessFormat(uint32_t sessionId);
+    void ProcessBuySkill(uint32_t sessionId, int32_t skillId);
+
+    // 일일 던전
+    void ProcessDailyDungeonInfo(uint32_t sessionId);
+    void ProcessEnterDailyDungeon(uint32_t sessionId, int32_t dungeonType, int32_t difficulty);
+    void ProcessClearDailyDungeon(uint32_t sessionId, int32_t dungeonType, int32_t difficulty);
+
+    // 월드 이벤트
+    void ProcessWorldEventInfo(uint32_t sessionId);
+
+    // 업적
+    void ProcessAchievementList(uint32_t sessionId);
+
+    // 기타
+    void ProcessChangeNickname(uint32_t sessionId, const std::string& newNickname);
+    void ProcessManualClick(uint32_t sessionId, int32_t clickCount);
+    void ProcessLeaderboard(uint32_t sessionId, int32_t type);
 
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;

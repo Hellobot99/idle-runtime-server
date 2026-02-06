@@ -1,24 +1,27 @@
 #include "GameLogic.h"
 
+#include <algorithm>
 #include <chrono>
 #include <iostream>
 
+#include "../Logging/LogManager.h"
+#include "../Network/Command.h"
 #include "../Network/Server.h"
 #include "../Persistence/PersistenceManager.h"
 #include "DataManager.h"
 #include "Object/CrewManager.h"
 #include "Object/RoomManager.h"
 #include "Object/UserManager.h"
+#include "Systems/AchievementSystem.h"
+#include "Systems/DailyDungeonSystem.h"
 #include "Systems/EconomySystem.h"
 #include "Systems/GrowthSystem.h"
+#include "Systems/InfamySystem.h"
+#include "Systems/LeaderboardManager.h"
 #include "Systems/LevelSystem.h"
 #include "Systems/MegaCorpSystem.h"
-#include "Systems/InfamySystem.h"
-#include "Systems/DailyDungeonSystem.h"
 #include "Systems/SocialSystem.h"
 #include "Systems/WorldEventSystem.h"
-#include "Systems/AchievementSystem.h"
-#include "Systems/LeaderboardManager.h"
 
 extern Server* g_Server;
 
@@ -115,4 +118,1397 @@ void GameLogic::Run() {
             worldEventSystem_->Update(dt, *userManager_);
         }
     }
+}
+
+// =============================================================
+// [1] 인증/접속 관련
+// =============================================================
+
+void GameLogic::ProcessLoginSuccess(uint32_t sessionId, uint64_t playerId, const std::string& nickname, int32_t crewId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    // 이미 접속 중인지 확인 (Reject 정책)
+    auto existingUser = userManager_->FindUser(playerId);
+    if (existingUser != nullptr) {
+        Protocol::S_Login res;
+        res.set_success(false);
+        res.set_player_uid(0);
+        res.set_message("이미 접속 중인 계정입니다.");
+        session->Send(Protocol::PacketId::S_LOGIN, res);
+        return;
+    }
+
+    // 세션 정보 갱신
+    session->SetPlayerId(playerId);
+    session->SetNickname(nickname);
+
+    // User 객체 생성
+    auto newUser = std::make_shared<User>(playerId, nickname, session);
+    if (crewId != 0) {
+        newUser->SetCrewId(crewId);
+    }
+
+    // UserManager에 등록
+    userManager_->AddUser(newUser);
+
+    // 성공 패킷 전송
+    Protocol::S_Login res;
+    res.set_success(true);
+    res.set_player_uid(playerId);
+    res.set_message("Login Success");
+    newUser->Send(Protocol::PacketId::S_LOGIN, res);
+}
+
+void GameLogic::ProcessLogout(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    uint64_t playerId = 0;
+
+    if (session) {
+        playerId = session->GetPlayerId();
+    }
+
+    if (playerId != 0) {
+        // 로그아웃 시간 저장
+        int64_t logoutTime =
+            std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count();
+        PersistenceManager::Instance().SaveLastLogoutTime(playerId, logoutTime);
+
+        // 방 나가기 처리
+        int32_t roomId = session->GetRoomId();
+        if (roomId != 0) {
+            auto room = roomManager_->GetRoom(roomId);
+            if (room) room->Leave(sessionId);
+        }
+
+        // UserManager에서 제거
+        userManager_->RemoveUser(playerId);
+    }
+}
+
+void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& data) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    // 유저 객체에 DB 데이터 반영
+    user->SetCredits(data.credits);
+    user->SetCpuLevel(data.hardware.cpuLevel);
+    user->SetRamLevel(data.hardware.ramLevel);
+    user->SetNetworkLevel(data.hardware.networkLevel);
+    user->SetLevel(data.level);
+    user->SetExp(data.exp);
+    user->SetDia(data.dia);
+
+    // CPS 계산 시각 초기화
+    if (data.lastCpsCalcTime == 0) {
+        auto now = std::chrono::system_clock::now();
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count();
+        user->SetLastCpsCalcTime(ms);
+        PersistenceManager::Instance().SaveUserCreditsAndTime(user->GetPlayerId(), user->GetCredits(), ms);
+    } else {
+        user->SetLastCpsCalcTime(data.lastCpsCalcTime);
+    }
+
+    // 메가코프 데이터 반영
+    user->SetCurrentStageId(data.megaCorp.currentStageId);
+    user->SetMaxClearedId(data.megaCorp.maxClearedId);
+    user->SetMegaCorpEntryTime(data.megaCorp.entryTime);
+    user->SetTotalCreditPerSec(data.megaCorp.totalCreditPerSec);
+    user->SetLastRewardTime(data.megaCorp.lastRewardTime);
+
+    // 툴 데이터 반영
+    for (int toolId : data.ownedTools) {
+        user->AddOwnedTool(toolId);
+    }
+    for (int toolId : data.equippedTools) {
+        user->AddOwnedTool(toolId);
+        user->EquipTool(toolId);
+    }
+
+    // 악명 데이터 반영
+    user->SetInfamyLevel(data.infamyLevel);
+    user->SetInfamyPoints(data.infamyPoints);
+    for (int skillId : data.skills) {
+        user->AddSkill(skillId);
+    }
+
+    // 일일 던전 데이터 반영
+    user->SetDailyCreditClears(data.dailyDungeon.creditClearCount);
+    user->SetDailyToolClears(data.dailyDungeon.toolClearCount);
+    user->SetLastDungeonDate(data.dailyDungeon.lastClearDate);
+
+    // 업적 데이터 반영
+    for (int achId : data.completedAchievements) {
+        user->AddCompletedAchievement(achId);
+    }
+    for (auto& [key, val] : data.counters) {
+        user->SetCounter(key, val);
+    }
+
+    // 리더보드 초기 동기화
+    if (leaderboardManager_) {
+        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetExp());
+        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(), user->GetCredits());
+        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(), user->GetInfamyLevel(), user->GetInfamyPoints());
+    }
+
+    // 로그인 카운터 증가 + 업적 체크
+    user->AddCounter("LOGIN_COUNT", 1);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "LOGIN_COUNT", user->GetCounter("LOGIN_COUNT"));
+    if (achievementSystem_) {
+        achievementSystem_->OnEvent(user, "ON_LOGIN");
+    }
+
+    // 오프라인 보상 처리
+    user->SetLastLogoutTime(data.lastLogoutTime);
+    if (economySystem_) {
+        auto offlineResult = economySystem_->ProcessOfflineReward(user);
+        if (offlineResult.hasReward) {
+            Protocol::S_OfflineReward offlinePkt;
+            offlinePkt.set_offline_seconds(offlineResult.offlineSeconds);
+            offlinePkt.set_earned_credits(offlineResult.earnedCredits);
+            offlinePkt.set_cps_used(offlineResult.cpsUsed);
+            offlinePkt.set_efficiency(offlineResult.efficiency);
+
+            int hours = offlineResult.offlineSeconds / 3600;
+            int minutes = (offlineResult.offlineSeconds % 3600) / 60;
+            std::string timeMsg;
+            if (hours > 0) {
+                timeMsg = std::to_string(hours) + "h " + std::to_string(minutes) + "m";
+            } else {
+                timeMsg = std::to_string(minutes) + "m";
+            }
+            offlinePkt.set_message("Welcome back! " + timeMsg + " offline.");
+            user->Send(Protocol::PacketId::S_OFFLINE_REWARD, offlinePkt);
+        }
+        economySystem_->ApplyAccumulatedCredits(user);
+    }
+
+    // 응답 패킷 생성 (S_PLAYER_INFO)
+    Protocol::S_PlayerInfo res;
+    res.set_player_uid(user->GetPlayerId());
+    res.set_nickname(user->GetNickname());
+    res.set_credits(user->GetCredits());
+    res.set_dia(0);
+    res.set_level(user->GetLevel());
+    res.set_exp(user->GetExp());
+    res.set_cpu_level(user->GetCpuLevel());
+    res.set_ram_level(user->GetRamLevel());
+    res.set_network_level(user->GetNetworkLevel());
+    res.set_crew_id(user->GetCrewId());
+
+    if (user->GetCrewId() > 0) {
+        auto crew = crewManager_->GetCrew(user->GetCrewId());
+        if (crew) {
+            res.set_crew_name(crew->GetName());
+        }
+    }
+
+    for (int toolId : user->GetOwnedTools()) {
+        res.add_owned_tools(toolId);
+    }
+    for (int toolId : user->GetEquippedTools()) {
+        res.add_equipped_tools(toolId);
+    }
+
+    res.set_threat_level(user->CalculateThreatLevel());
+    res.set_infamy_level(user->GetInfamyLevel());
+    res.set_infamy_points(user->GetInfamyPoints());
+    for (int skillId : user->GetSkills()) {
+        res.add_skills(skillId);
+    }
+
+    user->Send(Protocol::PacketId::S_PLAYER_INFO, res);
+}
+
+// =============================================================
+// [2] 채팅 관련
+// =============================================================
+
+void GameLogic::ProcessChat(uint32_t sessionId, const std::string& message, Protocol::ChatType type, uint64_t /*targetUid*/) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    // 디버그 명령어: /gainexp <amount>
+    if (message.rfind("/gainexp ", 0) == 0) {
+        try {
+            int64_t expAmount = std::stoll(message.substr(9));
+            if (expAmount > 0) {
+                levelSystem_->GainExp(user, expAmount);
+
+                Protocol::S_Chat debugRes;
+                debugRes.set_message("[DEBUG] +" + std::to_string(expAmount) + " EXP 획득!");
+                debugRes.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
+                user->Send(Protocol::PacketId::S_CHAT, debugRes);
+                return;
+            }
+        } catch (...) {
+            Protocol::S_Chat errRes;
+            errRes.set_message("[ERROR] 사용법: /gainexp <amount>");
+            errRes.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
+            user->Send(Protocol::PacketId::S_CHAT, errRes);
+            return;
+        }
+    }
+
+    // 공통 응답 패킷 준비
+    Protocol::S_Chat res;
+    res.set_player_uid(user->GetPlayerId());
+    res.set_nickname(user->GetNickname());
+    res.set_message(message);
+    res.set_type(type);
+    res.set_infamy_level(user->GetInfamyLevel());
+
+    switch (type) {
+        case Protocol::ChatType::CHAT_TYPE_NORMAL: {
+            int32_t roomId = user->GetRoomId();
+            auto room = roomManager_->GetRoom(roomId);
+            if (room) room->Broadcast(Protocol::PacketId::S_CHAT, res);
+            break;
+        }
+        case Protocol::ChatType::CHAT_TYPE_CREW: {
+            int32_t crewId = user->GetCrewId();
+            if (crewId == 0) return;
+            auto crew = crewManager_->GetCrew(crewId);
+            if (crew) {
+                crew->Broadcast(Protocol::PacketId::S_CHAT, res, userManager_.get());
+            }
+            break;
+        }
+        case Protocol::ChatType::CHAT_TYPE_GLOBAL: {
+            userManager_->Broadcast(Protocol::PacketId::S_CHAT, res);
+            break;
+        }
+        default:
+            break;
+    }
+
+    // 업적: 채팅 카운터
+    user->AddCounter("TOTAL_CHATS", 1);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "TOTAL_CHATS", user->GetCounter("TOTAL_CHATS"));
+    if (achievementSystem_) {
+        achievementSystem_->OnEvent(user, "ON_CHAT");
+    }
+}
+
+void GameLogic::ProcessWhisper(uint32_t sessionId, const std::string& targetNick, const std::string& message) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto myUser = userManager_->FindUser(session->GetPlayerId());
+    if (!myUser) return;
+
+    auto targetUser = userManager_->FindUserByNickname(targetNick);
+    if (targetUser) {
+        Protocol::S_Whisper pktToTarget;
+        pktToTarget.set_is_send(false);
+        pktToTarget.set_other_uid(myUser->GetPlayerId());
+        pktToTarget.set_other_nickname(myUser->GetNickname());
+        pktToTarget.set_message(message);
+        targetUser->Send(Protocol::PacketId::S_WHISPER, pktToTarget);
+
+        Protocol::S_Whisper pktToMe;
+        pktToMe.set_is_send(true);
+        pktToMe.set_other_uid(targetUser->GetPlayerId());
+        pktToMe.set_other_nickname(targetUser->GetNickname());
+        pktToMe.set_message(message);
+        myUser->Send(Protocol::PacketId::S_WHISPER, pktToMe);
+    } else {
+        Protocol::S_Chat sysMsg;
+        sysMsg.set_message("현재 접속 중인 유저가 아닙니다.");
+        sysMsg.set_type(Protocol::ChatType::CHAT_TYPE_SYSTEM);
+        myUser->Send(Protocol::PacketId::S_CHAT, sysMsg);
+    }
+}
+
+// =============================================================
+// [3] 룸 관련
+// =============================================================
+
+void GameLogic::ProcessEnterRoom(uint32_t sessionId, int32_t roomId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    int32_t currentRoomId = session->GetRoomId();
+    int32_t targetRoomId = roomId;
+
+    if (currentRoomId == targetRoomId) {
+        return;
+    }
+
+    if (currentRoomId != 0) {
+        auto oldRoom = roomManager_->GetRoom(currentRoomId);
+        if (oldRoom) oldRoom->Leave(sessionId);
+    }
+
+    auto newRoom = roomManager_->GetRoom(targetRoomId);
+    if (newRoom) {
+        newRoom->Enter(session);
+        session->SetRoomId(targetRoomId);
+
+        Protocol::S_EnterRoom res;
+        res.set_success(true);
+        res.set_room_id(targetRoomId);
+        session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
+    } else {
+        Protocol::S_EnterRoom res;
+        res.set_success(false);
+        session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
+    }
+}
+
+void GameLogic::ProcessLeaveRoom(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    int32_t currentRoomId = session->GetRoomId();
+    if (currentRoomId == 0) return;
+
+    auto room = roomManager_->GetRoom(currentRoomId);
+    if (room) {
+        room->Leave(sessionId);
+    }
+
+    session->SetRoomId(0);
+
+    Protocol::S_LeaveRoom res;
+    res.set_success(true);
+    res.set_prev_room_id(currentRoomId);
+    session->Send(Protocol::PacketId::S_LEAVE_ROOM, res);
+}
+
+void GameLogic::ProcessCreateRoom(uint32_t sessionId, const std::string& title) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    int32_t newRoomId = roomManager_->CreateRoom(title);
+
+    Protocol::S_CreateRoom res;
+    res.set_success(true);
+    res.set_room_id(newRoomId);
+    res.set_title(title);
+    session->Send(Protocol::PacketId::S_CREATE_ROOM, res);
+}
+
+void GameLogic::ProcessRoomList(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    Protocol::S_RoomList res = roomManager_->GetRoomListPacket();
+    session->Send(Protocol::PacketId::S_ROOM_LIST, res);
+}
+
+// =============================================================
+// [4] 크루 관련
+// =============================================================
+
+void GameLogic::ProcessCreateCrew(uint32_t sessionId, const std::string& name, const std::string& notice) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (user->GetCrewId() != 0) {
+        Protocol::S_CreateCrew res;
+        res.set_success(false);
+        res.set_message("이미 가입된 크루가 있습니다.");
+        user->Send(Protocol::PacketId::S_CREATE_CREW, res);
+        return;
+    }
+
+    if (user->GetLevel() < 10) {
+        Protocol::S_CreateCrew res;
+        res.set_success(false);
+        res.set_message("크루 생성은 레벨 10 이상부터 가능합니다.");
+        user->Send(Protocol::PacketId::S_CREATE_CREW, res);
+        return;
+    }
+
+    if (!economySystem_->SpendMoney(user, 10000)) {
+        Protocol::S_CreateCrew res;
+        res.set_success(false);
+        res.set_message("크루 생성에 10,000 크레딧이 필요합니다.");
+        user->Send(Protocol::PacketId::S_CREATE_CREW, res);
+        return;
+    }
+
+    crewManager_->CreateCrew(name, user->GetPlayerId(), notice, sessionId, userManager_.get());
+}
+
+void GameLogic::ProcessCrewList(uint32_t sessionId, const std::string& keyword) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_CrewList res;
+    auto allCrews = crewManager_->GetAllCrews();
+
+    for (const auto& crew : allCrews) {
+        if (keyword.empty() || crew->GetName().find(keyword) != std::string::npos) {
+            auto* crewInfo = res.add_crews();
+            crewInfo->set_crew_id(crew->GetCrewId());
+            crewInfo->set_name(crew->GetName());
+
+            std::string leaderName = "Leader";
+            auto leaderUser = userManager_->FindUser(crew->GetLeaderId());
+            if (leaderUser) {
+                leaderName = leaderUser->GetNickname();
+            }
+            crewInfo->set_master_name(leaderName);
+            crewInfo->set_member_count(crew->GetMemberCount());
+            crewInfo->set_notice(crew->GetNotice());
+        }
+    }
+
+    user->Send(Protocol::PacketId::S_CREW_LIST, res);
+}
+
+void GameLogic::ProcessJoinCrewReq(uint32_t sessionId, int32_t crewId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_JoinCrewReq res;
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("존재하지 않는 크루입니다.");
+        user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
+        return;
+    }
+
+    res.set_success(true);
+    res.set_message("가입 신청을 보냈습니다. (길드장의 승인을 기다리세요)");
+    user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
+}
+
+void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bool isAccept) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto masterUser = userManager_->FindUser(session->GetPlayerId());
+    if (!masterUser) return;
+
+    int32_t crewId = masterUser->GetCrewId();
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) return;
+
+    if (!crew->IsLeaderOrSubMaster(masterUser->GetPlayerId())) {
+        Protocol::S_JoinCrewAccept res;
+        res.set_success(false);
+        res.set_is_accept(false);
+        res.set_target_nickname("");
+        masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+        return;
+    }
+
+    if (isAccept) {
+        if (crew->GetMemberCount() >= crew->GetMaxMemberCount()) {
+            Protocol::S_JoinCrewAccept res;
+            res.set_success(false);
+            res.set_is_accept(false);
+            res.set_target_nickname("");
+            masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+            return;
+        }
+
+        auto targetUser = userManager_->FindUser(targetUid);
+        if (targetUser) {
+            crew->AddMember(targetUid);
+            targetUser->SetCrewId(crewId);
+            PersistenceManager::Instance().UpdateUserCrewId(targetUid, crewId);
+
+            Protocol::S_JoinCrewAccept res;
+            res.set_success(true);
+            res.set_is_accept(true);
+            res.set_target_nickname(targetUser->GetNickname());
+            targetUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+
+            if (achievementSystem_) {
+                achievementSystem_->OnEvent(targetUser, "ON_CREW_JOIN");
+            }
+        }
+    }
+}
+
+void GameLogic::ProcessCrewMemberList(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user || user->GetCrewId() == 0) return;
+
+    auto crew = crewManager_->GetCrew(user->GetCrewId());
+    if (!crew) return;
+
+    Protocol::S_CrewMemberList res;
+    res.set_crew_id(crew->GetCrewId());
+
+    auto memberIds = crew->GetMemberIds();
+    for (uint64_t memberId : memberIds) {
+        auto* memberInfo = res.add_members();
+        memberInfo->set_player_uid(memberId);
+        memberInfo->set_role(crew->GetMemberRole(memberId));
+
+        auto memberUser = userManager_->FindUser(memberId);
+        if (memberUser) {
+            memberInfo->set_nickname(memberUser->GetNickname());
+            memberInfo->set_is_online(true);
+            memberInfo->set_level(memberUser->GetLevel());
+            memberInfo->set_infamy_level(memberUser->GetInfamyLevel());
+        } else {
+            memberInfo->set_nickname("Offline User");
+            memberInfo->set_is_online(false);
+            memberInfo->set_level(0);
+        }
+    }
+
+    user->Send(Protocol::PacketId::S_CREW_MEMBER_LIST, res);
+}
+
+void GameLogic::ProcessKickCrewMember(uint32_t sessionId, uint64_t targetUid) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto masterUser = userManager_->FindUser(session->GetPlayerId());
+    if (!masterUser) return;
+
+    auto crew = crewManager_->GetCrew(masterUser->GetCrewId());
+    if (!crew) return;
+
+    if (!crew->IsLeaderOrSubMaster(masterUser->GetPlayerId())) {
+        Protocol::S_KickCrewMember res;
+        res.set_success(false);
+        res.set_target_uid(targetUid);
+        res.set_message("추방 권한이 없습니다.");
+        masterUser->Send(Protocol::PacketId::S_KICK_CREW_MEMBER, res);
+        return;
+    }
+
+    if (targetUid == masterUser->GetPlayerId()) {
+        Protocol::S_KickCrewMember res;
+        res.set_success(false);
+        res.set_target_uid(targetUid);
+        masterUser->Send(Protocol::PacketId::S_KICK_CREW_MEMBER, res);
+        return;
+    }
+
+    crew->RemoveMember(targetUid);
+    auto targetUser = userManager_->FindUser(targetUid);
+    if (targetUser) {
+        targetUser->SetCrewId(0);
+    }
+    PersistenceManager::Instance().RemoveCrewMember(targetUid);
+
+    Protocol::S_KickCrewMember res;
+    res.set_success(true);
+    res.set_target_uid(targetUid);
+    masterUser->Send(Protocol::PacketId::S_KICK_CREW_MEMBER, res);
+}
+
+void GameLogic::ProcessLeaveCrew(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user || user->GetCrewId() == 0) return;
+
+    int32_t crewId = user->GetCrewId();
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) return;
+
+    uint64_t playerId = user->GetPlayerId();
+    crew->RemoveMember(playerId);
+    user->SetCrewId(0);
+    PersistenceManager::Instance().RemoveCrewMember(playerId);
+
+    Protocol::S_LeaveCrew res;
+    res.set_success(true);
+    res.set_message("크루에서 탈퇴하였습니다.");
+    user->Send(Protocol::PacketId::S_LEAVE_CREW, res);
+}
+
+void GameLogic::ProcessCrewDonate(uint32_t sessionId, int64_t amount) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_CrewDonate res;
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        res.set_success(false);
+        res.set_message("소속된 크루가 없습니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    if (amount < 100) {
+        res.set_success(false);
+        res.set_message("최소 기부 금액은 100 크레딧입니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("크루 정보를 찾을 수 없습니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    if (!economySystem_->SpendMoney(user, amount)) {
+        res.set_success(false);
+        res.set_message("크레딧이 부족합니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
+    int32_t levelUps = crew->AddDonation(amount);
+    PersistenceManager::Instance().SaveCrewDonation(crewId, crew->GetCrewLevel(), crew->GetCrewExp(), crew->GetTotalDonations());
+
+    res.set_success(true);
+    res.set_message("기부 완료! +" + std::to_string(amount) + " 크레딧");
+    res.set_my_total_donated(amount);
+    res.set_crew_level(crew->GetCrewLevel());
+    res.set_crew_exp(crew->GetCrewExp());
+    user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+
+    if (levelUps > 0) {
+        Protocol::S_Chat notice;
+        notice.set_nickname("SYSTEM");
+        notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 " + std::to_string(crew->GetCrewLevel()) + "로 상승했습니다!");
+        notice.set_type(Protocol::CHAT_TYPE_CREW);
+        crew->Broadcast(Protocol::PacketId::S_CHAT, notice, userManager_.get());
+
+        if (achievementSystem_) {
+            achievementSystem_->OnEvent(user, "ON_CREW_LEVELUP");
+        }
+    }
+
+    user->AddCounter("DONATE_COUNT", 1);
+    user->AddCounter("TOTAL_DONATION", amount);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "DONATE_COUNT", user->GetCounter("DONATE_COUNT"));
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "TOTAL_DONATION", user->GetCounter("TOTAL_DONATION"));
+    if (achievementSystem_) {
+        achievementSystem_->OnEvent(user, "ON_CREW_DONATE");
+    }
+}
+
+void GameLogic::ProcessCrewInfo(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        Protocol::S_CrewInfo res;
+        res.set_crew_id(0);
+        user->Send(Protocol::PacketId::S_CREW_INFO, res);
+        return;
+    }
+
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) return;
+
+    Protocol::S_CrewInfo res;
+    res.set_crew_id(crew->GetCrewId());
+    res.set_name(crew->GetName());
+    res.set_crew_level(crew->GetCrewLevel());
+    res.set_crew_exp(crew->GetCrewExp());
+    res.set_exp_to_next(crew->GetExpToNext());
+    res.set_total_donations(crew->GetTotalDonations());
+    res.set_member_count(crew->GetMemberCount());
+    res.set_max_member_count(crew->GetMaxMemberCount());
+    res.set_notice(crew->GetNotice());
+
+    auto* buffs = res.mutable_buffs();
+    auto crewBuffs = crew->CalculateBuffs();
+    buffs->set_hacking_speed_bonus(crewBuffs.hacking_speed_bonus());
+    buffs->set_cps_bonus(crewBuffs.cps_bonus());
+    buffs->set_credit_bonus(crewBuffs.credit_bonus());
+    buffs->set_drop_rate_bonus(crewBuffs.drop_rate_bonus());
+
+    user->Send(Protocol::PacketId::S_CREW_INFO, res);
+}
+
+void GameLogic::ProcessCrewRanking(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto allCrews = crewManager_->GetAllCrews();
+    std::sort(allCrews.begin(), allCrews.end(), [](const std::shared_ptr<Crew>& a, const std::shared_ptr<Crew>& b) {
+        if (a->GetCrewLevel() != b->GetCrewLevel()) return a->GetCrewLevel() > b->GetCrewLevel();
+        return a->GetTotalDonations() > b->GetTotalDonations();
+    });
+
+    Protocol::S_CrewRanking res;
+    int rank = 1;
+    for (const auto& crew : allCrews) {
+        if (rank > 50) break;
+        auto* info = res.add_rankings();
+        info->set_rank(rank++);
+        info->set_crew_id(crew->GetCrewId());
+        info->set_crew_name(crew->GetName());
+        info->set_crew_level(crew->GetCrewLevel());
+        info->set_member_count(crew->GetMemberCount());
+        info->set_total_donations(crew->GetTotalDonations());
+    }
+
+    user->Send(Protocol::PacketId::S_CREW_RANKING, res);
+}
+
+void GameLogic::ProcessUpdateCrewNotice(uint32_t sessionId, const std::string& notice) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_UpdateCrewNotice res;
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        res.set_success(false);
+        res.set_message("소속된 크루가 없습니다.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("크루 정보를 찾을 수 없습니다.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    if (!crew->IsLeaderOrSubMaster(user->GetPlayerId())) {
+        res.set_success(false);
+        res.set_message("공지 수정 권한이 없습니다.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    if (notice.length() > 200) {
+        res.set_success(false);
+        res.set_message("공지는 200자 이하로 입력해주세요.");
+        user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+        return;
+    }
+
+    crew->SetNotice(notice);
+    PersistenceManager::Instance().SaveCrewNotice(crewId, notice);
+
+    res.set_success(true);
+    res.set_message("공지가 수정되었습니다.");
+    user->Send(Protocol::PacketId::S_UPDATE_CREW_NOTICE, res);
+}
+
+void GameLogic::ProcessChangeCrewRole(uint32_t sessionId, uint64_t targetUid, int32_t newRole) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_ChangeCrewRole res;
+    int32_t crewId = user->GetCrewId();
+    if (crewId == 0) {
+        res.set_success(false);
+        res.set_message("소속된 크루가 없습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) {
+        res.set_success(false);
+        res.set_message("크루 정보를 찾을 수 없습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    if (crew->GetLeaderId() != user->GetPlayerId()) {
+        res.set_success(false);
+        res.set_message("역할 변경은 크루장만 가능합니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    if (targetUid == user->GetPlayerId()) {
+        res.set_success(false);
+        res.set_message("자신의 역할은 변경할 수 없습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    if (!crew->IsMember(targetUid)) {
+        res.set_success(false);
+        res.set_message("해당 유저는 크루원이 아닙니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    if (newRole != Protocol::ROLE_MEMBER && newRole != Protocol::ROLE_SUB_MASTER) {
+        res.set_success(false);
+        res.set_message("일반/간부 역할만 지정할 수 있습니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+        return;
+    }
+
+    crew->SetMemberRole(targetUid, static_cast<Protocol::CrewRole>(newRole));
+    PersistenceManager::Instance().UpdateUserCrewRole(targetUid, newRole);
+
+    std::string roleName = (newRole == Protocol::ROLE_SUB_MASTER) ? "간부" : "일반";
+    res.set_success(true);
+    res.set_message("역할이 " + roleName + "(으)로 변경되었습니다.");
+    user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+}
+
+// =============================================================
+// [5] 성장/툴 관련
+// =============================================================
+
+void GameLogic::ProcessUpgradeHardware(uint32_t sessionId, int32_t type) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    int32_t prevLevel = (type == 1)   ? user->GetCpuLevel()
+                        : (type == 2) ? user->GetRamLevel()
+                                      : user->GetNetworkLevel();
+    growthSystem_->TryUpgrade(user, type);
+    int32_t newLevel = (type == 1)   ? user->GetCpuLevel()
+                       : (type == 2) ? user->GetRamLevel()
+                                     : user->GetNetworkLevel();
+    if (newLevel > prevLevel && achievementSystem_) {
+        achievementSystem_->OnEvent(user, "ON_UPGRADE_HW");
+    }
+}
+
+void GameLogic::ProcessToolList(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_ToolList res;
+    for (int toolId : user->GetOwnedTools()) {
+        auto* info = res.add_tools();
+        info->set_tool_id(toolId);
+        const auto& equipped = user->GetEquippedTools();
+        bool isEquipped = std::find(equipped.begin(), equipped.end(), toolId) != equipped.end();
+        info->set_is_equipped(isEquipped);
+    }
+    for (int toolId : user->GetEquippedTools()) {
+        res.add_equipped_tools(toolId);
+    }
+    res.set_max_slots(user->GetMaxToolSlots());
+
+    user->Send(Protocol::PacketId::S_TOOL_LIST, res);
+}
+
+void GameLogic::ProcessBuyTool(uint32_t sessionId, int32_t toolId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_BuyTool res;
+    res.set_tool_id(toolId);
+
+    if (user->HasTool(toolId)) {
+        res.set_success(false);
+        res.set_remain_credits(user->GetCredits());
+        res.set_message("이미 보유한 툴입니다.");
+        user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+        return;
+    }
+
+    const ToolData* toolData = DataManager::Instance().GetTool(toolId);
+    if (!toolData) {
+        res.set_success(false);
+        res.set_remain_credits(user->GetCredits());
+        res.set_message("존재하지 않는 툴입니다.");
+        user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+        return;
+    }
+
+    if (!economySystem_->SpendMoney(user, toolData->price)) {
+        res.set_success(false);
+        res.set_remain_credits(user->GetCredits());
+        res.set_message("크레딧이 부족합니다.");
+        user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+        return;
+    }
+
+    user->AddOwnedTool(toolId);
+    PersistenceManager::Instance().AddUserTool(user->GetPlayerId(), toolId);
+
+    res.set_success(true);
+    res.set_remain_credits(user->GetCredits());
+    res.set_message("구매 완료!");
+    user->Send(Protocol::PacketId::S_BUY_TOOL, res);
+
+    LogManager::Instance().LogToolTransaction(user->GetPlayerId(), user->GetLevel(), toolId, toolData->grade, "BUY", toolData->price, "", user->GetCredits());
+
+    if (achievementSystem_) {
+        achievementSystem_->OnEvent(user, "ON_OBTAIN_TOOL");
+    }
+}
+
+void GameLogic::ProcessEquipTool(uint32_t sessionId, int32_t toolId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_EquipTool res;
+    res.set_tool_id(toolId);
+
+    if (!user->HasTool(toolId)) {
+        res.set_success(false);
+        res.set_message("보유하지 않은 툴입니다.");
+        user->Send(Protocol::PacketId::S_EQUIP_TOOL, res);
+        return;
+    }
+
+    if (!user->EquipTool(toolId)) {
+        res.set_success(false);
+        res.set_message("장착에 실패했습니다. (이미 장착 중이거나 슬롯 부족)");
+        user->Send(Protocol::PacketId::S_EQUIP_TOOL, res);
+        return;
+    }
+
+    PersistenceManager::Instance().SaveEquippedTools(user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+
+    res.set_success(true);
+    res.set_message("장착 완료!");
+    for (int id : user->GetEquippedTools()) {
+        res.add_equipped_tools(id);
+    }
+    user->Send(Protocol::PacketId::S_EQUIP_TOOL, res);
+}
+
+void GameLogic::ProcessUnequipTool(uint32_t sessionId, int32_t toolId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_UnequipTool res;
+    res.set_tool_id(toolId);
+
+    if (!user->UnequipTool(toolId)) {
+        res.set_success(false);
+        res.set_message("장착 해제에 실패했습니다. (장착되지 않은 툴)");
+        user->Send(Protocol::PacketId::S_UNEQUIP_TOOL, res);
+        return;
+    }
+
+    PersistenceManager::Instance().SaveEquippedTools(user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+
+    res.set_success(true);
+    res.set_message("장착 해제 완료!");
+    for (int id : user->GetEquippedTools()) {
+        res.add_equipped_tools(id);
+    }
+    user->Send(Protocol::PacketId::S_UNEQUIP_TOOL, res);
+}
+
+// =============================================================
+// [6] 메가코프 관련
+// =============================================================
+
+void GameLogic::ProcessEnterMegaCorp(uint32_t sessionId, int32_t stageId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!megaCorpSystem_) return;
+
+    auto result = megaCorpSystem_->EnterStage(user, stageId);
+
+    Protocol::S_EnterMegaCorp res;
+    res.set_success(result.success);
+    res.set_stage_id(result.stageId);
+    res.set_stage_name(result.stageName);
+    res.set_boss_hp(result.bossHp);
+    res.set_time_limit(result.timeLimit);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_ENTER_MEGACORP, res);
+}
+
+void GameLogic::ProcessClearMegaCorp(uint32_t sessionId, int32_t stageId, int64_t damageDealt) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!megaCorpSystem_) return;
+
+    auto result = megaCorpSystem_->ClearStage(user, stageId, damageDealt);
+
+    Protocol::S_ClearMegaCorp res;
+    res.set_success(result.success);
+    res.set_stage_id(result.stageId);
+    res.set_is_first_clear(result.isFirstClear);
+    res.set_reward_credit(result.rewardCredit);
+    res.set_credit_per_sec(result.creditPerSec);
+    res.set_next_stage_id(result.nextStageId);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_CLEAR_MEGACORP, res);
+
+    if (result.success && achievementSystem_) {
+        achievementSystem_->OnEvent(user, "ON_STAGE_CLEAR");
+    }
+}
+
+void GameLogic::ProcessFailMegaCorp(uint32_t sessionId, int32_t stageId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!megaCorpSystem_) return;
+
+    auto result = megaCorpSystem_->FailStage(user, stageId);
+
+    Protocol::S_FailMegaCorp res;
+    res.set_success(result.success);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_FAIL_MEGACORP, res);
+}
+
+void GameLogic::ProcessMegaCorpInfo(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!megaCorpSystem_) return;
+
+    auto result = megaCorpSystem_->GetInfo(user);
+
+    Protocol::S_MegaCorpInfo res;
+    res.set_current_stage_id(result.currentStageId);
+    res.set_max_cleared_id(result.maxClearedId);
+    res.set_total_credit_per_sec(result.totalCreditPerSec);
+
+    user->Send(Protocol::PacketId::S_MEGACORP_INFO, res);
+}
+
+// =============================================================
+// [7] 악명 관련
+// =============================================================
+
+void GameLogic::ProcessFormat(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!infamySystem_) return;
+
+    auto result = infamySystem_->Format(user);
+
+    Protocol::S_Format res;
+    res.set_success(result.success);
+    res.set_new_infamy_level(result.newInfamyLevel);
+    res.set_earned_points(result.earnedPoints);
+    res.set_total_points(result.totalPoints);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_FORMAT, res);
+
+    if (result.success && achievementSystem_) {
+        user->AddCounter("PRESTIGE_COUNT", 1);
+        PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "PRESTIGE_COUNT", user->GetCounter("PRESTIGE_COUNT"));
+        achievementSystem_->OnEvent(user, "ON_PRESTIGE");
+    }
+}
+
+void GameLogic::ProcessBuySkill(uint32_t sessionId, int32_t skillId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!infamySystem_) return;
+
+    auto result = infamySystem_->BuySkill(user, skillId);
+
+    Protocol::S_BuySkill res;
+    res.set_success(result.success);
+    res.set_skill_id(result.skillId);
+    res.set_remain_points(result.remainPoints);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_BUY_SKILL, res);
+}
+
+// =============================================================
+// [8] 일일 던전 관련
+// =============================================================
+
+void GameLogic::ProcessDailyDungeonInfo(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!dailyDungeonSystem_) return;
+
+    dailyDungeonSystem_->CheckAndResetDaily(user);
+
+    Protocol::S_DailyDungeonInfo res;
+    res.set_credit_clears_left(dailyDungeonSystem_->GetRemainingClears(user, DailyDungeonSystem::DUNGEON_CREDIT));
+    res.set_tool_clears_left(dailyDungeonSystem_->GetRemainingClears(user, DailyDungeonSystem::DUNGEON_TOOL));
+    res.set_max_clears(DailyDungeonSystem::MAX_DAILY_CLEARS);
+
+    user->Send(Protocol::PacketId::S_DAILY_DUNGEON_INFO, res);
+}
+
+void GameLogic::ProcessEnterDailyDungeon(uint32_t sessionId, int32_t dungeonType, int32_t difficulty) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!dailyDungeonSystem_) return;
+
+    auto result = dailyDungeonSystem_->EnterDungeon(user, dungeonType, difficulty);
+
+    Protocol::S_EnterDailyDungeon res;
+    res.set_success(result.success);
+    res.set_dungeon_type(dungeonType);
+    res.set_difficulty(difficulty);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_ENTER_DAILY_DUNGEON, res);
+}
+
+void GameLogic::ProcessClearDailyDungeon(uint32_t sessionId, int32_t dungeonType, int32_t difficulty) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!dailyDungeonSystem_) return;
+
+    auto result = dailyDungeonSystem_->ClearDungeon(user, dungeonType, difficulty);
+
+    Protocol::S_ClearDailyDungeon res;
+    res.set_success(result.success);
+    res.set_dungeon_type(result.dungeonType);
+    res.set_difficulty(result.difficulty);
+    res.set_reward_credit(result.rewardCredit);
+    for (int toolId : result.rewardTools) {
+        res.add_reward_tools(toolId);
+    }
+    res.set_remaining_clears(result.remainingClears);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_CLEAR_DAILY_DUNGEON, res);
+}
+
+// =============================================================
+// [9] 월드 이벤트 관련
+// =============================================================
+
+void GameLogic::ProcessWorldEventInfo(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!worldEventSystem_) return;
+
+    auto events = worldEventSystem_->GetActiveEvents();
+
+    Protocol::S_WorldEventInfo res;
+    auto now = std::chrono::steady_clock::now();
+    for (const auto& event : events) {
+        auto* data = res.add_active_events();
+        data->set_event_id(event.eventId);
+        data->set_event_type(event.eventType);
+        data->set_event_name(event.eventName);
+        data->set_description(event.description);
+        data->set_credit_multiplier(event.creditMultiplier);
+        data->set_drop_rate_multiplier(event.dropRateMultiplier);
+
+        auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(now - event.startTime).count();
+        int32_t remaining = event.durationSeconds - static_cast<int32_t>(elapsed);
+        data->set_remaining_seconds(remaining > 0 ? remaining : 0);
+    }
+
+    user->Send(Protocol::PacketId::S_WORLD_EVENT_INFO, res);
+}
+
+// =============================================================
+// [10] 업적 관련
+// =============================================================
+
+void GameLogic::ProcessAchievementList(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!achievementSystem_) return;
+
+    auto& dm = DataManager::Instance();
+    const auto& allAch = dm.GetAllAchievements();
+
+    Protocol::S_AchievementList res;
+    for (const auto& [id, ach] : allAch) {
+        auto* info = res.add_achievements();
+        info->set_id(ach.id);
+        info->set_name(ach.name);
+        info->set_description(ach.description);
+        info->set_completed(user->IsAchievementCompleted(ach.id));
+        info->set_current_value(achievementSystem_->EvaluateCheckKey(user, ach.checkKey));
+        info->set_target_value(static_cast<int64_t>(ach.targetValue));
+        info->set_reward_type(ach.rewardType);
+        info->set_reward_value(ach.rewardValue);
+    }
+
+    user->Send(Protocol::PacketId::S_ACHIEVEMENT_LIST, res);
+}
+
+// =============================================================
+// [11] 기타
+// =============================================================
+
+void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& newNickname) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (newNickname.length() < 2 || newNickname.length() > 12) {
+        Protocol::S_ChangeNickname res;
+        res.set_success(false);
+        res.set_message("닉네임은 2~12자 사이여야 합니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
+        return;
+    }
+
+    int32_t cost = 0;
+    if (user->GetDia() < cost) {
+        Protocol::S_ChangeNickname res;
+        res.set_success(false);
+        res.set_message("다이아가 부족합니다.");
+        user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
+        return;
+    }
+
+    PersistenceManager::Instance().UpdateNickname(user->GetPlayerId(), newNickname,
+        [user, newNickname, cost](bool success) {
+            if (!user) return;
+
+            Protocol::S_ChangeNickname res;
+            if (success) {
+                if (cost > 0)
+                    user->SetDia(user->GetDia() - cost);
+                user->SetNickname(newNickname);
+
+                res.set_success(true);
+                res.set_new_nickname(newNickname);
+                res.set_message("닉네임이 변경되었습니다.");
+            } else {
+                res.set_success(false);
+                res.set_message("이미 존재하는 닉네임입니다.");
+            }
+            user->Send(Protocol::PacketId::S_CHANGE_NICKNAME, res);
+        });
+}
+
+void GameLogic::ProcessManualClick(uint32_t sessionId, int32_t clickCount) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    auto result = economySystem_->ProcessManualClickBatch(user, clickCount);
+
+    Protocol::S_ManualClick res;
+    res.set_success(result.success);
+    res.set_earned_credits(result.earnedCredits);
+    res.set_processed_clicks(result.processedClicks);
+    res.set_message(result.message);
+
+    user->Send(Protocol::PacketId::S_MANUAL_CLICK, res);
+}
+
+void GameLogic::ProcessLeaderboard(uint32_t sessionId, int32_t type) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (!leaderboardManager_) return;
+
+    auto entries = leaderboardManager_->GetTopN(type, 50);
+    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId(), user->GetNickname());
+    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId(), user->GetNickname());
+
+    Protocol::S_Leaderboard res;
+    res.set_type(type);
+    res.set_my_rank(myRank);
+    res.set_my_score(myScore);
+
+    for (const auto& e : entries) {
+        auto* entry = res.add_entries();
+        entry->set_rank(e.rank);
+        entry->set_player_id(e.playerId);
+        entry->set_nickname(e.nickname);
+        entry->set_score(e.score);
+        entry->set_level(0);
+    }
+
+    user->Send(Protocol::PacketId::S_LEADERBOARD, res);
 }

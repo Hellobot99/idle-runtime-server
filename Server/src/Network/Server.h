@@ -21,7 +21,7 @@ class ClientSession;
 
 class Server {
    public:
-    Server(int ioThreadCount, int dbThreadCount);
+    Server(int ioThreadCount);
     ~Server();
 
     bool Start(uint16_t port);
