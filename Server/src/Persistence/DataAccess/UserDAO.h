@@ -71,6 +71,12 @@ class UserDAO {
     static bool UpdateUserCrewRole(sql::Connection* con, uint64_t userId, int32_t role);
     static bool UpdateCrewLeader(sql::Connection* con, int32_t crewId, uint64_t newLeaderUid);
 
+    // ===== 크루 가입 신청 =====
+    static std::vector<uint64_t> LoadCrewPendingRequests(sql::Connection* con, int32_t crewId);
+    static bool AddCrewPendingRequest(sql::Connection* con, int32_t crewId, uint64_t playerUid);
+    static bool RemoveCrewPendingRequest(sql::Connection* con, int32_t crewId, uint64_t playerUid);
+    static bool RemoveAllCrewPendingRequests(sql::Connection* con, int32_t crewId);
+
     // ===== 업적 시스템 =====
     static bool LoadUserAchievements(sql::Connection* con, int64_t userId, std::vector<int>& out);
     static bool SaveUserAchievement(sql::Connection* con, int64_t userId, int achievementId);

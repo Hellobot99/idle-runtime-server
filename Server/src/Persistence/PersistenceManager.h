@@ -80,6 +80,11 @@ class PersistenceManager {
     void UpdateUserCrewRole(uint64_t userId, int32_t role);
     void UpdateCrewLeader(int32_t crewId, uint64_t newLeaderUid);
 
+    // ===== 크루 가입 신청 =====
+    void AddCrewPendingRequest(int32_t crewId, uint64_t playerUid);
+    void RemoveCrewPendingRequest(int32_t crewId, uint64_t playerUid);
+    void RemoveAllCrewPendingRequests(int32_t crewId);
+
     // ===== 업적 시스템 =====
     void SaveAchievement(int64_t userId, int achievementId);
     void SaveCounter(int64_t userId, const std::string& key, int64_t value);

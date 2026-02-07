@@ -45,6 +45,11 @@ void CrewManager::Initialize() {
                 }
             }
 
+            // 가입 신청 목록 복원
+            for (uint64_t pendingUid : crewData.pendingRequests) {
+                crew->AddPendingRequest(pendingUid);
+            }
+
             // 메모리에 등록
             crews_[crewData.crewId] = crew;
 

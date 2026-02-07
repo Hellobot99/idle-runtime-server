@@ -630,6 +630,8 @@ void GameLogic::ProcessJoinCrewReq(uint32_t sessionId, int32_t crewId) {
         return;
     }
 
+    PersistenceManager::Instance().AddCrewPendingRequest(crewId, user->GetPlayerId());
+
     res.set_success(true);
     res.set_message("가입 신청을 보냈습니다. (길드장의 승인을 기다리세요)");
     user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
@@ -674,8 +676,9 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
         return;
     }
 
-    // pending에서 제거
+    // pending에서 제거 (메모리 + DB)
     crew->RemovePendingRequest(targetUid);
+    PersistenceManager::Instance().RemoveCrewPendingRequest(crewId, targetUid);
 
     if (isAccept) {
         if (crew->GetMemberCount() >= crew->GetMaxMemberCount()) {
@@ -825,6 +828,7 @@ void GameLogic::ProcessLeaveCrew(uint32_t sessionId) {
             crew->RemoveMember(playerId);
             user->SetCrewId(0);
             PersistenceManager::Instance().RemoveCrewMember(playerId);
+            PersistenceManager::Instance().RemoveAllCrewPendingRequests(crewId);
             crewManager_->RemoveCrew(crewId);
 
             Protocol::S_LeaveCrew res;

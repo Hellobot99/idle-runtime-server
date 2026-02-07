@@ -356,6 +356,16 @@ CREATE TABLE IF NOT EXISTS megacorp_clear_log (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- [17] crew_pending_requests (크루 가입 신청) 테이블 생성 [NEW]
+CREATE TABLE IF NOT EXISTS crew_pending_requests (
+    crew_id INT NOT NULL,
+    player_uid BIGINT NOT NULL,
+    requested_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (crew_id, player_uid),
+    FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE,
+    FOREIGN KEY (player_uid) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- 16-6. 크레딧 추이 로그
 CREATE TABLE IF NOT EXISTS credit_tracking_log (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

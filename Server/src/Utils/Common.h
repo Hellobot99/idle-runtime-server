@@ -246,6 +246,7 @@ struct CrewData {
     std::string notice;
     std::vector<uint64_t> memberIds;
     std::map<uint64_t, int32_t> memberRoles;  // memberId -> CrewRole
+    std::vector<uint64_t> pendingRequests;
     int32_t crewLevel = 1;
     int64_t crewExp = 0;
     int64_t totalDonations = 0;

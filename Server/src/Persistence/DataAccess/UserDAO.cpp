@@ -374,6 +374,9 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
                 crew.memberRoles[memberId] = role;
             }
 
+            // 3. 가입 신청 목록 가져오기
+            crew.pendingRequests = LoadCrewPendingRequests(con, crew.crewId);
+
             crews.push_back(crew);
         }
     } catch (sql::SQLException& e) {
@@ -860,6 +863,74 @@ bool UserDAO::UpdateCrewLeader(sql::Connection* con, int32_t crewId, uint64_t ne
         return true;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] UpdateCrewLeader Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// ===== 크루 가입 신청 =====
+
+std::vector<uint64_t> UserDAO::LoadCrewPendingRequests(sql::Connection* con, int32_t crewId) {
+    std::vector<uint64_t> result;
+    if (!con) return result;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT player_uid FROM crew_pending_requests WHERE crew_id = ? ORDER BY requested_at ASC"));
+        pstmt->setInt(1, crewId);
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+
+        while (res->next()) {
+            result.push_back(res->getUInt64("player_uid"));
+        }
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] LoadCrewPendingRequests Error: " << e.what() << std::endl;
+    }
+    return result;
+}
+
+bool UserDAO::AddCrewPendingRequest(sql::Connection* con, int32_t crewId, uint64_t playerUid) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("INSERT IGNORE INTO crew_pending_requests (crew_id, player_uid) VALUES (?, ?)"));
+        pstmt->setInt(1, crewId);
+        pstmt->setUInt64(2, playerUid);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] AddCrewPendingRequest Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::RemoveCrewPendingRequest(sql::Connection* con, int32_t crewId, uint64_t playerUid) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("DELETE FROM crew_pending_requests WHERE crew_id = ? AND player_uid = ?"));
+        pstmt->setInt(1, crewId);
+        pstmt->setUInt64(2, playerUid);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] RemoveCrewPendingRequest Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::RemoveAllCrewPendingRequests(sql::Connection* con, int32_t crewId) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("DELETE FROM crew_pending_requests WHERE crew_id = ?"));
+        pstmt->setInt(1, crewId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] RemoveAllCrewPendingRequests Error: " << e.what() << std::endl;
         return false;
     }
 }

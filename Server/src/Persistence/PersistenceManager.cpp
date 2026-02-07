@@ -474,6 +474,18 @@ void PersistenceManager::UpdateCrewLeader(int32_t crewId, uint64_t newLeaderUid)
     PushTask([crewId, newLeaderUid](sql::Connection* con) { UserDAO::UpdateCrewLeader(con, crewId, newLeaderUid); });
 }
 
+void PersistenceManager::AddCrewPendingRequest(int32_t crewId, uint64_t playerUid) {
+    PushTask([crewId, playerUid](sql::Connection* con) { UserDAO::AddCrewPendingRequest(con, crewId, playerUid); });
+}
+
+void PersistenceManager::RemoveCrewPendingRequest(int32_t crewId, uint64_t playerUid) {
+    PushTask([crewId, playerUid](sql::Connection* con) { UserDAO::RemoveCrewPendingRequest(con, crewId, playerUid); });
+}
+
+void PersistenceManager::RemoveAllCrewPendingRequests(int32_t crewId) {
+    PushTask([crewId](sql::Connection* con) { UserDAO::RemoveAllCrewPendingRequests(con, crewId); });
+}
+
 // =============================================================
 // 업적 시스템
 // =============================================================
