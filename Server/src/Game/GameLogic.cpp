@@ -578,12 +578,7 @@ void GameLogic::ProcessCrewList(uint32_t sessionId, const std::string& keyword) 
             crewInfo->set_crew_id(crew->GetCrewId());
             crewInfo->set_name(crew->GetName());
 
-            std::string leaderName = "Leader";
-            auto leaderUser = userManager_->FindUser(crew->GetLeaderId());
-            if (leaderUser) {
-                leaderName = leaderUser->GetNickname();
-            }
-            crewInfo->set_master_name(leaderName);
+            crewInfo->set_master_name(crew->GetLeaderName());
             crewInfo->set_member_count(crew->GetMemberCount());
             crewInfo->set_max_member_count(crew->GetMaxMemberCount());
             crewInfo->set_notice(crew->GetNotice());
@@ -623,7 +618,8 @@ void GameLogic::ProcessJoinCrewReq(uint32_t sessionId, int32_t crewId) {
         return;
     }
 
-    if (!crew->AddPendingRequest(user->GetPlayerId())) {
+    if (!crew->AddPendingRequest(user->GetPlayerId(), user->GetNickname(),
+                                   user->GetLevel(), user->GetInfamyLevel())) {
         res.set_success(false);
         res.set_message("이미 가입 신청 중입니다.");
         user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
@@ -865,8 +861,13 @@ void GameLogic::ProcessLeaveCrew(uint32_t sessionId) {
         PersistenceManager::Instance().UpdateCrewLeader(crewId, newLeaderId);
         PersistenceManager::Instance().UpdateUserCrewRole(newLeaderId, Protocol::ROLE_MASTER);
 
-        // 새 리더에게 알림
+        // 새 리더 이름 캐시 갱신
         auto newLeaderUser = userManager_->FindUser(newLeaderId);
+        if (newLeaderUser) {
+            crew->SetLeaderName(newLeaderUser->GetNickname());
+        }
+
+        // 새 리더에게 알림
         if (newLeaderUser) {
             Protocol::S_Notice notice;
             notice.set_notice_text("크루장이 탈퇴하여 당신이 새로운 크루장이 되었습니다.");
@@ -980,12 +981,7 @@ void GameLogic::ProcessCrewInfo(uint32_t sessionId) {
     res.set_exp_to_next(crew->GetExpToNext());
     res.set_total_donations(crew->GetTotalDonations());
 
-    std::string masterName = "Unknown";
-    auto leaderUser = userManager_->FindUser(crew->GetLeaderId());
-    if (leaderUser) {
-        masterName = leaderUser->GetNickname();
-    }
-    res.set_master_name(masterName);
+    res.set_master_name(crew->GetLeaderName());
 
     res.set_member_count(crew->GetMemberCount());
     res.set_max_member_count(crew->GetMaxMemberCount());
@@ -1151,16 +1147,13 @@ void GameLogic::ProcessCrewPendingList(uint32_t sessionId) {
     if (!crew->IsLeaderOrSubMaster(user->GetPlayerId())) return;
 
     Protocol::S_CrewPendingList res;
-    auto pendingIds = crew->GetPendingRequests();
-    for (uint64_t pid : pendingIds) {
-        auto pendingUser = userManager_->FindUser(pid);
-        if (pendingUser) {
-            auto* info = res.add_pending_list();
-            info->set_player_uid(pendingUser->GetPlayerId());
-            info->set_nickname(pendingUser->GetNickname());
-            info->set_level(pendingUser->GetLevel());
-            info->set_infamy_level(pendingUser->GetInfamyLevel());
-        }
+    auto pendingList = crew->GetPendingRequests();
+    for (const auto& pending : pendingList) {
+        auto* info = res.add_pending_list();
+        info->set_player_uid(pending.playerId);
+        info->set_nickname(pending.nickname);
+        info->set_level(pending.level);
+        info->set_infamy_level(pending.infamyLevel);
     }
     user->Send(Protocol::PacketId::S_CREW_PENDING_LIST, res);
 }
@@ -1625,8 +1618,10 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
         return;
     }
 
+    std::string oldNickname = user->GetNickname();
+    auto* um = userManager_.get();
     PersistenceManager::Instance().UpdateNickname(user->GetPlayerId(), newNickname,
-        [user, newNickname, cost](bool success) {
+        [user, newNickname, oldNickname, cost, um](bool success) {
             if (!user) return;
 
             Protocol::S_ChangeNickname res;
@@ -1634,6 +1629,7 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
                 if (cost > 0)
                     user->SetDia(user->GetDia() - cost);
                 user->SetNickname(newNickname);
+                um->UpdateNickname(user->GetPlayerId(), oldNickname, newNickname);
 
                 res.set_success(true);
                 res.set_new_nickname(newNickname);

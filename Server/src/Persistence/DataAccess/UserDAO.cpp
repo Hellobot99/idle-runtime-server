@@ -342,13 +342,14 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
     }
 
     try {
-        // 1. crews 테이블에서 모든 크루 정보 가져오기
+        // 1. crews 테이블에서 모든 크루 정보 가져오기 (리더 닉네임 JOIN)
         std::unique_ptr<sql::PreparedStatement> pstmt(
-            con->prepareStatement("SELECT id, name, leader_uid, notice, "
-                                  "IFNULL(crew_level, 1) as crew_level, "
-                                  "IFNULL(crew_exp, 0) as crew_exp, "
-                                  "IFNULL(total_donations, 0) as total_donations "
-                                  "FROM crews"));
+            con->prepareStatement("SELECT c.id, c.name, c.leader_uid, c.notice, "
+                                  "IFNULL(c.crew_level, 1) as crew_level, "
+                                  "IFNULL(c.crew_exp, 0) as crew_exp, "
+                                  "IFNULL(c.total_donations, 0) as total_donations, "
+                                  "IFNULL(u.username, 'Unknown') as leader_name "
+                                  "FROM crews c LEFT JOIN users u ON c.leader_uid = u.id"));
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
 
         while (res->next()) {
@@ -356,6 +357,7 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
             crew.crewId = res->getInt("id");
             crew.name = res->getString("name");
             crew.leaderId = res->getUInt64("leader_uid");
+            crew.leaderName = res->getString("leader_name");
             crew.notice = res->getString("notice");
             crew.crewLevel = res->getInt("crew_level");
             crew.crewExp = res->getInt64("crew_exp");
@@ -869,18 +871,27 @@ bool UserDAO::UpdateCrewLeader(sql::Connection* con, int32_t crewId, uint64_t ne
 
 // ===== 크루 가입 신청 =====
 
-std::vector<uint64_t> UserDAO::LoadCrewPendingRequests(sql::Connection* con, int32_t crewId) {
-    std::vector<uint64_t> result;
+std::vector<PendingRequestData> UserDAO::LoadCrewPendingRequests(sql::Connection* con, int32_t crewId) {
+    std::vector<PendingRequestData> result;
     if (!con) return result;
 
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
-            con->prepareStatement("SELECT player_uid FROM crew_pending_requests WHERE crew_id = ? ORDER BY requested_at ASC"));
+            con->prepareStatement("SELECT p.player_uid, IFNULL(u.username, 'Unknown') as nickname, "
+                                  "IFNULL(u.level, 1) as level, IFNULL(u.infamy_level, 0) as infamy_level "
+                                  "FROM crew_pending_requests p "
+                                  "LEFT JOIN users u ON p.player_uid = u.id "
+                                  "WHERE p.crew_id = ? ORDER BY p.requested_at ASC"));
         pstmt->setInt(1, crewId);
         std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
 
         while (res->next()) {
-            result.push_back(res->getUInt64("player_uid"));
+            PendingRequestData data;
+            data.playerId = res->getUInt64("player_uid");
+            data.nickname = res->getString("nickname");
+            data.level = res->getInt("level");
+            data.infamyLevel = res->getInt("infamy_level");
+            result.push_back(data);
         }
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] LoadCrewPendingRequests Error: " << e.what() << std::endl;

@@ -28,6 +28,7 @@ void CrewManager::Initialize() {
         for (const auto& crewData : crewDataList) {
             // Crew 객체 생성
             auto crew = std::make_shared<Crew>(crewData.crewId, crewData.name, crewData.leaderId);
+            crew->SetLeaderName(crewData.leaderName);
             crew->SetNotice(crewData.notice);
             crew->SetCrewLevel(crewData.crewLevel);
             crew->SetCrewExp(crewData.crewExp);
@@ -46,8 +47,9 @@ void CrewManager::Initialize() {
             }
 
             // 가입 신청 목록 복원
-            for (uint64_t pendingUid : crewData.pendingRequests) {
-                crew->AddPendingRequest(pendingUid);
+            for (const auto& pending : crewData.pendingRequests) {
+                crew->AddPendingRequest(pending.playerId, pending.nickname,
+                                        pending.level, pending.infamyLevel);
             }
 
             // 메모리에 등록
@@ -92,6 +94,10 @@ void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const s
                 std::lock_guard<std::mutex> lock(mutex_);
                 auto newCrew = std::make_shared<Crew>(newCrewId, name, leaderId);
                 newCrew->SetNotice(notice);
+                if (userManager) {
+                    auto leaderUser = userManager->FindUser(leaderId);
+                    if (leaderUser) newCrew->SetLeaderName(leaderUser->GetNickname());
+                }
                 crews_[newCrewId] = newCrew;
             }
 

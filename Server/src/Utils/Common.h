@@ -239,14 +239,22 @@ struct ChatLog {
 };
 
 // 크루 데이터
+struct PendingRequestData {
+    uint64_t playerId;
+    std::string nickname;
+    int32_t level = 0;
+    int32_t infamyLevel = 0;
+};
+
 struct CrewData {
     int32_t crewId;
     std::string name;
     uint64_t leaderId;
+    std::string leaderName;
     std::string notice;
     std::vector<uint64_t> memberIds;
     std::map<uint64_t, int32_t> memberRoles;  // memberId -> CrewRole
-    std::vector<uint64_t> pendingRequests;
+    std::vector<PendingRequestData> pendingRequests;
     int32_t crewLevel = 1;
     int64_t crewExp = 0;
     int64_t totalDonations = 0;

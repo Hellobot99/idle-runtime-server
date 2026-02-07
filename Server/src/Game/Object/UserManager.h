@@ -15,6 +15,7 @@ class UserManager {
 
     std::shared_ptr<User> FindUser(uint64_t playerId);
     std::shared_ptr<User> FindUserByNickname(const std::string& nickname);
+    void UpdateNickname(uint64_t playerId, const std::string& oldNick, const std::string& newNick);
     std::map<uint64_t, std::shared_ptr<User>>& GetUsers() {
         return users_;
     }

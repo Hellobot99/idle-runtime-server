@@ -30,6 +30,12 @@ class Crew {
     void SetLeaderId(uint64_t leaderId) {
         leaderId_ = leaderId;
     }
+    std::string GetLeaderName() const {
+        return leaderName_;
+    }
+    void SetLeaderName(const std::string& name) {
+        leaderName_ = name;
+    }
     std::string GetNotice() const {
         return notice_;
     }
@@ -96,10 +102,18 @@ class Crew {
     }
 
     // 가입 신청 관리
-    bool AddPendingRequest(uint64_t playerId) {
+    struct PendingInfo {
+        uint64_t playerId;
+        std::string nickname;
+        int32_t level;
+        int32_t infamyLevel;
+    };
+
+    bool AddPendingRequest(uint64_t playerId, const std::string& nickname = "",
+                           int32_t level = 0, int32_t infamyLevel = 0) {
         std::lock_guard<std::mutex> lock(mutex_);
         if (pendingRequests_.count(playerId) > 0) return false;
-        pendingRequests_.insert(playerId);
+        pendingRequests_[playerId] = {playerId, nickname, level, infamyLevel};
         return true;
     }
 
@@ -113,9 +127,13 @@ class Crew {
         return pendingRequests_.count(playerId) > 0;
     }
 
-    std::vector<uint64_t> GetPendingRequests() {
+    std::vector<PendingInfo> GetPendingRequests() {
         std::lock_guard<std::mutex> lock(mutex_);
-        return std::vector<uint64_t>(pendingRequests_.begin(), pendingRequests_.end());
+        std::vector<PendingInfo> result;
+        for (const auto& [id, info] : pendingRequests_) {
+            result.push_back(info);
+        }
+        return result;
     }
 
     // [핵심] 크루원 전체에게 패킷 전송 (접속한 사람에게만)
@@ -174,12 +192,13 @@ class Crew {
     int32_t crewId_;
     std::string name_;
     uint64_t leaderId_;  // 크루장 ID
+    std::string leaderName_;  // 크루장 닉네임 캐시
     std::string notice_;  // 크루 공지사항
 
     std::mutex mutex_;
     std::set<uint64_t> memberIds_;  // 접속 여부 상관없이 모든 멤버의 ID
     std::map<uint64_t, Protocol::CrewRole> memberRoles_;  // 멤버별 역할
-    std::set<uint64_t> pendingRequests_;  // 가입 신청 대기 목록
+    std::map<uint64_t, PendingInfo> pendingRequests_;  // 가입 신청 대기 목록
 
     // 크루 레벨/경험치/기부
     int32_t crewLevel_ = 1;

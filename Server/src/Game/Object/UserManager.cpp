@@ -49,6 +49,12 @@ std::shared_ptr<User> UserManager::FindUser(uint64_t playerId) {
     return nullptr;
 }
 
+void UserManager::UpdateNickname(uint64_t playerId, const std::string& oldNick, const std::string& newNick) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    nicknameMap_.erase(oldNick);
+    nicknameMap_[newNick] = playerId;
+}
+
 std::shared_ptr<User> UserManager::FindUserByNickname(const std::string& nickname) {
     std::lock_guard<std::mutex> lock(mutex_);
 
