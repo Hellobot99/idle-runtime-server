@@ -686,19 +686,17 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
             return;
         }
 
+        // 크루 가입 처리 (오프라인이어도 수행)
+        crew->AddMember(targetUid);
+        PersistenceManager::Instance().UpdateUserCrewId(targetUid, crewId);
+
+        // 온라인이면 메모리도 갱신 + 알림
         auto targetUser = userManager_->FindUser(targetUid);
+        std::string targetNickname = "Unknown";
         if (targetUser) {
-            crew->AddMember(targetUid);
             targetUser->SetCrewId(crewId);
-            PersistenceManager::Instance().UpdateUserCrewId(targetUid, crewId);
+            targetNickname = targetUser->GetNickname();
 
-            Protocol::S_JoinCrewAccept res;
-            res.set_success(true);
-            res.set_is_accept(true);
-            res.set_target_nickname(targetUser->GetNickname());
-            masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
-
-            // 가입된 유저에게도 알림
             Protocol::S_Notice notice;
             notice.set_notice_text("[크루] " + crew->GetName() + " 크루에 가입되었습니다!");
             notice.set_notice_type(3);
@@ -708,8 +706,14 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
                 achievementSystem_->OnEvent(targetUser, "ON_CREW_JOIN");
             }
         }
+
+        Protocol::S_JoinCrewAccept res;
+        res.set_success(true);
+        res.set_is_accept(true);
+        res.set_target_nickname(targetNickname);
+        masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
     } else {
-        // 거절 시 신청자에게 알림
+        // 거절 시 신청자에게 알림 (온라인이면)
         auto targetUser = userManager_->FindUser(targetUid);
         if (targetUser) {
             Protocol::S_Notice notice;
