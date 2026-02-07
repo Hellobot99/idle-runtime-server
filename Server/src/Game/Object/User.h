@@ -364,6 +364,10 @@ class User : public std::enable_shared_from_this<User> {
         infamyPoints_ += points;
     }
 
+    // ===== 게임 진입 상태 =====
+    bool IsGameEntered() const { return gameEntered_; }
+    void SetGameEntered(bool entered) { gameEntered_ = entered; }
+
     // ===== 오프라인 보상 =====
     int64_t GetLastLogoutTime() const {
         return lastLogoutTime_;
@@ -412,6 +416,9 @@ class User : public std::enable_shared_from_this<User> {
     // 업적 시스템
     std::set<int> completedAchievements_;
     std::unordered_map<std::string, int64_t> counters_;
+
+    // 게임 진입 상태
+    bool gameEntered_ = false;
 
     // 오프라인 보상
     int64_t lastLogoutTime_ = 0;  // Unix timestamp (초)

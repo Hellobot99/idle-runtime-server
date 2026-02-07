@@ -214,6 +214,13 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     auto user = userManager_->FindUser(session->GetPlayerId());
     if (!user) return;
 
+    // 이미 게임에 진입한 유저는 중복 처리 방지
+    if (user->IsGameEntered()) {
+        std::cout << "[EnterGame] 중복 진입 요청 무시: " << user->GetPlayerId() << std::endl;
+        return;
+    }
+    user->SetGameEntered(true);
+
     // 유저 객체에 DB 데이터 반영
     user->SetCredits(data.credits);
     user->SetCpuLevel(data.hardware.cpuLevel);
