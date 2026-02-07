@@ -83,6 +83,9 @@ enum PacketId {
   C_CHANGE_CREW_ROLE = 72;    
   S_CHANGE_CREW_ROLE = 73;     // 역할 변경 (간부 임명)
 
+  C_CREW_PENDING_LIST = 74; // 가입 대기 중인 유저 리스트
+  S_CREW_PENDING_LIST = 75;
+
   // [8] 툴 시스템
   C_TOOL_LIST = 80;
   S_TOOL_LIST = 81;
@@ -442,6 +445,19 @@ message C_CrewChat {
   string message = 1;
 }
 
+message CrewPendingInfo {
+  uint64 player_uid = 1;
+  string nickname = 2;
+  int32 level = 3;
+  int32 infamy_level = 4;
+}
+
+message C_CrewPendingList {}
+
+message S_CrewPendingList {
+  repeated CrewPendingInfo pending_list = 1;
+}
+
 // 크루 기부
 message C_CrewDonate { int64 amount = 1; }
 message S_CrewDonate { bool success = 1; string message = 2; int64 my_total_donated = 3; int32 crew_level = 4; int64 crew_exp = 5; }
@@ -455,10 +471,11 @@ message S_CrewInfo {
   int64 crew_exp = 4;
   int64 exp_to_next = 5;
   int64 total_donations = 6;
-  int32 member_count = 7;
-  int32 max_member_count = 8;
-  string notice = 9;
-  CrewBuffInfo buffs = 10;
+  string master_name = 7;
+  int32 member_count = 8;
+  int32 max_member_count = 9;
+  string notice = 10;
+  CrewBuffInfo buffs = 11;
 }
 
 // 크루 버프 정보

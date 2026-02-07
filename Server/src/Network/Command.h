@@ -260,6 +260,16 @@ class UpdateCrewNoticeCommand : public ICommand {
 };
 
 // 12. 크루 역할 변경
+class CrewPendingListCommand : public ICommand {
+   public:
+    CrewPendingListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+// 13. 크루 역할 변경
 class ChangeCrewRoleCommand : public ICommand {
    public:
     ChangeCrewRoleCommand(uint32_t sessionId, uint64_t targetUid, int32_t newRole)

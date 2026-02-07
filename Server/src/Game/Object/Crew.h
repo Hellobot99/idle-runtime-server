@@ -27,6 +27,9 @@ class Crew {
     uint64_t GetLeaderId() const {
         return leaderId_;
     }
+    void SetLeaderId(uint64_t leaderId) {
+        leaderId_ = leaderId;
+    }
     std::string GetNotice() const {
         return notice_;
     }
@@ -92,6 +95,29 @@ class Crew {
         return it->second == Protocol::ROLE_MASTER || it->second == Protocol::ROLE_SUB_MASTER;
     }
 
+    // 가입 신청 관리
+    bool AddPendingRequest(uint64_t playerId) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (pendingRequests_.count(playerId) > 0) return false;
+        pendingRequests_.insert(playerId);
+        return true;
+    }
+
+    void RemovePendingRequest(uint64_t playerId) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        pendingRequests_.erase(playerId);
+    }
+
+    bool HasPendingRequest(uint64_t playerId) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return pendingRequests_.count(playerId) > 0;
+    }
+
+    std::vector<uint64_t> GetPendingRequests() {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return std::vector<uint64_t>(pendingRequests_.begin(), pendingRequests_.end());
+    }
+
     // [핵심] 크루원 전체에게 패킷 전송 (접속한 사람에게만)
     void Broadcast(uint16_t id, const google::protobuf::Message& msg, UserManager* userManager) {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -153,6 +179,7 @@ class Crew {
     std::mutex mutex_;
     std::set<uint64_t> memberIds_;  // 접속 여부 상관없이 모든 멤버의 ID
     std::map<uint64_t, Protocol::CrewRole> memberRoles_;  // 멤버별 역할
+    std::set<uint64_t> pendingRequests_;  // 가입 신청 대기 목록
 
     // 크루 레벨/경험치/기부
     int32_t crewLevel_ = 1;

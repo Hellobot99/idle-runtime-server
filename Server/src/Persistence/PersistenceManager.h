@@ -78,6 +78,7 @@ class PersistenceManager {
     // ===== 크루 관리 =====
     void SaveCrewNotice(int32_t crewId, const std::string& notice);
     void UpdateUserCrewRole(uint64_t userId, int32_t role);
+    void UpdateCrewLeader(int32_t crewId, uint64_t newLeaderUid);
 
     // ===== 업적 시스템 =====
     void SaveAchievement(int64_t userId, int achievementId);

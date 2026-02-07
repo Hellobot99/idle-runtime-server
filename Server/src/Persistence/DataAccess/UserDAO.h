@@ -69,6 +69,7 @@ class UserDAO {
     // ===== 크루 관리 =====
     static bool SaveCrewNotice(sql::Connection* con, int32_t crewId, const std::string& notice);
     static bool UpdateUserCrewRole(sql::Connection* con, uint64_t userId, int32_t role);
+    static bool UpdateCrewLeader(sql::Connection* con, int32_t crewId, uint64_t newLeaderUid);
 
     // ===== 업적 시스템 =====
     static bool LoadUserAchievements(sql::Connection* con, int64_t userId, std::vector<int>& out);

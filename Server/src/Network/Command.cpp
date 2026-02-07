@@ -102,6 +102,10 @@ void ChangeCrewRoleCommand::Execute(GameLogic& logic) {
     logic.ProcessChangeCrewRole(sessionId_, targetUid_, newRole_);
 }
 
+void CrewPendingListCommand::Execute(GameLogic& logic) {
+    logic.ProcessCrewPendingList(sessionId_);
+}
+
 // =============================================================
 // [5] 성장/툴 관련
 // =============================================================

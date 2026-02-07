@@ -286,6 +286,8 @@ EconomySystem::OfflineRewardResult EconomySystem::ProcessOfflineReward(std::shar
     uint64_t offlineCredits = static_cast<uint64_t>(cps * offlineSeconds * efficiency);
 
     if (offlineCredits > 0) {
+        // CPS 온디맨드 타이머를 현재 시각으로 리셋 (중복 지급 방지)
+        user->SetLastCpsCalcTime(GetCurrentTimeMs());
         EarnMoney(user, offlineCredits);
     }
 

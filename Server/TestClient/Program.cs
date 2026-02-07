@@ -49,6 +49,7 @@ class Program
         C_CREW_RANKING = 68, S_CREW_RANKING = 69,
         C_UPDATE_CREW_NOTICE = 70, S_UPDATE_CREW_NOTICE = 71,
         C_CHANGE_CREW_ROLE = 72, S_CHANGE_CREW_ROLE = 73,
+        C_CREW_PENDING_LIST = 74, S_CREW_PENDING_LIST = 75,
 
         // MegaCorp
         C_ENTER_MEGACORP = 120, S_ENTER_MEGACORP = 121,
@@ -116,9 +117,9 @@ class Program
         try
         {
             Console.WriteLine($"[Client] Current Device ID: {_deviceId}");
-            Console.WriteLine("[Client] Connecting to 13.209.47.57:7777...");
+            Console.WriteLine("[Client] Connecting to 127.0.0.1:7777...");
 
-            _client = new TcpClient("13.209.47.57", 7777);
+            _client = new TcpClient("127.0.0.1", 7777);
             _stream = _client.GetStream();
             _isConnected = true;
             Console.WriteLine("[Client] Connected!\n");
@@ -238,6 +239,7 @@ class Program
         Console.WriteLine(" [7] 멤버 추방   [8] 크레딧 기부");
         Console.WriteLine(" [9] 크루 정보   [0] 크루 랭킹");
         Console.WriteLine(" [A] 공지 수정   [B] 역할 변경");
+        Console.WriteLine(" [C] 신청 목록");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
         var key = Console.ReadKey(intercept: true).Key;
@@ -256,6 +258,7 @@ class Program
             case ConsoleKey.D0: SendCrewRanking(); break;
             case ConsoleKey.A: SendUpdateCrewNotice(); break;
             case ConsoleKey.B: SendChangeCrewRole(); break;
+            case ConsoleKey.C: SendCrewPendingList(); break;
         }
     }
 
@@ -494,6 +497,7 @@ class Program
         SendPacket(new C_ChangeCrewRole { TargetUid = uid, NewRole = (CrewRole)role }, (ushort)MsgId.C_CHANGE_CREW_ROLE);
         Console.WriteLine($"[Send] 역할 변경 요청 (UID:{uid}, Role:{role})");
     }
+    static void SendCrewPendingList() { SendPacket(new C_CrewPendingList(), (ushort)MsgId.C_CREW_PENDING_LIST); Console.WriteLine("[Send] 가입 신청 목록 요청"); }
 
     // --- MegaCorp ---
     static void SendEnterMegaCorp()
@@ -727,7 +731,7 @@ class Program
             case MsgId.S_CREW_LIST:
                 var crewList = S_CrewList.Parser.ParseFrom(data);
                 Console.WriteLine($"\n[Crew List] {crewList.Crews.Count}개");
-                foreach (var c in crewList.Crews) Console.WriteLine($"  - [{c.CrewId}] {c.Name} ({c.MemberCount}명)");
+                foreach (var c in crewList.Crews) Console.WriteLine($"  - [{c.CrewId}] {c.Name} | 리더: {c.MasterName} ({c.MemberCount}/{c.MaxMemberCount}명)");
                 break;
             case MsgId.S_JOIN_CREW_REQ:
                 var joinReq = S_JoinCrewReq.Parser.ParseFrom(data);
@@ -756,6 +760,7 @@ class Program
                 var crewInfo = S_CrewInfo.Parser.ParseFrom(data);
                 Console.WriteLine($"\n[CrewInfo] =============================");
                 Console.WriteLine($"  이름: {crewInfo.Name} (ID: {crewInfo.CrewId})");
+                Console.WriteLine($"  리더: {crewInfo.MasterName}");
                 Console.WriteLine($"  레벨: Lv.{crewInfo.CrewLevel} (EXP: {crewInfo.CrewExp}/{crewInfo.ExpToNext})");
                 Console.WriteLine($"  인원: {crewInfo.MemberCount}/{crewInfo.MaxMemberCount}");
                 Console.WriteLine($"  총 기부: {crewInfo.TotalDonations}");
@@ -782,6 +787,12 @@ class Program
             case MsgId.S_CHANGE_CREW_ROLE:
                 var roleRes = S_ChangeCrewRole.Parser.ParseFrom(data);
                 Console.WriteLine(roleRes.Success ? "[Crew] 역할 변경 완료" : $"[Crew] 역할 변경 실패: {roleRes.Message}");
+                break;
+            case MsgId.S_CREW_PENDING_LIST:
+                var pendingList = S_CrewPendingList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[Crew 가입 신청 목록] {pendingList.PendingList.Count}명");
+                foreach (var p in pendingList.PendingList)
+                    Console.WriteLine($"  - UID:{p.PlayerUid} | {p.Nickname} | Lv.{p.Level} | 악명:{p.InfamyLevel}");
                 break;
 
             // MegaCorp

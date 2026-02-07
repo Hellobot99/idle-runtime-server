@@ -121,6 +121,7 @@ class GameLogic {
     void ProcessCrewRanking(uint32_t sessionId);
     void ProcessUpdateCrewNotice(uint32_t sessionId, const std::string& notice);
     void ProcessChangeCrewRole(uint32_t sessionId, uint64_t targetUid, int32_t newRole);
+    void ProcessCrewPendingList(uint32_t sessionId);
 
     // 성장/툴
     void ProcessUpgradeHardware(uint32_t sessionId, int32_t type);

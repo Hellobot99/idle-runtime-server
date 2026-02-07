@@ -149,6 +149,11 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
             if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChangeCrewRoleReq(session, pkt);
             break;
         }
+        case Protocol::PacketId::C_CREW_PENDING_LIST: {
+            Protocol::C_CrewPendingList pkt;
+            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewPendingListReq(session, pkt);
+            break;
+        }
 
         // --- 메가코프 ---
         case Protocol::PacketId::C_ENTER_MEGACORP: {
@@ -519,6 +524,13 @@ void PacketHandler::HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> sessi
     if (session->GetPlayerId() == 0) return;
     auto cmd = std::make_unique<ChangeCrewRoleCommand>(session->GetSessionId(), pkt.target_uid(),
                                                        static_cast<int32_t>(pkt.new_role()));
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleCrewPendingListReq(std::shared_ptr<ClientSession> session,
+                                             const Protocol::C_CrewPendingList& pkt) {
+    if (session->GetPlayerId() == 0) return;
+    auto cmd = std::make_unique<CrewPendingListCommand>(session->GetSessionId());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 

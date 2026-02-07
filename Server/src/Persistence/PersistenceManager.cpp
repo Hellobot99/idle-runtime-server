@@ -470,6 +470,10 @@ void PersistenceManager::UpdateUserCrewRole(uint64_t userId, int32_t role) {
     PushTask([userId, role](sql::Connection* con) { UserDAO::UpdateUserCrewRole(con, userId, role); });
 }
 
+void PersistenceManager::UpdateCrewLeader(int32_t crewId, uint64_t newLeaderUid) {
+    PushTask([crewId, newLeaderUid](sql::Connection* con) { UserDAO::UpdateCrewLeader(con, crewId, newLeaderUid); });
+}
+
 // =============================================================
 // 업적 시스템
 // =============================================================

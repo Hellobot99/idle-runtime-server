@@ -81,6 +81,8 @@ void GameLogic::Run() {
 
     // [Time] 1. 시간 측정을 위한 변수 초기화 (고해상도 시계)
     auto lastTime = std::chrono::steady_clock::now();
+    float expSyncTimer = 0.0f;
+    const float EXP_SYNC_INTERVAL = 30.0f;
 
     while (running_) {
         // [Time] 2. Delta Time (dt) 계산: 지난 프레임부터 흐른 시간(초 단위)
@@ -116,6 +118,24 @@ void GameLogic::Run() {
         // 월드 이벤트 시스템: 이벤트 스케줄링 및 만료 체크
         if (worldEventSystem_) {
             worldEventSystem_->Update(dt, *userManager_);
+        }
+
+        // 경험치 동기화: 30초마다 클라이언트에 현재 경험치 전송
+        expSyncTimer += dt;
+        if (expSyncTimer >= EXP_SYNC_INTERVAL) {
+            expSyncTimer = 0.0f;
+            for (auto& [id, user] : userManager_->GetUsers()) {
+                Protocol::S_PlayerInfo info;
+                info.set_player_uid(user->GetPlayerId());
+                info.set_nickname(user->GetNickname());
+                info.set_credits(user->GetCredits());
+                info.set_level(user->GetLevel());
+                info.set_exp(user->GetExp());
+                info.set_cpu_level(user->GetCpuLevel());
+                info.set_ram_level(user->GetRamLevel());
+                info.set_network_level(user->GetNetworkLevel());
+                user->Send(Protocol::PacketId::S_PLAYER_INFO, info);
+            }
         }
     }
 }
@@ -285,7 +305,6 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
             offlinePkt.set_message("Welcome back! " + timeMsg + " offline.");
             user->Send(Protocol::PacketId::S_OFFLINE_REWARD, offlinePkt);
         }
-        economySystem_->ApplyAccumulatedCredits(user);
     }
 
     // 응답 패킷 생성 (S_PLAYER_INFO)
@@ -566,6 +585,7 @@ void GameLogic::ProcessCrewList(uint32_t sessionId, const std::string& keyword) 
             }
             crewInfo->set_master_name(leaderName);
             crewInfo->set_member_count(crew->GetMemberCount());
+            crewInfo->set_max_member_count(crew->GetMaxMemberCount());
             crewInfo->set_notice(crew->GetNotice());
         }
     }
@@ -589,9 +609,39 @@ void GameLogic::ProcessJoinCrewReq(uint32_t sessionId, int32_t crewId) {
         return;
     }
 
+    if (user->GetCrewId() != 0) {
+        res.set_success(false);
+        res.set_message("이미 크루에 소속되어 있습니다.");
+        user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
+        return;
+    }
+
+    if (crew->IsMember(user->GetPlayerId())) {
+        res.set_success(false);
+        res.set_message("이미 해당 크루의 멤버입니다.");
+        user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
+        return;
+    }
+
+    if (!crew->AddPendingRequest(user->GetPlayerId())) {
+        res.set_success(false);
+        res.set_message("이미 가입 신청 중입니다.");
+        user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
+        return;
+    }
+
     res.set_success(true);
     res.set_message("가입 신청을 보냈습니다. (길드장의 승인을 기다리세요)");
     user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
+
+    // 크루장에게 알림
+    auto leader = userManager_->FindUser(crew->GetLeaderId());
+    if (leader) {
+        Protocol::S_Notice notice;
+        notice.set_notice_text("[크루] " + user->GetNickname() + "님이 가입을 신청했습니다.");
+        notice.set_notice_type(3);  // 3 = Crew Notice
+        leader->Send(Protocol::PacketId::S_NOTICE, notice);
+    }
 }
 
 void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bool isAccept) {
@@ -614,6 +664,19 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
         return;
     }
 
+    // pending 목록에 없으면 거부
+    if (!crew->HasPendingRequest(targetUid)) {
+        Protocol::S_JoinCrewAccept res;
+        res.set_success(false);
+        res.set_is_accept(false);
+        res.set_target_nickname("");
+        masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+        return;
+    }
+
+    // pending에서 제거
+    crew->RemovePendingRequest(targetUid);
+
     if (isAccept) {
         if (crew->GetMemberCount() >= crew->GetMaxMemberCount()) {
             Protocol::S_JoinCrewAccept res;
@@ -634,12 +697,33 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
             res.set_success(true);
             res.set_is_accept(true);
             res.set_target_nickname(targetUser->GetNickname());
-            targetUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+            masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
+
+            // 가입된 유저에게도 알림
+            Protocol::S_Notice notice;
+            notice.set_notice_text("[크루] " + crew->GetName() + " 크루에 가입되었습니다!");
+            notice.set_notice_type(3);
+            targetUser->Send(Protocol::PacketId::S_NOTICE, notice);
 
             if (achievementSystem_) {
                 achievementSystem_->OnEvent(targetUser, "ON_CREW_JOIN");
             }
         }
+    } else {
+        // 거절 시 신청자에게 알림
+        auto targetUser = userManager_->FindUser(targetUid);
+        if (targetUser) {
+            Protocol::S_Notice notice;
+            notice.set_notice_text("[크루] " + crew->GetName() + " 크루 가입이 거절되었습니다.");
+            notice.set_notice_type(3);
+            targetUser->Send(Protocol::PacketId::S_NOTICE, notice);
+        }
+
+        Protocol::S_JoinCrewAccept res;
+        res.set_success(true);
+        res.set_is_accept(false);
+        res.set_target_nickname(targetUser ? targetUser->GetNickname() : "");
+        masterUser->Send(Protocol::PacketId::S_JOIN_CREW_ACCEPT, res);
     }
 }
 
@@ -730,6 +814,63 @@ void GameLogic::ProcessLeaveCrew(uint32_t sessionId) {
     if (!crew) return;
 
     uint64_t playerId = user->GetPlayerId();
+    bool isLeader = (crew->GetLeaderId() == playerId);
+
+    // 리더 탈퇴 처리
+    if (isLeader) {
+        auto memberIds = crew->GetMemberIds();
+
+        // 혼자 남은 경우: 크루 해산
+        if (memberIds.size() <= 1) {
+            crew->RemoveMember(playerId);
+            user->SetCrewId(0);
+            PersistenceManager::Instance().RemoveCrewMember(playerId);
+            crewManager_->RemoveCrew(crewId);
+
+            Protocol::S_LeaveCrew res;
+            res.set_success(true);
+            res.set_message("크루가 해산되었습니다.");
+            user->Send(Protocol::PacketId::S_LEAVE_CREW, res);
+            return;
+        }
+
+        // 자동 위임: 부리더 우선, 없으면 일반 멤버
+        uint64_t newLeaderId = 0;
+
+        // 1) 부리더 찾기
+        for (uint64_t memberId : memberIds) {
+            if (memberId == playerId) continue;
+            if (crew->GetMemberRole(memberId) == Protocol::ROLE_SUB_MASTER) {
+                newLeaderId = memberId;
+                break;
+            }
+        }
+
+        // 2) 부리더 없으면 아무 멤버
+        if (newLeaderId == 0) {
+            for (uint64_t memberId : memberIds) {
+                if (memberId == playerId) continue;
+                newLeaderId = memberId;
+                break;
+            }
+        }
+
+        // 리더 위임
+        crew->SetLeaderId(newLeaderId);
+        crew->SetMemberRole(newLeaderId, Protocol::ROLE_MASTER);
+        PersistenceManager::Instance().UpdateCrewLeader(crewId, newLeaderId);
+        PersistenceManager::Instance().UpdateUserCrewRole(newLeaderId, Protocol::ROLE_MASTER);
+
+        // 새 리더에게 알림
+        auto newLeaderUser = userManager_->FindUser(newLeaderId);
+        if (newLeaderUser) {
+            Protocol::S_Notice notice;
+            notice.set_notice_text("크루장이 탈퇴하여 당신이 새로운 크루장이 되었습니다.");
+            newLeaderUser->Send(Protocol::PacketId::S_NOTICE, notice);
+        }
+    }
+
+    // 공통: 탈퇴 처리
     crew->RemoveMember(playerId);
     user->SetCrewId(0);
     PersistenceManager::Instance().RemoveCrewMember(playerId);
@@ -834,6 +975,14 @@ void GameLogic::ProcessCrewInfo(uint32_t sessionId) {
     res.set_crew_exp(crew->GetCrewExp());
     res.set_exp_to_next(crew->GetExpToNext());
     res.set_total_donations(crew->GetTotalDonations());
+
+    std::string masterName = "Unknown";
+    auto leaderUser = userManager_->FindUser(crew->GetLeaderId());
+    if (leaderUser) {
+        masterName = leaderUser->GetNickname();
+    }
+    res.set_master_name(masterName);
+
     res.set_member_count(crew->GetMemberCount());
     res.set_max_member_count(crew->GetMaxMemberCount());
     res.set_notice(crew->GetNotice());
@@ -982,6 +1131,34 @@ void GameLogic::ProcessChangeCrewRole(uint32_t sessionId, uint64_t targetUid, in
     res.set_success(true);
     res.set_message("역할이 " + roleName + "(으)로 변경되었습니다.");
     user->Send(Protocol::PacketId::S_CHANGE_CREW_ROLE, res);
+}
+
+void GameLogic::ProcessCrewPendingList(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    int32_t crewId = user->GetCrewId();
+    auto crew = crewManager_->GetCrew(crewId);
+    if (!crew) return;
+
+    if (!crew->IsLeaderOrSubMaster(user->GetPlayerId())) return;
+
+    Protocol::S_CrewPendingList res;
+    auto pendingIds = crew->GetPendingRequests();
+    for (uint64_t pid : pendingIds) {
+        auto pendingUser = userManager_->FindUser(pid);
+        if (pendingUser) {
+            auto* info = res.add_pending_list();
+            info->set_player_uid(pendingUser->GetPlayerId());
+            info->set_nickname(pendingUser->GetNickname());
+            info->set_level(pendingUser->GetLevel());
+            info->set_infamy_level(pendingUser->GetInfamyLevel());
+        }
+    }
+    user->Send(Protocol::PacketId::S_CREW_PENDING_LIST, res);
 }
 
 // =============================================================

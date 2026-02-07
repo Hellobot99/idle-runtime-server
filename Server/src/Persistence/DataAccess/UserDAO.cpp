@@ -848,6 +848,22 @@ bool UserDAO::UpdateUserCrewRole(sql::Connection* con, uint64_t userId, int32_t 
     }
 }
 
+bool UserDAO::UpdateCrewLeader(sql::Connection* con, int32_t crewId, uint64_t newLeaderUid) {
+    if (!con) return false;
+
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE crews SET leader_uid = ? WHERE id = ?"));
+        pstmt->setUInt64(1, newLeaderUid);
+        pstmt->setInt(2, crewId);
+        pstmt->executeUpdate();
+        return true;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] UpdateCrewLeader Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
 // ===== 업적 시스템 =====
 
 bool UserDAO::LoadUserAchievements(sql::Connection* con, int64_t userId, std::vector<int>& out) {
