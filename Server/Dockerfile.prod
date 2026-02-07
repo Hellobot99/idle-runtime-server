@@ -33,6 +33,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libhiredis0.14 \
     libmysqlcppconn7v5 \
     libcurl4 \
+    ca-certificates \
     default-mysql-client \
     && rm -rf /var/lib/apt/lists/*
 
