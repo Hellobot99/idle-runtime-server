@@ -52,6 +52,12 @@ class DataManager {
         return achievements_;
     }
 
+    // 월드 이벤트 데이터 조회
+    const WorldEventData* GetWorldEvent(int eventType);
+    const std::vector<WorldEventData>& GetAllWorldEvents() {
+        return worldEvents_;
+    }
+
    private:
     DataManager() = default;
     ~DataManager() = default;
@@ -65,6 +71,7 @@ class DataManager {
     void LoadExpFile(const std::string& path);
     void LoadSkillTreeFile(const std::string& path);
     void LoadAchievementFile(const std::string& path);
+    void LoadWorldEventFile(const std::string& path);
 
     int GetKey(int type, int level);
 
@@ -89,4 +96,8 @@ class DataManager {
     // 트리거별 업적 ID 목록 (빠른 조회용)
     std::unordered_map<std::string, std::vector<int>> achievementsByTrigger_;
     static inline const std::vector<int> emptyAchievementList_;
+
+    // 7. 월드 이벤트 데이터
+    std::vector<WorldEventData> worldEvents_;
+    std::map<int, size_t> worldEventIndex_;  // eventType -> worldEvents_ 인덱스
 };

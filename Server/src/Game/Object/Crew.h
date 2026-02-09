@@ -15,6 +15,7 @@ class Crew {
         // 생성 시 리더는 자동으로 멤버에 추가
         memberIds_.insert(leaderId);
         memberRoles_[leaderId] = Protocol::ROLE_MASTER;
+        memberInfoCache_[leaderId] = {leaderId, "", 0, 0};
     }
     ~Crew() = default;
 
@@ -43,11 +44,21 @@ class Crew {
         notice_ = notice;
     }
 
+    // 멤버 캐시 정보
+    struct MemberInfo {
+        uint64_t playerId;
+        std::string nickname;
+        int32_t level = 0;
+        int32_t infamyLevel = 0;
+    };
+
     // 멤버 추가 (가입)
-    void AddMember(uint64_t playerId, Protocol::CrewRole role = Protocol::ROLE_MEMBER) {
+    void AddMember(uint64_t playerId, Protocol::CrewRole role = Protocol::ROLE_MEMBER,
+                   const std::string& nickname = "", int32_t level = 0, int32_t infamyLevel = 0) {
         std::lock_guard<std::mutex> lock(mutex_);
         memberIds_.insert(playerId);
         memberRoles_[playerId] = role;
+        memberInfoCache_[playerId] = {playerId, nickname, level, infamyLevel};
     }
 
     // 멤버 제거 (탈퇴/추방)
@@ -55,6 +66,26 @@ class Crew {
         std::lock_guard<std::mutex> lock(mutex_);
         memberIds_.erase(playerId);
         memberRoles_.erase(playerId);
+        memberInfoCache_.erase(playerId);
+    }
+
+    // 멤버 캐시 업데이트 (레벨업/닉변 시)
+    void UpdateMemberInfo(uint64_t playerId, const std::string& nickname, int32_t level, int32_t infamyLevel) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        auto it = memberInfoCache_.find(playerId);
+        if (it != memberInfoCache_.end()) {
+            it->second.nickname = nickname;
+            it->second.level = level;
+            it->second.infamyLevel = infamyLevel;
+        }
+    }
+
+    // 멤버 캐시 가져오기
+    MemberInfo GetMemberInfo(uint64_t playerId) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        auto it = memberInfoCache_.find(playerId);
+        if (it != memberInfoCache_.end()) return it->second;
+        return {playerId, "", 0, 0};
     }
 
     // 멤버인지 확인
@@ -198,6 +229,7 @@ class Crew {
     std::mutex mutex_;
     std::set<uint64_t> memberIds_;  // 접속 여부 상관없이 모든 멤버의 ID
     std::map<uint64_t, Protocol::CrewRole> memberRoles_;  // 멤버별 역할
+    std::map<uint64_t, MemberInfo> memberInfoCache_;  // 멤버 정보 캐시 (오프라인 포함)
     std::map<uint64_t, PendingInfo> pendingRequests_;  // 가입 신청 대기 목록
 
     // 크루 레벨/경험치/기부

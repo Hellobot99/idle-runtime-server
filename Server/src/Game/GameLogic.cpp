@@ -130,6 +130,15 @@ void GameLogic::Run() {
                     economySystem_->ApplyAccumulatedCredits(user);
                 }
 
+                // 크루 멤버 캐시 갱신 (온라인 유저의 최신 레벨/닉네임)
+                if (user->GetCrewId() > 0 && crewManager_) {
+                    auto crew = crewManager_->GetCrew(user->GetCrewId());
+                    if (crew) {
+                        crew->UpdateMemberInfo(user->GetPlayerId(), user->GetNickname(),
+                                               user->GetLevel(), user->GetInfamyLevel());
+                    }
+                }
+
                 Protocol::S_PlayerInfo info;
                 info.set_player_uid(user->GetPlayerId());
                 info.set_nickname(user->GetNickname());
@@ -698,16 +707,39 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
             return;
         }
 
+        // PendingInfo에서 캐시 정보 가져오기
+        auto pendingInfo = crew->GetMemberInfo(targetUid);  // 없으면 빈 값
+        // PendingRequests에 저장된 정보 활용
+        auto pendingList = crew->GetPendingRequests();
+        std::string cachedNick;
+        int32_t cachedLevel = 0;
+        int32_t cachedInfamy = 0;
+        for (const auto& p : pendingList) {
+            if (p.playerId == targetUid) {
+                cachedNick = p.nickname;
+                cachedLevel = p.level;
+                cachedInfamy = p.infamyLevel;
+                break;
+            }
+        }
+
+        // 온라인이면 최신 정보 사용
+        auto targetUser = userManager_->FindUser(targetUid);
+        std::string targetNickname = cachedNick.empty() ? "Unknown" : cachedNick;
+        int32_t targetLevel = cachedLevel;
+        int32_t targetInfamy = cachedInfamy;
+        if (targetUser) {
+            targetNickname = targetUser->GetNickname();
+            targetLevel = targetUser->GetLevel();
+            targetInfamy = targetUser->GetInfamyLevel();
+        }
+
         // 크루 가입 처리 (오프라인이어도 수행)
-        crew->AddMember(targetUid);
+        crew->AddMember(targetUid, Protocol::ROLE_MEMBER, targetNickname, targetLevel, targetInfamy);
         PersistenceManager::Instance().UpdateUserCrewId(targetUid, crewId);
 
-        // 온라인이면 메모리도 갱신 + 알림
-        auto targetUser = userManager_->FindUser(targetUid);
-        std::string targetNickname = "Unknown";
         if (targetUser) {
             targetUser->SetCrewId(crewId);
-            targetNickname = targetUser->GetNickname();
 
             Protocol::S_Notice notice;
             notice.set_notice_text("[크루] " + crew->GetName() + " 크루에 가입되었습니다!");
@@ -757,20 +789,25 @@ void GameLogic::ProcessCrewMemberList(uint32_t sessionId) {
 
     auto memberIds = crew->GetMemberIds();
     for (uint64_t memberId : memberIds) {
-        auto* memberInfo = res.add_members();
-        memberInfo->set_player_uid(memberId);
-        memberInfo->set_role(crew->GetMemberRole(memberId));
+        auto* memberProto = res.add_members();
+        memberProto->set_player_uid(memberId);
+        memberProto->set_role(crew->GetMemberRole(memberId));
 
+        // 캐시에서 기본 정보 가져오기
+        auto cached = crew->GetMemberInfo(memberId);
+        memberProto->set_infamy_level(cached.infamyLevel);
+
+        // 온라인이면 최신 정보 사용, 오프라인이면 캐시 사용
         auto memberUser = userManager_->FindUser(memberId);
         if (memberUser) {
-            memberInfo->set_nickname(memberUser->GetNickname());
-            memberInfo->set_is_online(true);
-            memberInfo->set_level(memberUser->GetLevel());
-            memberInfo->set_infamy_level(memberUser->GetInfamyLevel());
+            memberProto->set_nickname(memberUser->GetNickname());
+            memberProto->set_is_online(true);
+            memberProto->set_level(memberUser->GetLevel());
+            memberProto->set_infamy_level(memberUser->GetInfamyLevel());
         } else {
-            memberInfo->set_nickname("Offline User");
-            memberInfo->set_is_online(false);
-            memberInfo->set_level(0);
+            memberProto->set_nickname(cached.nickname);
+            memberProto->set_is_online(false);
+            memberProto->set_level(cached.level);
         }
     }
 
@@ -1564,7 +1601,6 @@ void GameLogic::ProcessWorldEventInfo(uint32_t sessionId) {
         data->set_event_name(event.eventName);
         data->set_description(event.description);
         data->set_credit_multiplier(event.creditMultiplier);
-        data->set_drop_rate_multiplier(event.dropRateMultiplier);
 
         auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(now - event.startTime).count();
         int32_t remaining = event.durationSeconds - static_cast<int32_t>(elapsed);

@@ -10,19 +10,13 @@ class UserManager;
 
 class WorldEventSystem {
    public:
-    // 이벤트 타입
-    static constexpr int32_t EVENT_SECURITY_SWEEP = 0;   // 보안 소탕 (효율 감소)
-    static constexpr int32_t EVENT_VULNERABILITY = 1;     // 취약점 발견 (보상 증가)
-    static constexpr int32_t EVENT_SPECIAL = 2;           // 특별 이벤트 (테마 보너스)
-
-    // 이벤트 데이터
+    // 이벤트 데이터 (활성 이벤트 인스턴스)
     struct EventData {
         int32_t eventId = 0;
         int32_t eventType = 0;
         std::string eventName;
         std::string description;
         double creditMultiplier = 1.0;
-        double dropRateMultiplier = 1.0;
         int32_t durationSeconds = 0;
         std::chrono::steady_clock::time_point startTime;
     };
@@ -39,9 +33,6 @@ class WorldEventSystem {
     // 현재 크레딧 배율 (모든 활성 이벤트 합산)
     double GetCreditMultiplier() const;
 
-    // 현재 드랍률 배율 (모든 활성 이벤트 합산)
-    double GetDropRateMultiplier() const;
-
    private:
     // 새 이벤트 발동
     void StartEvent(int32_t eventType, UserManager& userMgr);
@@ -51,6 +42,9 @@ class WorldEventSystem {
 
     // 다음 이벤트까지 대기 시간 결정
     void ScheduleNextEvent();
+
+    // 가중치 기반 이벤트 타입 선택
+    int32_t PickRandomEventType();
 
     // 남은 시간(초) 계산
     int32_t GetRemainingSeconds(const EventData& event) const;

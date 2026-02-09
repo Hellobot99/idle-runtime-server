@@ -4,6 +4,8 @@
 #include <iostream>
 
 #include "../../Gen/Protocol.pb.h"
+#include "Config/ConfigManager.h"
+#include "../DataManager.h"
 #include "../Object/UserManager.h"
 
 // ============================================================
@@ -11,6 +13,9 @@
 // ============================================================
 
 void WorldEventSystem::Update(float dt, UserManager& userMgr) {
+    // 데이터 시트에 이벤트가 없으면 동작하지 않음
+    if (DataManager::Instance().GetAllWorldEvents().empty()) return;
+
     // 1. 만료된 이벤트 정리
     CheckExpiredEvents(userMgr);
 
@@ -22,20 +27,7 @@ void WorldEventSystem::Update(float dt, UserManager& userMgr) {
     scheduleTimer_ += dt;
 
     if (scheduled_ && scheduleTimer_ >= nextEventDelay_) {
-        // 이벤트 타입 랜덤 결정
-        // 보안 소탕(40%), 취약점 발견(40%), 특별 이벤트(20%)
-        std::uniform_int_distribution<int> typeDist(1, 100);
-        int roll = typeDist(rng_);
-
-        int32_t eventType;
-        if (roll <= 40) {
-            eventType = EVENT_SECURITY_SWEEP;
-        } else if (roll <= 80) {
-            eventType = EVENT_VULNERABILITY;
-        } else {
-            eventType = EVENT_SPECIAL;
-        }
-
+        int32_t eventType = PickRandomEventType();
         StartEvent(eventType, userMgr);
 
         scheduled_ = false;
@@ -44,51 +36,57 @@ void WorldEventSystem::Update(float dt, UserManager& userMgr) {
 }
 
 // ============================================================
+// 가중치 기반 이벤트 타입 선택
+// ============================================================
+
+int32_t WorldEventSystem::PickRandomEventType() {
+    const auto& events = DataManager::Instance().GetAllWorldEvents();
+
+    // 총 가중치 계산
+    int totalWeight = 0;
+    for (const auto& ev : events) {
+        totalWeight += ev.weight;
+    }
+
+    if (totalWeight <= 0) return events[0].eventType;
+
+    std::uniform_int_distribution<int> dist(1, totalWeight);
+    int roll = dist(rng_);
+
+    int cumulative = 0;
+    for (const auto& ev : events) {
+        cumulative += ev.weight;
+        if (roll <= cumulative) {
+            return ev.eventType;
+        }
+    }
+
+    return events.back().eventType;
+}
+
+// ============================================================
 // 이벤트 발동
 // ============================================================
 
 void WorldEventSystem::StartEvent(int32_t eventType, UserManager& userMgr) {
+    const WorldEventData* eventData = DataManager::Instance().GetWorldEvent(eventType);
+    if (!eventData) {
+        std::cerr << "[WorldEvent] Unknown event type: " << eventType << std::endl;
+        return;
+    }
+
     EventData event;
     event.eventId = nextEventId_++;
     event.eventType = eventType;
     event.startTime = std::chrono::steady_clock::now();
+    event.eventName = eventData->name;
+    event.description = eventData->description;
+    event.creditMultiplier = eventData->creditMultiplier;
 
-    switch (eventType) {
-        case EVENT_SECURITY_SWEEP:
-            event.eventName = "Security Sweep";
-            event.description = "System security scan in progress. Efficiency reduced.";
-            event.creditMultiplier = 0.5;
-            event.dropRateMultiplier = 0.7;
-            // 1~2시간 → 테스트 편의상 60~120초
-            {
-                std::uniform_int_distribution<int> dur(60, 120);
-                event.durationSeconds = dur(rng_);
-            }
-            break;
-
-        case EVENT_VULNERABILITY:
-            event.eventName = "Vulnerability Found";
-            event.description = "MainFrame firewall compromised! Double credits!";
-            event.creditMultiplier = 2.0;
-            event.dropRateMultiplier = 1.5;
-            // 10~30분 → 테스트 편의상 30~60초
-            {
-                std::uniform_int_distribution<int> dur(30, 60);
-                event.durationSeconds = dur(rng_);
-            }
-            break;
-
-        case EVENT_SPECIAL:
-            event.eventName = "Special Operation";
-            event.description = "Special event active! Bonus rewards for all hackers!";
-            event.creditMultiplier = 1.5;
-            event.dropRateMultiplier = 2.0;
-            // 테스트: 45~90초
-            {
-                std::uniform_int_distribution<int> dur(45, 90);
-                event.durationSeconds = dur(rng_);
-            }
-            break;
+    // 지속 시간: minDuration ~ maxDuration 랜덤
+    {
+        std::uniform_int_distribution<int> dur(eventData->minDuration, eventData->maxDuration);
+        event.durationSeconds = dur(rng_);
     }
 
     // 활성 목록에 추가
@@ -105,22 +103,9 @@ void WorldEventSystem::StartEvent(int32_t eventType, UserManager& userMgr) {
     data->set_event_name(event.eventName);
     data->set_description(event.description);
     data->set_credit_multiplier(event.creditMultiplier);
-    data->set_drop_rate_multiplier(event.dropRateMultiplier);
     data->set_remaining_seconds(event.durationSeconds);
 
-    std::string alertMsg;
-    switch (eventType) {
-        case EVENT_SECURITY_SWEEP:
-            alertMsg = "[ALERT] Security sweep initiated! Lay low!";
-            break;
-        case EVENT_VULNERABILITY:
-            alertMsg = "[ALERT] MainFrame firewall compromised! Double credits!";
-            break;
-        case EVENT_SPECIAL:
-            alertMsg = "[ALERT] Special operation active! Move in NOW!";
-            break;
-    }
-    pkt.set_alert_message(alertMsg);
+    pkt.set_alert_message("[ALERT] " + event.eventName + " has started!");
 
     userMgr.Broadcast(Protocol::PacketId::S_WORLD_EVENT_START, pkt);
 }
@@ -158,12 +143,14 @@ void WorldEventSystem::CheckExpiredEvents(UserManager& userMgr) {
 }
 
 // ============================================================
-// 다음 이벤트 스케줄링
+// 다음 이벤트 스케줄링 (config.ini에서 간격 읽기)
 // ============================================================
 
 void WorldEventSystem::ScheduleNextEvent() {
-    // 다음 이벤트까지 60~180초 (테스트용 짧은 간격)
-    std::uniform_int_distribution<int> dist(60, 180);
+    int minInterval = ConfigManager::Instance().GetMinEventInterval();
+    int maxInterval = ConfigManager::Instance().GetMaxEventInterval();
+
+    std::uniform_int_distribution<int> dist(minInterval, maxInterval);
     nextEventDelay_ = static_cast<float>(dist(rng_));
     scheduleTimer_ = 0.0f;
     scheduled_ = true;
@@ -185,17 +172,6 @@ double WorldEventSystem::GetCreditMultiplier() const {
     double multiplier = 1.0;
     for (const auto& event : activeEvents_) {
         multiplier *= event.creditMultiplier;
-    }
-    return multiplier;
-}
-
-double WorldEventSystem::GetDropRateMultiplier() const {
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (activeEvents_.empty()) return 1.0;
-
-    double multiplier = 1.0;
-    for (const auto& event : activeEvents_) {
-        multiplier *= event.dropRateMultiplier;
     }
     return multiplier;
 }

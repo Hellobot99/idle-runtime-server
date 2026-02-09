@@ -34,15 +34,14 @@ void CrewManager::Initialize() {
             crew->SetCrewExp(crewData.crewExp);
             crew->SetTotalDonations(crewData.totalDonations);
 
-            // 멤버 추가 (리더는 생성자에서 자동 추가되므로, 나머지 멤버들만 추가)
-            for (uint64_t memberId : crewData.memberIds) {
-                if (memberId != crewData.leaderId) {
-                    auto roleIt = crewData.memberRoles.find(memberId);
-                    Protocol::CrewRole role = Protocol::ROLE_MEMBER;
-                    if (roleIt != crewData.memberRoles.end()) {
-                        role = static_cast<Protocol::CrewRole>(roleIt->second);
-                    }
-                    crew->AddMember(memberId, role);
+            // 멤버 추가 (리더는 생성자에서 자동 추가되므로 캐시만 갱신)
+            for (const auto& member : crewData.members) {
+                if (member.playerId == crewData.leaderId) {
+                    // 리더는 이미 추가됨, 캐시만 업데이트
+                    crew->UpdateMemberInfo(member.playerId, member.nickname, member.level, member.infamyLevel);
+                } else {
+                    crew->AddMember(member.playerId, static_cast<Protocol::CrewRole>(member.role),
+                                    member.nickname, member.level, member.infamyLevel);
                 }
             }
 
@@ -96,7 +95,11 @@ void CrewManager::CreateCrew(const std::string& name, uint64_t leaderId, const s
                 newCrew->SetNotice(notice);
                 if (userManager) {
                     auto leaderUser = userManager->FindUser(leaderId);
-                    if (leaderUser) newCrew->SetLeaderName(leaderUser->GetNickname());
+                    if (leaderUser) {
+                        newCrew->SetLeaderName(leaderUser->GetNickname());
+                        newCrew->UpdateMemberInfo(leaderId, leaderUser->GetNickname(),
+                                                  leaderUser->GetLevel(), leaderUser->GetInfamyLevel());
+                    }
                 }
                 crews_[newCrewId] = newCrew;
             }

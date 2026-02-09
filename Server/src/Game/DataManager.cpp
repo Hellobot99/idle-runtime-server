@@ -57,6 +57,7 @@ void DataManager::Initialize() {
     LoadExpFile("Server/data/exp.csv");
     LoadSkillTreeFile("Server/data/skilltree.csv");
     LoadAchievementFile("Server/data/achievement.csv");
+    LoadWorldEventFile("Server/data/worldevent.csv");
 
     // 3. 데이터 검증
     if (!Validate()) {
@@ -100,6 +101,12 @@ bool DataManager::Validate() const {
     // 6. 업적 검증
     if (achievements_.empty()) {
         std::cerr << "[DataManager] WARNING: No Achievements loaded!" << std::endl;
+        isValid = false;
+    }
+
+    // 7. 월드 이벤트 검증
+    if (worldEvents_.empty()) {
+        std::cerr << "[DataManager] WARNING: No World Events loaded!" << std::endl;
         isValid = false;
     }
 
@@ -410,4 +417,54 @@ const std::vector<int>& DataManager::GetAchievementsByTrigger(const std::string&
     auto it = achievementsByTrigger_.find(trigger);
     if (it != achievementsByTrigger_.end()) return it->second;
     return emptyAchievementList_;
+}
+
+// 월드 이벤트 로딩
+void DataManager::LoadWorldEventFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 헤더 스킵
+
+    int lineNum = 1;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        auto row = ParseCSVLine(line);
+
+        // 컬럼: [0]EventType, [1]Name, [2]Description, [3]CreditMultiplier,
+        //        [4]MinDuration, [5]MaxDuration, [6]Weight
+        if (row.size() >= 7) {
+            try {
+                WorldEventData data;
+                data.eventType = std::stoi(row[0]);
+                data.name = row[1];
+                data.description = row[2];
+                data.creditMultiplier = std::stod(row[3]);
+                data.minDuration = std::stoi(row[4]);
+                data.maxDuration = std::stoi(row[5]);
+                data.weight = std::stoi(row[6]);
+
+                worldEventIndex_[data.eventType] = worldEvents_.size();
+                worldEvents_.push_back(data);
+            } catch (const std::exception& e) {
+                std::cerr << "[WorldEvent] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[WorldEvent] Invalid column count at line " << lineNum << ": expected 7, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+const WorldEventData* DataManager::GetWorldEvent(int eventType) {
+    auto it = worldEventIndex_.find(eventType);
+    if (it != worldEventIndex_.end()) return &worldEvents_[it->second];
+    return nullptr;
 }

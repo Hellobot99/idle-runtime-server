@@ -230,6 +230,17 @@ struct AchievementData {
     int64_t rewardValue;       // 보상 수량
 };
 
+// 월드 이벤트 데이터
+struct WorldEventData {
+    int32_t eventType;              // 이벤트 타입 (0, 1, 2, ...)
+    std::string name;               // 이벤트 이름
+    std::string description;        // 설명
+    double creditMultiplier = 1.0;  // 크레딧 배율
+    int32_t minDuration = 600;      // 최소 지속 시간 (초)
+    int32_t maxDuration = 1200;     // 최대 지속 시간 (초)
+    int32_t weight = 1;             // 발생 가중치 (확률)
+};
+
 // 로그 데이터
 struct ChatLog {
     int64_t sessionId;
@@ -247,14 +258,21 @@ struct PendingRequestData {
     int32_t infamyLevel = 0;
 };
 
+struct CrewMemberData {
+    uint64_t playerId;
+    std::string nickname;
+    int32_t level = 0;
+    int32_t infamyLevel = 0;
+    int32_t role = 1;  // CrewRole
+};
+
 struct CrewData {
     int32_t crewId;
     std::string name;
     uint64_t leaderId;
     std::string leaderName;
     std::string notice;
-    std::vector<uint64_t> memberIds;
-    std::map<uint64_t, int32_t> memberRoles;  // memberId -> CrewRole
+    std::vector<CrewMemberData> members;
     std::vector<PendingRequestData> pendingRequests;
     int32_t crewLevel = 1;
     int64_t crewExp = 0;

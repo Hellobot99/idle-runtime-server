@@ -363,17 +363,22 @@ std::vector<CrewData> UserDAO::LoadAllCrews(sql::Connection* con) {
             crew.crewExp = res->getInt64("crew_exp");
             crew.totalDonations = res->getInt64("total_donations");
 
-            // 2. 이 크루에 속한 모든 멤버 ID + 역할 가져오기
+            // 2. 이 크루에 속한 모든 멤버 정보 가져오기
             std::unique_ptr<sql::PreparedStatement> pstmtMembers(
-                con->prepareStatement("SELECT id, IFNULL(crew_role, 1) as crew_role FROM users WHERE crew_id = ?"));
+                con->prepareStatement("SELECT id, IFNULL(username, '') as username, "
+                                      "IFNULL(level, 1) as level, IFNULL(infamy_level, 0) as infamy_level, "
+                                      "IFNULL(crew_role, 1) as crew_role FROM users WHERE crew_id = ?"));
             pstmtMembers->setInt(1, crew.crewId);
             std::unique_ptr<sql::ResultSet> resMembers(pstmtMembers->executeQuery());
 
             while (resMembers->next()) {
-                uint64_t memberId = resMembers->getUInt64("id");
-                int32_t role = resMembers->getInt("crew_role");
-                crew.memberIds.push_back(memberId);
-                crew.memberRoles[memberId] = role;
+                CrewMemberData member;
+                member.playerId = resMembers->getUInt64("id");
+                member.nickname = resMembers->getString("username");
+                member.level = resMembers->getInt("level");
+                member.infamyLevel = resMembers->getInt("infamy_level");
+                member.role = resMembers->getInt("crew_role");
+                crew.members.push_back(member);
             }
 
             // 3. 가입 신청 목록 가져오기
