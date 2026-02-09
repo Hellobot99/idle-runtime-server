@@ -105,14 +105,14 @@ InfamySystem::BuySkillResult InfamySystem::BuySkill(std::shared_ptr<User> user, 
     }
 
     // 3. 포인트 확인
-    if (user->GetInfamyPoints() < SKILL_COST) {
+    if (user->GetInfamyPoints() < skillData->cost) {
         result.remainPoints = user->GetInfamyPoints();
         result.message = "Not enough infamy points";
         return result;
     }
 
     // 4. 구매 처리
-    user->SetInfamyPoints(user->GetInfamyPoints() - SKILL_COST);
+    user->SetInfamyPoints(user->GetInfamyPoints() - skillData->cost);
     user->AddSkill(skillId);
 
     // 리더보드 업데이트

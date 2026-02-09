@@ -215,6 +215,7 @@ struct SkillTreeData {
     std::string effect;  // 효과 타입 (CPU_ADD, CPU_MUL, RAM_ADD, RAM_MUL, NET_ADD, NET_MUL, START_LV_ADD)
     double value;        // 효과 값
     std::string desc;    // 설명
+    int64_t cost = 1;    // 스킬 구매 비용 (악명 포인트)
 };
 
 // 업적 데이터

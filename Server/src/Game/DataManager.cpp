@@ -334,8 +334,8 @@ void DataManager::LoadSkillTreeFile(const std::string& path) {
 
         auto row = ParseCSVLine(line);
 
-        // 최소 5개 컬럼 필요: ID, Name, Effect, Value, Description
-        if (row.size() >= 5) {
+        // 최소 6개 컬럼 필요: ID, Name, Effect, Value, Description, Cost
+        if (row.size() >= 6) {
             try {
                 SkillTreeData data;
                 data.id = std::stoi(row[0]);
@@ -343,6 +343,7 @@ void DataManager::LoadSkillTreeFile(const std::string& path) {
                 data.effect = row[2];
                 data.value = std::stod(row[3]);
                 data.desc = row[4];
+                data.cost = std::stoll(row[5]);
 
                 skillTrees_[data.id] = data;
             } catch (const std::exception& e) {
@@ -350,7 +351,7 @@ void DataManager::LoadSkillTreeFile(const std::string& path) {
                 std::cerr << "[SkillTree] Raw data: " << line << std::endl;
             }
         } else {
-            std::cerr << "[SkillTree] Invalid column count at line " << lineNum << ": expected 5, got " << row.size()
+            std::cerr << "[SkillTree] Invalid column count at line " << lineNum << ": expected 6, got " << row.size()
                       << std::endl;
         }
     }

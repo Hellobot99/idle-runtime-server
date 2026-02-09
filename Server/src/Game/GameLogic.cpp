@@ -120,11 +120,16 @@ void GameLogic::Run() {
             worldEventSystem_->Update(dt, *userManager_);
         }
 
-        // 경험치 동기화: 30초마다 클라이언트에 현재 경험치 전송
+        // 경험치 동기화: 30초마다 누적 크레딧/경험치 적용 후 클라이언트에 전송
         expSyncTimer += dt;
         if (expSyncTimer >= EXP_SYNC_INTERVAL) {
             expSyncTimer = 0.0f;
             for (auto& [id, user] : userManager_->GetUsers()) {
+                // 누적 크레딧 + 경험치(레벨업 포함) 먼저 적용
+                if (economySystem_) {
+                    economySystem_->ApplyAccumulatedCredits(user);
+                }
+
                 Protocol::S_PlayerInfo info;
                 info.set_player_uid(user->GetPlayerId());
                 info.set_nickname(user->GetNickname());

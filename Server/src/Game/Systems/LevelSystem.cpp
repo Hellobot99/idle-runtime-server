@@ -59,12 +59,7 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
                                          user->GetLevel(), user->GetExp());
     }
 
-    // 2. 보상 지급 (크레딧) - EconomySystem 사용
-    if (expData->rewardCredit > 0 && economySystem_) {
-        economySystem_->EarnMoney(user, expData->rewardCredit);
-    }
-
-    // 3. DB 저장 (비동기) - 크레딧은 EconomySystem::EarnMoney에서 이미 저장됨
+    // 2. DB 저장 (비동기)
     PersistenceManager::Instance().SaveUserLevelExp(user->GetPlayerId(), user->GetLevel(), user->GetExp());
 
     // 4. 클라이언트에 레벨업 알림 전송

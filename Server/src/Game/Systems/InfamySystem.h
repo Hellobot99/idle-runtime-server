@@ -48,5 +48,4 @@ class InfamySystem {
     static constexpr int32_t FORMAT_REQUIRED_LEVEL = 100;
     static constexpr int32_t FORMAT_REQUIRED_CLEAR_ID = 7050;
     static constexpr int64_t FORMAT_BASE_POINTS = 10;
-    static constexpr int64_t SKILL_COST = 1;  // 스킬 1개당 악명 포인트
 };
