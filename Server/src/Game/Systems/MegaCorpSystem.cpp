@@ -1,5 +1,6 @@
 #include "MegaCorpSystem.h"
 
+#include <cmath>
 #include <iostream>
 
 #include "../../Logging/LogManager.h"
@@ -253,6 +254,14 @@ int64_t MegaCorpSystem::CalculateUserDPS(std::shared_ptr<User> user, const std::
     if (layer == 5) {
         dps *= (1.0 + toolBonus.dmgBossPer);
     }
+
+    // 레벨/경험치 성장 배율
+    double xpFactor = 1.0 + (user->GetLevel() * 0.1) + (std::log(1.0 + user->GetExp()) * 0.2);
+    dps *= xpFactor;
+
+    // 악명 레벨 배율
+    double infamyMultiplier = 1.0 + (user->GetInfamyLevel() * 0.5);
+    dps *= infamyMultiplier;
 
     return static_cast<int64_t>(dps);
 }
