@@ -86,30 +86,24 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
         return result;
     }
 
-    // 4. 클리어 시간 검증 (스피드핵 방지)
+    // 4. 경과 시간 계산
     int64_t now = std::time(nullptr);
     int64_t elapsedTime = now - entryTime;
-
-    if (elapsedTime < MIN_CLEAR_TIME_SECONDS) {
-        user->SetMegaCorpEntryTime(0);
-        result.message = "Clear too fast. Suspicious activity detected.";
-        std::cerr << "[MegaCorp] SUSPICIOUS: User " << user->GetNickname() << " cleared stage " << stageId << " in "
-                  << elapsedTime << " seconds" << std::endl;
-        return result;
-    }
+    if (elapsedTime < 1) elapsedTime = 1;  // std::time 초 단위 해상도 보정
 
     int32_t effectiveTimeLimit = GetEffectiveTimeLimit(user);
-    if (elapsedTime > effectiveTimeLimit) {
+    if (elapsedTime > effectiveTimeLimit + 5) {  // 네트워크 지연 5초 여유
         user->SetMegaCorpEntryTime(0);
         result.message = "Time limit exceeded";
         return result;
     }
 
-    // 5. DPS 검증: 유저 DPS * 경과시간 >= 보스 HP (테마별 데미지 적용)
+    // 5. DPS 검증: 유저 DPS * 경과시간 vs 클라이언트 보고 데미지
     int64_t userDPS = CalculateUserDPS(user, stageData->theme, stageData->layer);
-    int64_t maxPossibleDamage = userDPS * elapsedTime;
+    // +1초: std::time 초 단위 해상도 보정 (실제 전투 시간이 최대 1초 더 길 수 있음)
+    int64_t maxPossibleDamage = userDPS * (elapsedTime + 1);
 
-    if (damageDealt > maxPossibleDamage * 1.1) {  // 10% 여유 허용
+    if (damageDealt > maxPossibleDamage * 1.2) {  // 20% 여유 (프레임 누적 오차)
         user->SetMegaCorpEntryTime(0);
         result.message = "Damage exceeds possible amount. Suspicious activity.";
         std::cerr << "[MegaCorp] SUSPICIOUS: User " << user->GetNickname() << " dealt " << damageDealt
@@ -174,9 +168,9 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     result.message = isFirstClear ? "First clear! Bonus reward earned." : "Stage cleared.";
 
     // [밸런스 로그] 메가코프 클리어 기록
-    LogManager::Instance().LogMegaCorpClear(
-        user->GetPlayerId(), user->GetLevel(), stageId, stageData->tier, static_cast<int32_t>(elapsedTime),
-        static_cast<double>(userDPS), effectiveBossHp, rewardCredit, stageData->creditPerSec);
+    LogManager::Instance().LogMegaCorpClear(user->GetPlayerId(), user->GetLevel(), stageId, stageData->tier,
+                                            static_cast<int32_t>(elapsedTime), static_cast<double>(userDPS),
+                                            effectiveBossHp, rewardCredit, stageData->creditPerSec);
 
     // 13. 최초 클리어 시 글로벌 브로드캐스트
     if (isFirstClear && socialSystem_) {
@@ -294,12 +288,10 @@ bool MegaCorpSystem::ValidateClearTime(std::shared_ptr<User> user, int64_t bossH
 
     int64_t now = std::time(nullptr);
     int64_t elapsedTime = now - entryTime;
+    if (elapsedTime < 1) elapsedTime = 1;
 
-    // 최소 시간 미만이면 무효
-    if (elapsedTime < MIN_CLEAR_TIME_SECONDS) return false;
-
-    // 시간 초과면 무효 (툴 효과 반영)
-    if (elapsedTime > GetEffectiveTimeLimit(user)) return false;
+    // 시간 초과면 무효 (툴 효과 반영 + 네트워크 지연 여유)
+    if (elapsedTime > GetEffectiveTimeLimit(user) + 5) return false;
 
     // DPS 검증 (테마 없이 일반 DPS로 검증)
     int64_t userDPS = CalculateUserDPS(user);

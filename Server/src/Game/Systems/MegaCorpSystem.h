@@ -86,6 +86,4 @@ class MegaCorpSystem {
 
     // 시간 제한 상수 (초)
     static constexpr int32_t TIME_LIMIT_SECONDS = 60;
-    // 최소 클리어 시간 (스피드핵 방지, 초)
-    static constexpr int32_t MIN_CLEAR_TIME_SECONDS = 0;
 };

@@ -1381,6 +1381,11 @@ void GameLogic::ProcessEnterMegaCorp(uint32_t sessionId, int32_t stageId) {
 
     if (!megaCorpSystem_) return;
 
+    // 전투 전 누적 크레딧/경험치 반영 (클라이언트와 DPS 동기화)
+    if (economySystem_) {
+        economySystem_->ApplyAccumulatedCredits(user);
+    }
+
     auto result = megaCorpSystem_->EnterStage(user, stageId);
 
     Protocol::S_EnterMegaCorp res;
