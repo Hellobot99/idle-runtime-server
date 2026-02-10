@@ -58,6 +58,9 @@ class DataManager {
         return worldEvents_;
     }
 
+    // 일일 던전 데이터 조회
+    const DailyDungeonData* GetDailyDungeon(int32_t dungeonType, int32_t difficulty);
+
    private:
     DataManager() = default;
     ~DataManager() = default;
@@ -72,6 +75,7 @@ class DataManager {
     void LoadSkillTreeFile(const std::string& path);
     void LoadAchievementFile(const std::string& path);
     void LoadWorldEventFile(const std::string& path);
+    void LoadDailyDungeonFile(const std::string& path);
 
     int GetKey(int type, int level);
 
@@ -100,4 +104,7 @@ class DataManager {
     // 7. 월드 이벤트 데이터
     std::vector<WorldEventData> worldEvents_;
     std::map<int, size_t> worldEventIndex_;  // eventType -> worldEvents_ 인덱스
+
+    // 8. 일일 던전 데이터 (key: dungeonType * 10 + difficulty)
+    std::map<int, DailyDungeonData> dailyDungeons_;
 };

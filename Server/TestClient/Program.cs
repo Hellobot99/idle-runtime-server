@@ -324,6 +324,7 @@ class Program
         Console.WriteLine(" [1] 남은 횟수 조회");
         Console.WriteLine(" [2] 던전 입장");
         Console.WriteLine(" [3] 던전 클리어");
+        Console.WriteLine(" [4] 빠른 실행 (입장+클리어)");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
         var key = Console.ReadKey(intercept: true).Key;
@@ -333,6 +334,7 @@ class Program
             case ConsoleKey.D1: SendDailyDungeonInfo(); break;
             case ConsoleKey.D2: SendEnterDailyDungeon(); break;
             case ConsoleKey.D3: SendClearDailyDungeon(); break;
+            case ConsoleKey.D4: SendQuickDailyDungeon(); break;
         }
     }
 
@@ -583,6 +585,22 @@ class Program
                    (ushort)MsgId.C_CLEAR_DAILY_DUNGEON);
         Console.WriteLine($"[Send] 던전 클리어 요청 (타입: {dungeonType}, 난이도: {difficulty})");
     }
+    static void SendQuickDailyDungeon()
+    {
+        Console.WriteLine(" 던전 타입:  1=크레딧  2=툴");
+        Console.Write(" 타입: ");
+        int.TryParse(Console.ReadLine(), out int dungeonType);
+        Console.WriteLine(" 난이도:  0=쉬움  1=보통  2=어려움  3=극악");
+        Console.Write(" 난이도: ");
+        int.TryParse(Console.ReadLine(), out int difficulty);
+
+        // 입장 → 클리어 연속 전송
+        SendPacket(new C_EnterDailyDungeon { DungeonType = dungeonType, Difficulty = difficulty },
+                   (ushort)MsgId.C_ENTER_DAILY_DUNGEON);
+        SendPacket(new C_ClearDailyDungeon { DungeonType = dungeonType, Difficulty = difficulty },
+                   (ushort)MsgId.C_CLEAR_DAILY_DUNGEON);
+        Console.WriteLine($"[Send] 던전 빠른 실행 (타입: {dungeonType}, 난이도: {difficulty})");
+    }
 
     // --- Achievement ---
     static void SendAchievementList()
@@ -689,6 +707,7 @@ class Program
                 Console.WriteLine("\n[MyInfo] =======================================");
                 Console.WriteLine($"  닉네임: {info.Nickname} (UID: {info.PlayerUid})");
                 Console.WriteLine($"  재화: {info.Credits} Credits, {info.Dia} Dia");
+                Console.WriteLine($"  위협도: {info.ThreatLevel}");
                 Console.WriteLine($"  악명: Lv.{info.InfamyLevel} | 포인트: {info.InfamyPoints}pt");
                 if (info.Skills.Count > 0)
                     Console.WriteLine($"  악명 스킬: [{string.Join(", ", info.Skills)}]");

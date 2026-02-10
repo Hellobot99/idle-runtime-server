@@ -230,6 +230,19 @@ struct AchievementData {
     int64_t rewardValue;       // 보상 수량
 };
 
+// 일일 던전 데이터 (데이터 시트)
+struct DailyDungeonData {
+    int id;
+    int32_t dungeonType;       // 1=크레딧, 2=툴
+    int32_t difficulty;        // 0~3
+    int64_t threatLevel;       // 입장 최소 위협도
+    int64_t creditReward;      // 크레딧 던전 기본 보상 (레벨 곱)
+    int toolDropCommon;        // 일반 드랍 확률
+    int toolDropRare;          // 희귀 드랍 확률
+    int toolDropHero;          // 영웅 드랍 확률
+    int toolDropLegendary;     // 전설 드랍 확률
+};
+
 // 월드 이벤트 데이터
 struct WorldEventData {
     int32_t eventType;              // 이벤트 타입 (0, 1, 2, ...)

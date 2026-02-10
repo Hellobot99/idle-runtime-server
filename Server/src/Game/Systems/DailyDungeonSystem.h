@@ -54,17 +54,18 @@ class DailyDungeonSystem {
     // 일일 리셋 체크 (외부에서도 사용 가능)
     void CheckAndResetDaily(std::shared_ptr<User> user);
 
+    // 위협도 계산
+    int64_t CalculateThreatLevel(std::shared_ptr<User> user);
+
     // 상수
     static constexpr int32_t MAX_DAILY_CLEARS = 3;
-    static constexpr int64_t BASE_CREDIT_PER_LEVEL = 100;
 
    private:
     EconomySystem* economySystem_ = nullptr;
 
     // 유틸리티
     std::string GetTodayDateKST();
-    double GetDifficultyMultiplier(int32_t difficulty);
 
-    // 툴 드랍 로직
-    int RollToolDrop(std::shared_ptr<User> user, int32_t difficulty);
+    // 툴 드랍 로직 (데이터 시트 기반)
+    int RollToolDrop(std::shared_ptr<User> user, const struct DailyDungeonData* data);
 };

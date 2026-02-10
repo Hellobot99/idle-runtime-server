@@ -28,16 +28,6 @@ std::string DailyDungeonSystem::GetTodayDateKST() {
     return std::string(buf);
 }
 
-double DailyDungeonSystem::GetDifficultyMultiplier(int32_t difficulty) {
-    switch (difficulty) {
-        case DIFF_EASY:    return 1.0;
-        case DIFF_NORMAL:  return 1.5;
-        case DIFF_HARD:    return 2.5;
-        case DIFF_EXTREME: return 5.0;
-        default:           return 1.0;
-    }
-}
-
 // ============================================================
 // 일일 리셋 체크
 // ============================================================
@@ -73,15 +63,10 @@ DailyDungeonSystem::EnterResult DailyDungeonSystem::EnterDungeon(
     EnterResult result;
     CheckAndResetDaily(user);
 
-    // 타입 검증
-    if (dungeonType != DUNGEON_CREDIT && dungeonType != DUNGEON_TOOL) {
-        result.message = "잘못된 던전 타입입니다.";
-        return result;
-    }
-
-    // 난이도 검증
-    if (difficulty < DIFF_EASY || difficulty > DIFF_EXTREME) {
-        result.message = "잘못된 난이도입니다.";
+    // 데이터 시트 조회
+    const DailyDungeonData* dungeonData = DataManager::Instance().GetDailyDungeon(dungeonType, difficulty);
+    if (!dungeonData) {
+        result.message = "잘못된 던전 타입 또는 난이도입니다.";
         return result;
     }
 
@@ -96,6 +81,16 @@ DailyDungeonSystem::EnterResult DailyDungeonSystem::EnterDungeon(
     if (remaining <= 0) {
         result.message = "오늘 클리어 횟수를 모두 소진했습니다.";
         return result;
+    }
+
+    // 위협도 체크
+    if (dungeonData->threatLevel > 0) {
+        int64_t userThreat = user->CalculateThreatLevel();
+        if (userThreat < dungeonData->threatLevel) {
+            result.message = "위협도가 부족합니다. (현재: " + std::to_string(userThreat) +
+                             " / 필요: " + std::to_string(dungeonData->threatLevel) + ")";
+            return result;
+        }
     }
 
     // 입장 처리
@@ -132,6 +127,14 @@ DailyDungeonSystem::ClearResult DailyDungeonSystem::ClearDungeon(
         return result;
     }
 
+    // 데이터 시트 조회
+    const DailyDungeonData* dungeonData = DataManager::Instance().GetDailyDungeon(dungeonType, difficulty);
+    if (!dungeonData) {
+        result.message = "던전 데이터를 찾을 수 없습니다.";
+        user->SetInDailyDungeon(false);
+        return result;
+    }
+
     // 던전 종료 처리
     user->SetInDailyDungeon(false);
 
@@ -153,17 +156,16 @@ DailyDungeonSystem::ClearResult DailyDungeonSystem::ClearDungeon(
     int64_t userId = user->GetPlayerId();
 
     if (dungeonType == DUNGEON_CREDIT) {
-        // 크레딧 던전: level * BASE * 난이도배율
-        double multiplier = GetDifficultyMultiplier(difficulty);
-        int64_t reward = static_cast<int64_t>(user->GetLevel() * BASE_CREDIT_PER_LEVEL * multiplier);
+        // 크레딧 던전: level * 데이터 시트 보상
+        int64_t reward = static_cast<int64_t>(user->GetLevel()) * dungeonData->creditReward;
         if (economySystem_) economySystem_->EarnMoney(user, reward);
         result.rewardCredit = reward;
 
         // DB 저장
         PersistenceManager::Instance().SaveUserCredits(userId, user->GetCredits());
     } else {
-        // 툴 던전: 확률 기반 툴 드랍
-        int droppedToolId = RollToolDrop(user, difficulty);
+        // 툴 던전: 데이터 시트 확률 기반 툴 드랍
+        int droppedToolId = RollToolDrop(user, dungeonData);
         if (droppedToolId > 0) {
             user->AddOwnedTool(droppedToolId);
             result.rewardTools.push_back(droppedToolId);
@@ -191,41 +193,29 @@ DailyDungeonSystem::ClearResult DailyDungeonSystem::ClearDungeon(
 }
 
 // ============================================================
-// 툴 드랍 로직
+// 위협도 계산 (User::CalculateThreatLevel()에 위임)
 // ============================================================
 
-int DailyDungeonSystem::RollToolDrop(std::shared_ptr<User> user, int32_t difficulty) {
-    // 난이도별 등급 확률 (합계 100)
-    // 등급: 일반, 희귀, 영웅, 전설
-    struct DropRate {
-        int common;
-        int rare;
-        int hero;
-        int legendary;
-    };
+int64_t DailyDungeonSystem::CalculateThreatLevel(std::shared_ptr<User> user) {
+    return user->CalculateThreatLevel();
+}
 
-    // 기본 확률 + 던전 보정 (희귀 +30%, 영웅 +15%, 극악 시 전설 추가)
-    static const DropRate rates[] = {
-        {60, 25, 12, 3},   // EASY
-        {45, 30, 18, 7},   // NORMAL
-        {30, 33, 25, 12},  // HARD
-        {15, 30, 30, 25},  // EXTREME
-    };
+// ============================================================
+// 툴 드랍 로직 (데이터 시트 기반)
+// ============================================================
 
-    int idx = (difficulty >= 0 && difficulty <= 3) ? difficulty : 0;
-    const auto& rate = rates[idx];
-
+int DailyDungeonSystem::RollToolDrop(std::shared_ptr<User> user, const DailyDungeonData* data) {
     // 등급 결정
     static thread_local std::mt19937 rng(std::random_device{}());
     std::uniform_int_distribution<int> dist(1, 100);
     int roll = dist(rng);
 
     std::string targetGrade;
-    if (roll <= rate.legendary) {
+    if (roll <= data->toolDropLegendary) {
         targetGrade = "\xEC\xA0\x84\xEC\x84\xA4";  // 전설
-    } else if (roll <= rate.legendary + rate.hero) {
+    } else if (roll <= data->toolDropLegendary + data->toolDropHero) {
         targetGrade = "\xEC\x98\x81\xEC\x9B\x85";  // 영웅
-    } else if (roll <= rate.legendary + rate.hero + rate.rare) {
+    } else if (roll <= data->toolDropLegendary + data->toolDropHero + data->toolDropRare) {
         targetGrade = "\xED\x9D\xAC\xEA\xB7\x80";  // 희귀
     } else {
         targetGrade = "\xEC\x9D\xBC\xEB\xB0\x98";  // 일반
@@ -243,9 +233,8 @@ int DailyDungeonSystem::RollToolDrop(std::shared_ptr<User> user, int32_t difficu
         }
     }
 
-    // 해당 등급에 미보유 툴이 없으면 등급 하향
+    // 해당 등급에 미보유 툴이 없으면 등급 무시
     if (candidates.empty()) {
-        // 모든 드랍 가능 미보유 툴에서 선택
         for (const auto& [id, tool] : allTools) {
             if (tool.method != "\xEC\x83\x81\xEC\xA0\x90" && !user->HasTool(id)) {
                 candidates.push_back(id);
@@ -254,7 +243,6 @@ int DailyDungeonSystem::RollToolDrop(std::shared_ptr<User> user, int32_t difficu
     }
 
     if (candidates.empty()) {
-        // 모든 드랍 가능 툴을 이미 보유 → 보상 없음 (크레딧 대체 가능)
         return 0;
     }
 

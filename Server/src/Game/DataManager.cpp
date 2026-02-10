@@ -58,6 +58,7 @@ void DataManager::Initialize() {
     LoadSkillTreeFile("Server/data/skilltree.csv");
     LoadAchievementFile("Server/data/achievement.csv");
     LoadWorldEventFile("Server/data/worldevent.csv");
+    LoadDailyDungeonFile("Server/data/dailydungeon.csv");
 
     // 3. 데이터 검증
     if (!Validate()) {
@@ -107,6 +108,12 @@ bool DataManager::Validate() const {
     // 7. 월드 이벤트 검증
     if (worldEvents_.empty()) {
         std::cerr << "[DataManager] WARNING: No World Events loaded!" << std::endl;
+        isValid = false;
+    }
+
+    // 8. 일일 던전 검증
+    if (dailyDungeons_.empty()) {
+        std::cerr << "[DataManager] WARNING: No Daily Dungeons loaded!" << std::endl;
         isValid = false;
     }
 
@@ -466,5 +473,58 @@ void DataManager::LoadWorldEventFile(const std::string& path) {
 const WorldEventData* DataManager::GetWorldEvent(int eventType) {
     auto it = worldEventIndex_.find(eventType);
     if (it != worldEventIndex_.end()) return &worldEvents_[it->second];
+    return nullptr;
+}
+
+// 일일 던전 로딩
+void DataManager::LoadDailyDungeonFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 헤더 스킵
+
+    int lineNum = 1;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        auto row = ParseCSVLine(line);
+
+        // 컬럼: [0]id, [1]dungeon_type, [2]difficulty, [3]threat_level,
+        //        [4]credit_reward, [5]tool_drop_common, [6]rare, [7]hero, [8]legendary
+        if (row.size() >= 9) {
+            try {
+                DailyDungeonData data;
+                data.id = std::stoi(row[0]);
+                data.dungeonType = std::stoi(row[1]);
+                data.difficulty = std::stoi(row[2]);
+                data.threatLevel = std::stoll(row[3]);
+                data.creditReward = std::stoll(row[4]);
+                data.toolDropCommon = std::stoi(row[5]);
+                data.toolDropRare = std::stoi(row[6]);
+                data.toolDropHero = std::stoi(row[7]);
+                data.toolDropLegendary = std::stoi(row[8]);
+
+                int key = data.dungeonType * 10 + data.difficulty;
+                dailyDungeons_[key] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[DailyDungeon] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[DailyDungeon] Invalid column count at line " << lineNum << ": expected 9, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+const DailyDungeonData* DataManager::GetDailyDungeon(int32_t dungeonType, int32_t difficulty) {
+    int key = dungeonType * 10 + difficulty;
+    auto it = dailyDungeons_.find(key);
+    if (it != dailyDungeons_.end()) return &it->second;
     return nullptr;
 }
