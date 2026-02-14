@@ -48,16 +48,22 @@ void GrowthSystem::TryUpgrade(std::shared_ptr<User> user, int32_t type) {
             return;
     }
 
-    // 2. 비용 계산 (타입에 따라 기본 가격이 다름)
+    // 2. 최대 레벨 체크
+    if (currentLevel >= MAX_HARDWARE_LEVEL) {
+        SendFailure(user, type, "이미 최대 레벨입니다.");
+        return;
+    }
+
+    // 3. 비용 계산 (타입에 따라 기본 가격이 다름)
     uint64_t cost = CalculateCost(type, currentLevel);
 
-    // 3. 크레딧 차감 (CPS 누적 크레딧 포함)
+    // 4. 크레딧 차감 (CPS 누적 크레딧 포함)
     if (!economySystem_ || !economySystem_->SpendMoney(user, cost)) {
         SendFailure(user, type, "크레딧이 부족합니다.");
         return;
     }
 
-    // 4. [성공 처리] 레벨 증가
+    // 5. [성공 처리] 레벨 증가
 
     int32_t newLevel = currentLevel + 1;
     if (type == 1)
@@ -67,7 +73,7 @@ void GrowthSystem::TryUpgrade(std::shared_ptr<User> user, int32_t type) {
     else if (type == 3)
         user->SetNetworkLevel(newLevel);
 
-    // 5. DB 저장 및 클라 응답
+    // 6. DB 저장 및 클라 응답
     HandleUpgradeSuccess(user, type, newLevel, cost);
 }
 

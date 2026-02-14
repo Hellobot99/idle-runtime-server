@@ -28,4 +28,7 @@ class GrowthSystem {
    private:
     // 시스템 참조
     EconomySystem* economySystem_ = nullptr;
+
+    // 하드웨어 최대 레벨
+    static constexpr int32_t MAX_HARDWARE_LEVEL = 100;
 };
