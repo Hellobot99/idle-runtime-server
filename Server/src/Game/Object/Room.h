@@ -8,7 +8,8 @@
 
 class Room {
    public:
-    Room(int32_t roomId, const std::string& title) : roomId_(roomId), title_(title) {}
+    Room(int32_t roomId, const std::string& title, const std::string& password = "")
+        : roomId_(roomId), title_(title), password_(password) {}
     ~Room() = default;
 
     int32_t GetRoomId() const {
@@ -17,6 +18,14 @@ class Room {
 
     std::string GetTitle() const {
         return title_;
+    }
+
+    bool HasPassword() const {
+        return !password_.empty();
+    }
+
+    bool CheckPassword(const std::string& password) const {
+        return password_ == password;
     }
     int32_t GetUserCount() {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -43,6 +52,7 @@ class Room {
    private:
     int32_t roomId_;
     std::string title_;
+    std::string password_;
     std::mutex mutex_;
     std::map<uint32_t, std::shared_ptr<ClientSession>> sessions_;
 };

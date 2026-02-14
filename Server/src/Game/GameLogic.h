@@ -103,9 +103,9 @@ class GameLogic {
     void ProcessWhisper(uint32_t sessionId, const std::string& targetNick, const std::string& message);
 
     // 룸
-    void ProcessEnterRoom(uint32_t sessionId, int32_t roomId);
+    void ProcessEnterRoom(uint32_t sessionId, int32_t roomId, const std::string& password = "");
     void ProcessLeaveRoom(uint32_t sessionId);
-    void ProcessCreateRoom(uint32_t sessionId, const std::string& title);
+    void ProcessCreateRoom(uint32_t sessionId, const std::string& title, const std::string& password = "");
     void ProcessRoomList(uint32_t sessionId);
 
     // 크루

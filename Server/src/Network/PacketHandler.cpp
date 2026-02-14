@@ -416,7 +416,7 @@ void PacketHandler::HandleCreateRoomReq(std::shared_ptr<ClientSession> session, 
         return;
     }
 
-    auto cmd = std::make_unique<CreateRoomCommand>(session->GetSessionId(), pkt.title());
+    auto cmd = std::make_unique<CreateRoomCommand>(session->GetSessionId(), pkt.title(), pkt.password());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
@@ -428,7 +428,7 @@ void PacketHandler::HandleRoomListReq(std::shared_ptr<ClientSession> session, co
 
 void PacketHandler::HandleEnterRoomReq(std::shared_ptr<ClientSession> session, const Protocol::C_EnterRoom& pkt) {
     if (session->GetPlayerId() == 0) return;
-    auto cmd = std::make_unique<EnterRoomCommand>(session->GetSessionId(), pkt.room_id());
+    auto cmd = std::make_unique<EnterRoomCommand>(session->GetSessionId(), pkt.room_id(), pkt.password());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 

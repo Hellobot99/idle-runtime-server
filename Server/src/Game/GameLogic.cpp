@@ -134,8 +134,8 @@ void GameLogic::Run() {
                 if (user->GetCrewId() > 0 && crewManager_) {
                     auto crew = crewManager_->GetCrew(user->GetCrewId());
                     if (crew) {
-                        crew->UpdateMemberInfo(user->GetPlayerId(), user->GetNickname(),
-                                               user->GetLevel(), user->GetInfamyLevel());
+                        crew->UpdateMemberInfo(user->GetPlayerId(), user->GetNickname(), user->GetLevel(),
+                                               user->GetInfamyLevel());
                     }
                 }
 
@@ -158,7 +158,8 @@ void GameLogic::Run() {
 // [1] 인증/접속 관련
 // =============================================================
 
-void GameLogic::ProcessLoginSuccess(uint32_t sessionId, uint64_t playerId, const std::string& nickname, int32_t crewId) {
+void GameLogic::ProcessLoginSuccess(uint32_t sessionId, uint64_t playerId, const std::string& nickname,
+                                    int32_t crewId) {
     auto session = g_Server->GetSession(sessionId);
     if (!session) return;
 
@@ -294,7 +295,8 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     if (leaderboardManager_) {
         leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetExp());
         leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(), user->GetCredits());
-        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(), user->GetInfamyLevel(), user->GetInfamyPoints());
+        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(), user->GetInfamyLevel(),
+                                          user->GetInfamyPoints());
     }
 
     // 로그인 카운터 증가 + 업적 체크
@@ -369,7 +371,8 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
 // [2] 채팅 관련
 // =============================================================
 
-void GameLogic::ProcessChat(uint32_t sessionId, const std::string& message, Protocol::ChatType type, uint64_t /*targetUid*/) {
+void GameLogic::ProcessChat(uint32_t sessionId, const std::string& message, Protocol::ChatType type,
+                            uint64_t /*targetUid*/) {
     auto session = g_Server->GetSession(sessionId);
     if (!session) return;
 
@@ -472,7 +475,7 @@ void GameLogic::ProcessWhisper(uint32_t sessionId, const std::string& targetNick
 // [3] 룸 관련
 // =============================================================
 
-void GameLogic::ProcessEnterRoom(uint32_t sessionId, int32_t roomId) {
+void GameLogic::ProcessEnterRoom(uint32_t sessionId, int32_t roomId, const std::string& password) {
     auto session = g_Server->GetSession(sessionId);
     if (!session) return;
 
@@ -483,25 +486,37 @@ void GameLogic::ProcessEnterRoom(uint32_t sessionId, int32_t roomId) {
         return;
     }
 
+    auto newRoom = roomManager_->GetRoom(targetRoomId);
+    if (!newRoom) {
+        Protocol::S_EnterRoom res;
+        res.set_success(false);
+        session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
+        return;
+    }
+
+    // 비밀번호 검증
+    if (newRoom->HasPassword() && !newRoom->CheckPassword(password)) {
+        Protocol::S_EnterRoom res;
+        res.set_success(false);
+        session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
+        return;
+    }
+
     if (currentRoomId != 0) {
         auto oldRoom = roomManager_->GetRoom(currentRoomId);
         if (oldRoom) oldRoom->Leave(sessionId);
     }
 
-    auto newRoom = roomManager_->GetRoom(targetRoomId);
-    if (newRoom) {
-        newRoom->Enter(session);
-        session->SetRoomId(targetRoomId);
+    newRoom->Enter(session);
+    session->SetRoomId(targetRoomId);
 
-        Protocol::S_EnterRoom res;
-        res.set_success(true);
-        res.set_room_id(targetRoomId);
-        session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
-    } else {
-        Protocol::S_EnterRoom res;
-        res.set_success(false);
-        session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
-    }
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (user) user->SetRoomId(targetRoomId);
+
+    Protocol::S_EnterRoom res;
+    res.set_success(true);
+    res.set_room_id(targetRoomId);
+    session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
 }
 
 void GameLogic::ProcessLeaveRoom(uint32_t sessionId) {
@@ -518,17 +533,20 @@ void GameLogic::ProcessLeaveRoom(uint32_t sessionId) {
 
     session->SetRoomId(0);
 
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (user) user->SetRoomId(0);
+
     Protocol::S_LeaveRoom res;
     res.set_success(true);
     res.set_prev_room_id(currentRoomId);
     session->Send(Protocol::PacketId::S_LEAVE_ROOM, res);
 }
 
-void GameLogic::ProcessCreateRoom(uint32_t sessionId, const std::string& title) {
+void GameLogic::ProcessCreateRoom(uint32_t sessionId, const std::string& title, const std::string& password) {
     auto session = g_Server->GetSession(sessionId);
     if (!session) return;
 
-    int32_t newRoomId = roomManager_->CreateRoom(title);
+    int32_t newRoomId = roomManager_->CreateRoom(title, password);
 
     Protocol::S_CreateRoom res;
     res.set_success(true);
@@ -639,8 +657,7 @@ void GameLogic::ProcessJoinCrewReq(uint32_t sessionId, int32_t crewId) {
         return;
     }
 
-    if (!crew->AddPendingRequest(user->GetPlayerId(), user->GetNickname(),
-                                   user->GetLevel(), user->GetInfamyLevel())) {
+    if (!crew->AddPendingRequest(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetInfamyLevel())) {
         res.set_success(false);
         res.set_message("이미 가입 신청 중입니다.");
         user->Send(Protocol::PacketId::S_JOIN_CREW_REQ, res);
@@ -978,7 +995,8 @@ void GameLogic::ProcessCrewDonate(uint32_t sessionId, int64_t amount) {
     }
 
     int32_t levelUps = crew->AddDonation(amount);
-    PersistenceManager::Instance().SaveCrewDonation(crewId, crew->GetCrewLevel(), crew->GetCrewExp(), crew->GetTotalDonations());
+    PersistenceManager::Instance().SaveCrewDonation(crewId, crew->GetCrewLevel(), crew->GetCrewExp(),
+                                                    crew->GetTotalDonations());
 
     res.set_success(true);
     res.set_message("기부 완료! +" + std::to_string(amount) + " 크레딧");
@@ -990,7 +1008,8 @@ void GameLogic::ProcessCrewDonate(uint32_t sessionId, int64_t amount) {
     if (levelUps > 0) {
         Protocol::S_Chat notice;
         notice.set_nickname("SYSTEM");
-        notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 " + std::to_string(crew->GetCrewLevel()) + "로 상승했습니다!");
+        notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 " +
+                           std::to_string(crew->GetCrewLevel()) + "로 상승했습니다!");
         notice.set_type(Protocol::CHAT_TYPE_CREW);
         crew->Broadcast(Protocol::PacketId::S_CHAT, notice, userManager_.get());
 
@@ -1002,7 +1021,8 @@ void GameLogic::ProcessCrewDonate(uint32_t sessionId, int64_t amount) {
     user->AddCounter("DONATE_COUNT", 1);
     user->AddCounter("TOTAL_DONATION", amount);
     PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "DONATE_COUNT", user->GetCounter("DONATE_COUNT"));
-    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "TOTAL_DONATION", user->GetCounter("TOTAL_DONATION"));
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "TOTAL_DONATION",
+                                               user->GetCounter("TOTAL_DONATION"));
     if (achievementSystem_) {
         achievementSystem_->OnEvent(user, "ON_CREW_DONATE");
     }
@@ -1222,13 +1242,9 @@ void GameLogic::ProcessUpgradeHardware(uint32_t sessionId, int32_t type) {
     auto user = userManager_->FindUser(session->GetPlayerId());
     if (!user) return;
 
-    int32_t prevLevel = (type == 1)   ? user->GetCpuLevel()
-                        : (type == 2) ? user->GetRamLevel()
-                                      : user->GetNetworkLevel();
+    int32_t prevLevel = (type == 1) ? user->GetCpuLevel() : (type == 2) ? user->GetRamLevel() : user->GetNetworkLevel();
     growthSystem_->TryUpgrade(user, type);
-    int32_t newLevel = (type == 1)   ? user->GetCpuLevel()
-                       : (type == 2) ? user->GetRamLevel()
-                                     : user->GetNetworkLevel();
+    int32_t newLevel = (type == 1) ? user->GetCpuLevel() : (type == 2) ? user->GetRamLevel() : user->GetNetworkLevel();
     if (newLevel > prevLevel && achievementSystem_) {
         achievementSystem_->OnEvent(user, "ON_UPGRADE_HW");
     }
@@ -1300,7 +1316,8 @@ void GameLogic::ProcessBuyTool(uint32_t sessionId, int32_t toolId) {
     res.set_message("구매 완료!");
     user->Send(Protocol::PacketId::S_BUY_TOOL, res);
 
-    LogManager::Instance().LogToolTransaction(user->GetPlayerId(), user->GetLevel(), toolId, toolData->grade, "BUY", toolData->price, "", user->GetCredits());
+    LogManager::Instance().LogToolTransaction(user->GetPlayerId(), user->GetLevel(), toolId, toolData->grade, "BUY",
+                                              toolData->price, "", user->GetCredits());
 
     if (achievementSystem_) {
         achievementSystem_->OnEvent(user, "ON_OBTAIN_TOOL");
@@ -1331,7 +1348,8 @@ void GameLogic::ProcessEquipTool(uint32_t sessionId, int32_t toolId) {
         return;
     }
 
-    PersistenceManager::Instance().SaveEquippedTools(user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+    PersistenceManager::Instance().SaveEquippedTools(
+        user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
 
     res.set_success(true);
     res.set_message("장착 완료!");
@@ -1358,7 +1376,8 @@ void GameLogic::ProcessUnequipTool(uint32_t sessionId, int32_t toolId) {
         return;
     }
 
-    PersistenceManager::Instance().SaveEquippedTools(user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
+    PersistenceManager::Instance().SaveEquippedTools(
+        user->GetPlayerId(), std::vector<int>(user->GetEquippedTools().begin(), user->GetEquippedTools().end()));
 
     res.set_success(true);
     res.set_message("장착 해제 완료!");
@@ -1489,7 +1508,8 @@ void GameLogic::ProcessFormat(uint32_t sessionId) {
 
     if (result.success && achievementSystem_) {
         user->AddCounter("PRESTIGE_COUNT", 1);
-        PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "PRESTIGE_COUNT", user->GetCounter("PRESTIGE_COUNT"));
+        PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "PRESTIGE_COUNT",
+                                                   user->GetCounter("PRESTIGE_COUNT"));
         achievementSystem_->OnEvent(user, "ON_PRESTIGE");
     }
 }
@@ -1677,14 +1697,13 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
 
     std::string oldNickname = user->GetNickname();
     auto* um = userManager_.get();
-    PersistenceManager::Instance().UpdateNickname(user->GetPlayerId(), newNickname,
-        [user, newNickname, oldNickname, cost, um](bool success) {
+    PersistenceManager::Instance().UpdateNickname(
+        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um](bool success) {
             if (!user) return;
 
             Protocol::S_ChangeNickname res;
             if (success) {
-                if (cost > 0)
-                    user->SetDia(user->GetDia() - cost);
+                if (cost > 0) user->SetDia(user->GetDia() - cost);
                 user->SetNickname(newNickname);
                 um->UpdateNickname(user->GetPlayerId(), oldNickname, newNickname);
 

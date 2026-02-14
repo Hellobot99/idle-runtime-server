@@ -62,13 +62,15 @@ class EnterGameLoadedCommand : public ICommand {
 
 class CreateRoomCommand : public ICommand {
    public:
-    CreateRoomCommand(uint32_t sessionId, std::string title) : sessionId_(sessionId), title_(title) {}
+    CreateRoomCommand(uint32_t sessionId, std::string title, std::string password = "")
+        : sessionId_(sessionId), title_(title), password_(password) {}
 
     void Execute(GameLogic& logic) override;
 
    private:
     uint32_t sessionId_;
     std::string title_;
+    std::string password_;
 };
 
 class RoomListCommand : public ICommand {
@@ -83,13 +85,15 @@ class RoomListCommand : public ICommand {
 
 class EnterRoomCommand : public ICommand {
    public:
-    EnterRoomCommand(uint32_t sessionId, int32_t roomId) : sessionId_(sessionId), roomId_(roomId) {}
+    EnterRoomCommand(uint32_t sessionId, int32_t roomId, std::string password = "")
+        : sessionId_(sessionId), roomId_(roomId), password_(password) {}
 
     void Execute(GameLogic& logic) override;
 
    private:
     uint32_t sessionId_;
     int32_t roomId_;
+    std::string password_;
 };
 
 class LeaveRoomCommand : public ICommand {

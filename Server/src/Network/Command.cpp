@@ -35,7 +35,7 @@ void WhisperCommand::Execute(GameLogic& logic) {
 // =============================================================
 
 void EnterRoomCommand::Execute(GameLogic& logic) {
-    logic.ProcessEnterRoom(sessionId_, roomId_);
+    logic.ProcessEnterRoom(sessionId_, roomId_, password_);
 }
 
 void LeaveRoomCommand::Execute(GameLogic& logic) {
@@ -43,7 +43,7 @@ void LeaveRoomCommand::Execute(GameLogic& logic) {
 }
 
 void CreateRoomCommand::Execute(GameLogic& logic) {
-    logic.ProcessCreateRoom(sessionId_, title_);
+    logic.ProcessCreateRoom(sessionId_, title_, password_);
 }
 
 void RoomListCommand::Execute(GameLogic& logic) {
