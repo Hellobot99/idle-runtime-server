@@ -5,9 +5,9 @@
 #include <cmath>
 #include <iostream>
 
-#include "Config/ConfigManager.h"
 #include "../../Logging/LogManager.h"
 #include "../DataManager.h"
+#include "Config/ConfigManager.h"
 
 // 현재 시각을 밀리초로 반환
 static int64_t GetCurrentTimeMs() {
@@ -73,10 +73,14 @@ int User::GetMaxToolSlots() const {
     int slots = BASE_TOOL_SLOTS;
 
     // 레벨에 따른 슬롯 증가 (exp.csv 기준)
-    if (level_ >= 100) slots = 7;
-    else if (level_ >= 50) slots = 6;
-    else if (level_ >= 25) slots = 5;
-    else if (level_ >= 10) slots = 4;
+    if (level_ >= 100)
+        slots = 7;
+    else if (level_ >= 50)
+        slots = 6;
+    else if (level_ >= 25)
+        slots = 5;
+    else if (level_ >= 10)
+        slots = 4;
 
     // 장착 툴의 MAX_TOOL_SLOT_ADD 보너스
     for (int toolId : equippedTools_) {
@@ -246,10 +250,14 @@ double User::GetSectorDamageMultiplier(const std::string& theme) const {
 
     // 전체 데미지 배율 + 섹터별 배율
     double sectorBonus = 0.0;
-    if (theme == "Bio") sectorBonus = bonus.dmgSectorBio;
-    else if (theme == "Finance") sectorBonus = bonus.dmgSectorFinance;
-    else if (theme == "Military") sectorBonus = bonus.dmgSectorMilitary;
-    else if (theme == "Industry") sectorBonus = bonus.dmgSectorIndustry;
+    if (theme == "Bio")
+        sectorBonus = bonus.dmgSectorBio;
+    else if (theme == "Finance")
+        sectorBonus = bonus.dmgSectorFinance;
+    else if (theme == "Military")
+        sectorBonus = bonus.dmgSectorMilitary;
+    else if (theme == "Industry")
+        sectorBonus = bonus.dmgSectorIndustry;
 
     // (1 + 전체데미지%) * (1 + 섹터데미지%)
     return (1.0 + bonus.dmgPer) * (1.0 + sectorBonus);
@@ -266,17 +274,14 @@ int64_t User::CalculateThreatLevel() const {
     int32_t effectiveRam = ramLevel_ + toolBonus.hwRamLevelAdd;
     int32_t effectiveNet = networkLevel_ + toolBonus.hwNetLevelAdd;
 
-    double cpuScore = (100.0 * effectiveCpu * 1.2 + skillBonus.cpuAdd)
-                      * (1.0 + skillBonus.cpuMul)
-                      * (1.0 + toolBonus.hwCpuEff);
+    double cpuScore =
+        (100.0 * effectiveCpu * 1.2 + skillBonus.cpuAdd) * (1.0 + skillBonus.cpuMul) * (1.0 + toolBonus.hwCpuEff);
 
-    double ramFactor = (1.0 + effectiveRam * 0.1 + skillBonus.ramAdd)
-                       * (1.0 + skillBonus.ramMul)
-                       * (1.0 + toolBonus.hwRamEff);
+    double ramFactor =
+        (1.0 + effectiveRam * 0.1 + skillBonus.ramAdd) * (1.0 + skillBonus.ramMul) * (1.0 + toolBonus.hwRamEff);
 
-    double netFactor = (1.0 + effectiveNet * 0.05 + skillBonus.netAdd)
-                       * (1.0 + skillBonus.netMul)
-                       * (1.0 + toolBonus.hwNetEff);
+    double netFactor =
+        (1.0 + effectiveNet * 0.05 + skillBonus.netAdd) * (1.0 + skillBonus.netMul) * (1.0 + toolBonus.hwNetEff);
 
     double hwScore = cpuScore * ramFactor * netFactor;
 
@@ -389,34 +394,12 @@ double User::CalculateCPS() const {
         totalMultiplier = multiplierCap + std::log10(totalMultiplier - (multiplierCap - 1.0));
         finalIncome = baseIncome * totalMultiplier;
 
-        LogManager::Instance().LogBalanceWarning(
-            playerId_, level_, "LOG_SCALING", originalMultiplier, totalMultiplier,
-            "Total multiplier exceeded cap, log scaling applied");
+        LogManager::Instance().LogBalanceWarning(playerId_, level_, "LOG_SCALING", originalMultiplier, totalMultiplier,
+                                                 "Total multiplier exceeded cap, log scaling applied");
     }
 
     // 주의: 월드 이벤트 배율은 서버에서만 적용 가능 (클라는 모름)
     // 클라이언트는 이 값으로 근사치만 계산
 
     return finalIncome;
-}
-
-// 실시간 크레딧 계산 (경과 시간 기반 CPS 적용)
-uint64_t User::GetCurrentCredits() const {
-    if (lastCpsCalcTime_ == 0) {
-        // 아직 초기화 안됨 (로그인 직후 등)
-        return credits_;
-    }
-
-    int64_t now = GetCurrentTimeMs();
-    double elapsedSec = (now - lastCpsCalcTime_) / 1000.0;
-
-    // 경과 시간이 음수이거나 너무 크면 (버그 방지)
-    if (elapsedSec < 0.0 || elapsedSec > 86400.0) {
-        return credits_;
-    }
-
-    double cps = CalculateCPS();
-    uint64_t earnedCredits = static_cast<uint64_t>(cps * elapsedSec);
-
-    return credits_ + earnedCredits;
 }
