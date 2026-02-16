@@ -39,6 +39,11 @@ Protocol::S_RoomList RoomManager::GetRoomListPacket() {
     return pkt;
 }
 
+bool RoomManager::DeleteRoom(int32_t roomId) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return rooms_.erase(roomId);
+}
+
 void RoomManager::CreateRoomInternal(int32_t roomId, const std::string& title) {
     std::lock_guard<std::mutex> lock(mutex_);
     auto room = std::make_shared<Room>(roomId, title);

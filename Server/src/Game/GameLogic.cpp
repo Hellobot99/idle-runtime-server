@@ -529,8 +529,10 @@ void GameLogic::ProcessLeaveRoom(uint32_t sessionId) {
     auto room = roomManager_->GetRoom(currentRoomId);
     if (room) {
         room->Leave(sessionId);
+        if (room->GetUserCount() <= 0) {
+            roomManager_->DeleteRoom(currentRoomId);
+        }
     }
-
     session->SetRoomId(0);
 
     auto user = userManager_->FindUser(session->GetPlayerId());

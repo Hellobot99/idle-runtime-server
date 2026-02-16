@@ -17,6 +17,7 @@ class RoomManager {
     int32_t CreateRoom(const std::string& title, const std::string& password = "");
     std::shared_ptr<Room> GetRoom(int32_t roomId);
     Protocol::S_RoomList GetRoomListPacket();
+    bool DeleteRoom(int32_t roomId);
 
    private:
     void CreateRoomInternal(int32_t roomId, const std::string& title);
