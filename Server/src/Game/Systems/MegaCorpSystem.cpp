@@ -246,7 +246,7 @@ int64_t MegaCorpSystem::CalculateUserDPS(std::shared_ptr<User> user, const std::
 
     // 보스 데미지 보너스 (layer 5만 보스전)
     if (layer == 5) {
-        dps *= (1.0 + toolBonus.dmgBossPer);
+        dps *= (1.0 + skillBonus.bossDmg + toolBonus.dmgBossPer);
     }
 
     // 레벨/경험치 성장 배율

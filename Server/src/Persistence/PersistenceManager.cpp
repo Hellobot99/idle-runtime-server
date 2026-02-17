@@ -196,6 +196,12 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
 
 void PersistenceManager::RegisterUser(const std::string& authType, const std::string& authKey,
                                       const std::string& username, std::function<void(int64_t)> callback) {
+    int count = Utf8Length(username);
+    if (count < 2 || count > 12) {
+        if (callback) callback(-2);
+        return;
+    }
+
     PushTask([this, authType, authKey, username, callback](sql::Connection* con) {
         std::string resolvedKey = authKey;
 

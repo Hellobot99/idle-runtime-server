@@ -18,8 +18,8 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
     try {
         // [검증] 버퍼 및 길이 유효성 체크
         if (len > 65535 || (len > 0 && !buffer)) {
-            std::cerr << "[PacketHandler] Invalid packet: buffer=" << (void*)buffer
-                      << ", len=" << len << ", packetId=" << packetId << std::endl;
+            std::cerr << "[PacketHandler] Invalid packet: buffer=" << (void*)buffer << ", len=" << len
+                      << ", packetId=" << packetId << std::endl;
             if (session) session->Disconnect();
             return;
         }
@@ -28,248 +28,248 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
         const char* safeBuf = (buffer && len > 0) ? buffer : emptyBuf;
         uint16_t safeLen = len;
 
-    switch (packetId) {
-        // --- 인증 ---
-        case Protocol::PacketId::C_LOGIN: {
-            Protocol::C_Login pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLoginReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_REGISTER: {
-            Protocol::C_Register pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleRegisterReq(session, pkt);
-            break;
-        }
+        switch (packetId) {
+            // --- 인증 ---
+            case Protocol::PacketId::C_LOGIN: {
+                Protocol::C_Login pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLoginReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_REGISTER: {
+                Protocol::C_Register pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleRegisterReq(session, pkt);
+                break;
+            }
 
-        // --- 게임 진입 ---
-        case Protocol::PacketId::C_ENTER_GAME: {
-            Protocol::C_EnterGame pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterGameReq(session, pkt);
-            break;
-        }
+            // --- 게임 진입 ---
+            case Protocol::PacketId::C_ENTER_GAME: {
+                Protocol::C_EnterGame pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterGameReq(session, pkt);
+                break;
+            }
 
-        // --- 채팅 ---
-        case Protocol::PacketId::C_CHAT: {
-            Protocol::C_Chat pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChatReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_WHISPER: {
-            Protocol::C_Whisper pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleWhisperReq(session, pkt);
-            break;
-        }
+            // --- 채팅 ---
+            case Protocol::PacketId::C_CHAT: {
+                Protocol::C_Chat pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChatReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_WHISPER: {
+                Protocol::C_Whisper pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleWhisperReq(session, pkt);
+                break;
+            }
 
-        case Protocol::PacketId::C_UPGRADE_HARDWARE: {
-            Protocol::C_UpgradeHardware pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleUpgradeHardwareReq(session, pkt);
-            break;
-        }
+            case Protocol::PacketId::C_UPGRADE_HARDWARE: {
+                Protocol::C_UpgradeHardware pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleUpgradeHardwareReq(session, pkt);
+                break;
+            }
 
-        // --- 룸 관리 ---
-        case Protocol::PacketId::C_CREATE_ROOM: {
-            Protocol::C_CreateRoom pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCreateRoomReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_ROOM_LIST: {
-            Protocol::C_RoomList pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleRoomListReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_ENTER_ROOM: {
-            Protocol::C_EnterRoom pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterRoomReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_LEAVE_ROOM: {
-            Protocol::C_LeaveRoom pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaveRoomReq(session, pkt);
-            break;
-        }
+            // --- 룸 관리 ---
+            case Protocol::PacketId::C_CREATE_ROOM: {
+                Protocol::C_CreateRoom pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCreateRoomReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_ROOM_LIST: {
+                Protocol::C_RoomList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleRoomListReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_ENTER_ROOM: {
+                Protocol::C_EnterRoom pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterRoomReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_LEAVE_ROOM: {
+                Protocol::C_LeaveRoom pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaveRoomReq(session, pkt);
+                break;
+            }
 
-        // --- 크루(길드) 관리 ---
-        case Protocol::PacketId::C_CREATE_CREW: {
-            Protocol::C_CreateCrew pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCreateCrewReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CREW_LIST: {
-            Protocol::C_CrewList pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewListReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_JOIN_CREW_REQ: {
-            Protocol::C_JoinCrewReq pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleJoinCrewReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_JOIN_CREW_ACCEPT: {
-            Protocol::C_JoinCrewAccept pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleJoinCrewAcceptReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CREW_MEMBER_LIST: {
-            Protocol::C_CrewMemberList pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewMemberListReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_KICK_CREW_MEMBER: {
-            Protocol::C_KickCrewMember pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleKickCrewMemberReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_LEAVE_CREW: {
-            Protocol::C_LeaveCrew pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaveCrewReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CREW_DONATE: {
-            Protocol::C_CrewDonate pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewDonateReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CREW_INFO: {
-            Protocol::C_CrewInfo pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewInfoReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CREW_RANKING: {
-            Protocol::C_CrewRanking pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewRankingReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_UPDATE_CREW_NOTICE: {
-            Protocol::C_UpdateCrewNotice pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleUpdateCrewNoticeReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CHANGE_CREW_ROLE: {
-            Protocol::C_ChangeCrewRole pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChangeCrewRoleReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CREW_PENDING_LIST: {
-            Protocol::C_CrewPendingList pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewPendingListReq(session, pkt);
-            break;
-        }
+            // --- 크루(길드) 관리 ---
+            case Protocol::PacketId::C_CREATE_CREW: {
+                Protocol::C_CreateCrew pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCreateCrewReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CREW_LIST: {
+                Protocol::C_CrewList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewListReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_JOIN_CREW_REQ: {
+                Protocol::C_JoinCrewReq pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleJoinCrewReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_JOIN_CREW_ACCEPT: {
+                Protocol::C_JoinCrewAccept pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleJoinCrewAcceptReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CREW_MEMBER_LIST: {
+                Protocol::C_CrewMemberList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewMemberListReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_KICK_CREW_MEMBER: {
+                Protocol::C_KickCrewMember pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleKickCrewMemberReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_LEAVE_CREW: {
+                Protocol::C_LeaveCrew pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaveCrewReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CREW_DONATE: {
+                Protocol::C_CrewDonate pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewDonateReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CREW_INFO: {
+                Protocol::C_CrewInfo pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewInfoReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CREW_RANKING: {
+                Protocol::C_CrewRanking pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewRankingReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_UPDATE_CREW_NOTICE: {
+                Protocol::C_UpdateCrewNotice pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleUpdateCrewNoticeReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CHANGE_CREW_ROLE: {
+                Protocol::C_ChangeCrewRole pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChangeCrewRoleReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CREW_PENDING_LIST: {
+                Protocol::C_CrewPendingList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCrewPendingListReq(session, pkt);
+                break;
+            }
 
-        // --- 메가코프 ---
-        case Protocol::PacketId::C_ENTER_MEGACORP: {
-            Protocol::C_EnterMegaCorp pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterMegaCorpReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CLEAR_MEGACORP: {
-            Protocol::C_ClearMegaCorp pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleClearMegaCorpReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_FAIL_MEGACORP: {
-            Protocol::C_FailMegaCorp pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleFailMegaCorpReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_MEGACORP_INFO: {
-            Protocol::C_MegaCorpInfo pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleMegaCorpInfoReq(session, pkt);
-            break;
-        }
+            // --- 메가코프 ---
+            case Protocol::PacketId::C_ENTER_MEGACORP: {
+                Protocol::C_EnterMegaCorp pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterMegaCorpReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CLEAR_MEGACORP: {
+                Protocol::C_ClearMegaCorp pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleClearMegaCorpReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_FAIL_MEGACORP: {
+                Protocol::C_FailMegaCorp pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleFailMegaCorpReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_MEGACORP_INFO: {
+                Protocol::C_MegaCorpInfo pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleMegaCorpInfoReq(session, pkt);
+                break;
+            }
 
-        // --- 툴 ---
-        case Protocol::PacketId::C_TOOL_LIST: {
-            Protocol::C_ToolList pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleToolListReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_BUY_TOOL: {
-            Protocol::C_BuyTool pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleBuyToolReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_EQUIP_TOOL: {
-            Protocol::C_EquipTool pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEquipToolReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_UNEQUIP_TOOL: {
-            Protocol::C_UnequipTool pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleUnequipToolReq(session, pkt);
-            break;
-        }
+            // --- 툴 ---
+            case Protocol::PacketId::C_TOOL_LIST: {
+                Protocol::C_ToolList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleToolListReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_BUY_TOOL: {
+                Protocol::C_BuyTool pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleBuyToolReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_EQUIP_TOOL: {
+                Protocol::C_EquipTool pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEquipToolReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_UNEQUIP_TOOL: {
+                Protocol::C_UnequipTool pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleUnequipToolReq(session, pkt);
+                break;
+            }
 
-        // --- 악명 (신분 세탁) ---
-        case Protocol::PacketId::C_FORMAT: {
-            Protocol::C_Format pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleFormatReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_BUY_SKILL: {
-            Protocol::C_BuySkill pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleBuySkillReq(session, pkt);
-            break;
-        }
+            // --- 악명 (신분 세탁) ---
+            case Protocol::PacketId::C_FORMAT: {
+                Protocol::C_Format pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleFormatReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_BUY_SKILL: {
+                Protocol::C_BuySkill pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleBuySkillReq(session, pkt);
+                break;
+            }
 
-        // --- 일일 던전 ---
-        case Protocol::PacketId::C_DAILY_DUNGEON_INFO: {
-            Protocol::C_DailyDungeonInfo pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleDailyDungeonInfoReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_ENTER_DAILY_DUNGEON: {
-            Protocol::C_EnterDailyDungeon pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterDailyDungeonReq(session, pkt);
-            break;
-        }
-        case Protocol::PacketId::C_CLEAR_DAILY_DUNGEON: {
-            Protocol::C_ClearDailyDungeon pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleClearDailyDungeonReq(session, pkt);
-            break;
-        }
+            // --- 일일 던전 ---
+            case Protocol::PacketId::C_DAILY_DUNGEON_INFO: {
+                Protocol::C_DailyDungeonInfo pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleDailyDungeonInfoReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_ENTER_DAILY_DUNGEON: {
+                Protocol::C_EnterDailyDungeon pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEnterDailyDungeonReq(session, pkt);
+                break;
+            }
+            case Protocol::PacketId::C_CLEAR_DAILY_DUNGEON: {
+                Protocol::C_ClearDailyDungeon pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleClearDailyDungeonReq(session, pkt);
+                break;
+            }
 
-        // --- 월드 이벤트 ---
-        case Protocol::PacketId::C_WORLD_EVENT_INFO: {
-            Protocol::C_WorldEventInfo pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleWorldEventInfoReq(session, pkt);
-            break;
-        }
+            // --- 월드 이벤트 ---
+            case Protocol::PacketId::C_WORLD_EVENT_INFO: {
+                Protocol::C_WorldEventInfo pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleWorldEventInfoReq(session, pkt);
+                break;
+            }
 
-        // --- 업적 ---
-        case Protocol::PacketId::C_ACHIEVEMENT_LIST: {
-            Protocol::C_AchievementList pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleAchievementListReq(session, pkt);
-            break;
-        }
+            // --- 업적 ---
+            case Protocol::PacketId::C_ACHIEVEMENT_LIST: {
+                Protocol::C_AchievementList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleAchievementListReq(session, pkt);
+                break;
+            }
 
-        // --- 수동 클릭 ---
-        case Protocol::PacketId::C_MANUAL_CLICK: {
-            Protocol::C_ManualClick pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleManualClickReq(session, pkt);
-            break;
-        }
+            // --- 수동 클릭 ---
+            case Protocol::PacketId::C_MANUAL_CLICK: {
+                Protocol::C_ManualClick pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleManualClickReq(session, pkt);
+                break;
+            }
 
-        case Protocol::PacketId::C_CHANGE_NICKNAME: {
-            Protocol::C_ChangeNickname pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChangeNicknameReq(session, pkt);
-            break;
-        }
+            case Protocol::PacketId::C_CHANGE_NICKNAME: {
+                Protocol::C_ChangeNickname pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChangeNicknameReq(session, pkt);
+                break;
+            }
 
-        // --- 리더보드 ---
-        case Protocol::PacketId::C_LEADERBOARD: {
-            Protocol::C_Leaderboard pkt;
-            if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaderboardReq(session, pkt);
-            break;
-        }
+            // --- 리더보드 ---
+            case Protocol::PacketId::C_LEADERBOARD: {
+                Protocol::C_Leaderboard pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaderboardReq(session, pkt);
+                break;
+            }
 
-        default:
-            break;
-    }
+            default:
+                break;
+        }
 
     } catch (const std::exception& e) {
         // [안정성] 패킷 처리 중 예외 발생 시 서버 크래시 방지
-        std::cerr << "[PacketHandler] Exception in HandlePacket: " << e.what()
-                  << " | PacketId: " << packetId << " | Len: " << len << std::endl;
+        std::cerr << "[PacketHandler] Exception in HandlePacket: " << e.what() << " | PacketId: " << packetId
+                  << " | Len: " << len << std::endl;
 
         // 해당 세션만 끊고 서버는 계속 실행
         if (session) {
@@ -305,7 +305,8 @@ void PacketHandler::HandleLoginReq(std::shared_ptr<ClientSession> session, const
         return;
     }
 
-    std::cout << "[Login] authType=" << authType << " authKey=" << authKey << " session=" << session->GetSessionId() << std::endl;
+    std::cout << "[Login] authType=" << authType << " authKey=" << authKey << " session=" << session->GetSessionId()
+              << std::endl;
     // DB 스레드에 로그인 요청
     PersistenceManager::Instance().TryLogin(
         authType, authKey, [session](int64_t userId, std::string nickname, int32_t crewId) {
@@ -342,16 +343,20 @@ void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, co
         return;
     }
 
-    std::cout << "[Register] authType=" << authType << " authKey=" << authKey << " nickname=" << nickname << " session=" << session->GetSessionId() << std::endl;
+    std::cout << "[Register] authType=" << authType << " authKey=" << authKey << " nickname=" << nickname
+              << " session=" << session->GetSessionId() << std::endl;
     // DB 스레드에 회원가입 요청
     PersistenceManager::Instance().RegisterUser(authType, authKey, nickname, [session](int64_t newId) {
         Protocol::S_Register res;
-        if (newId != -1) {
-            res.set_success(true);
-            res.set_message("Registration Complete");
-        } else {
+        if (newId == -1) {
             res.set_success(false);
             res.set_message("Registration Failed (Duplicate?)");
+        } else if (newId == -2) {
+            res.set_success(false);
+            res.set_message("Registration Failed 닉네임은 2~12자 사이여야 합니다.");
+        } else {
+            res.set_success(true);
+            res.set_message("Registration Complete");
         }
         session->Send(Protocol::PacketId::S_REGISTER, res);
     });
@@ -564,8 +569,7 @@ void PacketHandler::HandleClearMegaCorpReq(std::shared_ptr<ClientSession> sessio
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
-void PacketHandler::HandleFailMegaCorpReq(std::shared_ptr<ClientSession> session,
-                                          const Protocol::C_FailMegaCorp& pkt) {
+void PacketHandler::HandleFailMegaCorpReq(std::shared_ptr<ClientSession> session, const Protocol::C_FailMegaCorp& pkt) {
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<FailMegaCorpCommand>(session->GetSessionId(), pkt.stage_id());
@@ -692,8 +696,7 @@ void PacketHandler::HandleChangeNicknameReq(std::shared_ptr<ClientSession> sessi
 // 수동 클릭 관련
 // =============================================================
 
-void PacketHandler::HandleManualClickReq(std::shared_ptr<ClientSession> session,
-                                         const Protocol::C_ManualClick& pkt) {
+void PacketHandler::HandleManualClickReq(std::shared_ptr<ClientSession> session, const Protocol::C_ManualClick& pkt) {
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<ManualClickCommand>(session->GetSessionId(), pkt.click_count());
@@ -704,8 +707,7 @@ void PacketHandler::HandleManualClickReq(std::shared_ptr<ClientSession> session,
 // 리더보드 관련
 // =============================================================
 
-void PacketHandler::HandleLeaderboardReq(std::shared_ptr<ClientSession> session,
-                                         const Protocol::C_Leaderboard& pkt) {
+void PacketHandler::HandleLeaderboardReq(std::shared_ptr<ClientSession> session, const Protocol::C_Leaderboard& pkt) {
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<LeaderboardCommand>(session->GetSessionId(), pkt.type());
