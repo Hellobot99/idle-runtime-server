@@ -1707,7 +1707,7 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
 
     int count = Utf8Length(newNickname);
 
-    if (count < 2 || count > 12) {
+    if (count < 2 || count > 20) {
         Protocol::S_ChangeNickname res;
         res.set_success(false);
         res.set_message("닉네임은 2~12자 사이여야 합니다.");
