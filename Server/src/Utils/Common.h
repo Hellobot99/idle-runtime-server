@@ -301,7 +301,7 @@ struct CrewData {
     int64_t totalDonations = 0;
 };
 
-size_t Utf8Length(const std::string& str) {
+inline size_t Utf8Length(const std::string& str) {
     size_t count = 0;
     for (unsigned char c : str) {
         if ((c & 0xC0) != 0x80) count++;
