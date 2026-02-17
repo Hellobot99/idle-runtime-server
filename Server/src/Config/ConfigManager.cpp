@@ -56,6 +56,7 @@ bool ConfigManager::Initialize(const std::string& configPath) {
     // Redis
     redisHost_ = GetValue("Redis", "host", "redis");
     redisPort_ = GetIntValue("Redis", "port", 6379);
+    redisPoolSize_ = GetIntValue("Redis", "pool_size", 8);
 
     // Balance.Hardware
     cpuBaseCost_ = static_cast<uint64_t>(GetInt64Value("Balance.Hardware", "cpu_base_cost", 100));
