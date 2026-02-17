@@ -9,6 +9,7 @@ class Program
         int clients = 100;
         int rampUp = 10;
         int duration = 60;
+        string scenario = "normal";
 
         for (int i = 0; i < args.Length; i++)
         {
@@ -19,6 +20,7 @@ class Program
                 case "--clients" when i + 1 < args.Length: clients = int.Parse(args[++i]); break;
                 case "--ramp-up" when i + 1 < args.Length: rampUp = int.Parse(args[++i]); break;
                 case "--duration" when i + 1 < args.Length: duration = int.Parse(args[++i]); break;
+                case "--scenario" when i + 1 < args.Length: scenario = args[++i]; break;
                 case "--help" or "-h":
                     PrintUsage();
                     return 0;
@@ -43,6 +45,12 @@ class Program
             cts.Cancel();
         };
 
+        IScenario scenarioObj = scenario switch
+        {
+            "login-storm" => new LoginStormScenario(),
+            _ => new NormalPlayScenario()
+        };
+
         var clientTasks = new List<Task>();
         double delayPerClient = clients > 1 ? (double)rampUp * 1000 / clients : 0;
         var sw = Stopwatch.StartNew();
@@ -61,7 +69,7 @@ class Program
         {
             if (cts.IsCancellationRequested) break;
 
-            var client = new VirtualClient(host, port, i, metrics, cts.Token);
+            var client = new VirtualClient(host, port, i, metrics, cts.Token, scenarioObj);
             clientTasks.Add(client.RunAsync());
 
             if (delayPerClient > 0)

@@ -5,6 +5,7 @@ PORT="${2:-7777}"
 CLIENTS="${3:-100}"
 DURATION="${4:-60}"
 RAMP_UP="${5:-10}"
+SCENARIO="${6:-normal}"
 
 # dotnet SDK 설치 확인
 if ! command -v dotnet &> /dev/null; then
@@ -23,4 +24,5 @@ dotnet run --project "$SCRIPT_DIR" -- \
   --port "$PORT" \
   --clients "$CLIENTS" \
   --duration "$DURATION" \
-  --ramp-up "$RAMP_UP"
+  --ramp-up "$RAMP_UP" \
+  --scenario "$SCENARIO"

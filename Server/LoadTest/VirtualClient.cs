@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net.Sockets;
 using Google.Protobuf;
-using LoadTest.Proto;
+using GameClient.Network.Gen;
 
 sealed class VirtualClient : IDisposable
 {
@@ -10,149 +10,44 @@ sealed class VirtualClient : IDisposable
     const int ResponseTimeoutMs = 10_000;
 
     // 패킷 ID 상수 (서버와 동일)
-    const ushort PKT_C_LOGIN = 1, PKT_S_LOGIN = 2;
-    const ushort PKT_C_REGISTER = 3, PKT_S_REGISTER = 4;
-    const ushort PKT_C_ENTER_GAME = 5, PKT_S_PLAYER_INFO = 6;
-    const ushort PKT_C_CHAT = 8;
-    const ushort PKT_C_UPGRADE_HARDWARE = 11, PKT_S_UPGRADE_HARDWARE = 12;
-    const ushort PKT_C_MANUAL_CLICK = 151, PKT_S_MANUAL_CLICK = 152;
-    const ushort PKT_C_LEADERBOARD = 160, PKT_S_LEADERBOARD = 161;
-    const ushort PKT_S_ERROR = 101;
+    public const ushort PKT_C_LOGIN = 1, PKT_S_LOGIN = 2;
+    public const ushort PKT_C_REGISTER = 3, PKT_S_REGISTER = 4;
+    public const ushort PKT_C_ENTER_GAME = 5, PKT_S_PLAYER_INFO = 6;
+    public const ushort PKT_C_CHAT = 8;
+    public const ushort PKT_C_UPGRADE_HARDWARE = 11, PKT_S_UPGRADE_HARDWARE = 12;
+    public const ushort PKT_C_MANUAL_CLICK = 151, PKT_S_MANUAL_CLICK = 152;
+    public const ushort PKT_C_LEADERBOARD = 160, PKT_S_LEADERBOARD = 161;
+    public const ushort PKT_S_ERROR = 101;
+    public const ushort PKT_C_ENTER_MEGACORP = 120, PKT_S_ENTER_MEGACORP = 121;
+    public const ushort PKT_C_CLEAR_MEGACORP = 122, PKT_S_CLEAR_MEGACORP = 123;
+    public const ushort PKT_C_MEGACORP_INFO = 124, PKT_S_MEGACORP_INFO = 125;
+    public const ushort PKT_C_FAIL_MEGACORP = 126, PKT_S_FAIL_MEGACORP = 127;
 
     readonly string _host;
     readonly int _port;
-    readonly int _index;
     readonly MetricsCollector _metrics;
     readonly CancellationToken _ct;
+    readonly IScenario _scenario;
     readonly ConcurrentDictionary<ushort, TaskCompletionSource<byte[]>> _pending = new();
 
     TcpClient? _tcp;
     NetworkStream? _stream;
-    ulong _playerUid;
     volatile bool _connected;
 
-    public VirtualClient(string host, int port, int index, MetricsCollector metrics, CancellationToken ct)
+    public int Index { get; }
+    public ulong PlayerUid { get; private set; }
+
+    public VirtualClient(string host, int port, int index, MetricsCollector metrics, CancellationToken ct, IScenario scenario)
     {
         _host = host;
         _port = port;
-        _index = index;
+        Index = index;
         _metrics = metrics;
         _ct = ct;
+        _scenario = scenario;
     }
 
-    public async Task RunAsync()
-    {
-        bool connectSucceeded = false;
-        try
-        {
-            // 1. TCP 연결
-            _tcp = new TcpClient { NoDelay = true };
-            await _tcp.ConnectAsync(_host, _port, _ct);
-            _stream = _tcp.GetStream();
-            _connected = true;
-            connectSucceeded = true;
-            _metrics.RecordConnection(true);
-
-            // 수신 루프 시작
-            _ = Task.Run(ReceiveLoop, _ct);
-
-            var deviceId = $"LOAD_{_index:D6}";
-            var nickname = $"Bot_{_index:D4}";
-
-            // 2. 회원가입 (이미 가입된 경우 실패해도 무관, 3초 timeout)
-            var regTcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
-            _pending[PKT_S_REGISTER] = regTcs;
-            await SendPacketAsync(new C_Register { AuthType = "DEVICE", AuthKey = deviceId, Nickname = nickname }, PKT_C_REGISTER);
-            _metrics.RecordPacketSent();
-            try
-            {
-                using var regCts = CancellationTokenSource.CreateLinkedTokenSource(_ct);
-                regCts.CancelAfter(3000);
-                await regTcs.Task.WaitAsync(regCts.Token);
-            }
-            catch { }
-            finally { _pending.TryRemove(PKT_S_REGISTER, out _); }
-
-            // 3. 로그인
-            var loginBody = await SendAndWaitAsync(
-                new C_Login { AuthType = "DEVICE", AuthKey = deviceId, ClientVersion = "1.0.0" },
-                PKT_C_LOGIN, PKT_S_LOGIN, "Login");
-
-            if (loginBody != null)
-            {
-                var resp = S_Login.Parser.ParseFrom(loginBody);
-                if (!resp.Success)
-                {
-                    _metrics.RecordError($"Login failed: {resp.Message}");
-                    return;
-                }
-                _playerUid = resp.PlayerUid;
-            }
-            else return;
-
-            // 4. 게임 진입
-            await SendAndWaitAsync(
-                new C_EnterGame { PlayerUid = _playerUid },
-                PKT_C_ENTER_GAME, PKT_S_PLAYER_INFO, "EnterGame");
-
-            // 5. 액션 루프
-            var rng = new Random(_index);
-            while (!_ct.IsCancellationRequested)
-            {
-                int roll = rng.Next(100);
-
-                if (roll < 40)
-                {
-                    // 채팅 (40%) - fire & forget (브로드캐스트이므로 응답 매칭 불필요)
-                    await SendFireAndForget(
-                        new C_Chat { Message = $"test_{rng.Next(9999)}", Type = ChatType.Normal },
-                        PKT_C_CHAT);
-                }
-                else if (roll < 70)
-                {
-                    // 수동 클릭 (30%)
-                    await SendAndWaitAsync(
-                        new C_ManualClick { ClickCount = rng.Next(1, 50) },
-                        PKT_C_MANUAL_CLICK, PKT_S_MANUAL_CLICK, "ManualClick");
-                }
-                else if (roll < 85)
-                {
-                    // 하드웨어 업그레이드 (15%)
-                    await SendAndWaitAsync(
-                        new C_UpgradeHardware { HardwareType = rng.Next(1, 4) },
-                        PKT_C_UPGRADE_HARDWARE, PKT_S_UPGRADE_HARDWARE, "Upgrade");
-                }
-                else
-                {
-                    // 리더보드 조회 (15%)
-                    await SendAndWaitAsync(
-                        new C_Leaderboard { Type = rng.Next(1, 4) },
-                        PKT_C_LEADERBOARD, PKT_S_LEADERBOARD, "Leaderboard");
-                }
-
-                // 랜덤 딜레이 0.5~2초
-                await Task.Delay(rng.Next(500, 2001), _ct);
-            }
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            if (!connectSucceeded)
-                _metrics.RecordConnection(false);
-            var errMsg = $"Client[{_index}] {ex.GetType().Name}: {ex.Message}";
-            _metrics.RecordError(errMsg);
-            Console.WriteLine($"\n[ERROR] {errMsg}");
-        }
-        finally
-        {
-            if (connectSucceeded && _connected)
-                _metrics.RecordDisconnect();
-            _connected = false;
-            Dispose();
-        }
-    }
-
-    async Task<byte[]?> SendAndWaitAsync(IMessage msg, ushort sendId, ushort expectId, string action)
+    public async Task<byte[]?> SendAndWaitAsync(IMessage msg, ushort sendId, ushort expectId, string action)
     {
         var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
         _pending[expectId] = tcs;
@@ -172,7 +67,7 @@ sealed class VirtualClient : IDisposable
         }
         catch (OperationCanceledException) when (!_ct.IsCancellationRequested)
         {
-            var errMsg = $"Client[{_index}] {action} timeout";
+            var errMsg = $"Client[{Index}] {action} timeout";
             _metrics.RecordError(errMsg);
             Console.WriteLine($"\n[TIMEOUT] {errMsg}");
             return null;
@@ -183,7 +78,7 @@ sealed class VirtualClient : IDisposable
         }
     }
 
-    async Task SendFireAndForget(IMessage msg, ushort sendId)
+    public async Task SendFireAndForget(IMessage msg, ushort sendId)
     {
         await SendPacketAsync(msg, sendId);
         _metrics.RecordPacketSent();
@@ -223,7 +118,6 @@ sealed class VirtualClient : IDisposable
 
                 _metrics.RecordPacketReceived();
 
-                // S_ERROR는 대기 중인 첫 번째 TCS에 전달
                 if (id == PKT_S_ERROR)
                 {
                     foreach (var kvp in _pending)
@@ -231,7 +125,7 @@ sealed class VirtualClient : IDisposable
                         if (_pending.TryRemove(kvp.Key, out var errorTcs))
                         {
                             errorTcs.TrySetResult(Array.Empty<byte>());
-                            Console.WriteLine($"\n[S_ERROR] Client[{_index}] received server error");
+                            Console.WriteLine($"\n[S_ERROR] Client[{Index}] received server error");
                             break;
                         }
                     }
@@ -245,10 +139,78 @@ sealed class VirtualClient : IDisposable
         finally
         {
             _connected = false;
-            // 대기 중인 TCS 모두 취소
             foreach (var kvp in _pending)
                 kvp.Value.TrySetCanceled();
             _pending.Clear();
+        }
+    }
+
+    public async Task RunAsync()
+    {
+        bool connectSucceeded = false;
+        try
+        {
+            _tcp = new TcpClient { NoDelay = true };
+            await _tcp.ConnectAsync(_host, _port, _ct);
+            _stream = _tcp.GetStream();
+            _connected = true;
+            connectSucceeded = true;
+            _metrics.RecordConnection(true);
+
+            _ = Task.Run(ReceiveLoop, _ct);
+
+            var deviceId = $"LOAD_{Index:D6}";
+            var nickname = $"Bot_{Index:D4}";
+
+            // 회원가입 (이미 가입된 경우 실패해도 무관)
+            var regTcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _pending[PKT_S_REGISTER] = regTcs;
+            await SendPacketAsync(new C_Register { AuthType = "DEVICE", AuthKey = deviceId, Nickname = nickname }, PKT_C_REGISTER);
+            _metrics.RecordPacketSent();
+            try
+            {
+                using var regCts = CancellationTokenSource.CreateLinkedTokenSource(_ct);
+                regCts.CancelAfter(3000);
+                await regTcs.Task.WaitAsync(regCts.Token);
+            }
+            catch { }
+            finally { _pending.TryRemove(PKT_S_REGISTER, out _); }
+
+            // 로그인
+            var loginBody = await SendAndWaitAsync(
+                new C_Login { AuthType = "DEVICE", AuthKey = deviceId, ClientVersion = "1.0.0" },
+                PKT_C_LOGIN, PKT_S_LOGIN, "Login");
+
+            if (loginBody != null)
+            {
+                var resp = S_Login.Parser.ParseFrom(loginBody);
+                if (!resp.Success)
+                {
+                    _metrics.RecordError($"Login failed: {resp.Message}");
+                    return;
+                }
+                PlayerUid = resp.PlayerUid;
+            }
+            else return;
+
+            // 시나리오 실행
+            await _scenario.RunAsync(this, _ct);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            if (!connectSucceeded)
+                _metrics.RecordConnection(false);
+            var errMsg = $"Client[{Index}] {ex.GetType().Name}: {ex.Message}";
+            _metrics.RecordError(errMsg);
+            Console.WriteLine($"\n[ERROR] {errMsg}");
+        }
+        finally
+        {
+            if (connectSucceeded && _connected)
+                _metrics.RecordDisconnect();
+            _connected = false;
+            Dispose();
         }
     }
 
