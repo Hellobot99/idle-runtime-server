@@ -57,6 +57,9 @@ class ConfigManager {
     int GetRedisPort() const {
         return redisPort_;
     }
+    int GetRedisPoolSize() const {
+        return redisPoolSize_;
+    }
 
     // ============================================================
     // Balance.Hardware 설정
@@ -187,6 +190,7 @@ class ConfigManager {
     // Redis
     std::string redisHost_ = "redis";
     int redisPort_ = 6379;
+    int redisPoolSize_ = 4;
 
     // Balance.Hardware
     uint64_t cpuBaseCost_ = 100;

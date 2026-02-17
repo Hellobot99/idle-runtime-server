@@ -13,7 +13,7 @@
 #include "../Utils/Common.h"
 #include "PlayerCacheSerializer.h"
 #include "RateLimiter.h"
-#include "RedisClient.h"
+#include "RedisConnectionPool.h"
 #include "RedisPubSub.h"
 
 class PersistenceManager {
@@ -99,7 +99,7 @@ class PersistenceManager {
 
     void LoadUserToCache();
 
-    // Redis 클라이언트 접근 (LeaderboardManager 등 외부 시스템용)
+    // RedisClient 접근
     RedisClient& GetRedisClient() {
         return redis_;
     }

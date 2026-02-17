@@ -29,14 +29,10 @@ void PersistenceManager::Initialize(const std::string& dbUrl, const std::string&
     DBConnectionPool::Instance().Initialize(dbUrl, config.GetDBUser(), config.GetDBPassword(), config.GetDBPoolSize());
 
     // Redis 연결 (config에서 port 읽기)
-    redisHost_ = redisHost;
+    redisHost_ = config.GetRedisHost();
     redisPort_ = config.GetRedisPort();
-    if (redis_.Connect(redisHost, redisPort_)) {
-        std::cout << "[Persistence] Redis Connected." << std::endl;
-        rateLimiter_.Initialize(&redis_);
-    } else {
-        std::cerr << "[Persistence] Redis Connection Failed." << std::endl;
-    }
+    RedisConnectionPool::Instance().Initialize(redisHost_, redisPort_, config.GetRedisPoolSize());
+    rateLimiter_.Initialize(&redis_);
 
     running_ = true;
     int workerCount = config.GetDBPoolSize();
@@ -111,7 +107,6 @@ void PersistenceManager::Stop() {
     }
     workerThreads_.clear();
 
-    redis_.Disconnect();
     std::cout << "[Persistence] Stopped." << std::endl;
 }
 
@@ -120,8 +115,6 @@ void PersistenceManager::Stop() {
 // =============================================================
 
 bool PersistenceManager::TryLoadFromCache(int64_t userId, PlayerData& outData) {
-    if (!redis_.IsConnected()) return false;
-
     auto fields = redis_.HGetAll(PlayerCacheKey(userId));
     if (fields.empty()) return false;
 
