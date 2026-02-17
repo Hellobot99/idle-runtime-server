@@ -257,6 +257,7 @@ void PersistenceManager::LoadUserToCache() {
                 key,
                 {{"userId", std::to_string(u.userId)}, {"nickname", u.nickname}, {"crewId", std::to_string(u.crewId)}});
         }
+        std::cout << "[Cache] Load complete!" << std::endl;
     });
 }
 
