@@ -166,6 +166,7 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
 
         if (!cached.empty()) {
             // 캐시 히트
+            std::cout << "캐시 히트" << std::endl;
             callback(std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"]));
             return;
         }
