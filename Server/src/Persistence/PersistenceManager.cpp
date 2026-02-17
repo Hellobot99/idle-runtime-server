@@ -41,7 +41,7 @@ void PersistenceManager::Initialize(const std::string& dbUrl, const std::string&
     running_ = true;
     int workerCount = config.GetDBPoolSize();
     if (workerCount < 1) workerCount = 1;
-    if (workerCount > 10) workerCount = 10;
+    if (workerCount > 20) workerCount = 20;
     workerThreads_.reserve(workerCount);
     for (int i = 0; i < workerCount; ++i) {
         workerThreads_.emplace_back(&PersistenceManager::WorkerLoop, this);
@@ -160,17 +160,16 @@ void PersistenceManager::InvalidateCache(int64_t userId) {
 
 void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey,
                                   std::function<void(int64_t, std::string, int32_t)> callback) {
+    std::string key = "login:" + authType + ":" + authKey;
+    auto cached = redis_.HGetAll(key);
+
+    if (!cached.empty()) {
+        // 캐시 히트 → 큐 안 거침
+        callback(std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"]));
+        return;
+    }
+
     PushTask([this, authType, authKey, callback](sql::Connection* con) {
-        std::string key = "login:" + authType + ":" + authKey;
-        auto cached = redis_.HGetAll(key);
-
-        if (!cached.empty()) {
-            // 캐시 히트
-            std::cout << "캐시 히트" << std::endl;
-            callback(std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"]));
-            return;
-        }
-
         std::string resolvedKey = authKey;
 
         // Google 로그인: id_token → Google API 검증 → sub(유저 고유 ID)로 변환
@@ -187,6 +186,7 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
         if (callback) callback(info.userId, info.nickname, info.crewId);
 
         if (info.userId != -1) {
+            std::string key = "login:" + authType + ":" + authKey;
             redis_.HMSet(key, {{"userId", std::to_string(info.userId)},
                                {"nickname", info.nickname},
                                {"crewId", std::to_string(info.crewId)}});
