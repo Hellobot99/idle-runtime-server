@@ -3,6 +3,8 @@
 #include <cppconn/resultset.h>
 #include <mysql_connection.h>
 
+#include <vector>
+
 #include "../../Utils/Common.h"
 
 class UserDAO {
@@ -13,8 +15,18 @@ class UserDAO {
         int32_t crewId;
     };
 
+    struct UserAuthinfo {
+        int64_t userId;
+        std::string nickname;
+        int32_t crewId;
+        std::string authType;
+        std::string authKey;
+    };
+
     static UserLoginInfo FindUserByAuthKey(sql::Connection* con, const std::string& authType,
                                            const std::string& authKey);
+
+    static std::vector<UserDAO::UserAuthinfo> LoadAllUserAuth(sql::Connection* con);
 
     static int64_t CreateUser(sql::Connection* con, const std::string& authType, const std::string& authKey,
                               const std::string& defaultUsername);

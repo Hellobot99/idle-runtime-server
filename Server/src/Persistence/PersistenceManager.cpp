@@ -3,10 +3,10 @@
 #include <algorithm>
 #include <iostream>
 
-#include "Auth/GoogleAuthHelper.h"
-#include "Config/ConfigManager.h"
 #include "../Gen/Protocol.pb.h"
 #include "../Network/Server.h"
+#include "Auth/GoogleAuthHelper.h"
+#include "Config/ConfigManager.h"
 #include "DBConnectionPool.h"
 #include "DataAccess/LogDAO.h"
 #include "DataAccess/UserDAO.h"
@@ -26,8 +26,7 @@ void PersistenceManager::Initialize(const std::string& dbUrl, const std::string&
     auto& config = ConfigManager::Instance();
 
     // DB 연결 (config에서 user, password, pool_size 읽기)
-    DBConnectionPool::Instance().Initialize(
-        dbUrl, config.GetDBUser(), config.GetDBPassword(), config.GetDBPoolSize());
+    DBConnectionPool::Instance().Initialize(dbUrl, config.GetDBUser(), config.GetDBPassword(), config.GetDBPoolSize());
 
     // Redis 연결 (config에서 port 읽기)
     redisHost_ = redisHost;
@@ -48,6 +47,8 @@ void PersistenceManager::Initialize(const std::string& dbUrl, const std::string&
         workerThreads_.emplace_back(&PersistenceManager::WorkerLoop, this);
     }
     std::cout << "[Persistence] Worker Thread Pool Started (" << workerCount << " threads)." << std::endl;
+
+    LoadUserToCache();
 }
 
 void PersistenceManager::StartPubSub() {
@@ -138,8 +139,8 @@ void PersistenceManager::WriteToCache(int64_t userId, const PlayerData& data) {
     redis_.Expire(key, CACHE_TTL_SECONDS);
 }
 
-void PersistenceManager::UpdateCacheFields(
-    int64_t userId, const std::vector<std::pair<std::string, std::string>>& fields) {
+void PersistenceManager::UpdateCacheFields(int64_t userId,
+                                           const std::vector<std::pair<std::string, std::string>>& fields) {
     if (!redis_.IsConnected()) return;
 
     std::string key = PlayerCacheKey(userId);
@@ -159,7 +160,16 @@ void PersistenceManager::InvalidateCache(int64_t userId) {
 
 void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey,
                                   std::function<void(int64_t, std::string, int32_t)> callback) {
-    PushTask([authType, authKey, callback](sql::Connection* con) {
+    PushTask([this, authType, authKey, callback](sql::Connection* con) {
+        std::string key = "login:" + authType + ":" + authKey;
+        auto cached = redis_.HGetAll(key);
+
+        if (!cached.empty()) {
+            // 캐시 히트
+            callback(std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"]));
+            return;
+        }
+
         std::string resolvedKey = authKey;
 
         // Google 로그인: id_token → Google API 검증 → sub(유저 고유 ID)로 변환
@@ -174,12 +184,18 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
 
         UserDAO::UserLoginInfo info = UserDAO::FindUserByAuthKey(con, authType, resolvedKey);
         if (callback) callback(info.userId, info.nickname, info.crewId);
+
+        if (info.userId != -1) {
+            redis_.HMSet(key, {{"userId", std::to_string(info.userId)},
+                               {"nickname", info.nickname},
+                               {"crewId", std::to_string(info.crewId)}});
+        }
     });
 }
 
 void PersistenceManager::RegisterUser(const std::string& authType, const std::string& authKey,
                                       const std::string& username, std::function<void(int64_t)> callback) {
-    PushTask([authType, authKey, username, callback](sql::Connection* con) {
+    PushTask([this, authType, authKey, username, callback](sql::Connection* con) {
         std::string resolvedKey = authKey;
 
         // Google 가입: id_token → sub로 변환하여 저장
@@ -194,6 +210,12 @@ void PersistenceManager::RegisterUser(const std::string& authType, const std::st
 
         int64_t newUserId = UserDAO::CreateUser(con, authType, resolvedKey, username);
         if (callback) callback(newUserId);
+
+        if (newUserId != -1) {
+            std::string key = "login:" + authType + ":" + authKey;
+            redis_.HMSet(
+                key, {{"userId", std::to_string(newUserId)}, {"nickname", username}, {"crewId", std::to_string(0)}});
+        }
     });
 }
 
@@ -225,6 +247,18 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
     });
 }
 
+void PersistenceManager::LoadUserToCache() {
+    PushTask([this](sql::Connection* con) {
+        auto info = UserDAO::LoadAllUserAuth(con);
+        for (auto& u : info) {
+            std::string key = "login:" + u.authType + ":" + u.authKey;
+            redis_.HMSet(
+                key,
+                {{"userId", std::to_string(u.userId)}, {"nickname", u.nickname}, {"crewId", std::to_string(u.crewId)}});
+        }
+    });
+}
+
 // =============================================================
 // Save: 하드웨어
 // =============================================================
@@ -251,8 +285,8 @@ void PersistenceManager::SaveUserCredits(int64_t userId, int64_t credits) {
 }
 
 void PersistenceManager::SaveUserCreditsAndTime(int64_t userId, int64_t credits, int64_t lastCpsCalcTime) {
-    UpdateCacheFields(userId, {{"credits", std::to_string(credits)},
-                               {"lastCpsCalcTime", std::to_string(lastCpsCalcTime)}});
+    UpdateCacheFields(userId,
+                      {{"credits", std::to_string(credits)}, {"lastCpsCalcTime", std::to_string(lastCpsCalcTime)}});
 
     PushTask([userId, credits, lastCpsCalcTime](sql::Connection* con) {
         UserDAO::SaveUserCreditsAndTime(con, userId, credits, lastCpsCalcTime);
@@ -331,8 +365,8 @@ void PersistenceManager::SaveMegaCorpEntryTime(int64_t userId, int64_t entryTime
 
 void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, int32_t nextStageId,
                                            double addCreditPerSec) {
-    UpdateCacheFields(userId, {{"mc_maxClearedId", std::to_string(clearedId)},
-                               {"mc_currentStageId", std::to_string(nextStageId)}});
+    UpdateCacheFields(
+        userId, {{"mc_maxClearedId", std::to_string(clearedId)}, {"mc_currentStageId", std::to_string(nextStageId)}});
 
     PushTask([userId, clearedId, nextStageId, addCreditPerSec](sql::Connection* con) {
         UserDAO::UpdateMegaCorpClear(con, userId, clearedId, nextStageId, addCreditPerSec);
@@ -363,13 +397,13 @@ void PersistenceManager::RemoveUserTool(int64_t userId, int toolId) {
         std::string key = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(key);
         if (!fields.empty() && fields.count("_v")) {
-            auto tools = PlayerCacheSerializer::DeserializeIntVec(
-                fields.count("ownedTools") ? fields["ownedTools"] : "");
+            auto tools =
+                PlayerCacheSerializer::DeserializeIntVec(fields.count("ownedTools") ? fields["ownedTools"] : "");
             tools.erase(std::remove(tools.begin(), tools.end(), toolId), tools.end());
             redis_.HSet(key, "ownedTools", PlayerCacheSerializer::SerializeIntVec(tools));
 
-            auto equipped = PlayerCacheSerializer::DeserializeIntVec(
-                fields.count("equippedTools") ? fields["equippedTools"] : "");
+            auto equipped =
+                PlayerCacheSerializer::DeserializeIntVec(fields.count("equippedTools") ? fields["equippedTools"] : "");
             equipped.erase(std::remove(equipped.begin(), equipped.end(), toolId), equipped.end());
             redis_.HSet(key, "equippedTools", PlayerCacheSerializer::SerializeIntVec(equipped));
         }
@@ -495,8 +529,7 @@ void PersistenceManager::SaveAchievement(int64_t userId, int achievementId) {
         std::string key = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(key);
         if (!fields.empty() && fields.count("_v")) {
-            std::string current =
-                fields.count("completedAchievements") ? fields["completedAchievements"] : "";
+            std::string current = fields.count("completedAchievements") ? fields["completedAchievements"] : "";
             if (!current.empty()) current += ",";
             current += std::to_string(achievementId);
             redis_.HSet(key, "completedAchievements", current);
@@ -512,8 +545,8 @@ void PersistenceManager::SaveCounter(int64_t userId, const std::string& key, int
         std::string cacheKey = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(cacheKey);
         if (!fields.empty() && fields.count("_v")) {
-            auto counters = PlayerCacheSerializer::DeserializeCounters(
-                fields.count("counters") ? fields["counters"] : "");
+            auto counters =
+                PlayerCacheSerializer::DeserializeCounters(fields.count("counters") ? fields["counters"] : "");
             bool found = false;
             for (auto& p : counters) {
                 if (p.first == key) {

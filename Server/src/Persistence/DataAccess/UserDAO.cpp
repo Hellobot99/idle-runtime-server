@@ -4,13 +4,13 @@
 
 #include <ctime>
 #include <iostream>
+#include <unordered_map>
 
 UserDAO::UserLoginInfo UserDAO::FindUserByAuthKey(sql::Connection* con, const std::string& authType,
                                                   const std::string& authKey) {
     if (!con) return {-1, "", 0};
 
-    try {
-        // user_auth 테이블과 users 테이블을 조인해서 ID, 닉네임, crew_id까지 한 번에 조회
+    try {  // user_auth 테이블과 users 테이블을 조인해서 ID, 닉네임, crew_id까지 한 번에 조회
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("SELECT u.id, u.username, IFNULL(u.crew_id, 0) as crew_id "
                                   "FROM user_auth a "
@@ -32,6 +32,36 @@ UserDAO::UserLoginInfo UserDAO::FindUserByAuthKey(sql::Connection* con, const st
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] FindUserByAuthKey Error: " << e.what() << std::endl;
         return {-1, "", 0};
+    }
+}
+
+std::vector<UserDAO::UserAuthinfo> UserDAO::LoadAllUserAuth(sql::Connection* con) {
+    if (!con) return {};
+    std::vector<UserDAO::UserAuthinfo> result;
+
+    try {
+        // user_auth 테이블과 users 테이블을 조인해서 ID, 닉네임, crew_id까지 한 번에 조회
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("SELECT u.id, u.username, IFNULL(u.crew_id, 0) as crew_id, a.auth_type, a.auth_key "
+                                  "FROM user_auth a "
+                                  "JOIN users u ON a.user_id = u.id "));
+
+        std::unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
+        while (res->next()) {
+            UserAuthinfo temp;
+            temp.userId = res->getInt64("id");
+            temp.nickname = res->getString("username");
+            temp.crewId = res->getInt("crew_id");
+            temp.authType = res->getString("auth_type");
+            temp.authKey = res->getString("auth_key");
+            result.push_back(temp);
+        }
+
+        return result;
+
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] FindUserByAuthKey Error: " << e.what() << std::endl;
+        return {};
     }
 }
 
