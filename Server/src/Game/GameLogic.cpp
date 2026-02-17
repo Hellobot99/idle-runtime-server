@@ -56,6 +56,9 @@ GameLogic::GameLogic(ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue) : i
     levelSystem_->SetLeaderboardManager(leaderboardManager_.get());
     economySystem_->SetLeaderboardManager(leaderboardManager_.get());
     infamySystem_->SetLeaderboardManager(leaderboardManager_.get());
+
+    // CrewManager 연결
+    levelSystem_->SetCrewManager(crewManager_.get());
 }
 
 GameLogic::~GameLogic() {
@@ -143,11 +146,32 @@ void GameLogic::Run() {
                 info.set_player_uid(user->GetPlayerId());
                 info.set_nickname(user->GetNickname());
                 info.set_credits(user->GetCredits());
+                info.set_dia(user->GetDia());
                 info.set_level(user->GetLevel());
                 info.set_exp(user->GetExp());
                 info.set_cpu_level(user->GetCpuLevel());
                 info.set_ram_level(user->GetRamLevel());
                 info.set_network_level(user->GetNetworkLevel());
+                info.set_crew_id(user->GetCrewId());
+                if (user->GetCrewId() > 0) {
+                    auto crew = crewManager_->GetCrew(user->GetCrewId());
+                    if (crew) {
+                        info.set_crew_name(crew->GetName());
+                        info.set_crew_role(crew->GetMemberRole(user->GetPlayerId()));
+                    }
+                }
+                for (int toolId : user->GetOwnedTools()) {
+                    info.add_owned_tools(toolId);
+                }
+                for (int toolId : user->GetEquippedTools()) {
+                    info.add_equipped_tools(toolId);
+                }
+                info.set_threat_level(user->CalculateThreatLevel());
+                info.set_infamy_level(user->GetInfamyLevel());
+                info.set_infamy_points(user->GetInfamyPoints());
+                for (int skillId : user->GetSkills()) {
+                    info.add_skills(skillId);
+                }
                 user->Send(Protocol::PacketId::S_PLAYER_INFO, info);
             }
         }
@@ -335,7 +359,7 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     res.set_player_uid(user->GetPlayerId());
     res.set_nickname(user->GetNickname());
     res.set_credits(user->GetCredits());
-    res.set_dia(0);
+    res.set_dia(user->GetDia());
     res.set_level(user->GetLevel());
     res.set_exp(user->GetExp());
     res.set_cpu_level(user->GetCpuLevel());
@@ -347,6 +371,7 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
         auto crew = crewManager_->GetCrew(user->GetCrewId());
         if (crew) {
             res.set_crew_name(crew->GetName());
+            res.set_crew_role(crew->GetMemberRole(user->GetPlayerId()));
         }
     }
 

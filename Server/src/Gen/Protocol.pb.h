@@ -1655,9 +1655,9 @@ class S_PlayerInfo PROTOBUF_FINAL :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kOwnedToolsFieldNumber = 12,
-    kEquippedToolsFieldNumber = 13,
-    kSkillsFieldNumber = 17,
+    kOwnedToolsFieldNumber = 13,
+    kEquippedToolsFieldNumber = 14,
+    kSkillsFieldNumber = 18,
     kNicknameFieldNumber = 2,
     kCrewNameFieldNumber = 11,
     kPlayerUidFieldNumber = 1,
@@ -1669,11 +1669,12 @@ class S_PlayerInfo PROTOBUF_FINAL :
     kRamLevelFieldNumber = 8,
     kNetworkLevelFieldNumber = 9,
     kCrewIdFieldNumber = 10,
-    kInfamyLevelFieldNumber = 15,
-    kThreatLevelFieldNumber = 14,
-    kInfamyPointsFieldNumber = 16,
+    kCrewRoleFieldNumber = 12,
+    kThreatLevelFieldNumber = 15,
+    kInfamyPointsFieldNumber = 17,
+    kInfamyLevelFieldNumber = 16,
   };
-  // repeated int32 owned_tools = 12;
+  // repeated int32 owned_tools = 13;
   int owned_tools_size() const;
   private:
   int _internal_owned_tools_size() const;
@@ -1695,7 +1696,7 @@ class S_PlayerInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
       mutable_owned_tools();
 
-  // repeated int32 equipped_tools = 13;
+  // repeated int32 equipped_tools = 14;
   int equipped_tools_size() const;
   private:
   int _internal_equipped_tools_size() const;
@@ -1717,7 +1718,7 @@ class S_PlayerInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
       mutable_equipped_tools();
 
-  // repeated int32 skills = 17;
+  // repeated int32 skills = 18;
   int skills_size() const;
   private:
   int _internal_skills_size() const;
@@ -1870,16 +1871,16 @@ class S_PlayerInfo PROTOBUF_FINAL :
   void _internal_set_crew_id(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
-  // int32 infamy_level = 15;
-  void clear_infamy_level();
-  ::PROTOBUF_NAMESPACE_ID::int32 infamy_level() const;
-  void set_infamy_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  // .Protocol.CrewRole crew_role = 12;
+  void clear_crew_role();
+  ::Protocol::CrewRole crew_role() const;
+  void set_crew_role(::Protocol::CrewRole value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::int32 _internal_infamy_level() const;
-  void _internal_set_infamy_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  ::Protocol::CrewRole _internal_crew_role() const;
+  void _internal_set_crew_role(::Protocol::CrewRole value);
   public:
 
-  // int64 threat_level = 14;
+  // int64 threat_level = 15;
   void clear_threat_level();
   ::PROTOBUF_NAMESPACE_ID::int64 threat_level() const;
   void set_threat_level(::PROTOBUF_NAMESPACE_ID::int64 value);
@@ -1888,13 +1889,22 @@ class S_PlayerInfo PROTOBUF_FINAL :
   void _internal_set_threat_level(::PROTOBUF_NAMESPACE_ID::int64 value);
   public:
 
-  // int64 infamy_points = 16;
+  // int64 infamy_points = 17;
   void clear_infamy_points();
   ::PROTOBUF_NAMESPACE_ID::int64 infamy_points() const;
   void set_infamy_points(::PROTOBUF_NAMESPACE_ID::int64 value);
   private:
   ::PROTOBUF_NAMESPACE_ID::int64 _internal_infamy_points() const;
   void _internal_set_infamy_points(::PROTOBUF_NAMESPACE_ID::int64 value);
+  public:
+
+  // int32 infamy_level = 16;
+  void clear_infamy_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 infamy_level() const;
+  void set_infamy_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_infamy_level() const;
+  void _internal_set_infamy_level(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.S_PlayerInfo)
@@ -1921,9 +1931,10 @@ class S_PlayerInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::int32 ram_level_;
   ::PROTOBUF_NAMESPACE_ID::int32 network_level_;
   ::PROTOBUF_NAMESPACE_ID::int32 crew_id_;
-  ::PROTOBUF_NAMESPACE_ID::int32 infamy_level_;
+  int crew_role_;
   ::PROTOBUF_NAMESPACE_ID::int64 threat_level_;
   ::PROTOBUF_NAMESPACE_ID::int64 infamy_points_;
+  ::PROTOBUF_NAMESPACE_ID::int32 infamy_level_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -19327,7 +19338,27 @@ inline void S_PlayerInfo::unsafe_arena_set_allocated_crew_name(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_PlayerInfo.crew_name)
 }
 
-// repeated int32 owned_tools = 12;
+// .Protocol.CrewRole crew_role = 12;
+inline void S_PlayerInfo::clear_crew_role() {
+  crew_role_ = 0;
+}
+inline ::Protocol::CrewRole S_PlayerInfo::_internal_crew_role() const {
+  return static_cast< ::Protocol::CrewRole >(crew_role_);
+}
+inline ::Protocol::CrewRole S_PlayerInfo::crew_role() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.crew_role)
+  return _internal_crew_role();
+}
+inline void S_PlayerInfo::_internal_set_crew_role(::Protocol::CrewRole value) {
+  
+  crew_role_ = value;
+}
+inline void S_PlayerInfo::set_crew_role(::Protocol::CrewRole value) {
+  _internal_set_crew_role(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.crew_role)
+}
+
+// repeated int32 owned_tools = 13;
 inline int S_PlayerInfo::_internal_owned_tools_size() const {
   return owned_tools_.size();
 }
@@ -19374,7 +19405,7 @@ S_PlayerInfo::mutable_owned_tools() {
   return _internal_mutable_owned_tools();
 }
 
-// repeated int32 equipped_tools = 13;
+// repeated int32 equipped_tools = 14;
 inline int S_PlayerInfo::_internal_equipped_tools_size() const {
   return equipped_tools_.size();
 }
@@ -19421,7 +19452,7 @@ S_PlayerInfo::mutable_equipped_tools() {
   return _internal_mutable_equipped_tools();
 }
 
-// int64 threat_level = 14;
+// int64 threat_level = 15;
 inline void S_PlayerInfo::clear_threat_level() {
   threat_level_ = PROTOBUF_LONGLONG(0);
 }
@@ -19441,7 +19472,7 @@ inline void S_PlayerInfo::set_threat_level(::PROTOBUF_NAMESPACE_ID::int64 value)
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.threat_level)
 }
 
-// int32 infamy_level = 15;
+// int32 infamy_level = 16;
 inline void S_PlayerInfo::clear_infamy_level() {
   infamy_level_ = 0;
 }
@@ -19461,7 +19492,7 @@ inline void S_PlayerInfo::set_infamy_level(::PROTOBUF_NAMESPACE_ID::int32 value)
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.infamy_level)
 }
 
-// int64 infamy_points = 16;
+// int64 infamy_points = 17;
 inline void S_PlayerInfo::clear_infamy_points() {
   infamy_points_ = PROTOBUF_LONGLONG(0);
 }
@@ -19481,7 +19512,7 @@ inline void S_PlayerInfo::set_infamy_points(::PROTOBUF_NAMESPACE_ID::int64 value
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.infamy_points)
 }
 
-// repeated int32 skills = 17;
+// repeated int32 skills = 18;
 inline int S_PlayerInfo::_internal_skills_size() const {
   return skills_.size();
 }

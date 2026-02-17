@@ -219,12 +219,13 @@ message S_PlayerInfo {
   int32 network_level = 9;
   int32 crew_id = 10;        // 소속 크루 ID (0이면 없음)
   string crew_name = 11;
-  repeated int32 owned_tools = 12;       // 보유 툴 ID 목록
-  repeated int32 equipped_tools = 13;    // 장착 툴 ID 목록 (슬롯 순서)
-  int64 threat_level = 14;               // 위협도 (Hash)
-  int32 infamy_level = 15;               // 악명 레벨
-  int64 infamy_points = 16;              // 악명 포인트
-  repeated int32 skills = 17;            // 보유 악명 스킬 ID 목록
+  CrewRole crew_role = 12;
+  repeated int32 owned_tools = 13;       // 보유 툴 ID 목록
+  repeated int32 equipped_tools = 14;    // 장착 툴 ID 목록 (슬롯 순서)
+  int64 threat_level = 15;               // 위협도 (Hash)
+  int32 infamy_level = 16;               // 악명 레벨
+  int64 infamy_points = 17;              // 악명 포인트
+  repeated int32 skills = 18;            // 보유 악명 스킬 ID 목록
 }
 
 message S_UpdateGoods {

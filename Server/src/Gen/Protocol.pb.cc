@@ -1967,6 +1967,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, network_level_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, crew_id_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, crew_name_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, crew_role_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, owned_tools_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, equipped_tools_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_PlayerInfo, threat_level_),
@@ -2721,104 +2722,104 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 24, -1, sizeof(::Protocol::S_Register)},
   { 31, -1, sizeof(::Protocol::C_EnterGame)},
   { 37, -1, sizeof(::Protocol::S_PlayerInfo)},
-  { 59, -1, sizeof(::Protocol::S_UpdateGoods)},
-  { 66, -1, sizeof(::Protocol::C_Chat)},
-  { 74, -1, sizeof(::Protocol::S_Chat)},
-  { 84, -1, sizeof(::Protocol::C_Whisper)},
-  { 91, -1, sizeof(::Protocol::S_Whisper)},
-  { 100, -1, sizeof(::Protocol::S_Notice)},
-  { 107, -1, sizeof(::Protocol::C_UpgradeHardware)},
-  { 113, -1, sizeof(::Protocol::S_UpgradeHardware)},
-  { 123, -1, sizeof(::Protocol::C_CreateRoom)},
-  { 131, -1, sizeof(::Protocol::S_CreateRoom)},
-  { 139, -1, sizeof(::Protocol::C_EnterRoom)},
-  { 146, -1, sizeof(::Protocol::S_EnterRoom)},
-  { 154, -1, sizeof(::Protocol::C_LeaveRoom)},
-  { 159, -1, sizeof(::Protocol::S_LeaveRoom)},
-  { 166, -1, sizeof(::Protocol::C_RoomList)},
-  { 171, -1, sizeof(::Protocol::RoomInfo)},
-  { 181, -1, sizeof(::Protocol::S_RoomList)},
-  { 187, -1, sizeof(::Protocol::S_SpawnUser)},
-  { 196, -1, sizeof(::Protocol::S_DespawnUser)},
-  { 202, -1, sizeof(::Protocol::CrewInfo)},
-  { 213, -1, sizeof(::Protocol::CrewMemberInfo)},
-  { 224, -1, sizeof(::Protocol::C_CreateCrew)},
-  { 231, -1, sizeof(::Protocol::S_CreateCrew)},
-  { 240, -1, sizeof(::Protocol::C_CrewList)},
-  { 246, -1, sizeof(::Protocol::S_CrewList)},
-  { 252, -1, sizeof(::Protocol::C_JoinCrewReq)},
-  { 258, -1, sizeof(::Protocol::S_JoinCrewReq)},
-  { 265, -1, sizeof(::Protocol::C_JoinCrewAccept)},
-  { 272, -1, sizeof(::Protocol::S_JoinCrewAccept)},
-  { 281, -1, sizeof(::Protocol::C_CrewMemberList)},
-  { 286, -1, sizeof(::Protocol::S_CrewMemberList)},
-  { 293, -1, sizeof(::Protocol::C_KickCrewMember)},
-  { 299, -1, sizeof(::Protocol::S_KickCrewMember)},
-  { 307, -1, sizeof(::Protocol::C_LeaveCrew)},
-  { 312, -1, sizeof(::Protocol::S_LeaveCrew)},
-  { 319, -1, sizeof(::Protocol::C_CrewChat)},
-  { 325, -1, sizeof(::Protocol::CrewPendingInfo)},
-  { 334, -1, sizeof(::Protocol::C_CrewPendingList)},
-  { 339, -1, sizeof(::Protocol::S_CrewPendingList)},
-  { 345, -1, sizeof(::Protocol::C_CrewDonate)},
-  { 351, -1, sizeof(::Protocol::S_CrewDonate)},
-  { 361, -1, sizeof(::Protocol::C_CrewInfo)},
-  { 366, -1, sizeof(::Protocol::S_CrewInfo)},
-  { 382, -1, sizeof(::Protocol::CrewBuffInfo)},
-  { 391, -1, sizeof(::Protocol::C_CrewRanking)},
-  { 396, -1, sizeof(::Protocol::S_CrewRanking)},
-  { 402, -1, sizeof(::Protocol::CrewRankInfo)},
-  { 413, -1, sizeof(::Protocol::C_UpdateCrewNotice)},
-  { 419, -1, sizeof(::Protocol::S_UpdateCrewNotice)},
-  { 426, -1, sizeof(::Protocol::C_ChangeCrewRole)},
-  { 433, -1, sizeof(::Protocol::S_ChangeCrewRole)},
-  { 440, -1, sizeof(::Protocol::C_EnterMegaCorp)},
-  { 446, -1, sizeof(::Protocol::S_EnterMegaCorp)},
-  { 457, -1, sizeof(::Protocol::C_ClearMegaCorp)},
-  { 464, -1, sizeof(::Protocol::S_ClearMegaCorp)},
-  { 476, -1, sizeof(::Protocol::C_MegaCorpInfo)},
-  { 481, -1, sizeof(::Protocol::S_MegaCorpInfo)},
-  { 489, -1, sizeof(::Protocol::C_FailMegaCorp)},
-  { 495, -1, sizeof(::Protocol::S_FailMegaCorp)},
-  { 502, -1, sizeof(::Protocol::C_Format)},
-  { 507, -1, sizeof(::Protocol::S_Format)},
-  { 517, -1, sizeof(::Protocol::C_BuySkill)},
-  { 523, -1, sizeof(::Protocol::S_BuySkill)},
-  { 532, -1, sizeof(::Protocol::C_Ping)},
-  { 538, -1, sizeof(::Protocol::S_Pong)},
-  { 544, -1, sizeof(::Protocol::S_Error)},
-  { 551, -1, sizeof(::Protocol::ToolInfo)},
-  { 558, -1, sizeof(::Protocol::C_ToolList)},
-  { 563, -1, sizeof(::Protocol::S_ToolList)},
-  { 571, -1, sizeof(::Protocol::C_BuyTool)},
-  { 577, -1, sizeof(::Protocol::S_BuyTool)},
-  { 586, -1, sizeof(::Protocol::C_EquipTool)},
-  { 592, -1, sizeof(::Protocol::S_EquipTool)},
-  { 601, -1, sizeof(::Protocol::C_UnequipTool)},
-  { 607, -1, sizeof(::Protocol::S_UnequipTool)},
-  { 616, -1, sizeof(::Protocol::C_DailyDungeonInfo)},
-  { 621, -1, sizeof(::Protocol::S_DailyDungeonInfo)},
-  { 629, -1, sizeof(::Protocol::C_EnterDailyDungeon)},
-  { 636, -1, sizeof(::Protocol::S_EnterDailyDungeon)},
-  { 645, -1, sizeof(::Protocol::C_ClearDailyDungeon)},
-  { 652, -1, sizeof(::Protocol::S_ClearDailyDungeon)},
-  { 664, -1, sizeof(::Protocol::WorldEventData)},
-  { 676, -1, sizeof(::Protocol::C_WorldEventInfo)},
-  { 681, -1, sizeof(::Protocol::S_WorldEventInfo)},
-  { 687, -1, sizeof(::Protocol::S_WorldEventStart)},
-  { 694, -1, sizeof(::Protocol::S_WorldEventEnd)},
-  { 701, -1, sizeof(::Protocol::AchievementInfo)},
-  { 714, -1, sizeof(::Protocol::C_AchievementList)},
-  { 719, -1, sizeof(::Protocol::S_AchievementList)},
-  { 725, -1, sizeof(::Protocol::S_AchievementComplete)},
-  { 735, -1, sizeof(::Protocol::C_ChangeNickname)},
-  { 741, -1, sizeof(::Protocol::S_ChangeNickname)},
-  { 749, -1, sizeof(::Protocol::S_OfflineReward)},
-  { 759, -1, sizeof(::Protocol::C_ManualClick)},
-  { 765, -1, sizeof(::Protocol::S_ManualClick)},
-  { 774, -1, sizeof(::Protocol::LeaderboardEntry)},
-  { 784, -1, sizeof(::Protocol::C_Leaderboard)},
-  { 790, -1, sizeof(::Protocol::S_Leaderboard)},
+  { 60, -1, sizeof(::Protocol::S_UpdateGoods)},
+  { 67, -1, sizeof(::Protocol::C_Chat)},
+  { 75, -1, sizeof(::Protocol::S_Chat)},
+  { 85, -1, sizeof(::Protocol::C_Whisper)},
+  { 92, -1, sizeof(::Protocol::S_Whisper)},
+  { 101, -1, sizeof(::Protocol::S_Notice)},
+  { 108, -1, sizeof(::Protocol::C_UpgradeHardware)},
+  { 114, -1, sizeof(::Protocol::S_UpgradeHardware)},
+  { 124, -1, sizeof(::Protocol::C_CreateRoom)},
+  { 132, -1, sizeof(::Protocol::S_CreateRoom)},
+  { 140, -1, sizeof(::Protocol::C_EnterRoom)},
+  { 147, -1, sizeof(::Protocol::S_EnterRoom)},
+  { 155, -1, sizeof(::Protocol::C_LeaveRoom)},
+  { 160, -1, sizeof(::Protocol::S_LeaveRoom)},
+  { 167, -1, sizeof(::Protocol::C_RoomList)},
+  { 172, -1, sizeof(::Protocol::RoomInfo)},
+  { 182, -1, sizeof(::Protocol::S_RoomList)},
+  { 188, -1, sizeof(::Protocol::S_SpawnUser)},
+  { 197, -1, sizeof(::Protocol::S_DespawnUser)},
+  { 203, -1, sizeof(::Protocol::CrewInfo)},
+  { 214, -1, sizeof(::Protocol::CrewMemberInfo)},
+  { 225, -1, sizeof(::Protocol::C_CreateCrew)},
+  { 232, -1, sizeof(::Protocol::S_CreateCrew)},
+  { 241, -1, sizeof(::Protocol::C_CrewList)},
+  { 247, -1, sizeof(::Protocol::S_CrewList)},
+  { 253, -1, sizeof(::Protocol::C_JoinCrewReq)},
+  { 259, -1, sizeof(::Protocol::S_JoinCrewReq)},
+  { 266, -1, sizeof(::Protocol::C_JoinCrewAccept)},
+  { 273, -1, sizeof(::Protocol::S_JoinCrewAccept)},
+  { 282, -1, sizeof(::Protocol::C_CrewMemberList)},
+  { 287, -1, sizeof(::Protocol::S_CrewMemberList)},
+  { 294, -1, sizeof(::Protocol::C_KickCrewMember)},
+  { 300, -1, sizeof(::Protocol::S_KickCrewMember)},
+  { 308, -1, sizeof(::Protocol::C_LeaveCrew)},
+  { 313, -1, sizeof(::Protocol::S_LeaveCrew)},
+  { 320, -1, sizeof(::Protocol::C_CrewChat)},
+  { 326, -1, sizeof(::Protocol::CrewPendingInfo)},
+  { 335, -1, sizeof(::Protocol::C_CrewPendingList)},
+  { 340, -1, sizeof(::Protocol::S_CrewPendingList)},
+  { 346, -1, sizeof(::Protocol::C_CrewDonate)},
+  { 352, -1, sizeof(::Protocol::S_CrewDonate)},
+  { 362, -1, sizeof(::Protocol::C_CrewInfo)},
+  { 367, -1, sizeof(::Protocol::S_CrewInfo)},
+  { 383, -1, sizeof(::Protocol::CrewBuffInfo)},
+  { 392, -1, sizeof(::Protocol::C_CrewRanking)},
+  { 397, -1, sizeof(::Protocol::S_CrewRanking)},
+  { 403, -1, sizeof(::Protocol::CrewRankInfo)},
+  { 414, -1, sizeof(::Protocol::C_UpdateCrewNotice)},
+  { 420, -1, sizeof(::Protocol::S_UpdateCrewNotice)},
+  { 427, -1, sizeof(::Protocol::C_ChangeCrewRole)},
+  { 434, -1, sizeof(::Protocol::S_ChangeCrewRole)},
+  { 441, -1, sizeof(::Protocol::C_EnterMegaCorp)},
+  { 447, -1, sizeof(::Protocol::S_EnterMegaCorp)},
+  { 458, -1, sizeof(::Protocol::C_ClearMegaCorp)},
+  { 465, -1, sizeof(::Protocol::S_ClearMegaCorp)},
+  { 477, -1, sizeof(::Protocol::C_MegaCorpInfo)},
+  { 482, -1, sizeof(::Protocol::S_MegaCorpInfo)},
+  { 490, -1, sizeof(::Protocol::C_FailMegaCorp)},
+  { 496, -1, sizeof(::Protocol::S_FailMegaCorp)},
+  { 503, -1, sizeof(::Protocol::C_Format)},
+  { 508, -1, sizeof(::Protocol::S_Format)},
+  { 518, -1, sizeof(::Protocol::C_BuySkill)},
+  { 524, -1, sizeof(::Protocol::S_BuySkill)},
+  { 533, -1, sizeof(::Protocol::C_Ping)},
+  { 539, -1, sizeof(::Protocol::S_Pong)},
+  { 545, -1, sizeof(::Protocol::S_Error)},
+  { 552, -1, sizeof(::Protocol::ToolInfo)},
+  { 559, -1, sizeof(::Protocol::C_ToolList)},
+  { 564, -1, sizeof(::Protocol::S_ToolList)},
+  { 572, -1, sizeof(::Protocol::C_BuyTool)},
+  { 578, -1, sizeof(::Protocol::S_BuyTool)},
+  { 587, -1, sizeof(::Protocol::C_EquipTool)},
+  { 593, -1, sizeof(::Protocol::S_EquipTool)},
+  { 602, -1, sizeof(::Protocol::C_UnequipTool)},
+  { 608, -1, sizeof(::Protocol::S_UnequipTool)},
+  { 617, -1, sizeof(::Protocol::C_DailyDungeonInfo)},
+  { 622, -1, sizeof(::Protocol::S_DailyDungeonInfo)},
+  { 630, -1, sizeof(::Protocol::C_EnterDailyDungeon)},
+  { 637, -1, sizeof(::Protocol::S_EnterDailyDungeon)},
+  { 646, -1, sizeof(::Protocol::C_ClearDailyDungeon)},
+  { 653, -1, sizeof(::Protocol::S_ClearDailyDungeon)},
+  { 665, -1, sizeof(::Protocol::WorldEventData)},
+  { 677, -1, sizeof(::Protocol::C_WorldEventInfo)},
+  { 682, -1, sizeof(::Protocol::S_WorldEventInfo)},
+  { 688, -1, sizeof(::Protocol::S_WorldEventStart)},
+  { 695, -1, sizeof(::Protocol::S_WorldEventEnd)},
+  { 702, -1, sizeof(::Protocol::AchievementInfo)},
+  { 715, -1, sizeof(::Protocol::C_AchievementList)},
+  { 720, -1, sizeof(::Protocol::S_AchievementList)},
+  { 726, -1, sizeof(::Protocol::S_AchievementComplete)},
+  { 736, -1, sizeof(::Protocol::C_ChangeNickname)},
+  { 742, -1, sizeof(::Protocol::S_ChangeNickname)},
+  { 750, -1, sizeof(::Protocol::S_OfflineReward)},
+  { 760, -1, sizeof(::Protocol::C_ManualClick)},
+  { 766, -1, sizeof(::Protocol::S_ManualClick)},
+  { 775, -1, sizeof(::Protocol::LeaderboardEntry)},
+  { 785, -1, sizeof(::Protocol::C_Leaderboard)},
+  { 791, -1, sizeof(::Protocol::S_Leaderboard)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -2936,241 +2937,242 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "\001(\t\"C\n\nC_Register\022\021\n\tauth_type\030\001 \001(\t\022\020\n\010"
   "auth_key\030\002 \001(\t\022\020\n\010nickname\030\003 \001(\t\".\n\nS_Re"
   "gister\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t"
-  "\"!\n\013C_EnterGame\022\022\n\nplayer_uid\030\001 \001(\004\"\317\002\n\014"
+  "\"!\n\013C_EnterGame\022\022\n\nplayer_uid\030\001 \001(\004\"\366\002\n\014"
   "S_PlayerInfo\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nick"
   "name\030\002 \001(\t\022\017\n\007credits\030\003 \001(\004\022\013\n\003dia\030\004 \001(\004"
   "\022\r\n\005level\030\005 \001(\005\022\013\n\003exp\030\006 \001(\004\022\021\n\tcpu_leve"
   "l\030\007 \001(\005\022\021\n\tram_level\030\010 \001(\005\022\025\n\rnetwork_le"
   "vel\030\t \001(\005\022\017\n\007crew_id\030\n \001(\005\022\021\n\tcrew_name\030"
-  "\013 \001(\t\022\023\n\013owned_tools\030\014 \003(\005\022\026\n\016equipped_t"
-  "ools\030\r \003(\005\022\024\n\014threat_level\030\016 \001(\003\022\024\n\014infa"
-  "my_level\030\017 \001(\005\022\025\n\rinfamy_points\030\020 \001(\003\022\016\n"
-  "\006skills\030\021 \003(\005\"=\n\rS_UpdateGoods\022\027\n\017curren"
-  "t_credits\030\001 \001(\004\022\023\n\013current_dia\030\002 \001(\004\"O\n\006"
-  "C_Chat\022\017\n\007message\030\001 \001(\t\022 \n\004type\030\002 \001(\0162\022."
-  "Protocol.ChatType\022\022\n\ntarget_uid\030\003 \001(\004\"w\n"
-  "\006S_Chat\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nickname\030"
-  "\002 \001(\t\022\017\n\007message\030\003 \001(\t\022 \n\004type\030\004 \001(\0162\022.P"
-  "rotocol.ChatType\022\024\n\014infamy_level\030\005 \001(\005\"5"
-  "\n\tC_Whisper\022\027\n\017target_nickname\030\001 \001(\t\022\017\n\007"
-  "message\030\002 \001(\t\"X\n\tS_Whisper\022\017\n\007is_send\030\001 "
-  "\001(\010\022\021\n\tother_uid\030\002 \001(\004\022\026\n\016other_nickname"
-  "\030\003 \001(\t\022\017\n\007message\030\004 \001(\t\"4\n\010S_Notice\022\023\n\013n"
-  "otice_text\030\001 \001(\t\022\023\n\013notice_type\030\002 \001(\005\"*\n"
-  "\021C_UpgradeHardware\022\025\n\rhardware_type\030\001 \001("
-  "\005\"w\n\021S_UpgradeHardware\022\017\n\007success\030\001 \001(\010\022"
-  "\025\n\rhardware_type\030\002 \001(\005\022\021\n\tnew_level\030\003 \001("
-  "\005\022\026\n\016remain_credits\030\004 \001(\004\022\017\n\007message\030\005 \001"
-  "(\t\"G\n\014C_CreateRoom\022\r\n\005title\030\001 \001(\t\022\020\n\010pas"
-  "sword\030\002 \001(\t\022\026\n\016max_user_count\030\003 \001(\005\"\?\n\014S"
-  "_CreateRoom\022\017\n\007success\030\001 \001(\010\022\017\n\007room_id\030"
-  "\002 \001(\005\022\r\n\005title\030\003 \001(\t\"0\n\013C_EnterRoom\022\017\n\007r"
-  "oom_id\030\001 \001(\005\022\020\n\010password\030\002 \001(\t\">\n\013S_Ente"
-  "rRoom\022\017\n\007success\030\001 \001(\010\022\017\n\007room_id\030\002 \001(\005\022"
-  "\r\n\005title\030\003 \001(\t\"\r\n\013C_LeaveRoom\"4\n\013S_Leave"
-  "Room\022\017\n\007success\030\001 \001(\010\022\024\n\014prev_room_id\030\002 "
-  "\001(\005\"\014\n\nC_RoomList\"h\n\010RoomInfo\022\017\n\007room_id"
-  "\030\001 \001(\005\022\r\n\005title\030\002 \001(\t\022\025\n\rcurrent_count\030\003"
-  " \001(\005\022\021\n\tmax_count\030\004 \001(\005\022\022\n\nis_private\030\005 "
-  "\001(\010\"/\n\nS_RoomList\022!\n\005rooms\030\001 \003(\0132\022.Proto"
-  "col.RoomInfo\"Z\n\013S_SpawnUser\022\022\n\nplayer_ui"
-  "d\030\001 \001(\004\022\020\n\010nickname\030\002 \001(\t\022\017\n\007room_id\030\003 \001"
-  "(\005\022\024\n\014infamy_level\030\004 \001(\005\"#\n\rS_DespawnUse"
-  "r\022\022\n\nplayer_uid\030\001 \001(\004\"~\n\010CrewInfo\022\017\n\007cre"
-  "w_id\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\022\023\n\013master_name\030"
-  "\003 \001(\t\022\024\n\014member_count\030\004 \001(\005\022\030\n\020max_membe"
-  "r_count\030\005 \001(\005\022\016\n\006notice\030\006 \001(\t\"\220\001\n\016CrewMe"
-  "mberInfo\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nickname"
-  "\030\002 \001(\t\022 \n\004role\030\003 \001(\0162\022.Protocol.CrewRole"
-  "\022\021\n\tis_online\030\004 \001(\010\022\r\n\005level\030\005 \001(\005\022\024\n\014in"
-  "famy_level\030\006 \001(\005\",\n\014C_CreateCrew\022\014\n\004name"
-  "\030\001 \001(\t\022\016\n\006notice\030\002 \001(\t\"O\n\014S_CreateCrew\022\017"
-  "\n\007success\030\001 \001(\010\022\017\n\007crew_id\030\002 \001(\005\022\014\n\004name"
-  "\030\003 \001(\t\022\017\n\007message\030\004 \001(\t\"$\n\nC_CrewList\022\026\n"
-  "\016search_keyword\030\001 \001(\t\"/\n\nS_CrewList\022!\n\005c"
-  "rews\030\001 \003(\0132\022.Protocol.CrewInfo\" \n\rC_Join"
-  "CrewReq\022\017\n\007crew_id\030\001 \001(\005\"1\n\rS_JoinCrewRe"
-  "q\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\"9\n\020C"
-  "_JoinCrewAccept\022\022\n\ntarget_uid\030\001 \001(\004\022\021\n\ti"
-  "s_accept\030\002 \001(\010\"c\n\020S_JoinCrewAccept\022\017\n\007su"
-  "ccess\030\001 \001(\010\022\022\n\ntarget_uid\030\002 \001(\004\022\021\n\tis_ac"
-  "cept\030\003 \001(\010\022\027\n\017target_nickname\030\004 \001(\t\"\022\n\020C"
-  "_CrewMemberList\"N\n\020S_CrewMemberList\022\017\n\007c"
-  "rew_id\030\001 \001(\005\022)\n\007members\030\002 \003(\0132\030.Protocol"
-  ".CrewMemberInfo\"&\n\020C_KickCrewMember\022\022\n\nt"
-  "arget_uid\030\001 \001(\004\"H\n\020S_KickCrewMember\022\017\n\007s"
-  "uccess\030\001 \001(\010\022\022\n\ntarget_uid\030\002 \001(\004\022\017\n\007mess"
-  "age\030\003 \001(\t\"\r\n\013C_LeaveCrew\"/\n\013S_LeaveCrew\022"
-  "\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\"\035\n\nC_C"
-  "rewChat\022\017\n\007message\030\001 \001(\t\"\\\n\017CrewPendingI"
-  "nfo\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nickname\030\002 \001("
-  "\t\022\r\n\005level\030\003 \001(\005\022\024\n\014infamy_level\030\004 \001(\005\"\023"
-  "\n\021C_CrewPendingList\"D\n\021S_CrewPendingList"
-  "\022/\n\014pending_list\030\001 \003(\0132\031.Protocol.CrewPe"
-  "ndingInfo\"\036\n\014C_CrewDonate\022\016\n\006amount\030\001 \001("
-  "\003\"p\n\014S_CrewDonate\022\017\n\007success\030\001 \001(\010\022\017\n\007me"
-  "ssage\030\002 \001(\t\022\030\n\020my_total_donated\030\003 \001(\003\022\022\n"
-  "\ncrew_level\030\004 \001(\005\022\020\n\010crew_exp\030\005 \001(\003\"\014\n\nC"
-  "_CrewInfo\"\373\001\n\nS_CrewInfo\022\017\n\007crew_id\030\001 \001("
-  "\005\022\014\n\004name\030\002 \001(\t\022\022\n\ncrew_level\030\003 \001(\005\022\020\n\010c"
-  "rew_exp\030\004 \001(\003\022\023\n\013exp_to_next\030\005 \001(\003\022\027\n\017to"
-  "tal_donations\030\006 \001(\003\022\023\n\013master_name\030\007 \001(\t"
-  "\022\024\n\014member_count\030\010 \001(\005\022\030\n\020max_member_cou"
-  "nt\030\t \001(\005\022\016\n\006notice\030\n \001(\t\022%\n\005buffs\030\013 \001(\0132"
-  "\026.Protocol.CrewBuffInfo\"m\n\014CrewBuffInfo\022"
-  "\033\n\023hacking_speed_bonus\030\001 \001(\001\022\021\n\tcps_bonu"
-  "s\030\002 \001(\001\022\024\n\014credit_bonus\030\003 \001(\001\022\027\n\017drop_ra"
-  "te_bonus\030\004 \001(\001\"\017\n\rC_CrewRanking\"9\n\rS_Cre"
-  "wRanking\022(\n\010rankings\030\001 \003(\0132\026.Protocol.Cr"
-  "ewRankInfo\"\203\001\n\014CrewRankInfo\022\014\n\004rank\030\001 \001("
-  "\005\022\017\n\007crew_id\030\002 \001(\005\022\021\n\tcrew_name\030\003 \001(\t\022\022\n"
-  "\ncrew_level\030\004 \001(\005\022\024\n\014member_count\030\005 \001(\005\022"
-  "\027\n\017total_donations\030\006 \001(\003\"$\n\022C_UpdateCrew"
-  "Notice\022\016\n\006notice\030\001 \001(\t\"6\n\022S_UpdateCrewNo"
-  "tice\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\"L"
-  "\n\020C_ChangeCrewRole\022\022\n\ntarget_uid\030\001 \001(\004\022$"
-  "\n\010new_role\030\002 \001(\0162\022.Protocol.CrewRole\"4\n\020"
-  "S_ChangeCrewRole\022\017\n\007success\030\001 \001(\010\022\017\n\007mes"
-  "sage\030\002 \001(\t\"#\n\017C_EnterMegaCorp\022\020\n\010stage_i"
-  "d\030\001 \001(\005\"~\n\017S_EnterMegaCorp\022\017\n\007success\030\001 "
-  "\001(\010\022\020\n\010stage_id\030\002 \001(\005\022\022\n\nstage_name\030\003 \001("
-  "\t\022\017\n\007boss_hp\030\004 \001(\003\022\022\n\ntime_limit\030\005 \001(\005\022\017"
-  "\n\007message\030\006 \001(\t\"9\n\017C_ClearMegaCorp\022\020\n\010st"
-  "age_id\030\001 \001(\005\022\024\n\014damage_dealt\030\002 \001(\003\"\243\001\n\017S"
-  "_ClearMegaCorp\022\017\n\007success\030\001 \001(\010\022\020\n\010stage"
-  "_id\030\002 \001(\005\022\026\n\016is_first_clear\030\003 \001(\010\022\025\n\rrew"
-  "ard_credit\030\004 \001(\003\022\026\n\016credit_per_sec\030\005 \001(\001"
-  "\022\025\n\rnext_stage_id\030\006 \001(\005\022\017\n\007message\030\007 \001(\t"
-  "\"\020\n\016C_MegaCorpInfo\"`\n\016S_MegaCorpInfo\022\030\n\020"
-  "current_stage_id\030\001 \001(\005\022\026\n\016max_cleared_id"
-  "\030\002 \001(\005\022\034\n\024total_credit_per_sec\030\003 \001(\001\"\"\n\016"
-  "C_FailMegaCorp\022\020\n\010stage_id\030\001 \001(\005\"2\n\016S_Fa"
-  "ilMegaCorp\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002"
-  " \001(\t\"\n\n\010C_Format\"s\n\010S_Format\022\017\n\007success\030"
-  "\001 \001(\010\022\030\n\020new_infamy_level\030\002 \001(\005\022\025\n\rearne"
-  "d_points\030\003 \001(\003\022\024\n\014total_points\030\004 \001(\003\022\017\n\007"
-  "message\030\005 \001(\t\"\036\n\nC_BuySkill\022\020\n\010skill_id\030"
-  "\001 \001(\005\"W\n\nS_BuySkill\022\017\n\007success\030\001 \001(\010\022\020\n\010"
-  "skill_id\030\002 \001(\005\022\025\n\rremain_points\030\003 \001(\003\022\017\n"
-  "\007message\030\004 \001(\t\"\033\n\006C_Ping\022\021\n\ttimestamp\030\001 "
-  "\001(\003\"\033\n\006S_Pong\022\021\n\ttimestamp\030\001 \001(\003\"0\n\007S_Er"
-  "ror\022\022\n\nerror_code\030\001 \001(\005\022\021\n\terror_msg\030\002 \001"
-  "(\t\"0\n\010ToolInfo\022\017\n\007tool_id\030\001 \001(\005\022\023\n\013is_eq"
-  "uipped\030\002 \001(\010\"\014\n\nC_ToolList\"Z\n\nS_ToolList"
-  "\022!\n\005tools\030\001 \003(\0132\022.Protocol.ToolInfo\022\026\n\016e"
-  "quipped_tools\030\002 \003(\005\022\021\n\tmax_slots\030\003 \001(\005\"\034"
-  "\n\tC_BuyTool\022\017\n\007tool_id\030\001 \001(\005\"V\n\tS_BuyToo"
-  "l\022\017\n\007success\030\001 \001(\010\022\017\n\007tool_id\030\002 \001(\005\022\026\n\016r"
-  "emain_credits\030\003 \001(\004\022\017\n\007message\030\004 \001(\t\"\036\n\013"
-  "C_EquipTool\022\017\n\007tool_id\030\001 \001(\005\"X\n\013S_EquipT"
-  "ool\022\017\n\007success\030\001 \001(\010\022\017\n\007tool_id\030\002 \001(\005\022\026\n"
-  "\016equipped_tools\030\003 \003(\005\022\017\n\007message\030\004 \001(\t\" "
-  "\n\rC_UnequipTool\022\017\n\007tool_id\030\001 \001(\005\"Z\n\rS_Un"
-  "equipTool\022\017\n\007success\030\001 \001(\010\022\017\n\007tool_id\030\002 "
-  "\001(\005\022\026\n\016equipped_tools\030\003 \003(\005\022\017\n\007message\030\004"
-  " \001(\t\"\024\n\022C_DailyDungeonInfo\"^\n\022S_DailyDun"
-  "geonInfo\022\032\n\022credit_clears_left\030\001 \001(\005\022\030\n\020"
-  "tool_clears_left\030\002 \001(\005\022\022\n\nmax_clears\030\003 \001"
-  "(\005\"\?\n\023C_EnterDailyDungeon\022\024\n\014dungeon_typ"
-  "e\030\001 \001(\005\022\022\n\ndifficulty\030\002 \001(\005\"a\n\023S_EnterDa"
-  "ilyDungeon\022\017\n\007success\030\001 \001(\010\022\024\n\014dungeon_t"
-  "ype\030\002 \001(\005\022\022\n\ndifficulty\030\003 \001(\005\022\017\n\007message"
-  "\030\004 \001(\t\"\?\n\023C_ClearDailyDungeon\022\024\n\014dungeon"
-  "_type\030\001 \001(\005\022\022\n\ndifficulty\030\002 \001(\005\"\250\001\n\023S_Cl"
-  "earDailyDungeon\022\017\n\007success\030\001 \001(\010\022\024\n\014dung"
-  "eon_type\030\002 \001(\005\022\022\n\ndifficulty\030\003 \001(\005\022\025\n\rre"
-  "ward_credit\030\004 \001(\003\022\024\n\014reward_tools\030\005 \003(\005\022"
-  "\030\n\020remaining_clears\030\006 \001(\005\022\017\n\007message\030\007 \001"
-  "(\t\"\263\001\n\016WorldEventData\022\020\n\010event_id\030\001 \001(\005\022"
-  "\022\n\nevent_type\030\002 \001(\005\022\022\n\nevent_name\030\003 \001(\t\022"
-  "\023\n\013description\030\004 \001(\t\022\031\n\021credit_multiplie"
-  "r\030\005 \001(\001\022\034\n\024drop_rate_multiplier\030\006 \001(\001\022\031\n"
-  "\021remaining_seconds\030\007 \001(\005\"\022\n\020C_WorldEvent"
-  "Info\"C\n\020S_WorldEventInfo\022/\n\ractive_event"
-  "s\030\001 \003(\0132\030.Protocol.WorldEventData\"X\n\021S_W"
-  "orldEventStart\022,\n\nevent_data\030\001 \001(\0132\030.Pro"
-  "tocol.WorldEventData\022\025\n\ralert_message\030\002 "
-  "\001(\t\"4\n\017S_WorldEventEnd\022\020\n\010event_id\030\001 \001(\005"
-  "\022\017\n\007message\030\002 \001(\t\"\253\001\n\017AchievementInfo\022\n\n"
-  "\002id\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\022\023\n\013description\030\003"
-  " \001(\t\022\021\n\tcompleted\030\004 \001(\010\022\025\n\rcurrent_value"
-  "\030\005 \001(\003\022\024\n\014target_value\030\006 \001(\003\022\023\n\013reward_t"
-  "ype\030\007 \001(\t\022\024\n\014reward_value\030\010 \001(\003\"\023\n\021C_Ach"
-  "ievementList\"D\n\021S_AchievementList\022/\n\014ach"
-  "ievements\030\001 \003(\0132\031.Protocol.AchievementIn"
-  "fo\"}\n\025S_AchievementComplete\022\026\n\016achieveme"
-  "nt_id\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\022\023\n\013description"
-  "\030\003 \001(\t\022\023\n\013reward_type\030\004 \001(\t\022\024\n\014reward_va"
-  "lue\030\005 \001(\003\"(\n\020C_ChangeNickname\022\024\n\014new_nic"
-  "kname\030\001 \001(\t\"J\n\020S_ChangeNickname\022\017\n\007succe"
-  "ss\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\022\024\n\014new_nicknam"
-  "e\030\003 \001(\t\"y\n\017S_OfflineReward\022\027\n\017offline_se"
-  "conds\030\001 \001(\003\022\026\n\016earned_credits\030\002 \001(\004\022\020\n\010c"
-  "ps_used\030\003 \001(\001\022\022\n\nefficiency\030\004 \001(\001\022\017\n\007mes"
-  "sage\030\005 \001(\t\"$\n\rC_ManualClick\022\023\n\013click_cou"
-  "nt\030\001 \001(\005\"c\n\rS_ManualClick\022\017\n\007success\030\001 \001"
-  "(\010\022\026\n\016earned_credits\030\002 \001(\004\022\030\n\020processed_"
-  "clicks\030\003 \001(\005\022\017\n\007message\030\004 \001(\t\"c\n\020Leaderb"
-  "oardEntry\022\014\n\004rank\030\001 \001(\005\022\021\n\tplayer_id\030\002 \001"
-  "(\003\022\020\n\010nickname\030\003 \001(\t\022\r\n\005score\030\004 \001(\003\022\r\n\005l"
-  "evel\030\005 \001(\005\"\035\n\rC_Leaderboard\022\014\n\004type\030\001 \001("
-  "\005\"m\n\rS_Leaderboard\022\014\n\004type\030\001 \001(\005\022+\n\007entr"
-  "ies\030\002 \003(\0132\032.Protocol.LeaderboardEntry\022\017\n"
-  "\007my_rank\030\003 \001(\005\022\020\n\010my_score\030\004 \001(\003*\346\016\n\010Pac"
-  "ketId\022\014\n\010PKT_NONE\020\000\022\013\n\007C_LOGIN\020\001\022\013\n\007S_LO"
-  "GIN\020\002\022\016\n\nC_REGISTER\020\003\022\016\n\nS_REGISTER\020\004\022\020\n"
-  "\014C_ENTER_GAME\020\005\022\021\n\rS_PLAYER_INFO\020\006\022\022\n\016S_"
-  "UPDATE_GOODS\020\007\022\n\n\006C_CHAT\020\010\022\n\n\006S_CHAT\020\t\022\014"
-  "\n\010S_NOTICE\020\n\022\r\n\tC_WHISPER\020\r\022\r\n\tS_WHISPER"
-  "\020\016\022\026\n\022C_UPGRADE_HARDWARE\020\013\022\026\n\022S_UPGRADE_"
-  "HARDWARE\020\014\022\020\n\014C_ENTER_ROOM\020\024\022\020\n\014S_ENTER_"
-  "ROOM\020\025\022\020\n\014C_LEAVE_ROOM\020\026\022\020\n\014S_LEAVE_ROOM"
-  "\020\027\022\021\n\rC_CREATE_ROOM\020(\022\021\n\rS_CREATE_ROOM\020)"
-  "\022\017\n\013C_ROOM_LIST\020*\022\017\n\013S_ROOM_LIST\020+\022\020\n\014S_"
-  "SPAWN_USER\020\030\022\022\n\016S_DESPAWN_USER\020\031\022\021\n\rC_CR"
-  "EATE_CREW\0202\022\021\n\rS_CREATE_CREW\0203\022\017\n\013C_CREW"
-  "_LIST\0204\022\017\n\013S_CREW_LIST\0205\022\023\n\017C_JOIN_CREW_"
-  "REQ\0206\022\023\n\017S_JOIN_CREW_REQ\0207\022\026\n\022C_JOIN_CRE"
-  "W_ACCEPT\0208\022\026\n\022S_JOIN_CREW_ACCEPT\0209\022\020\n\014C_"
-  "LEAVE_CREW\020:\022\020\n\014S_LEAVE_CREW\020;\022\026\n\022C_KICK"
-  "_CREW_MEMBER\020<\022\026\n\022S_KICK_CREW_MEMBER\020=\022\026"
-  "\n\022C_CREW_MEMBER_LIST\020>\022\026\n\022S_CREW_MEMBER_"
-  "LIST\020\?\022\021\n\rC_CREW_DONATE\020@\022\021\n\rS_CREW_DONA"
-  "TE\020A\022\017\n\013C_CREW_INFO\020B\022\017\n\013S_CREW_INFO\020C\022\022"
-  "\n\016C_CREW_RANKING\020D\022\022\n\016S_CREW_RANKING\020E\022\030"
-  "\n\024C_UPDATE_CREW_NOTICE\020F\022\030\n\024S_UPDATE_CRE"
-  "W_NOTICE\020G\022\026\n\022C_CHANGE_CREW_ROLE\020H\022\026\n\022S_"
-  "CHANGE_CREW_ROLE\020I\022\027\n\023C_CREW_PENDING_LIS"
-  "T\020J\022\027\n\023S_CREW_PENDING_LIST\020K\022\017\n\013C_TOOL_L"
-  "IST\020P\022\017\n\013S_TOOL_LIST\020Q\022\016\n\nC_BUY_TOOL\020R\022\016"
-  "\n\nS_BUY_TOOL\020S\022\020\n\014C_EQUIP_TOOL\020T\022\020\n\014S_EQ"
-  "UIP_TOOL\020U\022\022\n\016C_UNEQUIP_TOOL\020V\022\022\n\016S_UNEQ"
-  "UIP_TOOL\020W\022\014\n\010C_FORMAT\020Z\022\014\n\010S_FORMAT\020[\022\017"
-  "\n\013C_BUY_SKILL\020\\\022\017\n\013S_BUY_SKILL\020]\022\n\n\006C_PI"
-  "NG\020c\022\n\n\006S_PONG\020d\022\013\n\007S_ERROR\020e\022\030\n\024C_DAILY"
-  "_DUNGEON_INFO\020f\022\030\n\024S_DAILY_DUNGEON_INFO\020"
-  "g\022\031\n\025C_ENTER_DAILY_DUNGEON\020h\022\031\n\025S_ENTER_"
-  "DAILY_DUNGEON\020i\022\031\n\025C_CLEAR_DAILY_DUNGEON"
-  "\020j\022\031\n\025S_CLEAR_DAILY_DUNGEON\020k\022\026\n\022C_WORLD"
-  "_EVENT_INFO\020n\022\026\n\022S_WORLD_EVENT_INFO\020o\022\027\n"
-  "\023S_WORLD_EVENT_START\020p\022\025\n\021S_WORLD_EVENT_"
-  "END\020q\022\024\n\020C_ENTER_MEGACORP\020x\022\024\n\020S_ENTER_M"
-  "EGACORP\020y\022\024\n\020C_CLEAR_MEGACORP\020z\022\024\n\020S_CLE"
-  "AR_MEGACORP\020{\022\023\n\017C_MEGACORP_INFO\020|\022\023\n\017S_"
-  "MEGACORP_INFO\020}\022\023\n\017C_FAIL_MEGACORP\020~\022\023\n\017"
-  "S_FAIL_MEGACORP\020\177\022\027\n\022C_ACHIEVEMENT_LIST\020"
-  "\202\001\022\027\n\022S_ACHIEVEMENT_LIST\020\203\001\022\033\n\026S_ACHIEVE"
-  "MENT_COMPLETE\020\204\001\022\026\n\021C_CHANGE_NICKNAME\020\214\001"
-  "\022\026\n\021S_CHANGE_NICKNAME\020\215\001\022\025\n\020S_OFFLINE_RE"
-  "WARD\020\226\001\022\023\n\016C_MANUAL_CLICK\020\227\001\022\023\n\016S_MANUAL"
-  "_CLICK\020\230\001\022\022\n\rC_LEADERBOARD\020\240\001\022\022\n\rS_LEADE"
-  "RBOARD\020\241\001*\213\001\n\010ChatType\022\022\n\016CHAT_TYPE_NONE"
-  "\020\000\022\024\n\020CHAT_TYPE_NORMAL\020\001\022\024\n\020CHAT_TYPE_GL"
-  "OBAL\020\002\022\022\n\016CHAT_TYPE_CREW\020\003\022\025\n\021CHAT_TYPE_"
-  "WHISPER\020\004\022\024\n\020CHAT_TYPE_SYSTEM\020\005*P\n\010CrewR"
-  "ole\022\r\n\tROLE_NONE\020\000\022\017\n\013ROLE_MEMBER\020\001\022\023\n\017R"
-  "OLE_SUB_MASTER\020\002\022\017\n\013ROLE_MASTER\020\003B\031\252\002\026Ga"
-  "meClient.Network.Genb\006proto3"
+  "\013 \001(\t\022%\n\tcrew_role\030\014 \001(\0162\022.Protocol.Crew"
+  "Role\022\023\n\013owned_tools\030\r \003(\005\022\026\n\016equipped_to"
+  "ols\030\016 \003(\005\022\024\n\014threat_level\030\017 \001(\003\022\024\n\014infam"
+  "y_level\030\020 \001(\005\022\025\n\rinfamy_points\030\021 \001(\003\022\016\n\006"
+  "skills\030\022 \003(\005\"=\n\rS_UpdateGoods\022\027\n\017current"
+  "_credits\030\001 \001(\004\022\023\n\013current_dia\030\002 \001(\004\"O\n\006C"
+  "_Chat\022\017\n\007message\030\001 \001(\t\022 \n\004type\030\002 \001(\0162\022.P"
+  "rotocol.ChatType\022\022\n\ntarget_uid\030\003 \001(\004\"w\n\006"
+  "S_Chat\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nickname\030\002"
+  " \001(\t\022\017\n\007message\030\003 \001(\t\022 \n\004type\030\004 \001(\0162\022.Pr"
+  "otocol.ChatType\022\024\n\014infamy_level\030\005 \001(\005\"5\n"
+  "\tC_Whisper\022\027\n\017target_nickname\030\001 \001(\t\022\017\n\007m"
+  "essage\030\002 \001(\t\"X\n\tS_Whisper\022\017\n\007is_send\030\001 \001"
+  "(\010\022\021\n\tother_uid\030\002 \001(\004\022\026\n\016other_nickname\030"
+  "\003 \001(\t\022\017\n\007message\030\004 \001(\t\"4\n\010S_Notice\022\023\n\013no"
+  "tice_text\030\001 \001(\t\022\023\n\013notice_type\030\002 \001(\005\"*\n\021"
+  "C_UpgradeHardware\022\025\n\rhardware_type\030\001 \001(\005"
+  "\"w\n\021S_UpgradeHardware\022\017\n\007success\030\001 \001(\010\022\025"
+  "\n\rhardware_type\030\002 \001(\005\022\021\n\tnew_level\030\003 \001(\005"
+  "\022\026\n\016remain_credits\030\004 \001(\004\022\017\n\007message\030\005 \001("
+  "\t\"G\n\014C_CreateRoom\022\r\n\005title\030\001 \001(\t\022\020\n\010pass"
+  "word\030\002 \001(\t\022\026\n\016max_user_count\030\003 \001(\005\"\?\n\014S_"
+  "CreateRoom\022\017\n\007success\030\001 \001(\010\022\017\n\007room_id\030\002"
+  " \001(\005\022\r\n\005title\030\003 \001(\t\"0\n\013C_EnterRoom\022\017\n\007ro"
+  "om_id\030\001 \001(\005\022\020\n\010password\030\002 \001(\t\">\n\013S_Enter"
+  "Room\022\017\n\007success\030\001 \001(\010\022\017\n\007room_id\030\002 \001(\005\022\r"
+  "\n\005title\030\003 \001(\t\"\r\n\013C_LeaveRoom\"4\n\013S_LeaveR"
+  "oom\022\017\n\007success\030\001 \001(\010\022\024\n\014prev_room_id\030\002 \001"
+  "(\005\"\014\n\nC_RoomList\"h\n\010RoomInfo\022\017\n\007room_id\030"
+  "\001 \001(\005\022\r\n\005title\030\002 \001(\t\022\025\n\rcurrent_count\030\003 "
+  "\001(\005\022\021\n\tmax_count\030\004 \001(\005\022\022\n\nis_private\030\005 \001"
+  "(\010\"/\n\nS_RoomList\022!\n\005rooms\030\001 \003(\0132\022.Protoc"
+  "ol.RoomInfo\"Z\n\013S_SpawnUser\022\022\n\nplayer_uid"
+  "\030\001 \001(\004\022\020\n\010nickname\030\002 \001(\t\022\017\n\007room_id\030\003 \001("
+  "\005\022\024\n\014infamy_level\030\004 \001(\005\"#\n\rS_DespawnUser"
+  "\022\022\n\nplayer_uid\030\001 \001(\004\"~\n\010CrewInfo\022\017\n\007crew"
+  "_id\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\022\023\n\013master_name\030\003"
+  " \001(\t\022\024\n\014member_count\030\004 \001(\005\022\030\n\020max_member"
+  "_count\030\005 \001(\005\022\016\n\006notice\030\006 \001(\t\"\220\001\n\016CrewMem"
+  "berInfo\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nickname\030"
+  "\002 \001(\t\022 \n\004role\030\003 \001(\0162\022.Protocol.CrewRole\022"
+  "\021\n\tis_online\030\004 \001(\010\022\r\n\005level\030\005 \001(\005\022\024\n\014inf"
+  "amy_level\030\006 \001(\005\",\n\014C_CreateCrew\022\014\n\004name\030"
+  "\001 \001(\t\022\016\n\006notice\030\002 \001(\t\"O\n\014S_CreateCrew\022\017\n"
+  "\007success\030\001 \001(\010\022\017\n\007crew_id\030\002 \001(\005\022\014\n\004name\030"
+  "\003 \001(\t\022\017\n\007message\030\004 \001(\t\"$\n\nC_CrewList\022\026\n\016"
+  "search_keyword\030\001 \001(\t\"/\n\nS_CrewList\022!\n\005cr"
+  "ews\030\001 \003(\0132\022.Protocol.CrewInfo\" \n\rC_JoinC"
+  "rewReq\022\017\n\007crew_id\030\001 \001(\005\"1\n\rS_JoinCrewReq"
+  "\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\"9\n\020C_"
+  "JoinCrewAccept\022\022\n\ntarget_uid\030\001 \001(\004\022\021\n\tis"
+  "_accept\030\002 \001(\010\"c\n\020S_JoinCrewAccept\022\017\n\007suc"
+  "cess\030\001 \001(\010\022\022\n\ntarget_uid\030\002 \001(\004\022\021\n\tis_acc"
+  "ept\030\003 \001(\010\022\027\n\017target_nickname\030\004 \001(\t\"\022\n\020C_"
+  "CrewMemberList\"N\n\020S_CrewMemberList\022\017\n\007cr"
+  "ew_id\030\001 \001(\005\022)\n\007members\030\002 \003(\0132\030.Protocol."
+  "CrewMemberInfo\"&\n\020C_KickCrewMember\022\022\n\nta"
+  "rget_uid\030\001 \001(\004\"H\n\020S_KickCrewMember\022\017\n\007su"
+  "ccess\030\001 \001(\010\022\022\n\ntarget_uid\030\002 \001(\004\022\017\n\007messa"
+  "ge\030\003 \001(\t\"\r\n\013C_LeaveCrew\"/\n\013S_LeaveCrew\022\017"
+  "\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\"\035\n\nC_Cr"
+  "ewChat\022\017\n\007message\030\001 \001(\t\"\\\n\017CrewPendingIn"
+  "fo\022\022\n\nplayer_uid\030\001 \001(\004\022\020\n\010nickname\030\002 \001(\t"
+  "\022\r\n\005level\030\003 \001(\005\022\024\n\014infamy_level\030\004 \001(\005\"\023\n"
+  "\021C_CrewPendingList\"D\n\021S_CrewPendingList\022"
+  "/\n\014pending_list\030\001 \003(\0132\031.Protocol.CrewPen"
+  "dingInfo\"\036\n\014C_CrewDonate\022\016\n\006amount\030\001 \001(\003"
+  "\"p\n\014S_CrewDonate\022\017\n\007success\030\001 \001(\010\022\017\n\007mes"
+  "sage\030\002 \001(\t\022\030\n\020my_total_donated\030\003 \001(\003\022\022\n\n"
+  "crew_level\030\004 \001(\005\022\020\n\010crew_exp\030\005 \001(\003\"\014\n\nC_"
+  "CrewInfo\"\373\001\n\nS_CrewInfo\022\017\n\007crew_id\030\001 \001(\005"
+  "\022\014\n\004name\030\002 \001(\t\022\022\n\ncrew_level\030\003 \001(\005\022\020\n\010cr"
+  "ew_exp\030\004 \001(\003\022\023\n\013exp_to_next\030\005 \001(\003\022\027\n\017tot"
+  "al_donations\030\006 \001(\003\022\023\n\013master_name\030\007 \001(\t\022"
+  "\024\n\014member_count\030\010 \001(\005\022\030\n\020max_member_coun"
+  "t\030\t \001(\005\022\016\n\006notice\030\n \001(\t\022%\n\005buffs\030\013 \001(\0132\026"
+  ".Protocol.CrewBuffInfo\"m\n\014CrewBuffInfo\022\033"
+  "\n\023hacking_speed_bonus\030\001 \001(\001\022\021\n\tcps_bonus"
+  "\030\002 \001(\001\022\024\n\014credit_bonus\030\003 \001(\001\022\027\n\017drop_rat"
+  "e_bonus\030\004 \001(\001\"\017\n\rC_CrewRanking\"9\n\rS_Crew"
+  "Ranking\022(\n\010rankings\030\001 \003(\0132\026.Protocol.Cre"
+  "wRankInfo\"\203\001\n\014CrewRankInfo\022\014\n\004rank\030\001 \001(\005"
+  "\022\017\n\007crew_id\030\002 \001(\005\022\021\n\tcrew_name\030\003 \001(\t\022\022\n\n"
+  "crew_level\030\004 \001(\005\022\024\n\014member_count\030\005 \001(\005\022\027"
+  "\n\017total_donations\030\006 \001(\003\"$\n\022C_UpdateCrewN"
+  "otice\022\016\n\006notice\030\001 \001(\t\"6\n\022S_UpdateCrewNot"
+  "ice\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\"L\n"
+  "\020C_ChangeCrewRole\022\022\n\ntarget_uid\030\001 \001(\004\022$\n"
+  "\010new_role\030\002 \001(\0162\022.Protocol.CrewRole\"4\n\020S"
+  "_ChangeCrewRole\022\017\n\007success\030\001 \001(\010\022\017\n\007mess"
+  "age\030\002 \001(\t\"#\n\017C_EnterMegaCorp\022\020\n\010stage_id"
+  "\030\001 \001(\005\"~\n\017S_EnterMegaCorp\022\017\n\007success\030\001 \001"
+  "(\010\022\020\n\010stage_id\030\002 \001(\005\022\022\n\nstage_name\030\003 \001(\t"
+  "\022\017\n\007boss_hp\030\004 \001(\003\022\022\n\ntime_limit\030\005 \001(\005\022\017\n"
+  "\007message\030\006 \001(\t\"9\n\017C_ClearMegaCorp\022\020\n\010sta"
+  "ge_id\030\001 \001(\005\022\024\n\014damage_dealt\030\002 \001(\003\"\243\001\n\017S_"
+  "ClearMegaCorp\022\017\n\007success\030\001 \001(\010\022\020\n\010stage_"
+  "id\030\002 \001(\005\022\026\n\016is_first_clear\030\003 \001(\010\022\025\n\rrewa"
+  "rd_credit\030\004 \001(\003\022\026\n\016credit_per_sec\030\005 \001(\001\022"
+  "\025\n\rnext_stage_id\030\006 \001(\005\022\017\n\007message\030\007 \001(\t\""
+  "\020\n\016C_MegaCorpInfo\"`\n\016S_MegaCorpInfo\022\030\n\020c"
+  "urrent_stage_id\030\001 \001(\005\022\026\n\016max_cleared_id\030"
+  "\002 \001(\005\022\034\n\024total_credit_per_sec\030\003 \001(\001\"\"\n\016C"
+  "_FailMegaCorp\022\020\n\010stage_id\030\001 \001(\005\"2\n\016S_Fai"
+  "lMegaCorp\022\017\n\007success\030\001 \001(\010\022\017\n\007message\030\002 "
+  "\001(\t\"\n\n\010C_Format\"s\n\010S_Format\022\017\n\007success\030\001"
+  " \001(\010\022\030\n\020new_infamy_level\030\002 \001(\005\022\025\n\rearned"
+  "_points\030\003 \001(\003\022\024\n\014total_points\030\004 \001(\003\022\017\n\007m"
+  "essage\030\005 \001(\t\"\036\n\nC_BuySkill\022\020\n\010skill_id\030\001"
+  " \001(\005\"W\n\nS_BuySkill\022\017\n\007success\030\001 \001(\010\022\020\n\010s"
+  "kill_id\030\002 \001(\005\022\025\n\rremain_points\030\003 \001(\003\022\017\n\007"
+  "message\030\004 \001(\t\"\033\n\006C_Ping\022\021\n\ttimestamp\030\001 \001"
+  "(\003\"\033\n\006S_Pong\022\021\n\ttimestamp\030\001 \001(\003\"0\n\007S_Err"
+  "or\022\022\n\nerror_code\030\001 \001(\005\022\021\n\terror_msg\030\002 \001("
+  "\t\"0\n\010ToolInfo\022\017\n\007tool_id\030\001 \001(\005\022\023\n\013is_equ"
+  "ipped\030\002 \001(\010\"\014\n\nC_ToolList\"Z\n\nS_ToolList\022"
+  "!\n\005tools\030\001 \003(\0132\022.Protocol.ToolInfo\022\026\n\016eq"
+  "uipped_tools\030\002 \003(\005\022\021\n\tmax_slots\030\003 \001(\005\"\034\n"
+  "\tC_BuyTool\022\017\n\007tool_id\030\001 \001(\005\"V\n\tS_BuyTool"
+  "\022\017\n\007success\030\001 \001(\010\022\017\n\007tool_id\030\002 \001(\005\022\026\n\016re"
+  "main_credits\030\003 \001(\004\022\017\n\007message\030\004 \001(\t\"\036\n\013C"
+  "_EquipTool\022\017\n\007tool_id\030\001 \001(\005\"X\n\013S_EquipTo"
+  "ol\022\017\n\007success\030\001 \001(\010\022\017\n\007tool_id\030\002 \001(\005\022\026\n\016"
+  "equipped_tools\030\003 \003(\005\022\017\n\007message\030\004 \001(\t\" \n"
+  "\rC_UnequipTool\022\017\n\007tool_id\030\001 \001(\005\"Z\n\rS_Une"
+  "quipTool\022\017\n\007success\030\001 \001(\010\022\017\n\007tool_id\030\002 \001"
+  "(\005\022\026\n\016equipped_tools\030\003 \003(\005\022\017\n\007message\030\004 "
+  "\001(\t\"\024\n\022C_DailyDungeonInfo\"^\n\022S_DailyDung"
+  "eonInfo\022\032\n\022credit_clears_left\030\001 \001(\005\022\030\n\020t"
+  "ool_clears_left\030\002 \001(\005\022\022\n\nmax_clears\030\003 \001("
+  "\005\"\?\n\023C_EnterDailyDungeon\022\024\n\014dungeon_type"
+  "\030\001 \001(\005\022\022\n\ndifficulty\030\002 \001(\005\"a\n\023S_EnterDai"
+  "lyDungeon\022\017\n\007success\030\001 \001(\010\022\024\n\014dungeon_ty"
+  "pe\030\002 \001(\005\022\022\n\ndifficulty\030\003 \001(\005\022\017\n\007message\030"
+  "\004 \001(\t\"\?\n\023C_ClearDailyDungeon\022\024\n\014dungeon_"
+  "type\030\001 \001(\005\022\022\n\ndifficulty\030\002 \001(\005\"\250\001\n\023S_Cle"
+  "arDailyDungeon\022\017\n\007success\030\001 \001(\010\022\024\n\014dunge"
+  "on_type\030\002 \001(\005\022\022\n\ndifficulty\030\003 \001(\005\022\025\n\rrew"
+  "ard_credit\030\004 \001(\003\022\024\n\014reward_tools\030\005 \003(\005\022\030"
+  "\n\020remaining_clears\030\006 \001(\005\022\017\n\007message\030\007 \001("
+  "\t\"\263\001\n\016WorldEventData\022\020\n\010event_id\030\001 \001(\005\022\022"
+  "\n\nevent_type\030\002 \001(\005\022\022\n\nevent_name\030\003 \001(\t\022\023"
+  "\n\013description\030\004 \001(\t\022\031\n\021credit_multiplier"
+  "\030\005 \001(\001\022\034\n\024drop_rate_multiplier\030\006 \001(\001\022\031\n\021"
+  "remaining_seconds\030\007 \001(\005\"\022\n\020C_WorldEventI"
+  "nfo\"C\n\020S_WorldEventInfo\022/\n\ractive_events"
+  "\030\001 \003(\0132\030.Protocol.WorldEventData\"X\n\021S_Wo"
+  "rldEventStart\022,\n\nevent_data\030\001 \001(\0132\030.Prot"
+  "ocol.WorldEventData\022\025\n\ralert_message\030\002 \001"
+  "(\t\"4\n\017S_WorldEventEnd\022\020\n\010event_id\030\001 \001(\005\022"
+  "\017\n\007message\030\002 \001(\t\"\253\001\n\017AchievementInfo\022\n\n\002"
+  "id\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\022\023\n\013description\030\003 "
+  "\001(\t\022\021\n\tcompleted\030\004 \001(\010\022\025\n\rcurrent_value\030"
+  "\005 \001(\003\022\024\n\014target_value\030\006 \001(\003\022\023\n\013reward_ty"
+  "pe\030\007 \001(\t\022\024\n\014reward_value\030\010 \001(\003\"\023\n\021C_Achi"
+  "evementList\"D\n\021S_AchievementList\022/\n\014achi"
+  "evements\030\001 \003(\0132\031.Protocol.AchievementInf"
+  "o\"}\n\025S_AchievementComplete\022\026\n\016achievemen"
+  "t_id\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\022\023\n\013description\030"
+  "\003 \001(\t\022\023\n\013reward_type\030\004 \001(\t\022\024\n\014reward_val"
+  "ue\030\005 \001(\003\"(\n\020C_ChangeNickname\022\024\n\014new_nick"
+  "name\030\001 \001(\t\"J\n\020S_ChangeNickname\022\017\n\007succes"
+  "s\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\022\024\n\014new_nickname"
+  "\030\003 \001(\t\"y\n\017S_OfflineReward\022\027\n\017offline_sec"
+  "onds\030\001 \001(\003\022\026\n\016earned_credits\030\002 \001(\004\022\020\n\010cp"
+  "s_used\030\003 \001(\001\022\022\n\nefficiency\030\004 \001(\001\022\017\n\007mess"
+  "age\030\005 \001(\t\"$\n\rC_ManualClick\022\023\n\013click_coun"
+  "t\030\001 \001(\005\"c\n\rS_ManualClick\022\017\n\007success\030\001 \001("
+  "\010\022\026\n\016earned_credits\030\002 \001(\004\022\030\n\020processed_c"
+  "licks\030\003 \001(\005\022\017\n\007message\030\004 \001(\t\"c\n\020Leaderbo"
+  "ardEntry\022\014\n\004rank\030\001 \001(\005\022\021\n\tplayer_id\030\002 \001("
+  "\003\022\020\n\010nickname\030\003 \001(\t\022\r\n\005score\030\004 \001(\003\022\r\n\005le"
+  "vel\030\005 \001(\005\"\035\n\rC_Leaderboard\022\014\n\004type\030\001 \001(\005"
+  "\"m\n\rS_Leaderboard\022\014\n\004type\030\001 \001(\005\022+\n\007entri"
+  "es\030\002 \003(\0132\032.Protocol.LeaderboardEntry\022\017\n\007"
+  "my_rank\030\003 \001(\005\022\020\n\010my_score\030\004 \001(\003*\346\016\n\010Pack"
+  "etId\022\014\n\010PKT_NONE\020\000\022\013\n\007C_LOGIN\020\001\022\013\n\007S_LOG"
+  "IN\020\002\022\016\n\nC_REGISTER\020\003\022\016\n\nS_REGISTER\020\004\022\020\n\014"
+  "C_ENTER_GAME\020\005\022\021\n\rS_PLAYER_INFO\020\006\022\022\n\016S_U"
+  "PDATE_GOODS\020\007\022\n\n\006C_CHAT\020\010\022\n\n\006S_CHAT\020\t\022\014\n"
+  "\010S_NOTICE\020\n\022\r\n\tC_WHISPER\020\r\022\r\n\tS_WHISPER\020"
+  "\016\022\026\n\022C_UPGRADE_HARDWARE\020\013\022\026\n\022S_UPGRADE_H"
+  "ARDWARE\020\014\022\020\n\014C_ENTER_ROOM\020\024\022\020\n\014S_ENTER_R"
+  "OOM\020\025\022\020\n\014C_LEAVE_ROOM\020\026\022\020\n\014S_LEAVE_ROOM\020"
+  "\027\022\021\n\rC_CREATE_ROOM\020(\022\021\n\rS_CREATE_ROOM\020)\022"
+  "\017\n\013C_ROOM_LIST\020*\022\017\n\013S_ROOM_LIST\020+\022\020\n\014S_S"
+  "PAWN_USER\020\030\022\022\n\016S_DESPAWN_USER\020\031\022\021\n\rC_CRE"
+  "ATE_CREW\0202\022\021\n\rS_CREATE_CREW\0203\022\017\n\013C_CREW_"
+  "LIST\0204\022\017\n\013S_CREW_LIST\0205\022\023\n\017C_JOIN_CREW_R"
+  "EQ\0206\022\023\n\017S_JOIN_CREW_REQ\0207\022\026\n\022C_JOIN_CREW"
+  "_ACCEPT\0208\022\026\n\022S_JOIN_CREW_ACCEPT\0209\022\020\n\014C_L"
+  "EAVE_CREW\020:\022\020\n\014S_LEAVE_CREW\020;\022\026\n\022C_KICK_"
+  "CREW_MEMBER\020<\022\026\n\022S_KICK_CREW_MEMBER\020=\022\026\n"
+  "\022C_CREW_MEMBER_LIST\020>\022\026\n\022S_CREW_MEMBER_L"
+  "IST\020\?\022\021\n\rC_CREW_DONATE\020@\022\021\n\rS_CREW_DONAT"
+  "E\020A\022\017\n\013C_CREW_INFO\020B\022\017\n\013S_CREW_INFO\020C\022\022\n"
+  "\016C_CREW_RANKING\020D\022\022\n\016S_CREW_RANKING\020E\022\030\n"
+  "\024C_UPDATE_CREW_NOTICE\020F\022\030\n\024S_UPDATE_CREW"
+  "_NOTICE\020G\022\026\n\022C_CHANGE_CREW_ROLE\020H\022\026\n\022S_C"
+  "HANGE_CREW_ROLE\020I\022\027\n\023C_CREW_PENDING_LIST"
+  "\020J\022\027\n\023S_CREW_PENDING_LIST\020K\022\017\n\013C_TOOL_LI"
+  "ST\020P\022\017\n\013S_TOOL_LIST\020Q\022\016\n\nC_BUY_TOOL\020R\022\016\n"
+  "\nS_BUY_TOOL\020S\022\020\n\014C_EQUIP_TOOL\020T\022\020\n\014S_EQU"
+  "IP_TOOL\020U\022\022\n\016C_UNEQUIP_TOOL\020V\022\022\n\016S_UNEQU"
+  "IP_TOOL\020W\022\014\n\010C_FORMAT\020Z\022\014\n\010S_FORMAT\020[\022\017\n"
+  "\013C_BUY_SKILL\020\\\022\017\n\013S_BUY_SKILL\020]\022\n\n\006C_PIN"
+  "G\020c\022\n\n\006S_PONG\020d\022\013\n\007S_ERROR\020e\022\030\n\024C_DAILY_"
+  "DUNGEON_INFO\020f\022\030\n\024S_DAILY_DUNGEON_INFO\020g"
+  "\022\031\n\025C_ENTER_DAILY_DUNGEON\020h\022\031\n\025S_ENTER_D"
+  "AILY_DUNGEON\020i\022\031\n\025C_CLEAR_DAILY_DUNGEON\020"
+  "j\022\031\n\025S_CLEAR_DAILY_DUNGEON\020k\022\026\n\022C_WORLD_"
+  "EVENT_INFO\020n\022\026\n\022S_WORLD_EVENT_INFO\020o\022\027\n\023"
+  "S_WORLD_EVENT_START\020p\022\025\n\021S_WORLD_EVENT_E"
+  "ND\020q\022\024\n\020C_ENTER_MEGACORP\020x\022\024\n\020S_ENTER_ME"
+  "GACORP\020y\022\024\n\020C_CLEAR_MEGACORP\020z\022\024\n\020S_CLEA"
+  "R_MEGACORP\020{\022\023\n\017C_MEGACORP_INFO\020|\022\023\n\017S_M"
+  "EGACORP_INFO\020}\022\023\n\017C_FAIL_MEGACORP\020~\022\023\n\017S"
+  "_FAIL_MEGACORP\020\177\022\027\n\022C_ACHIEVEMENT_LIST\020\202"
+  "\001\022\027\n\022S_ACHIEVEMENT_LIST\020\203\001\022\033\n\026S_ACHIEVEM"
+  "ENT_COMPLETE\020\204\001\022\026\n\021C_CHANGE_NICKNAME\020\214\001\022"
+  "\026\n\021S_CHANGE_NICKNAME\020\215\001\022\025\n\020S_OFFLINE_REW"
+  "ARD\020\226\001\022\023\n\016C_MANUAL_CLICK\020\227\001\022\023\n\016S_MANUAL_"
+  "CLICK\020\230\001\022\022\n\rC_LEADERBOARD\020\240\001\022\022\n\rS_LEADER"
+  "BOARD\020\241\001*\213\001\n\010ChatType\022\022\n\016CHAT_TYPE_NONE\020"
+  "\000\022\024\n\020CHAT_TYPE_NORMAL\020\001\022\024\n\020CHAT_TYPE_GLO"
+  "BAL\020\002\022\022\n\016CHAT_TYPE_CREW\020\003\022\025\n\021CHAT_TYPE_W"
+  "HISPER\020\004\022\024\n\020CHAT_TYPE_SYSTEM\020\005*P\n\010CrewRo"
+  "le\022\r\n\tROLE_NONE\020\000\022\017\n\013ROLE_MEMBER\020\001\022\023\n\017RO"
+  "LE_SUB_MASTER\020\002\022\017\n\013ROLE_MASTER\020\003B\031\252\002\026Gam"
+  "eClient.Network.Genb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Protocol_2eproto_deps[1] = {
 };
@@ -3282,7 +3284,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Pro
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Protocol_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Protocol_2eproto = {
-  false, false, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 9668,
+  false, false, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 9707,
   &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_sccs, descriptor_table_Protocol_2eproto_deps, 104, 0,
   schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
   file_level_metadata_Protocol_2eproto, 104, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
@@ -4735,8 +4737,8 @@ S_PlayerInfo::S_PlayerInfo(const S_PlayerInfo& from)
       GetArena());
   }
   ::memcpy(&player_uid_, &from.player_uid_,
-    static_cast<size_t>(reinterpret_cast<char*>(&infamy_points_) -
-    reinterpret_cast<char*>(&player_uid_)) + sizeof(infamy_points_));
+    static_cast<size_t>(reinterpret_cast<char*>(&infamy_level_) -
+    reinterpret_cast<char*>(&player_uid_)) + sizeof(infamy_level_));
   // @@protoc_insertion_point(copy_constructor:Protocol.S_PlayerInfo)
 }
 
@@ -4745,8 +4747,8 @@ void S_PlayerInfo::SharedCtor() {
   nickname_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   crew_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&player_uid_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&infamy_points_) -
-      reinterpret_cast<char*>(&player_uid_)) + sizeof(infamy_points_));
+      reinterpret_cast<char*>(&infamy_level_) -
+      reinterpret_cast<char*>(&player_uid_)) + sizeof(infamy_level_));
 }
 
 S_PlayerInfo::~S_PlayerInfo() {
@@ -4788,8 +4790,8 @@ void S_PlayerInfo::Clear() {
   nickname_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   crew_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::memset(&player_uid_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&infamy_points_) -
-      reinterpret_cast<char*>(&player_uid_)) + sizeof(infamy_points_));
+      reinterpret_cast<char*>(&infamy_level_) -
+      reinterpret_cast<char*>(&player_uid_)) + sizeof(infamy_level_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -4882,53 +4884,61 @@ const char* S_PlayerInfo::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_I
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // repeated int32 owned_tools = 12;
+      // .Protocol.CrewRole crew_role = 12;
       case 12:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 98)) {
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 96)) {
+          ::PROTOBUF_NAMESPACE_ID::uint64 val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_crew_role(static_cast<::Protocol::CrewRole>(val));
+        } else goto handle_unusual;
+        continue;
+      // repeated int32 owned_tools = 13;
+      case 13:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 106)) {
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedInt32Parser(_internal_mutable_owned_tools(), ptr, ctx);
           CHK_(ptr);
-        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 96) {
+        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 104) {
           _internal_add_owned_tools(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // repeated int32 equipped_tools = 13;
-      case 13:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 106)) {
+      // repeated int32 equipped_tools = 14;
+      case 14:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 114)) {
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedInt32Parser(_internal_mutable_equipped_tools(), ptr, ctx);
           CHK_(ptr);
-        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 104) {
+        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 112) {
           _internal_add_equipped_tools(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // int64 threat_level = 14;
-      case 14:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 112)) {
+      // int64 threat_level = 15;
+      case 15:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 120)) {
           threat_level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // int32 infamy_level = 15;
-      case 15:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 120)) {
+      // int32 infamy_level = 16;
+      case 16:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 128)) {
           infamy_level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // int64 infamy_points = 16;
-      case 16:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 128)) {
+      // int64 infamy_points = 17;
+      case 17:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 136)) {
           infamy_points_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // repeated int32 skills = 17;
-      case 17:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 138)) {
+      // repeated int32 skills = 18;
+      case 18:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 146)) {
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedInt32Parser(_internal_mutable_skills(), ptr, ctx);
           CHK_(ptr);
-        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 136) {
+        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 144) {
           _internal_add_skills(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
           CHK_(ptr);
         } else goto handle_unusual;
@@ -5035,48 +5045,55 @@ failure:
         11, this->_internal_crew_name(), target);
   }
 
-  // repeated int32 owned_tools = 12;
+  // .Protocol.CrewRole crew_role = 12;
+  if (this->crew_role() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteEnumToArray(
+      12, this->_internal_crew_role(), target);
+  }
+
+  // repeated int32 owned_tools = 13;
   {
     int byte_size = _owned_tools_cached_byte_size_.load(std::memory_order_relaxed);
     if (byte_size > 0) {
       target = stream->WriteInt32Packed(
-          12, _internal_owned_tools(), byte_size, target);
+          13, _internal_owned_tools(), byte_size, target);
     }
   }
 
-  // repeated int32 equipped_tools = 13;
+  // repeated int32 equipped_tools = 14;
   {
     int byte_size = _equipped_tools_cached_byte_size_.load(std::memory_order_relaxed);
     if (byte_size > 0) {
       target = stream->WriteInt32Packed(
-          13, _internal_equipped_tools(), byte_size, target);
+          14, _internal_equipped_tools(), byte_size, target);
     }
   }
 
-  // int64 threat_level = 14;
+  // int64 threat_level = 15;
   if (this->threat_level() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt64ToArray(14, this->_internal_threat_level(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt64ToArray(15, this->_internal_threat_level(), target);
   }
 
-  // int32 infamy_level = 15;
+  // int32 infamy_level = 16;
   if (this->infamy_level() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(15, this->_internal_infamy_level(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(16, this->_internal_infamy_level(), target);
   }
 
-  // int64 infamy_points = 16;
+  // int64 infamy_points = 17;
   if (this->infamy_points() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt64ToArray(16, this->_internal_infamy_points(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt64ToArray(17, this->_internal_infamy_points(), target);
   }
 
-  // repeated int32 skills = 17;
+  // repeated int32 skills = 18;
   {
     int byte_size = _skills_cached_byte_size_.load(std::memory_order_relaxed);
     if (byte_size > 0) {
       target = stream->WriteInt32Packed(
-          17, _internal_skills(), byte_size, target);
+          18, _internal_skills(), byte_size, target);
     }
   }
 
@@ -5096,7 +5113,7 @@ size_t S_PlayerInfo::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // repeated int32 owned_tools = 12;
+  // repeated int32 owned_tools = 13;
   {
     size_t data_size = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       Int32Size(this->owned_tools_);
@@ -5111,7 +5128,7 @@ size_t S_PlayerInfo::ByteSizeLong() const {
     total_size += data_size;
   }
 
-  // repeated int32 equipped_tools = 13;
+  // repeated int32 equipped_tools = 14;
   {
     size_t data_size = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       Int32Size(this->equipped_tools_);
@@ -5126,7 +5143,7 @@ size_t S_PlayerInfo::ByteSizeLong() const {
     total_size += data_size;
   }
 
-  // repeated int32 skills = 17;
+  // repeated int32 skills = 18;
   {
     size_t data_size = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       Int32Size(this->skills_);
@@ -5218,25 +5235,31 @@ size_t S_PlayerInfo::ByteSizeLong() const {
         this->_internal_crew_id());
   }
 
-  // int32 infamy_level = 15;
-  if (this->infamy_level() != 0) {
+  // .Protocol.CrewRole crew_role = 12;
+  if (this->crew_role() != 0) {
     total_size += 1 +
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
-        this->_internal_infamy_level());
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::EnumSize(this->_internal_crew_role());
   }
 
-  // int64 threat_level = 14;
+  // int64 threat_level = 15;
   if (this->threat_level() != 0) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int64Size(
         this->_internal_threat_level());
   }
 
-  // int64 infamy_points = 16;
+  // int64 infamy_points = 17;
   if (this->infamy_points() != 0) {
     total_size += 2 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int64Size(
         this->_internal_infamy_points());
+  }
+
+  // int32 infamy_level = 16;
+  if (this->infamy_level() != 0) {
+    total_size += 2 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+        this->_internal_infamy_level());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -5306,14 +5329,17 @@ void S_PlayerInfo::MergeFrom(const S_PlayerInfo& from) {
   if (from.crew_id() != 0) {
     _internal_set_crew_id(from._internal_crew_id());
   }
-  if (from.infamy_level() != 0) {
-    _internal_set_infamy_level(from._internal_infamy_level());
+  if (from.crew_role() != 0) {
+    _internal_set_crew_role(from._internal_crew_role());
   }
   if (from.threat_level() != 0) {
     _internal_set_threat_level(from._internal_threat_level());
   }
   if (from.infamy_points() != 0) {
     _internal_set_infamy_points(from._internal_infamy_points());
+  }
+  if (from.infamy_level() != 0) {
+    _internal_set_infamy_level(from._internal_infamy_level());
   }
 }
 
@@ -5344,8 +5370,8 @@ void S_PlayerInfo::InternalSwap(S_PlayerInfo* other) {
   nickname_.Swap(&other->nickname_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   crew_name_.Swap(&other->crew_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(S_PlayerInfo, infamy_points_)
-      + sizeof(S_PlayerInfo::infamy_points_)
+      PROTOBUF_FIELD_OFFSET(S_PlayerInfo, infamy_level_)
+      + sizeof(S_PlayerInfo::infamy_level_)
       - PROTOBUF_FIELD_OFFSET(S_PlayerInfo, player_uid_)>(
           reinterpret_cast<char*>(&player_uid_),
           reinterpret_cast<char*>(&other->player_uid_));

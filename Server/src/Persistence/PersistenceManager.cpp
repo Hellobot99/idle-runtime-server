@@ -164,7 +164,7 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
     auto cached = redis_.HGetAll(key);
 
     if (!cached.empty()) {
-        // 캐시 히트 → 큐 안 거침
+        // 캐시 히트
         callback(std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"]));
         return;
     }
@@ -258,12 +258,19 @@ void PersistenceManager::LoadUserToCache() {
     PushTask([this](sql::Connection* con) {
         auto info = UserDAO::LoadAllUserAuth(con);
         for (auto& u : info) {
+            // 로그인 캐시
             std::string key = "login:" + u.authType + ":" + u.authKey;
             redis_.HMSet(
                 key,
                 {{"userId", std::to_string(u.userId)}, {"nickname", u.nickname}, {"crewId", std::to_string(u.crewId)}});
+
+            // PlayerData 캐시
+            PlayerData data;
+            if (UserDAO::LoadFullPlayerData(con, u.userId, data)) {
+                WriteToCache(u.userId, data);
+            }
         }
-        std::cout << "[Cache] Load complete!" << std::endl;
+        std::cout << "[Cache] Load complete! (" << info.size() << " users)" << std::endl;
     });
 }
 

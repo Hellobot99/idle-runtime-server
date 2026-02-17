@@ -4,6 +4,8 @@
 
 #include "../../Logging/LogManager.h"
 #include "../../Persistence/PersistenceManager.h"
+#include "../Object/Crew.h"
+#include "../Object/CrewManager.h"
 #include "EconomySystem.h"
 #include "LeaderboardManager.h"
 
@@ -88,12 +90,32 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
     infoUpdate.set_player_uid(user->GetPlayerId());
     infoUpdate.set_nickname(user->GetNickname());
     infoUpdate.set_credits(user->GetCredits());
+    infoUpdate.set_dia(user->GetDia());
     infoUpdate.set_level(user->GetLevel());
     infoUpdate.set_exp(user->GetExp());
     infoUpdate.set_cpu_level(user->GetCpuLevel());
     infoUpdate.set_ram_level(user->GetRamLevel());
     infoUpdate.set_network_level(user->GetNetworkLevel());
-    // crew 정보는 필요시 추가
+    infoUpdate.set_crew_id(user->GetCrewId());
+    if (user->GetCrewId() > 0 && crewManager_) {
+        auto crew = crewManager_->GetCrew(user->GetCrewId());
+        if (crew) {
+            infoUpdate.set_crew_name(crew->GetName());
+            infoUpdate.set_crew_role(crew->GetMemberRole(user->GetPlayerId()));
+        }
+    }
+    for (int toolId : user->GetOwnedTools()) {
+        infoUpdate.add_owned_tools(toolId);
+    }
+    for (int toolId : user->GetEquippedTools()) {
+        infoUpdate.add_equipped_tools(toolId);
+    }
+    infoUpdate.set_threat_level(user->CalculateThreatLevel());
+    infoUpdate.set_infamy_level(user->GetInfamyLevel());
+    infoUpdate.set_infamy_points(user->GetInfamyPoints());
+    for (int skillId : user->GetSkills()) {
+        infoUpdate.add_skills(skillId);
+    }
     user->Send(Protocol::PacketId::S_PLAYER_INFO, infoUpdate);
 }
 
