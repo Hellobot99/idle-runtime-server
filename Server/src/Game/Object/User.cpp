@@ -36,6 +36,12 @@ User::SkillBonus User::CalculateSkillBonus() const {
             bonus.netAdd += skill->value;
         } else if (skill->effect == "NET_MUL") {
             bonus.netMul += skill->value;
+        } else if (skill->effect == "CREDIT_MUL") {
+            bonus.creditMul += skill->value;
+        } else if (skill->effect == "BOSS_DMG") {
+            bonus.bossDmg += skill->value;
+        } else if (skill->effect == "SHOP_DISCOUNT") {
+            bonus.shopDiscount += skill->value;
         }
         // START_LV_ADD는 게임 시작 시 한 번만 적용되므로 여기서는 무시
     }
@@ -379,7 +385,7 @@ double User::CalculateCPS() const {
                                                  "Credit bonus capped at 300%");
         creditBonus = 3.0;
     }
-    finalIncome *= (1.0 + creditBonus);
+    finalIncome *= (1.0 + creditBonus + skillBonus.creditMul);
 
     // === 로그 스케일링 소프트 캡 (극단적 배율 방지) ===
     // config에서 캡 값 읽기

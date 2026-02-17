@@ -97,14 +97,22 @@ class PersistenceManager {
     // 캐시 무효화 (외부에서 대규모 리셋 시 호출 가능)
     void InvalidateCache(int64_t userId);
 
+    void LoadUserToCache();
+
     // Redis 클라이언트 접근 (LeaderboardManager 등 외부 시스템용)
-    RedisClient& GetRedisClient() { return redis_; }
+    RedisClient& GetRedisClient() {
+        return redis_;
+    }
 
     // Rate Limiter 접근
-    RateLimiter& GetRateLimiter() { return rateLimiter_; }
+    RateLimiter& GetRateLimiter() {
+        return rateLimiter_;
+    }
 
     // Pub/Sub 접근 (채널 핸들러 등록 + 시작)
-    RedisPubSub& GetPubSub() { return pubSub_; }
+    RedisPubSub& GetPubSub() {
+        return pubSub_;
+    }
 
     // Pub/Sub 시작 (g_Server 초기화 후 호출)
     void StartPubSub();

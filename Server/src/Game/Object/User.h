@@ -161,6 +161,9 @@ class User : public std::enable_shared_from_this<User> {
         double ramMul = 0.0;
         double netAdd = 0.0;
         double netMul = 0.0;
+        double creditMul = 0.0;
+        double bossDmg = 0.0;
+        double shopDiscount = 0.0;
     };
 
     SkillBonus CalculateSkillBonus() const;
@@ -365,8 +368,12 @@ class User : public std::enable_shared_from_this<User> {
     }
 
     // ===== 게임 진입 상태 =====
-    bool IsGameEntered() const { return gameEntered_; }
-    void SetGameEntered(bool entered) { gameEntered_ = entered; }
+    bool IsGameEntered() const {
+        return gameEntered_;
+    }
+    void SetGameEntered(bool entered) {
+        gameEntered_ = entered;
+    }
 
     // ===== 오프라인 보상 =====
     int64_t GetLastLogoutTime() const {

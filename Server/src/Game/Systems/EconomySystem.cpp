@@ -137,6 +137,9 @@ bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
     // [CPS 온디맨드] 누적 크레딧 먼저 적용
     ApplyAccumulatedCredits(user);
 
+    User::SkillBonus skillBonus = user->CalculateSkillBonus();
+    amount = static_cast<int64_t>(amount * (1.0 - skillBonus.shopDiscount));
+
     // 1. 잔액 체크
     if (user->GetCredits() < static_cast<uint64_t>(amount)) {
         return false;  // 잔액 부족
