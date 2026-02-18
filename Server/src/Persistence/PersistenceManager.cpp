@@ -238,6 +238,7 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
         std::shared_lock<std::shared_mutex> lock(loginCacheMutex_);
         auto it = loginCache_.find(key);
         if (it != loginCache_.end()) {
+            std::cout << "[L1] Login HIT (key: " << key << ")" << std::endl;
             callback(it->second.userId, it->second.nickname, it->second.crewId);
             return;
         }
@@ -251,8 +252,7 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
 
         {
             std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
-            loginCache_[key] = {std::stoll(cached["userId"]), cached["nickname"],
-                                std::stoi(cached["crewId"])};
+            loginCache_[key] = {std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"])};
         }
 
         return;
@@ -335,6 +335,7 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
         std::shared_lock<std::shared_mutex> lock(playerCacheMutex_);
         auto it = playerCache_.find(userId);
         if (it != playerCache_.end()) {
+            std::cout << "[L1] Player HIT (userId: " << userId << ")" << std::endl;
             callback(true, it->second);
             return;
         }
@@ -360,10 +361,6 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
 
         if (success) {
             WriteToCache(userId, data);
-            {
-                std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
-                playerCache_[userId] = data;
-            }
         }
 
         if (callback) callback(success, data);
@@ -384,10 +381,6 @@ void PersistenceManager::LoadUserToCache() {
             PlayerData data;
             if (UserDAO::LoadFullPlayerData(con, u.userId, data)) {
                 WriteToCache(u.userId, data);
-                {
-                    std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
-                    playerCache_[u.userId] = data;
-                }
             }
             {
                 std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
