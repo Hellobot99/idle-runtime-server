@@ -338,6 +338,8 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
             std::cout << "[L1] Player HIT (userId: " << userId << ")" << std::endl;
             callback(true, it->second);
             return;
+        } else {
+            std::cout << "[L1] Player MISS (userId: " << userId << ", cacheSize: " << playerCache_.size() << ")" << std::endl;
         }
     }
 
