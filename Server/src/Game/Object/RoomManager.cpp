@@ -5,11 +5,13 @@ void RoomManager::Initialize() {
     nextRoomId_ = 2;
 }
 
-int32_t RoomManager::CreateRoom(const std::string& title, const std::string& password) {
+int32_t RoomManager::CreateRoom(const std::string& title, const std::string& password, int32_t max_user_count) {
     std::lock_guard<std::mutex> lock(mutex_);
 
     int32_t newId = nextRoomId_++;
-    auto room = std::make_shared<Room>(newId, title, password);
+    bool is_private = !password.empty();
+
+    auto room = std::make_shared<Room>(newId, title, password, 0, max_user_count, is_private);
     rooms_[newId] = room;
 
     return newId;
@@ -35,6 +37,8 @@ Protocol::S_RoomList RoomManager::GetRoomListPacket() {
         info->set_room_id(room->GetRoomId());
         info->set_title(room->GetTitle());
         info->set_current_count(room->GetUserCount());
+        info->set_max_count(room->GetMaxCount());
+        info->set_is_private(room->IsPrivate());
     }
     return pkt;
 }

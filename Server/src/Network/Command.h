@@ -62,8 +62,8 @@ class EnterGameLoadedCommand : public ICommand {
 
 class CreateRoomCommand : public ICommand {
    public:
-    CreateRoomCommand(uint32_t sessionId, std::string title, std::string password = "")
-        : sessionId_(sessionId), title_(title), password_(password) {}
+    CreateRoomCommand(uint32_t sessionId, std::string title, std::string password = "", int32_t max_user_count = 20)
+        : sessionId_(sessionId), title_(title), password_(password), maxUserCount_(max_user_count) {}
 
     void Execute(GameLogic& logic) override;
 
@@ -71,6 +71,7 @@ class CreateRoomCommand : public ICommand {
     uint32_t sessionId_;
     std::string title_;
     std::string password_;
+    int32_t maxUserCount_;
 };
 
 class RoomListCommand : public ICommand {
@@ -525,8 +526,7 @@ class LeaderboardCommand : public ICommand {
 
 class ManualClickCommand : public ICommand {
    public:
-    ManualClickCommand(uint32_t sessionId, int32_t clickCount)
-        : sessionId_(sessionId), clickCount_(clickCount) {}
+    ManualClickCommand(uint32_t sessionId, int32_t clickCount) : sessionId_(sessionId), clickCount_(clickCount) {}
 
     void Execute(GameLogic& logic) override;
 

@@ -43,7 +43,7 @@ void LeaveRoomCommand::Execute(GameLogic& logic) {
 }
 
 void CreateRoomCommand::Execute(GameLogic& logic) {
-    logic.ProcessCreateRoom(sessionId_, title_, password_);
+    logic.ProcessCreateRoom(sessionId_, title_, password_, maxUserCount_);
 }
 
 void RoomListCommand::Execute(GameLogic& logic) {

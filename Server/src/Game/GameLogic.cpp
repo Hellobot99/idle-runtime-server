@@ -519,8 +519,7 @@ void GameLogic::ProcessEnterRoom(uint32_t sessionId, int32_t roomId, const std::
         return;
     }
 
-    // 비밀번호 검증
-    if (newRoom->HasPassword() && !newRoom->CheckPassword(password)) {
+    if (!newRoom->Enter(session, password)) {
         Protocol::S_EnterRoom res;
         res.set_success(false);
         session->Send(Protocol::PacketId::S_ENTER_ROOM, res);
@@ -532,7 +531,6 @@ void GameLogic::ProcessEnterRoom(uint32_t sessionId, int32_t roomId, const std::
         if (oldRoom) oldRoom->Leave(sessionId);
     }
 
-    newRoom->Enter(session);
     session->SetRoomId(targetRoomId);
 
     auto user = userManager_->FindUser(session->GetPlayerId());
@@ -569,11 +567,12 @@ void GameLogic::ProcessLeaveRoom(uint32_t sessionId) {
     session->Send(Protocol::PacketId::S_LEAVE_ROOM, res);
 }
 
-void GameLogic::ProcessCreateRoom(uint32_t sessionId, const std::string& title, const std::string& password) {
+void GameLogic::ProcessCreateRoom(uint32_t sessionId, const std::string& title, const std::string& password,
+                                  int32_t max_user_count) {
     auto session = g_Server->GetSession(sessionId);
     if (!session) return;
 
-    int32_t newRoomId = roomManager_->CreateRoom(title, password);
+    int32_t newRoomId = roomManager_->CreateRoom(title, password, max_user_count);
 
     Protocol::S_CreateRoom res;
     res.set_success(true);

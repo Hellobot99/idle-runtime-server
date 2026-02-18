@@ -105,7 +105,8 @@ class GameLogic {
     // 룸
     void ProcessEnterRoom(uint32_t sessionId, int32_t roomId, const std::string& password = "");
     void ProcessLeaveRoom(uint32_t sessionId);
-    void ProcessCreateRoom(uint32_t sessionId, const std::string& title, const std::string& password = "");
+    void ProcessCreateRoom(uint32_t sessionId, const std::string& title, const std::string& password = "",
+                           int32_t max_user_count = 20);
     void ProcessRoomList(uint32_t sessionId);
 
     // 크루

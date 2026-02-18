@@ -2,8 +2,18 @@
 
 #include <iostream>
 
-void Room::Enter(std::shared_ptr<ClientSession> session) {
+bool Room::Enter(std::shared_ptr<ClientSession> session, const std::string& password) {
     std::lock_guard<std::mutex> lock(mutex_);
+
+    if (maxCount_ <= currentCount_) {
+        return false;
+    }
+
+    if (!CheckPassword(password)) {
+        return false;
+    }
+
+    currentCount_++;
 
     // 1. [중요] 기존 유저들에게 "새로운 사람이 들어왔어요!" 알림
     //    (아직 sessions_에 넣기 전이라서 루프를 돌며 보냅니다)
@@ -37,6 +47,8 @@ void Room::Enter(std::shared_ptr<ClientSession> session) {
 
     // 3. 이제 명단에 추가
     sessions_[session->GetSessionId()] = session;
+
+    return true;
 }
 
 void Room::Leave(uint32_t sessionId) {

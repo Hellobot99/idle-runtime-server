@@ -14,7 +14,7 @@ class RoomManager {
 
     void Initialize();
 
-    int32_t CreateRoom(const std::string& title, const std::string& password = "");
+    int32_t CreateRoom(const std::string& title, const std::string& password = "", int32_t max_user_count = 20);
     std::shared_ptr<Room> GetRoom(int32_t roomId);
     Protocol::S_RoomList GetRoomListPacket();
     bool DeleteRoom(int32_t roomId);
