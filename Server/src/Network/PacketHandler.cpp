@@ -305,8 +305,6 @@ void PacketHandler::HandleLoginReq(std::shared_ptr<ClientSession> session, const
         return;
     }
 
-    std::cout << "[Login] authType=" << authType << " authKey=" << authKey << " session=" << session->GetSessionId()
-              << std::endl;
     // DB 스레드에 로그인 요청
     PersistenceManager::Instance().TryLogin(
         authType, authKey, [session](int64_t userId, std::string nickname, int32_t crewId) {
@@ -343,8 +341,6 @@ void PacketHandler::HandleRegisterReq(std::shared_ptr<ClientSession> session, co
         return;
     }
 
-    std::cout << "[Register] authType=" << authType << " authKey=" << authKey << " nickname=" << nickname
-              << " session=" << session->GetSessionId() << std::endl;
     // DB 스레드에 회원가입 요청
     PersistenceManager::Instance().RegisterUser(authType, authKey, nickname, [session](int64_t newId) {
         Protocol::S_Register res;

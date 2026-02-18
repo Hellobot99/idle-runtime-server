@@ -82,8 +82,6 @@ void Server::DoAccept() {
 
     acceptor_.async_accept(session->Socket(), [this, session](boost::system::error_code ec) {
         if (!ec) {
-            std::cout << "[Server] New Client Connected! ID: " << session->GetSessionId() << std::endl;
-
             {
                 std::lock_guard<std::mutex> lock(sessionMutex_);
                 sessions_.emplace(session->GetSessionId(), session);
