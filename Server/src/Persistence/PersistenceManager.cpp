@@ -238,7 +238,6 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
         std::shared_lock<std::shared_mutex> lock(loginCacheMutex_);
         auto it = loginCache_.find(key);
         if (it != loginCache_.end()) {
-            std::cout << "[L1] Login HIT (key: " << key << ")" << std::endl;
             callback(it->second.userId, it->second.nickname, it->second.crewId);
             return;
         }
@@ -335,18 +334,14 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
         std::shared_lock<std::shared_mutex> lock(playerCacheMutex_);
         auto it = playerCache_.find(userId);
         if (it != playerCache_.end()) {
-            std::cout << "[L1] Player HIT (userId: " << userId << ")" << std::endl;
             callback(true, it->second);
             return;
-        } else {
-            std::cout << "[L1] Player MISS (userId: " << userId << ", cacheSize: " << playerCache_.size() << ")" << std::endl;
         }
     }
 
     // 2. Redis 캐시 확인 (즉시 반환)
     PlayerData cachedData;
     if (TryLoadFromCache(userId, cachedData)) {
-        std::cout << "[Persistence] Cache HIT (userId: " << userId << ")" << std::endl;
         {
             std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
             playerCache_[userId] = cachedData;
@@ -356,7 +351,6 @@ void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, Pla
     }
 
     // 3. Cache miss → DB에서 로드
-    std::cout << "[Persistence] Cache MISS (userId: " << userId << ")" << std::endl;
     PushTask([this, userId, callback](sql::Connection* con) {
         PlayerData data;
         bool success = UserDAO::LoadFullPlayerData(con, userId, data);
