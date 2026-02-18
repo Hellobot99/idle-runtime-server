@@ -162,34 +162,37 @@ sealed class VirtualClient : IDisposable
             var deviceId = $"LOAD_{Index:D6}";
             var nickname = $"Bot_{Index:D4}";
 
-            // 회원가입 (이미 가입된 경우 실패해도 무관)
-            var regTcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
-            _pending[PKT_S_REGISTER] = regTcs;
-            await SendPacketAsync(new C_Register { AuthType = "DEVICE", AuthKey = deviceId, Nickname = nickname }, PKT_C_REGISTER);
-            _metrics.RecordPacketSent();
-            try
-            {
-                using var regCts = CancellationTokenSource.CreateLinkedTokenSource(_ct);
-                regCts.CancelAfter(3000);
-                await regTcs.Task.WaitAsync(regCts.Token);
-            }
-            catch { }
-            finally { _pending.TryRemove(PKT_S_REGISTER, out _); }
-
-            // 로그인
-            var loginBody = await SendAndWaitAsync(
+            // 1. 로그인 시도
+            byte[]? loginBody = await SendAndWaitAsync(
                 new C_Login { AuthType = "DEVICE", AuthKey = deviceId, ClientVersion = "1.0.0" },
                 PKT_C_LOGIN, PKT_S_LOGIN, "Login");
 
             if (loginBody != null)
             {
                 var resp = S_Login.Parser.ParseFrom(loginBody);
-                if (!resp.Success)
+                if (resp.Success)
                 {
-                    _metrics.RecordError($"Login failed: {resp.Message}");
-                    return;
+                    PlayerUid = resp.PlayerUid;
                 }
-                PlayerUid = resp.PlayerUid;
+                else
+                {
+                    // 2. 로그인 실패 → 회원가입 후 재로그인
+                    await SetupSendAndWaitAsync(
+                        new C_Register { AuthType = "DEVICE", AuthKey = deviceId, Nickname = nickname },
+                        PKT_C_REGISTER, PKT_S_REGISTER);
+
+                    loginBody = await SetupSendAndWaitAsync(
+                        new C_Login { AuthType = "DEVICE", AuthKey = deviceId, ClientVersion = "1.0.0" },
+                        PKT_C_LOGIN, PKT_S_LOGIN);
+
+                    if (loginBody != null)
+                    {
+                        var resp2 = S_Login.Parser.ParseFrom(loginBody);
+                        if (!resp2.Success) return;
+                        PlayerUid = resp2.PlayerUid;
+                    }
+                    else return;
+                }
             }
             else return;
 
@@ -212,6 +215,22 @@ sealed class VirtualClient : IDisposable
             _connected = false;
             Dispose();
         }
+    }
+
+    async Task<byte[]?> SetupSendAndWaitAsync(IMessage msg, ushort sendId, ushort expectId)
+    {
+        var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pending[expectId] = tcs;
+        await SendPacketAsync(msg, sendId);
+        _metrics.RecordPacketSent();
+        try
+        {
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(_ct);
+            cts.CancelAfter(ResponseTimeoutMs);
+            return await tcs.Task.WaitAsync(cts.Token);
+        }
+        catch { return null; }
+        finally { _pending.TryRemove(expectId, out _); }
     }
 
     async Task<bool> ReadExactAsync(byte[] buf, int count)
