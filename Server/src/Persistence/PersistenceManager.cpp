@@ -122,6 +122,11 @@ bool PersistenceManager::TryLoadFromCache(int64_t userId, PlayerData& outData) {
 }
 
 void PersistenceManager::WriteToCache(int64_t userId, const PlayerData& data) {
+    {
+        std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+        playerCache_[userId] = data;
+    }
+
     if (!redis_.IsConnected()) return;
 
     auto fields = PlayerCacheSerializer::Serialize(data);
@@ -136,7 +141,75 @@ void PersistenceManager::UpdateCacheFields(int64_t userId,
                                            const std::vector<std::pair<std::string, std::string>>& fields) {
     if (!redis_.IsConnected()) return;
 
+    {
+        std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+        auto it = playerCache_.find(userId);
+        if (it != playerCache_.end()) {
+            auto& data = it->second;
+            for (const auto& [field, value] : fields) {
+                // 기본 정보
+                if (field == "nickname")
+                    data.nickname = value;
+                else if (field == "credits")
+                    data.credits = std::stoll(value);
+                else if (field == "dia")
+                    data.dia = std::stoll(value);
+                else if (field == "level")
+                    data.level = std::stoi(value);
+                else if (field == "exp")
+                    data.exp = std::stoll(value);
+                else if (field == "lastCpsCalcTime")
+                    data.lastCpsCalcTime = std::stoll(value);
+                else if (field == "lastLogoutTime")
+                    data.lastLogoutTime = std::stoll(value);
+                // 하드웨어
+                else if (field == "cpuLevel")
+                    data.hardware.cpuLevel = std::stoi(value);
+                else if (field == "ramLevel")
+                    data.hardware.ramLevel = std::stoi(value);
+                else if (field == "networkLevel")
+                    data.hardware.networkLevel = std::stoi(value);
+                // 악명
+                else if (field == "infamyLevel")
+                    data.infamyLevel = std::stoi(value);
+                else if (field == "infamyPoints")
+                    data.infamyPoints = std::stoll(value);
+                // 메가코프
+                else if (field == "mc_currentStageId")
+                    data.megaCorp.currentStageId = std::stoi(value);
+                else if (field == "mc_maxClearedId")
+                    data.megaCorp.maxClearedId = std::stoi(value);
+                else if (field == "mc_entryTime")
+                    data.megaCorp.entryTime = std::stoll(value);
+                else if (field == "mc_totalCreditPerSec")
+                    data.megaCorp.totalCreditPerSec = std::stod(value);
+                else if (field == "mc_lastRewardTime")
+                    data.megaCorp.lastRewardTime = std::stoll(value);
+                // 일일 던전
+                else if (field == "dd_creditClears")
+                    data.dailyDungeon.creditClearCount = std::stoi(value);
+                else if (field == "dd_toolClears")
+                    data.dailyDungeon.toolClearCount = std::stoi(value);
+                else if (field == "dd_lastDate")
+                    data.dailyDungeon.lastClearDate = value;
+                // 컬렉션
+                else if (field == "skills")
+                    data.skills = PlayerCacheSerializer::DeserializeIntVec(value);
+                else if (field == "ownedTools")
+                    data.ownedTools = PlayerCacheSerializer::DeserializeIntVec(value);
+                else if (field == "equippedTools")
+                    data.equippedTools = PlayerCacheSerializer::DeserializeIntVec(value);
+                else if (field == "completedAchievements")
+                    data.completedAchievements = PlayerCacheSerializer::DeserializeIntVec(value);
+                // 카운터
+                else if (field == "counters")
+                    data.counters = PlayerCacheSerializer::DeserializeCounters(value);
+            }
+        }
+    }
+
     std::string key = PlayerCacheKey(userId);
+
     for (const auto& [field, value] : fields) {
         redis_.HSet(key, field, value);
     }
@@ -144,6 +217,12 @@ void PersistenceManager::UpdateCacheFields(int64_t userId,
 
 void PersistenceManager::InvalidateCache(int64_t userId) {
     if (!redis_.IsConnected()) return;
+
+    {
+        std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+        playerCache_.erase(userId);
+    }
+
     redis_.Del(PlayerCacheKey(userId));
 }
 
@@ -154,11 +233,28 @@ void PersistenceManager::InvalidateCache(int64_t userId) {
 void PersistenceManager::TryLogin(const std::string& authType, const std::string& authKey,
                                   std::function<void(int64_t, std::string, int32_t)> callback) {
     std::string key = "login:" + authType + ":" + authKey;
+
+    {
+        std::shared_lock<std::shared_mutex> lock(loginCacheMutex_);
+        auto it = loginCache_.find(key);
+        if (it != loginCache_.end()) {
+            callback(it->second.userId, it->second.nickname, it->second.crewId);
+            return;
+        }
+    }
+
     auto cached = redis_.HGetAll(key);
 
     if (!cached.empty()) {
-        // 캐시 히트
+        // Redis 캐시 히트
         callback(std::stoll(cached["userId"]), cached["nickname"], std::stoi(cached["crewId"]));
+
+        {
+            std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
+            loginCache_[key] = {std::stoll(cached["userId"]), cached["nickname"],
+                                std::stoi(cached["crewId"])};
+        }
+
         return;
     }
 
@@ -178,11 +274,17 @@ void PersistenceManager::TryLogin(const std::string& authType, const std::string
         UserDAO::UserLoginInfo info = UserDAO::FindUserByAuthKey(con, authType, resolvedKey);
         if (callback) callback(info.userId, info.nickname, info.crewId);
 
+        std::string key = "login:" + authType + ":" + authKey;
+
         if (info.userId != -1) {
-            std::string key = "login:" + authType + ":" + authKey;
             redis_.HMSet(key, {{"userId", std::to_string(info.userId)},
                                {"nickname", info.nickname},
                                {"crewId", std::to_string(info.crewId)}});
+
+            {
+                std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
+                loginCache_[key] = {info.userId, info.nickname, info.crewId};
+            }
         }
     });
 }
@@ -215,6 +317,11 @@ void PersistenceManager::RegisterUser(const std::string& authType, const std::st
             std::string key = "login:" + authType + ":" + authKey;
             redis_.HMSet(
                 key, {{"userId", std::to_string(newUserId)}, {"nickname", username}, {"crewId", std::to_string(0)}});
+
+            {
+                std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
+                loginCache_[key] = {newUserId, username, 0};
+            }
         }
     });
 }
@@ -224,23 +331,39 @@ void PersistenceManager::RegisterUser(const std::string& authType, const std::st
 // =============================================================
 
 void PersistenceManager::LoadPlayer(int64_t userId, std::function<void(bool, PlayerData)> callback) {
-    // 1. Redis 캐시 확인 (즉시 반환)
+    {
+        std::shared_lock<std::shared_mutex> lock(playerCacheMutex_);
+        auto it = playerCache_.find(userId);
+        if (it != playerCache_.end()) {
+            callback(true, it->second);
+            return;
+        }
+    }
+
+    // 2. Redis 캐시 확인 (즉시 반환)
     PlayerData cachedData;
     if (TryLoadFromCache(userId, cachedData)) {
         std::cout << "[Persistence] Cache HIT (userId: " << userId << ")" << std::endl;
+        {
+            std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+            playerCache_[userId] = cachedData;
+        }
         if (callback) callback(true, cachedData);
         return;
     }
 
-    // 2. Cache miss → DB에서 로드
+    // 3. Cache miss → DB에서 로드
     std::cout << "[Persistence] Cache MISS (userId: " << userId << ")" << std::endl;
     PushTask([this, userId, callback](sql::Connection* con) {
         PlayerData data;
         bool success = UserDAO::LoadFullPlayerData(con, userId, data);
 
-        // 3. DB 로드 성공 시 캐시에 저장
         if (success) {
             WriteToCache(userId, data);
+            {
+                std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+                playerCache_[userId] = data;
+            }
         }
 
         if (callback) callback(success, data);
@@ -261,6 +384,16 @@ void PersistenceManager::LoadUserToCache() {
             PlayerData data;
             if (UserDAO::LoadFullPlayerData(con, u.userId, data)) {
                 WriteToCache(u.userId, data);
+                {
+                    std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+                    playerCache_[u.userId] = data;
+                }
+            }
+            {
+                std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
+
+                LoginCacheEntry loginCacheEntry_ = {u.userId, u.nickname, u.crewId};
+                loginCache_[key] = loginCacheEntry_;
             }
         }
         std::cout << "[Cache] Load complete! (" << info.size() << " users)" << std::endl;
@@ -387,6 +520,14 @@ void PersistenceManager::SaveMegaCorpClear(int64_t userId, int32_t clearedId, in
 
 void PersistenceManager::AddUserTool(int64_t userId, int toolId) {
     if (redis_.IsConnected()) {
+        {
+            std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+            auto it = playerCache_.find(userId);
+            if (it != playerCache_.end()) {
+                it->second.ownedTools.push_back(toolId);
+            }
+        }
+
         std::string key = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(key);
         if (!fields.empty() && fields.count("_v")) {
@@ -402,6 +543,18 @@ void PersistenceManager::AddUserTool(int64_t userId, int toolId) {
 
 void PersistenceManager::RemoveUserTool(int64_t userId, int toolId) {
     if (redis_.IsConnected()) {
+        {
+            std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+            auto it = playerCache_.find(userId);
+            if (it != playerCache_.end()) {
+                auto iter = std::find(it->second.ownedTools.begin(), it->second.ownedTools.end(), toolId);
+                if (iter != it->second.ownedTools.end()) it->second.ownedTools.erase(iter);
+
+                auto iter2 = std::find(it->second.equippedTools.begin(), it->second.equippedTools.end(), toolId);
+                if (iter2 != it->second.equippedTools.end()) it->second.equippedTools.erase(iter2);
+            }
+        }
+
         std::string key = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(key);
         if (!fields.empty() && fields.count("_v")) {
@@ -446,6 +599,14 @@ void PersistenceManager::SaveDailyDungeonClear(int64_t userId, int32_t dungeonTy
 
 void PersistenceManager::AddUserSkill(int64_t userId, int skillId) {
     if (redis_.IsConnected()) {
+        {
+            std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+            auto it = playerCache_.find(userId);
+            if (it != playerCache_.end()) {
+                it->second.skills.push_back(skillId);
+            }
+        }
+
         std::string key = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(key);
         if (!fields.empty() && fields.count("_v")) {
@@ -534,6 +695,14 @@ void PersistenceManager::RemoveAllCrewPendingRequests(int32_t crewId) {
 
 void PersistenceManager::SaveAchievement(int64_t userId, int achievementId) {
     if (redis_.IsConnected()) {
+        {
+            std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+            auto it = playerCache_.find(userId);
+            if (it != playerCache_.end()) {
+                it->second.completedAchievements.push_back(achievementId);
+            }
+        }
+
         std::string key = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(key);
         if (!fields.empty() && fields.count("_v")) {
@@ -550,6 +719,23 @@ void PersistenceManager::SaveAchievement(int64_t userId, int achievementId) {
 
 void PersistenceManager::SaveCounter(int64_t userId, const std::string& key, int64_t value) {
     if (redis_.IsConnected()) {
+        {
+            std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+            auto it = playerCache_.find(userId);
+            if (it != playerCache_.end()) {
+                auto& counters = it->second.counters;
+                bool found = false;
+                for (auto& p : counters) {
+                    if (p.first == key) {
+                        p.second = value;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) counters.emplace_back(key, value);
+            }
+        }
+
         std::string cacheKey = PlayerCacheKey(userId);
         auto fields = redis_.HGetAll(cacheKey);
         if (!fields.empty() && fields.count("_v")) {

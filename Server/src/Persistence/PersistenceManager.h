@@ -6,6 +6,7 @@
 #include <functional>
 #include <mutex>
 #include <queue>
+#include <shared_mutex>
 #include <string>
 #include <thread>
 #include <vector>
@@ -149,4 +150,10 @@ class PersistenceManager {
     std::queue<std::function<void(sql::Connection*)>> taskQueue_;
     std::mutex queueMutex_;
     std::condition_variable cv_;
+
+    std::shared_mutex loginCacheMutex_;
+    std::unordered_map<std::string, LoginCacheEntry> loginCache_;
+
+    std::shared_mutex playerCacheMutex_;
+    std::unordered_map<int64_t, PlayerData> playerCache_;
 };

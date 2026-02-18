@@ -60,6 +60,12 @@ struct PlayerData {
     std::vector<std::pair<std::string, int64_t>> counters;  // 범용 카운터
 };
 
+struct LoginCacheEntry {
+    int64_t userId;
+    std::string nickname;
+    int32_t crewId;
+};
+
 // 메가코프(보스/던전) 데이터
 struct MegaCorpData {
     int id;               // ID (7001 ~)
