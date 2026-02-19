@@ -150,8 +150,12 @@ class PersistenceManager {
     bool running_ = false;
 
     // 워커 스레드 풀
+    struct WorkerTask {
+        std::function<void(sql::Connection*)> fn;
+        bool needsDb;
+    };
     std::vector<std::thread> workerThreads_;
-    std::queue<std::function<void(sql::Connection*)>> taskQueue_;
+    std::queue<WorkerTask> taskQueue_;
     std::mutex queueMutex_;
     std::condition_variable cv_;
 

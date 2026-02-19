@@ -786,18 +786,22 @@ void PersistenceManager::UpdateProfileIcon(int64_t userId, int32_t newIconId, st
 void PersistenceManager::PushTask(std::function<void(sql::Connection*)> task) {
     {
         std::lock_guard<std::mutex> lock(queueMutex_);
-        taskQueue_.push(std::move(task));
+        taskQueue_.push({std::move(task), true});
     }
     cv_.notify_one();
 }
 
 void PersistenceManager::PushAsyncTask(std::function<void()> task) {
-    PushTask([task = std::move(task)](sql::Connection*) { task(); });
+    {
+        std::lock_guard<std::mutex> lock(queueMutex_);
+        taskQueue_.push({[t = std::move(task)](sql::Connection*) { t(); }, false});
+    }
+    cv_.notify_one();
 }
 
 void PersistenceManager::WorkerLoop() {
     while (running_) {
-        std::function<void(sql::Connection*)> task;
+        WorkerTask wt;
         {
             std::unique_lock<std::mutex> lock(queueMutex_);
             cv_.wait(lock, [this] { return !taskQueue_.empty() || !running_; });
@@ -807,16 +811,18 @@ void PersistenceManager::WorkerLoop() {
             }
 
             if (!taskQueue_.empty()) {
-                task = std::move(taskQueue_.front());
+                wt = std::move(taskQueue_.front());
                 taskQueue_.pop();
             }
         }
 
-        if (task) {
+        if (!wt.fn) continue;
+
+        if (wt.needsDb) {
             sql::Connection* con = DBConnectionPool::Instance().Borrow();
             if (con) {
                 try {
-                    task(con);
+                    wt.fn(con);
                 } catch (std::exception& e) {
                     std::cerr << "ERROR: [Persistence] DB Task Error: " << e.what() << std::endl;
                 }
@@ -824,6 +830,8 @@ void PersistenceManager::WorkerLoop() {
             } else {
                 std::cerr << "ERROR: [Persistence] DB Connection Borrow Failed" << std::endl;
             }
+        } else {
+            wt.fn(nullptr);
         }
     }
 }
