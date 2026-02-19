@@ -16,13 +16,46 @@ static int64_t GetCurrentTimeMs() {
     return std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
 }
 
-// 매 프레임 호출되는 메인 업데이트 루프
+// 매 프레임 호출되는 메인 업데이트 루프 (틱 기반 CPS 지급)
 void EconomySystem::Update(float dt, UserManager& userMgr) {
-    // [변경] CPS 온디맨드 계산 방식으로 전환
-    // 기존 5초 주기 자동 지급 로직은 제거됨
-    // 크레딧은 필요한 시점(사용/조회)에 User::GetCurrentCredits()로 실시간 계산
-    (void)dt;       // unused
-    (void)userMgr;  // unused
+    incomeTimer_ += dt;
+    if (incomeTimer_ < INCOME_INTERVAL) return;
+    incomeTimer_ = 0.0f;
+
+    for (auto& [id, user] : userMgr.GetUsers()) {
+        if (!user || !user->IsGameEntered()) continue;
+        if (user->GetLevel() == 0) continue;  // 튜토리얼 미완료
+
+        double cps = user->CalculateCPS();
+        if (worldEventSystem_) cps *= worldEventSystem_->GetCreditMultiplier();
+
+        uint64_t earned = static_cast<uint64_t>(cps * INCOME_INTERVAL);
+        if (earned == 0) continue;
+
+        user->SetCredits(user->GetCredits() + earned);
+
+        // EXP 지급 (크레딧 100당 1)
+        if (levelSystem_) {
+            user->AddPendingExp(static_cast<double>(earned));
+            double pending = user->GetPendingExp();
+            if (pending >= 100.0) {
+                int64_t expToGain = static_cast<int64_t>(pending / 100.0);
+                user->SetPendingExp(pending - expToGain * 100.0);
+                levelSystem_->GainExp(user, expToGain);
+            }
+        }
+
+        // DB 저장 (비동기)
+        PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
+
+        // 클라이언트 보정 패킷
+        Protocol::S_UpdateGoods pkt;
+        pkt.set_current_credits(user->GetCredits());
+        pkt.set_current_dia(user->GetDia());
+        pkt.set_current_exp(user->GetExp());
+        pkt.set_current_level(user->GetLevel());
+        user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
+    }
 }
 
 // [CPS 온디맨드] 현재까지 누적된 크레딧을 계산하여 적용
@@ -92,9 +125,6 @@ uint64_t EconomySystem::ApplyAccumulatedCredits(std::shared_ptr<User> user) {
 bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
     if (!user || amount <= 0) return false;
 
-    // [CPS 온디맨드] 누적 크레딧 먼저 적용
-    ApplyAccumulatedCredits(user);
-
     // 1. 메모리 업데이트
     uint64_t current = user->GetCredits();
     user->SetCredits(current + amount);
@@ -126,6 +156,8 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
     Protocol::S_UpdateGoods pkt;
     pkt.set_current_credits(user->GetCredits());
     pkt.set_current_dia(user->GetDia());
+    pkt.set_current_exp(user->GetExp());
+    pkt.set_current_level(user->GetLevel());
     user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
 
     return true;
@@ -134,9 +166,6 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
 // 돈 쓰기 (메모리 + DB 저장)
 bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
     if (!user || amount <= 0) return false;
-
-    // [CPS 온디맨드] 누적 크레딧 먼저 적용
-    ApplyAccumulatedCredits(user);
 
     User::SkillBonus skillBonus = user->CalculateSkillBonus();
     amount = static_cast<int64_t>(amount * (1.0 - skillBonus.shopDiscount));
@@ -159,6 +188,8 @@ bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
         Protocol::S_UpdateGoods pkt;
         pkt.set_current_credits(user->GetCredits());
         pkt.set_current_dia(user->GetDia());
+        pkt.set_current_exp(user->GetExp());
+        pkt.set_current_level(user->GetLevel());
         user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
 
         return true;

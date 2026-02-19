@@ -82,99 +82,42 @@ void GameLogic::Initialize() {
 void GameLogic::Run() {
     running_ = true;
 
-    // [Time] 1. 시간 측정을 위한 변수 초기화 (고해상도 시계)
-    auto lastTime = std::chrono::steady_clock::now();
-    float expSyncTimer = 0.0f;
-    const float EXP_SYNC_INTERVAL = 30.0f;
+    using clock = std::chrono::steady_clock;
+    using ms    = std::chrono::milliseconds;
+    using fsec  = std::chrono::duration<float>;
+
+    auto lastTime = clock::now();
 
     while (running_) {
-        // [Time] 2. Delta Time (dt) 계산: 지난 프레임부터 흐른 시간(초 단위)
-        auto currentTime = std::chrono::steady_clock::now();
-        std::chrono::duration<float> elapsed = currentTime - lastTime;
-        float dt = elapsed.count();
-        lastTime = currentTime;
+        auto now = clock::now();
+        float dt = std::chrono::duration_cast<fsec>(now - lastTime).count();
+        lastTime = now;
 
         // -------------------------------------------------------
-        // [Command] 큐에서 요청 처리
+        // [Command] 배치 처리 - 한 번에 최대 200개
         // -------------------------------------------------------
-        std::unique_ptr<ICommand> cmd = nullptr;
-
-        if (inputQueue_.Pop(cmd)) {
-            if (cmd) {
-                cmd->Execute(*this);
-            }
-        } else {
-            // CPU 과부하 방지를 위해 일감이 없을 땐 아주 살짝 대기
-            // (단, sleep 시간이 너무 길면 dt 계산에 오차가 생길 수 있음)
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        std::unique_ptr<ICommand> cmd;
+        int processed = 0;
+        while (processed < 200 && inputQueue_.Pop(cmd)) {
+            if (cmd) cmd->Execute(*this);
+            ++processed;
+        }
+        if (processed == 0) {
+            std::this_thread::sleep_for(ms(1));
         }
 
         // -------------------------------------------------------
-        // [Update] 시스템 로직 실행 (매 프레임 호출)
+        // [Update] 시스템 로직
         // -------------------------------------------------------
 
-        // 경제 시스템: 5초마다 돈 지급 체크
+        // 경제 시스템: 5초마다 CPS 틱 지급 + S_UPDATE_GOODS + DB 저장
         if (economySystem_) {
             economySystem_->Update(dt, *userManager_);
         }
 
-        // 월드 이벤트 시스템: 이벤트 스케줄링 및 만료 체크
+        // 월드 이벤트: 이벤트 스케줄링 및 만료 체크
         if (worldEventSystem_) {
             worldEventSystem_->Update(dt, *userManager_);
-        }
-
-        // 경험치 동기화: 30초마다 누적 크레딧/경험치 적용 후 클라이언트에 전송
-        expSyncTimer += dt;
-        if (expSyncTimer >= EXP_SYNC_INTERVAL) {
-            expSyncTimer = 0.0f;
-            for (auto& [id, user] : userManager_->GetUsers()) {
-                // 누적 크레딧 + 경험치(레벨업 포함) 먼저 적용
-                if (economySystem_) {
-                    economySystem_->ApplyAccumulatedCredits(user);
-                }
-
-                // 크루 멤버 캐시 갱신 (온라인 유저의 최신 레벨/닉네임)
-                if (user->GetCrewId() > 0 && crewManager_) {
-                    auto crew = crewManager_->GetCrew(user->GetCrewId());
-                    if (crew) {
-                        crew->UpdateMemberInfo(user->GetPlayerId(), user->GetNickname(), user->GetLevel(),
-                                               user->GetInfamyLevel());
-                    }
-                }
-
-                Protocol::S_PlayerInfo info;
-                info.set_player_uid(user->GetPlayerId());
-                info.set_nickname(user->GetNickname());
-                info.set_credits(user->GetCredits());
-                info.set_dia(user->GetDia());
-                info.set_level(user->GetLevel());
-                info.set_exp(user->GetExp());
-                info.set_cpu_level(user->GetCpuLevel());
-                info.set_ram_level(user->GetRamLevel());
-                info.set_network_level(user->GetNetworkLevel());
-                info.set_crew_id(user->GetCrewId());
-                if (user->GetCrewId() > 0) {
-                    auto crew = crewManager_->GetCrew(user->GetCrewId());
-                    if (crew) {
-                        info.set_crew_name(crew->GetName());
-                        info.set_crew_role(crew->GetMemberRole(user->GetPlayerId()));
-                    }
-                }
-                for (int toolId : user->GetOwnedTools()) {
-                    info.add_owned_tools(toolId);
-                }
-                for (int toolId : user->GetEquippedTools()) {
-                    info.add_equipped_tools(toolId);
-                }
-                info.set_threat_level(user->CalculateThreatLevel());
-                info.set_infamy_level(user->GetInfamyLevel());
-                info.set_infamy_points(user->GetInfamyPoints());
-                for (int skillId : user->GetSkills()) {
-                    info.add_skills(skillId);
-                }
-                info.set_icon_id(user->GetIconId());
-                user->Send(Protocol::PacketId::S_PLAYER_INFO, info);
-            }
         }
     }
 }

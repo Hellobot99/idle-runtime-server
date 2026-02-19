@@ -242,6 +242,8 @@ message S_PlayerInfo {
 message S_UpdateGoods {
   uint64 current_credits = 1; // 변경 후 총 크레딧
   uint64 current_dia = 2;     // 변경 후 총 다이아
+  uint64  current_exp = 3;    // 변경 후 exp
+  int32  current_level = 4;  // 변경 후 레벨
 }
 
 // ---------------------------------------------------------

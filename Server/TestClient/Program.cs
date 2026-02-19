@@ -18,6 +18,9 @@ class Program
     static string _myNickname = "Unknown";
     static ulong _myPlayerId = 0;
     static int _myIconId = 0;
+    static int _myLevel = 0;
+    static ulong _myExp = 0;
+    static ulong _myCredits = 0;
 
     // [1] 로컬 패킷 ID 정의 (Protocol.proto와 일치해야 함)
     enum MsgId : ushort
@@ -176,7 +179,7 @@ class Program
     {
         Console.WriteLine("\n========== GAME TEST CLIENT ==========");
         Console.WriteLine($" ID: {_deviceId}");
-        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}  |  Icon: {_myIconId}");
+        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}  |  Icon: {_myIconId}  |  Lv.{_myLevel}  |  Exp: {_myExp}  |  Credits: {_myCredits}");
         Console.WriteLine("---------------------------------------");
         Console.WriteLine(" [1] 계정        가입 / 로그인 / ID");
         Console.WriteLine(" [2] 방          생성 / 입장 / 목록");
@@ -756,6 +759,7 @@ class Program
             case MsgId.S_PLAYER_INFO:
                 var info = S_PlayerInfo.Parser.ParseFrom(data);
                 _myNickname = info.Nickname; _myPlayerId = info.PlayerUid; _myIconId = info.IconId;
+                _myLevel = info.Level; _myExp = info.Exp; _myCredits = info.Credits;
                 Console.WriteLine("\n[MyInfo] =======================================");
                 Console.WriteLine($"  닉네임: {info.Nickname} (UID: {info.PlayerUid})");
                 Console.WriteLine($"  프로필 아이콘: {info.IconId}");
@@ -1071,7 +1075,10 @@ class Program
 
             case MsgId.S_UPDATE_GOODS:
                 var goods = S_UpdateGoods.Parser.ParseFrom(data);
-                Console.WriteLine($"[Sync] 크레딧 갱신: {goods.CurrentCredits} G / 다이아: {goods.CurrentDia}");
+                _myCredits = goods.CurrentCredits;
+                _myLevel = goods.CurrentLevel;
+                _myExp = goods.CurrentExp;
+                Console.WriteLine($"[Sync] Credits: {goods.CurrentCredits} / Dia: {goods.CurrentDia} / Lv.{goods.CurrentLevel} / Exp: {goods.CurrentExp}");
                 break;
 
             // Manual Click

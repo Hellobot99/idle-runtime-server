@@ -2096,6 +2096,8 @@ class S_UpdateGoods PROTOBUF_FINAL :
   enum : int {
     kCurrentCreditsFieldNumber = 1,
     kCurrentDiaFieldNumber = 2,
+    kCurrentExpFieldNumber = 3,
+    kCurrentLevelFieldNumber = 4,
   };
   // uint64 current_credits = 1;
   void clear_current_credits();
@@ -2115,6 +2117,24 @@ class S_UpdateGoods PROTOBUF_FINAL :
   void _internal_set_current_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
+  // uint64 current_exp = 3;
+  void clear_current_exp();
+  ::PROTOBUF_NAMESPACE_ID::uint64 current_exp() const;
+  void set_current_exp(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_current_exp() const;
+  void _internal_set_current_exp(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // int32 current_level = 4;
+  void clear_current_level();
+  ::PROTOBUF_NAMESPACE_ID::int32 current_level() const;
+  void set_current_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_current_level() const;
+  void _internal_set_current_level(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_UpdateGoods)
  private:
   class _Internal;
@@ -2124,6 +2144,8 @@ class S_UpdateGoods PROTOBUF_FINAL :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::uint64 current_credits_;
   ::PROTOBUF_NAMESPACE_ID::uint64 current_dia_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 current_exp_;
+  ::PROTOBUF_NAMESPACE_ID::int32 current_level_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -20523,6 +20545,46 @@ inline void S_UpdateGoods::_internal_set_current_dia(::PROTOBUF_NAMESPACE_ID::ui
 inline void S_UpdateGoods::set_current_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   _internal_set_current_dia(value);
   // @@protoc_insertion_point(field_set:Protocol.S_UpdateGoods.current_dia)
+}
+
+// uint64 current_exp = 3;
+inline void S_UpdateGoods::clear_current_exp() {
+  current_exp_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_UpdateGoods::_internal_current_exp() const {
+  return current_exp_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_UpdateGoods::current_exp() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpdateGoods.current_exp)
+  return _internal_current_exp();
+}
+inline void S_UpdateGoods::_internal_set_current_exp(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  current_exp_ = value;
+}
+inline void S_UpdateGoods::set_current_exp(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_current_exp(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpdateGoods.current_exp)
+}
+
+// int32 current_level = 4;
+inline void S_UpdateGoods::clear_current_level() {
+  current_level_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_UpdateGoods::_internal_current_level() const {
+  return current_level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_UpdateGoods::current_level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpdateGoods.current_level)
+  return _internal_current_level();
+}
+inline void S_UpdateGoods::_internal_set_current_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  current_level_ = value;
+}
+inline void S_UpdateGoods::set_current_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_current_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpdateGoods.current_level)
 }
 
 // -------------------------------------------------------------------
