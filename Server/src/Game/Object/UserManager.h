@@ -1,8 +1,8 @@
 #pragma once
-#include <map>
 #include <memory>
 #include <mutex>
 #include <string>
+#include <unordered_map>
 
 #include "../../Network/ClientSession.h"
 #include "User.h"
@@ -16,7 +16,7 @@ class UserManager {
     std::shared_ptr<User> FindUser(uint64_t playerId);
     std::shared_ptr<User> FindUserByNickname(const std::string& nickname);
     void UpdateNickname(uint64_t playerId, const std::string& oldNick, const std::string& newNick);
-    std::map<uint64_t, std::shared_ptr<User>>& GetUsers() {
+    std::unordered_map<uint64_t, std::shared_ptr<User>>& GetUsers() {
         return users_;
     }
 
@@ -28,6 +28,6 @@ class UserManager {
 
    private:
     std::mutex mutex_;
-    std::map<uint64_t, std::shared_ptr<User>> users_;
-    std::map<std::string, uint64_t> nicknameMap_;
+    std::unordered_map<uint64_t, std::shared_ptr<User>> users_;
+    std::unordered_map<std::string, uint64_t> nicknameMap_;
 };

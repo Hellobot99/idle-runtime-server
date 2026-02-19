@@ -2,7 +2,7 @@
 
 #include <atomic>
 #include <boost/asio.hpp>
-#include <map>
+#include <unordered_map>
 #include <memory>
 #include <mutex>
 #include <shared_mutex>
@@ -64,7 +64,7 @@ class Server {
 
     // 세션 관리
     std::shared_mutex sessionMutex_;
-    std::map<uint32_t, std::shared_ptr<ClientSession>> sessions_;
+    std::unordered_map<uint32_t, std::shared_ptr<ClientSession>> sessions_;
     std::atomic<uint32_t> nextSessionId_{1};
 
     bool isStopped_ = false;

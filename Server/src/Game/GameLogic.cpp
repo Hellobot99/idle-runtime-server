@@ -279,15 +279,57 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
         });
     }
 
-    // 로그인 카운터 증가 + 업적 체크
+    // 오프라인 보상 계산에 필요한 lastLogoutTime 설정 (Send 전에 반영)
+    user->SetLastLogoutTime(data.lastLogoutTime);
+
+    // 응답 패킷 생성 및 즉시 전송 (클라이언트 대기 해제)
+    {
+        Protocol::S_PlayerInfo res;
+        res.set_player_uid(user->GetPlayerId());
+        res.set_nickname(user->GetNickname());
+        res.set_credits(user->GetCredits());
+        res.set_dia(user->GetDia());
+        res.set_level(user->GetLevel());
+        res.set_exp(user->GetExp());
+        res.set_cpu_level(user->GetCpuLevel());
+        res.set_ram_level(user->GetRamLevel());
+        res.set_network_level(user->GetNetworkLevel());
+        res.set_crew_id(user->GetCrewId());
+
+        if (user->GetCrewId() > 0) {
+            auto crew = crewManager_->GetCrew(user->GetCrewId());
+            if (crew) {
+                res.set_crew_name(crew->GetName());
+                res.set_crew_role(crew->GetMemberRole(user->GetPlayerId()));
+            }
+        }
+
+        for (int toolId : user->GetOwnedTools()) {
+            res.add_owned_tools(toolId);
+        }
+        for (int toolId : user->GetEquippedTools()) {
+            res.add_equipped_tools(toolId);
+        }
+
+        res.set_threat_level(user->CalculateThreatLevel());
+        res.set_infamy_level(user->GetInfamyLevel());
+        res.set_infamy_points(user->GetInfamyPoints());
+        for (int skillId : user->GetSkills()) {
+            res.add_skills(skillId);
+        }
+        res.set_icon_id(user->GetIconId());
+
+        user->Send(Protocol::PacketId::S_PLAYER_INFO, res);
+    }
+
+    // 로그인 카운터 증가 + 업적 체크 (S_PLAYER_INFO 이후, 별도 패킷으로 전송됨)
     user->AddCounter("LOGIN_COUNT", 1);
     PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "LOGIN_COUNT", user->GetCounter("LOGIN_COUNT"));
     if (achievementSystem_) {
         achievementSystem_->OnEvent(user, "ON_LOGIN");
     }
 
-    // 오프라인 보상 처리
-    user->SetLastLogoutTime(data.lastLogoutTime);
+    // 오프라인 보상 처리 (S_PLAYER_INFO 이후, 별도 패킷으로 전송됨)
     if (economySystem_) {
         auto offlineResult = economySystem_->ProcessOfflineReward(user);
         if (offlineResult.hasReward) {
@@ -309,44 +351,6 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
             user->Send(Protocol::PacketId::S_OFFLINE_REWARD, offlinePkt);
         }
     }
-
-    // 응답 패킷 생성 (S_PLAYER_INFO)
-    Protocol::S_PlayerInfo res;
-    res.set_player_uid(user->GetPlayerId());
-    res.set_nickname(user->GetNickname());
-    res.set_credits(user->GetCredits());
-    res.set_dia(user->GetDia());
-    res.set_level(user->GetLevel());
-    res.set_exp(user->GetExp());
-    res.set_cpu_level(user->GetCpuLevel());
-    res.set_ram_level(user->GetRamLevel());
-    res.set_network_level(user->GetNetworkLevel());
-    res.set_crew_id(user->GetCrewId());
-
-    if (user->GetCrewId() > 0) {
-        auto crew = crewManager_->GetCrew(user->GetCrewId());
-        if (crew) {
-            res.set_crew_name(crew->GetName());
-            res.set_crew_role(crew->GetMemberRole(user->GetPlayerId()));
-        }
-    }
-
-    for (int toolId : user->GetOwnedTools()) {
-        res.add_owned_tools(toolId);
-    }
-    for (int toolId : user->GetEquippedTools()) {
-        res.add_equipped_tools(toolId);
-    }
-
-    res.set_threat_level(user->CalculateThreatLevel());
-    res.set_infamy_level(user->GetInfamyLevel());
-    res.set_infamy_points(user->GetInfamyPoints());
-    for (int skillId : user->GetSkills()) {
-        res.add_skills(skillId);
-    }
-    res.set_icon_id(user->GetIconId());
-
-    user->Send(Protocol::PacketId::S_PLAYER_INFO, res);
 }
 
 // =============================================================
