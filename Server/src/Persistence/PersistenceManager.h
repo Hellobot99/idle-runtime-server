@@ -119,6 +119,9 @@ class PersistenceManager {
     // Pub/Sub 시작 (g_Server 초기화 후 호출)
     void StartPubSub();
 
+    // DB 연결 없이 워커 스레드 풀에서 실행 (Redis 전용 비동기 작업 등)
+    void PushAsyncTask(std::function<void()> task);
+
    private:
     PersistenceManager() = default;
     ~PersistenceManager();

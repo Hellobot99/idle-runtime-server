@@ -262,12 +262,21 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     // 프로필 데이터 반영
     user->SetIconId(data.iconId);
 
-    // 리더보드 초기 동기화
+    // 리더보드 초기 동기화 (Redis ZAdd 3회 → 워커 스레드로 오프로드)
     if (leaderboardManager_) {
-        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetExp());
-        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(), user->GetCredits());
-        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(), user->GetInfamyLevel(),
-                                          user->GetInfamyPoints());
+        auto pid          = user->GetPlayerId();
+        auto nick         = user->GetNickname();
+        auto level        = user->GetLevel();
+        auto exp          = user->GetExp();
+        auto credits      = user->GetCredits();
+        auto infamyLevel  = user->GetInfamyLevel();
+        auto infamyPoints = user->GetInfamyPoints();
+        auto lm           = leaderboardManager_.get();
+        PersistenceManager::Instance().PushAsyncTask([lm, pid, nick, level, exp, credits, infamyLevel, infamyPoints]() {
+            lm->UpdateLevel(pid, nick, level, exp);
+            lm->UpdateCredits(pid, nick, credits);
+            lm->UpdateInfamy(pid, nick, infamyLevel, infamyPoints);
+        });
     }
 
     // 로그인 카운터 증가 + 업적 체크

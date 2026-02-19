@@ -791,6 +791,10 @@ void PersistenceManager::PushTask(std::function<void(sql::Connection*)> task) {
     cv_.notify_one();
 }
 
+void PersistenceManager::PushAsyncTask(std::function<void()> task) {
+    PushTask([task = std::move(task)](sql::Connection*) { task(); });
+}
+
 void PersistenceManager::WorkerLoop() {
     while (running_) {
         std::function<void(sql::Connection*)> task;

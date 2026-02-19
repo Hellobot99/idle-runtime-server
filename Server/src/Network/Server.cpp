@@ -68,7 +68,7 @@ bool Server::Start(uint16_t port) {
 }
 
 std::shared_ptr<ClientSession> Server::GetSession(uint32_t sessionId) {
-    std::lock_guard<std::mutex> lock(sessionMutex_);
+    std::shared_lock<std::shared_mutex> lock(sessionMutex_);
     auto it = sessions_.find(sessionId);
     if (it != sessions_.end()) {
         return it->second;
@@ -83,7 +83,7 @@ void Server::DoAccept() {
     acceptor_.async_accept(session->Socket(), [this, session](boost::system::error_code ec) {
         if (!ec) {
             {
-                std::lock_guard<std::mutex> lock(sessionMutex_);
+                std::unique_lock<std::shared_mutex> lock(sessionMutex_);
                 sessions_.emplace(session->GetSessionId(), session);
             }
 
@@ -125,12 +125,12 @@ ThreadSafeQueue<std::unique_ptr<ICommand>>& Server::GetGLTInputQueue() {
 }
 
 void Server::RemoveSession(uint32_t sessionId) {
-    std::lock_guard<std::mutex> lock(sessionMutex_);
+    std::unique_lock<std::shared_mutex> lock(sessionMutex_);
     sessions_.erase(sessionId);
 }
 
 bool Server::IsUserConnected(const std::string& username) {
-    std::lock_guard<std::mutex> lock(sessionMutex_);
+    std::shared_lock<std::shared_mutex> lock(sessionMutex_);
     for (auto& pair : sessions_) {
         if (pair.second && pair.second->GetName() == username) {
             return true;
@@ -141,7 +141,7 @@ bool Server::IsUserConnected(const std::string& username) {
 
 void Server::Broadcast(uint16_t id, const google::protobuf::Message& msg) {
     // 1. 세션 목록을 건드려야 하니 문을 잠급니다 (Thread-Safe)
-    std::lock_guard<std::mutex> lock(sessionMutex_);
+    std::shared_lock<std::shared_mutex> lock(sessionMutex_);
 
     // 2. 모든 세션을 순회하며 전송
     for (auto& pair : sessions_) {

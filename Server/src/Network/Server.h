@@ -5,6 +5,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <shared_mutex>
 #include <thread>
 #include <vector>
 
@@ -62,7 +63,7 @@ class Server {
     std::thread gameLogicThread_;
 
     // 세션 관리
-    std::mutex sessionMutex_;
+    std::shared_mutex sessionMutex_;
     std::map<uint32_t, std::shared_ptr<ClientSession>> sessions_;
     std::atomic<uint32_t> nextSessionId_{1};
 
