@@ -116,6 +116,7 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
     for (int skillId : user->GetSkills()) {
         infoUpdate.add_skills(skillId);
     }
+    infoUpdate.set_icon_id(user->GetIconId());
     user->Send(Protocol::PacketId::S_PLAYER_INFO, infoUpdate);
 }
 

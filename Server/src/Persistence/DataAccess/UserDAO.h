@@ -97,4 +97,5 @@ class UserDAO {
     static bool SaveUserCounter(sql::Connection* con, int64_t userId, const std::string& key, int64_t value);
 
     static bool UpdateNickname(sql::Connection* con, int64_t userId, const std::string& newNickname);
+    static bool UpdateProfileIcon(sql::Connection* con, int64_t userId, int32_t newIconId);
 };

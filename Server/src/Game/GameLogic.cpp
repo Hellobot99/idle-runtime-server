@@ -172,6 +172,7 @@ void GameLogic::Run() {
                 for (int skillId : user->GetSkills()) {
                     info.add_skills(skillId);
                 }
+                info.set_icon_id(user->GetIconId());
                 user->Send(Protocol::PacketId::S_PLAYER_INFO, info);
             }
         }
@@ -315,6 +316,9 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
         user->SetCounter(key, val);
     }
 
+    // 프로필 데이터 반영
+    user->SetIconId(data.iconId);
+
     // 리더보드 초기 동기화
     if (leaderboardManager_) {
         leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetExp());
@@ -388,6 +392,7 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     for (int skillId : user->GetSkills()) {
         res.add_skills(skillId);
     }
+    res.set_icon_id(user->GetIconId());
 
     user->Send(Protocol::PacketId::S_PLAYER_INFO, res);
 }
@@ -1746,6 +1751,39 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
         });
 }
 
+void GameLogic::ProcessChangeProfileIcon(uint32_t sessionId, int32_t newIconId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    if (newIconId > 100) {
+        Protocol::S_ChangeProfileIcon res;
+        res.set_success(false);
+        res.set_message("아이콘 설정 오류");
+        user->Send(Protocol::PacketId::S_CHANGE_PROFILE_ICON, res);
+        return;
+    }
+
+    PersistenceManager::Instance().UpdateProfileIcon(user->GetPlayerId(), newIconId, [user, newIconId](bool success) {
+        if (!user) return;
+
+        Protocol::S_ChangeProfileIcon res;
+        if (success) {
+            user->SetIconId(newIconId);
+
+            res.set_success(true);
+            res.set_icon_id(newIconId);
+            res.set_message("프로필 아이콘이 변경되었습니다.");
+        } else {
+            res.set_success(false);
+            res.set_message("아이콘 설정 오류");
+        }
+        user->Send(Protocol::PacketId::S_CHANGE_PROFILE_ICON, res);
+    });
+}
+
 void GameLogic::ProcessManualClick(uint32_t sessionId, int32_t clickCount) {
     auto session = g_Server->GetSession(sessionId);
     if (!session) return;
@@ -1792,4 +1830,50 @@ void GameLogic::ProcessLeaderboard(uint32_t sessionId, int32_t type) {
     }
 
     user->Send(Protocol::PacketId::S_LEADERBOARD, res);
+}
+
+// =============================================================
+// 튜토리얼 / 엔딩
+// =============================================================
+
+void GameLogic::ProcessTutorialClear(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    // 이미 튜토리얼 완료 (level > 0)
+    if (user->GetLevel() > 0) {
+        Protocol::S_TutorialClear res;
+        res.set_success(true);
+        user->Send(Protocol::PacketId::S_TUTORIAL_CLEAR, res);
+        return;
+    }
+
+    // 레벨 1로 설정 후 저장 (L1 + L2 + DB)
+    user->SetLevel(1);
+    PersistenceManager::Instance().SaveUserLevelExp(user->GetPlayerId(), 1, user->GetExp());
+
+    Protocol::S_TutorialClear res;
+    res.set_success(true);
+    user->Send(Protocol::PacketId::S_TUTORIAL_CLEAR, res);
+}
+
+void GameLogic::ProcessEndingReq(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_Ending res;
+    if (user->GetMaxClearedId() < 7500) {
+        res.set_success(false);
+        res.set_message("최고 스테이지를 클리어해야 합니다.");
+    } else {
+        res.set_success(true);
+        res.set_message("엔딩을 달성했습니다!");
+    }
+    user->Send(Protocol::PacketId::S_ENDING, res);
 }

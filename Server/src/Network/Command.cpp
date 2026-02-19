@@ -202,10 +202,22 @@ void ChangeNicknameCommand::Execute(GameLogic& logic) {
     logic.ProcessChangeNickname(sessionId_, newNickname_);
 }
 
+void ChangeProfileIconCommand::Execute(GameLogic& logic) {
+    logic.ProcessChangeProfileIcon(sessionId_, newIconId_);
+}
+
 void ManualClickCommand::Execute(GameLogic& logic) {
     logic.ProcessManualClick(sessionId_, clickCount_);
 }
 
 void LeaderboardCommand::Execute(GameLogic& logic) {
     logic.ProcessLeaderboard(sessionId_, type_);
+}
+
+void TutorialClearCommand::Execute(GameLogic& logic) {
+    logic.ProcessTutorialClear(sessionId_);
+}
+
+void EndingReqCommand::Execute(GameLogic& logic) {
+    logic.ProcessEndingReq(sessionId_);
 }

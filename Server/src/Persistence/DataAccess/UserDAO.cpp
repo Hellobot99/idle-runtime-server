@@ -117,7 +117,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
 
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
-            con->prepareStatement("SELECT u.id, u.username, u.credits, u.dia, u.level, u.exp, "
+            con->prepareStatement("SELECT u.id, u.username, u.credits, u.dia, u.level, u.exp, u.icon_id, "
                                   "IFNULL(u.infamy_level, 0) as infamy_level, "
                                   "IFNULL(u.infamy_points, 0) as infamy_points, "
                                   "IFNULL(u.last_cps_calc_time, 0) as last_cps_calc_time, "
@@ -136,6 +136,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
             outData.dia = res->getUInt64("dia");
             outData.level = res->getInt("level");
             outData.exp = res->getUInt64("exp");
+            outData.iconId = res->getUInt64("icon_id");
             outData.infamyLevel = res->getInt("infamy_level");
             outData.infamyPoints = res->getInt64("infamy_points");
             outData.lastCpsCalcTime = res->getInt64("last_cps_calc_time");
@@ -1063,6 +1064,22 @@ bool UserDAO::UpdateNickname(sql::Connection* con, int64_t userId, const std::st
         return updatedRows > 0;
     } catch (sql::SQLException& e) {
         std::cerr << "[UserDAO] UpdateNickname Error: " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool UserDAO::UpdateProfileIcon(sql::Connection* con, int64_t userId, int32_t newIconId) {
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(
+            con->prepareStatement("UPDATE users SET icon_id = ? WHERE id = ?"));
+        pstmt->setInt64(1, newIconId);
+        pstmt->setInt64(2, userId);
+
+        int updatedRows = pstmt->executeUpdate();
+
+        return updatedRows > 0;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] UpdateIconId Error: " << e.what() << std::endl;
         return false;
     }
 }

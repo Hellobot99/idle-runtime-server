@@ -60,6 +60,9 @@ class PlayerCacheSerializer {
         // 카운터 (파이프+등호 구분)
         m["counters"] = SerializeCounters(data.counters);
 
+        // 프로필
+        m["iconId"] = std::to_string(data.iconId);
+
         // 캐시 버전
         m["_v"] = "1";
 
@@ -75,7 +78,7 @@ class PlayerCacheSerializer {
         out.nickname = GetStr(m, "nickname", "");
         out.credits = GetI64(m, "credits", 0);
         out.dia = GetI64(m, "dia", 0);
-        out.level = GetI32(m, "level", 1);
+        out.level = GetI32(m, "level", 0);
         out.exp = GetI64(m, "exp", 0);
         out.lastCpsCalcTime = GetI64(m, "lastCpsCalcTime", 0);
         out.lastLogoutTime = GetI64(m, "lastLogoutTime", 0);
@@ -109,6 +112,9 @@ class PlayerCacheSerializer {
 
         // 카운터
         out.counters = DeserializeCounters(GetStr(m, "counters", ""));
+
+        // 프로필
+        out.iconId = GetI32(m, "iconId", 0);
 
         return true;
     }

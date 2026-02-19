@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS users (
     level INT DEFAULT 1,
     exp BIGINT DEFAULT 0,
     crew_id INT DEFAULT 0,
+    icon_id INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -182,6 +183,13 @@ DEALLOCATE PREPARE stmt;
 SET @exist_last_logout := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'last_logout_time' AND table_schema = '$DB_NAME');
 SET @sql_last_logout := IF(@exist_last_logout = 0, 'ALTER TABLE users ADD COLUMN last_logout_time BIGINT DEFAULT 0', 'SELECT "last_logout_time already exists"');
 PREPARE stmt FROM @sql_last_logout;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+-- 1-12. icon_id 컬럼 추가 (프로필 아이콘) [NEW]
+SET @exist_icon_id := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'icon_id' AND table_schema = '$DB_NAME');
+SET @sql_icon_id := IF(@exist_icon_id = 0, 'ALTER TABLE users ADD COLUMN icon_id INT DEFAULT 0', 'SELECT "icon_id already exists"');
+PREPARE stmt FROM @sql_icon_id;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 

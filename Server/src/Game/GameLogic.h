@@ -154,8 +154,13 @@ class GameLogic {
 
     // 기타
     void ProcessChangeNickname(uint32_t sessionId, const std::string& newNickname);
+    void ProcessChangeProfileIcon(uint32_t sessionId, int32_t newIconId);
     void ProcessManualClick(uint32_t sessionId, int32_t clickCount);
     void ProcessLeaderboard(uint32_t sessionId, int32_t type);
+
+    // 튜토리얼 / 엔딩
+    void ProcessTutorialClear(uint32_t sessionId);
+    void ProcessEndingReq(uint32_t sessionId);
 
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;

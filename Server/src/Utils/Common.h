@@ -35,7 +35,7 @@ struct PlayerData {
     // [수정] 재화 및 성장 정보
     int64_t credits = 0;          // credits
     int64_t dia = 0;              // 다이아
-    int32_t level = 1;            // 플레이어 레벨
+    int32_t level = 0;            // 플레이어 레벨 (0 = 튜토리얼 미완료)
     int64_t exp = 0;              // 경험치
     int64_t lastCpsCalcTime = 0;  // CPS 마지막 계산 시각 (milliseconds)
     int64_t lastLogoutTime = 0;   // 마지막 로그아웃 시각 (seconds, Unix timestamp)
@@ -58,6 +58,9 @@ struct PlayerData {
     // 업적 시스템
     std::vector<int> completedAchievements;                 // 완료된 업적 ID 목록
     std::vector<std::pair<std::string, int64_t>> counters;  // 범용 카운터
+
+    // 프로필
+    int32_t iconId = 0;
 };
 
 struct LoginCacheEntry {

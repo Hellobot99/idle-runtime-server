@@ -28,6 +28,7 @@ void EconomySystem::Update(float dt, UserManager& userMgr) {
 // [CPS 온디맨드] 현재까지 누적된 크레딧을 계산하여 적용
 uint64_t EconomySystem::ApplyAccumulatedCredits(std::shared_ptr<User> user) {
     if (!user) return 0;
+    if (user->GetLevel() == 0) return 0;  // 튜토리얼 미완료 상태
 
     int64_t now = GetCurrentTimeMs();
     int64_t lastTime = user->GetLastCpsCalcTime();
@@ -175,6 +176,11 @@ EconomySystem::OfflineRewardResult EconomySystem::ProcessOfflineReward(std::shar
 
     if (!user) {
         result.message = "Invalid user";
+        return result;
+    }
+
+    if (user->GetLevel() == 0) {
+        result.message = "Tutorial not cleared";
         return result;
     }
 

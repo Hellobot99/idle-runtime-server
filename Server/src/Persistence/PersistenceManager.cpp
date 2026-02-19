@@ -764,6 +764,22 @@ void PersistenceManager::UpdateNickname(int64_t userId, const std::string& newNi
 }
 
 // =============================================================
+// 프로필 아이콘 변경
+// =============================================================
+
+void PersistenceManager::UpdateProfileIcon(int64_t userId, int32_t newIconId, std::function<void(bool)> callback) {
+    PushTask([this, userId, newIconId, callback](sql::Connection* con) {
+        bool success = UserDAO::UpdateProfileIcon(con, userId, newIconId);
+
+        if (success) {
+            UpdateCacheFields(userId, {{"iconId", std::to_string(newIconId)}});
+        }
+
+        if (callback) callback(success);
+    });
+}
+
+// =============================================================
 // 작업 큐
 // =============================================================
 

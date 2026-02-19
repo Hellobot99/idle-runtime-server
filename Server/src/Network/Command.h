@@ -502,6 +502,18 @@ class ChangeNicknameCommand : public ICommand {
     std::string newNickname_;
 };
 
+class ChangeProfileIconCommand : public ICommand {
+   public:
+    ChangeProfileIconCommand(uint32_t sessionId, int32_t newIconId)
+        : sessionId_(sessionId), newIconId_(std::move(newIconId)) {}
+
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t newIconId_;
+};
+
 // =============================================================
 // [12] 수동 클릭 시스템
 // =============================================================
@@ -533,4 +545,26 @@ class ManualClickCommand : public ICommand {
    private:
     uint32_t sessionId_;
     int32_t clickCount_;
+};
+
+// =============================================================
+// [14] 튜토리얼 / 엔딩
+// =============================================================
+
+class TutorialClearCommand : public ICommand {
+   public:
+    TutorialClearCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+class EndingReqCommand : public ICommand {
+   public:
+    EndingReqCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
 };

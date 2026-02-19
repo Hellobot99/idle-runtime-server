@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) NOT NULL DEFAULT 'Unknown',
     credits BIGINT DEFAULT 1000,
     dia BIGINT DEFAULT 0,
-    level INT DEFAULT 1,
+    level INT DEFAULT 0,
     exp BIGINT DEFAULT 0,
     crew_id INT DEFAULT 0,
     crew_role INT DEFAULT 0,           -- 크루 역할 (0=없음, 1=일반, 2=간부, 3=크루장)
@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
     infamy_points BIGINT DEFAULT 0,    -- 악명 포인트 (스킬 구매용)
     last_cps_calc_time BIGINT DEFAULT 0,  -- 마지막 CPS 계산 시각 (Unix timestamp ms)
     last_logout_time BIGINT DEFAULT 0,    -- 마지막 로그아웃 시각 (Unix timestamp 초)
+    icon_id INT DEFAULT 0,                -- 프로필 아이콘 ID
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

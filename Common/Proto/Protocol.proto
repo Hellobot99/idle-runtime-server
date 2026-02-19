@@ -154,6 +154,16 @@ enum PacketId {
   C_LEADERBOARD = 160;
   S_LEADERBOARD = 161;
 
+ // 프로필 아이콘
+  C_CHANGE_PROFILE_ICON = 170;
+  S_CHANGE_PROFILE_ICON = 171;
+
+  // 튜토리얼 엔딩
+  C_TUTORIAL_CLEAR = 180;
+  S_TUTORIAL_CLEAR = 181;
+  C_ENDING_REQ     = 182;
+  S_ENDING         = 183;
+
 }
 
 // 채팅 타입 구분
@@ -226,6 +236,7 @@ message S_PlayerInfo {
   int32 infamy_level = 16;               // 악명 레벨
   int64 infamy_points = 17;              // 악명 포인트
   repeated int32 skills = 18;            // 보유 악명 스킬 ID 목록
+  int32 icon_id = 19;
 }
 
 message S_UpdateGoods {
@@ -808,3 +819,21 @@ message S_Leaderboard {
     int32 my_rank = 3;
     int64 my_score = 4;
 }
+
+message C_ChangeProfileIcon {
+  int32 icon_id = 1;
+}
+
+message S_ChangeProfileIcon {
+  bool success = 1;
+  int32 icon_id = 2;    // 변경된 아이콘 ID
+  string message = 3;   // 실패 사유
+}
+
+// 튜토리얼
+message C_TutorialClear {}
+message S_TutorialClear { bool success = 1; }
+
+// 엔딩
+message C_EndingReq {}
+message S_Ending { bool success = 1; string message = 2; }

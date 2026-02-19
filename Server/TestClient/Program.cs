@@ -17,6 +17,7 @@ class Program
     static string _deviceId = FIXED_DEVICE_ID;
     static string _myNickname = "Unknown";
     static ulong _myPlayerId = 0;
+    static int _myIconId = 0;
 
     // [1] 로컬 패킷 ID 정의 (Protocol.proto와 일치해야 함)
     enum MsgId : ushort
@@ -85,6 +86,13 @@ class Program
         C_CHANGE_NICKNAME = 140,
         S_CHANGE_NICKNAME = 141,
 
+        C_CHANGE_PROFILE_ICON = 170,
+        S_CHANGE_PROFILE_ICON = 171,
+
+        // Tutorial & Ending
+        C_TUTORIAL_CLEAR = 180, S_TUTORIAL_CLEAR = 181,
+        C_ENDING_REQ = 182, S_ENDING = 183,
+
         // Manual Click & Offline Reward
         S_OFFLINE_REWARD = 150,
         C_MANUAL_CLICK = 151, S_MANUAL_CLICK = 152,
@@ -144,6 +152,7 @@ class Program
                     case ConsoleKey.D8: SubMenuWorldEvent(); break;
                     case ConsoleKey.D9: SendChat(); break;
                     case ConsoleKey.D0: SendAchievementList(); break;
+                    case ConsoleKey.T: SubMenuTutorialEnding(); break;
                     case ConsoleKey.M: SubMenuManualClick(); break;
                     case ConsoleKey.Q:
                         _isConnected = false;
@@ -167,7 +176,7 @@ class Program
     {
         Console.WriteLine("\n========== GAME TEST CLIENT ==========");
         Console.WriteLine($" ID: {_deviceId}");
-        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}");
+        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}  |  Icon: {_myIconId}");
         Console.WriteLine("---------------------------------------");
         Console.WriteLine(" [1] 계정        가입 / 로그인 / ID");
         Console.WriteLine(" [2] 방          생성 / 입장 / 목록");
@@ -179,6 +188,7 @@ class Program
         Console.WriteLine(" [8] 월드 이벤트 활성 이벤트 조회");
         Console.WriteLine(" [9] 채팅        메시지 전송");
         Console.WriteLine(" [0] 업적        업적 목록 조회");
+        Console.WriteLine(" [T] 튜토리얼/엔딩");
         Console.WriteLine(" [M] 수동 클릭   클릭 테스트");
         Console.WriteLine(" [Q] 종료");
         Console.Write(" > ");
@@ -190,8 +200,8 @@ class Program
         Console.WriteLine("\n--- [ 계정 관리 ] ---");
         Console.WriteLine(" [1] 회원가입   [2] 로그인");
         Console.WriteLine(" [3] 하드웨어 업그레이드");
-        Console.WriteLine(" [4] 닉네임 변경");
-        Console.WriteLine(" [5] Google 가입  [6] Google 로그인");
+        Console.WriteLine(" [4] 닉네임 변경  [5] 프로필 아이콘 변경");
+        Console.WriteLine(" [6] Google 가입  [7] Google 로그인");
         Console.WriteLine(" [R] 랜덤 ID   [F] 고정 ID");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
@@ -203,8 +213,9 @@ class Program
             case ConsoleKey.D2: SendLogin(); break;
             case ConsoleKey.D3: SendUpgradeHardware(); break;
             case ConsoleKey.D4: SendChangeNickname(); break;
-            case ConsoleKey.D5: SendGoogleRegister(); break;
-            case ConsoleKey.D6: SendGoogleLogin(); break;
+            case ConsoleKey.D5: SendChangeProfileIcon(); break;
+            case ConsoleKey.D6: SendGoogleRegister(); break;
+            case ConsoleKey.D7: SendGoogleLogin(); break;
             case ConsoleKey.R: GenerateRandomDeviceId(); break;
             case ConsoleKey.F: ResetToFixedDeviceId(); break;
         }
@@ -353,6 +364,23 @@ class Program
         }
     }
 
+    // ---- T. 튜토리얼 / 엔딩 ----
+    static void SubMenuTutorialEnding()
+    {
+        Console.WriteLine("\n--- [ 튜토리얼 / 엔딩 ] ---");
+        Console.WriteLine(" [1] 튜토리얼 클리어  (레벨 0 → 1)");
+        Console.WriteLine(" [2] 엔딩 요청        (최고 스테이지 7500 필요)");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendTutorialClear(); break;
+            case ConsoleKey.D2: SendEndingReq(); break;
+        }
+    }
+
     // ---- M. 수동 클릭 ----
     static void SubMenuManualClick()
     {
@@ -462,6 +490,18 @@ class Program
         var pkt = new C_ChangeNickname { NewNickname = newNick };
         SendPacket(pkt, (ushort)MsgId.C_CHANGE_NICKNAME);
         Console.WriteLine($"[Send] 닉네임 변경 요청 -> {newNick}");
+    }
+
+    static void SendChangeProfileIcon()
+    {
+        Console.WriteLine("\n[프로필 아이콘 변경]");
+        Console.WriteLine($" 현재 아이콘 ID: {_myIconId}");
+        Console.Write(" 새 아이콘 ID 입력: ");
+        if (!int.TryParse(Console.ReadLine(), out int iconId)) return;
+
+        var pkt = new C_ChangeProfileIcon { IconId = iconId };
+        SendPacket(pkt, (ushort)MsgId.C_CHANGE_PROFILE_ICON);
+        Console.WriteLine($"[Send] 프로필 아이콘 변경 요청 -> {iconId}");
     }
 
     // --- Room ---
@@ -602,6 +642,18 @@ class Program
         Console.WriteLine($"[Send] 던전 빠른 실행 (타입: {dungeonType}, 난이도: {difficulty})");
     }
 
+    // --- Tutorial / Ending ---
+    static void SendTutorialClear()
+    {
+        SendPacket(new C_TutorialClear(), (ushort)MsgId.C_TUTORIAL_CLEAR);
+        Console.WriteLine("[Send] 튜토리얼 클리어 요청");
+    }
+    static void SendEndingReq()
+    {
+        SendPacket(new C_EndingReq(), (ushort)MsgId.C_ENDING_REQ);
+        Console.WriteLine("[Send] 엔딩 요청");
+    }
+
     // --- Achievement ---
     static void SendAchievementList()
     {
@@ -703,9 +755,10 @@ class Program
 
             case MsgId.S_PLAYER_INFO:
                 var info = S_PlayerInfo.Parser.ParseFrom(data);
-                _myNickname = info.Nickname; _myPlayerId = info.PlayerUid;
+                _myNickname = info.Nickname; _myPlayerId = info.PlayerUid; _myIconId = info.IconId;
                 Console.WriteLine("\n[MyInfo] =======================================");
                 Console.WriteLine($"  닉네임: {info.Nickname} (UID: {info.PlayerUid})");
+                Console.WriteLine($"  프로필 아이콘: {info.IconId}");
                 Console.WriteLine($"  재화: {info.Credits} Credits, {info.Dia} Dia");
                 Console.WriteLine($"  위협도: {info.ThreatLevel}");
                 Console.WriteLine($"  악명: Lv.{info.InfamyLevel} | 포인트: {info.InfamyPoints}pt");
@@ -972,11 +1025,47 @@ class Program
                 {
                     Console.WriteLine($"\n[Account] 닉네임 변경 성공!");
                     Console.WriteLine($"  변경 전: {_myNickname} -> 변경 후: {changeNick.NewNickname}");
-                    _myNickname = changeNick.NewNickname; // 내 닉네임 갱신
+                    _myNickname = changeNick.NewNickname;
                 }
                 else
                 {
                     Console.WriteLine($"[Account] 닉네임 변경 실패: {changeNick.Message}");
+                }
+                break;
+
+            case MsgId.S_CHANGE_PROFILE_ICON:
+                var iconRes = S_ChangeProfileIcon.Parser.ParseFrom(data);
+                if (iconRes.Success)
+                {
+                    Console.WriteLine($"\n[Account] 프로필 아이콘 변경 성공!");
+                    Console.WriteLine($"  변경 전: {_myIconId} -> 변경 후: {iconRes.IconId}");
+                    _myIconId = iconRes.IconId;
+                }
+                else
+                {
+                    Console.WriteLine($"[Account] 프로필 아이콘 변경 실패: {iconRes.Message}");
+                }
+                break;
+
+            case MsgId.S_TUTORIAL_CLEAR:
+                var tc = S_TutorialClear.Parser.ParseFrom(data);
+                if (tc.Success)
+                    Console.WriteLine("[Tutorial] 튜토리얼 클리어! 레벨 1로 시작합니다.");
+                else
+                    Console.WriteLine("[Tutorial] 이미 튜토리얼을 완료했습니다.");
+                break;
+
+            case MsgId.S_ENDING:
+                var ending = S_Ending.Parser.ParseFrom(data);
+                if (ending.Success)
+                {
+                    Console.WriteLine("\n========== 🎉 엔딩 달성! ==========");
+                    Console.WriteLine($"  {ending.Message}");
+                    Console.WriteLine("=====================================");
+                }
+                else
+                {
+                    Console.WriteLine($"[Ending] 엔딩 조건 미충족: {ending.Message}");
                 }
                 break;
 

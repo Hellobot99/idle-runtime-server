@@ -255,10 +255,29 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
                 break;
             }
 
+            case Protocol::PacketId::C_CHANGE_PROFILE_ICON: {
+                Protocol::C_ChangeProfileIcon pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleChangeProfileIconReq(session, pkt);
+                break;
+            }
+
             // --- 리더보드 ---
             case Protocol::PacketId::C_LEADERBOARD: {
                 Protocol::C_Leaderboard pkt;
                 if (pkt.ParseFromArray(safeBuf, safeLen)) HandleLeaderboardReq(session, pkt);
+                break;
+            }
+
+            // --- 튜토리얼 / 엔딩 ---
+            case Protocol::PacketId::C_TUTORIAL_CLEAR: {
+                Protocol::C_TutorialClear pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleTutorialClearReq(session, pkt);
+                break;
+            }
+
+            case Protocol::PacketId::C_ENDING_REQ: {
+                Protocol::C_EndingReq pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleEndingReq(session, pkt);
                 break;
             }
 
@@ -688,6 +707,14 @@ void PacketHandler::HandleChangeNicknameReq(std::shared_ptr<ClientSession> sessi
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 
+void PacketHandler::HandleChangeProfileIconReq(std::shared_ptr<ClientSession> session,
+                                               const Protocol::C_ChangeProfileIcon& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<ChangeProfileIconCommand>(session->GetSessionId(), pkt.icon_id());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
 // =============================================================
 // 수동 클릭 관련
 // =============================================================
@@ -707,5 +734,24 @@ void PacketHandler::HandleLeaderboardReq(std::shared_ptr<ClientSession> session,
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<LeaderboardCommand>(session->GetSessionId(), pkt.type());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+// =============================================================
+// 튜토리얼 / 엔딩 관련
+// =============================================================
+
+void PacketHandler::HandleTutorialClearReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_TutorialClear& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<TutorialClearCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleEndingReq(std::shared_ptr<ClientSession> session, const Protocol::C_EndingReq& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<EndingReqCommand>(session->GetSessionId());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

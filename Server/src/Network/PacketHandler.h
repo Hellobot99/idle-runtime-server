@@ -41,7 +41,8 @@ class PacketHandler {
     static void HandleUpdateCrewNoticeReq(std::shared_ptr<ClientSession> session,
                                           const Protocol::C_UpdateCrewNotice& pkt);
     static void HandleChangeCrewRoleReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeCrewRole& pkt);
-    static void HandleCrewPendingListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CrewPendingList& pkt);
+    static void HandleCrewPendingListReq(std::shared_ptr<ClientSession> session,
+                                         const Protocol::C_CrewPendingList& pkt);
     static void HandleUpgradeHardwareReq(std::shared_ptr<ClientSession> session,
                                          const Protocol::C_UpgradeHardware& pkt);
 
@@ -80,7 +81,13 @@ class PacketHandler {
     static void HandleManualClickReq(std::shared_ptr<ClientSession> session, const Protocol::C_ManualClick& pkt);
 
     static void HandleChangeNicknameReq(std::shared_ptr<ClientSession> session, const Protocol::C_ChangeNickname& pkt);
+    static void HandleChangeProfileIconReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_ChangeProfileIcon& pkt);
 
     // [13] 리더보드 핸들러
     static void HandleLeaderboardReq(std::shared_ptr<ClientSession> session, const Protocol::C_Leaderboard& pkt);
+
+    // [14] 튜토리얼 / 엔딩 핸들러
+    static void HandleTutorialClearReq(std::shared_ptr<ClientSession> session, const Protocol::C_TutorialClear& pkt);
+    static void HandleEndingReq(std::shared_ptr<ClientSession> session, const Protocol::C_EndingReq& pkt);
 };

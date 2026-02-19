@@ -23,8 +23,16 @@ class User : public std::enable_shared_from_this<User> {
         return nickname_;
     }
 
+    int32_t GetIconId() const {
+        return iconId_;
+    }
+
     void SetNickname(std::string newNickname) {
         nickname_ = newNickname;
+    }
+
+    void SetIconId(int32_t newIconId) {
+        iconId_ = newIconId;
     }
 
     void Send(uint16_t id, const google::protobuf::Message& msg) {
@@ -386,6 +394,7 @@ class User : public std::enable_shared_from_this<User> {
    private:
     uint64_t playerId_;
     std::string nickname_;
+    int32_t iconId_;
     uint64_t credits_ = 100000;
     int32_t dia_ = 0;
     int32_t cpuLevel_ = 1;
