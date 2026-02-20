@@ -208,11 +208,14 @@ void PersistenceManager::UpdateCacheFields(int64_t userId,
         }
     }
 
+    // Redis L2 업데이트: 로직 스레드 블로킹 방지를 위해 비동기 처리
     std::string key = PlayerCacheKey(userId);
-
-    for (const auto& [field, value] : fields) {
-        redis_.HSet(key, field, value);
-    }
+    auto capturedFields = fields;
+    PushAsyncTask([this, key, capturedFields = std::move(capturedFields)]() {
+        for (const auto& [field, value] : capturedFields) {
+            redis_.HSet(key, field, value);
+        }
+    });
 }
 
 void PersistenceManager::InvalidateCache(int64_t userId) {
