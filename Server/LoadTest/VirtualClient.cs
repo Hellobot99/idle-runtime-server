@@ -22,6 +22,12 @@ sealed class VirtualClient : IDisposable
     public const ushort PKT_C_CLEAR_MEGACORP = 122, PKT_S_CLEAR_MEGACORP = 123;
     public const ushort PKT_C_MEGACORP_INFO = 124, PKT_S_MEGACORP_INFO = 125;
     public const ushort PKT_C_FAIL_MEGACORP = 126, PKT_S_FAIL_MEGACORP = 127;
+    public const ushort PKT_C_TOOL_LIST = 80, PKT_S_TOOL_LIST = 81;
+    public const ushort PKT_C_DAILY_DUNGEON_INFO = 102, PKT_S_DAILY_DUNGEON_INFO = 103;
+    public const ushort PKT_C_ENTER_DAILY_DUNGEON = 104, PKT_S_ENTER_DAILY_DUNGEON = 105;
+    public const ushort PKT_C_CLEAR_DAILY_DUNGEON = 106, PKT_S_CLEAR_DAILY_DUNGEON = 107;
+    public const ushort PKT_C_WORLD_EVENT_INFO = 110, PKT_S_WORLD_EVENT_INFO = 111;
+    public const ushort PKT_C_ACHIEVEMENT_LIST = 130, PKT_S_ACHIEVEMENT_LIST = 131;
 
     readonly string _host;
     readonly int _port;

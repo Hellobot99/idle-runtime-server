@@ -131,7 +131,12 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
 
     // 리더보드 업데이트
     if (leaderboardManager_) {
-        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(), user->GetCredits());
+        auto pid = user->GetPlayerId();
+        auto nick = user->GetNickname();
+        auto credits = user->GetCredits();
+        auto lm = leaderboardManager_;
+        PersistenceManager::Instance().PushAsyncTask(
+            [lm, pid, nick, credits]() { lm->UpdateCredits(pid, nick, credits); });
     }
 
     // 2. DB 비동기 저장 (크레딧 + 경험치)
@@ -179,7 +184,12 @@ bool EconomySystem::SpendMoney(std::shared_ptr<User> user, int64_t amount) {
     if (user->SpendCredits(amount)) {
         // 리더보드 업데이트
         if (leaderboardManager_) {
-            leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(), user->GetCredits());
+            auto pid = user->GetPlayerId();
+            auto nick = user->GetNickname();
+            auto credits = user->GetCredits();
+            auto lm = leaderboardManager_;
+            PersistenceManager::Instance().PushAsyncTask(
+                [lm, pid, nick, credits]() { lm->UpdateCredits(pid, nick, credits); });
         }
 
         // 3. DB 비동기 저장
