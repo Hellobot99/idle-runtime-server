@@ -19,6 +19,8 @@ ClientSession::~ClientSession()
 
 void ClientSession::Start()
 {
+    boost::asio::ip::tcp::no_delay option(true);
+    socket_.set_option(option);
     ReadHeader();
 }
 
