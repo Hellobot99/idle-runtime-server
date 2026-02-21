@@ -59,6 +59,9 @@ struct PlayerData {
     std::vector<int> completedAchievements;                 // 완료된 업적 ID 목록
     std::vector<std::pair<std::string, int64_t>> counters;  // 범용 카운터
 
+    // 크루
+    int32_t crewId = 0;
+
     // 프로필
     int32_t iconId = 0;
 };

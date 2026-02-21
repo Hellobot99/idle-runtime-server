@@ -118,6 +118,7 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
     try {
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("SELECT u.id, u.username, u.credits, u.dia, u.level, u.exp, u.icon_id, "
+                                  "IFNULL(u.crew_id, 0) as crew_id, "
                                   "IFNULL(u.infamy_level, 0) as infamy_level, "
                                   "IFNULL(u.infamy_points, 0) as infamy_points, "
                                   "IFNULL(u.last_cps_calc_time, 0) as last_cps_calc_time, "
@@ -132,6 +133,8 @@ bool UserDAO::LoadFullPlayerData(sql::Connection* con, int64_t userId, PlayerDat
 
         if (res->next()) {
             outData.playerId = res->getInt64("id");
+            outData.nickname = res->getString("username");
+            outData.crewId = res->getInt("crew_id");
             outData.credits = res->getUInt64("credits");
             outData.dia = res->getUInt64("dia");
             outData.level = res->getInt("level");
@@ -180,7 +183,7 @@ bool UserDAO::SaveHardware(sql::Connection* con, int64_t userId, const HardwareI
         std::unique_ptr<sql::PreparedStatement> pstmt(
             con->prepareStatement("INSERT INTO user_hardware (user_id, cpu_level, ram_level, network_level) "
                                   "VALUES (?, ?, ?, ?) "
-                                  "ON DUPLICATE KEY UPDATE cpu_level = ?, ram_level = ?"));
+                                  "ON DUPLICATE KEY UPDATE cpu_level = ?, ram_level = ?, network_level = ?"));
 
         // VALUES
         pstmt->setInt64(1, userId);
@@ -191,6 +194,7 @@ bool UserDAO::SaveHardware(sql::Connection* con, int64_t userId, const HardwareI
         // UPDATE
         pstmt->setInt(5, hw.cpuLevel);
         pstmt->setInt(6, hw.ramLevel);
+        pstmt->setInt(7, hw.networkLevel);
 
         pstmt->executeUpdate();
         return true;

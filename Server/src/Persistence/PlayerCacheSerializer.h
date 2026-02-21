@@ -60,6 +60,9 @@ class PlayerCacheSerializer {
         // 카운터 (파이프+등호 구분)
         m["counters"] = SerializeCounters(data.counters);
 
+        // 크루
+        m["crewId"] = std::to_string(data.crewId);
+
         // 프로필
         m["iconId"] = std::to_string(data.iconId);
 
@@ -112,6 +115,9 @@ class PlayerCacheSerializer {
 
         // 카운터
         out.counters = DeserializeCounters(GetStr(m, "counters", ""));
+
+        // 크루
+        out.crewId = GetI32(m, "crewId", 0);
 
         // 프로필
         out.iconId = GetI32(m, "iconId", 0);

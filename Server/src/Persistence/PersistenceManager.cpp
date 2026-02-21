@@ -201,6 +201,9 @@ void PersistenceManager::UpdateCacheFields(int64_t userId,
                     data.equippedTools = PlayerCacheSerializer::DeserializeIntVec(value);
                 else if (field == "completedAchievements")
                     data.completedAchievements = PlayerCacheSerializer::DeserializeIntVec(value);
+                // 크루
+                else if (field == "crewId")
+                    data.crewId = std::stoi(value);
                 // 카운터
                 else if (field == "counters")
                     data.counters = PlayerCacheSerializer::DeserializeCounters(value);
@@ -479,10 +482,12 @@ void PersistenceManager::DeleteCrew(int32_t crewId, std::function<void(bool)> ca
 }
 
 void PersistenceManager::UpdateUserCrewId(uint64_t userId, int32_t crewId) {
+    UpdateCacheFields(userId, {{"crewId", std::to_string(crewId)}});
     PushTask([userId, crewId](sql::Connection* con) { UserDAO::UpdateUserCrewId(con, userId, crewId); });
 }
 
 void PersistenceManager::RemoveCrewMember(uint64_t userId) {
+    UpdateCacheFields(userId, {{"crewId", "0"}});
     PushTask([userId](sql::Connection* con) { UserDAO::RemoveCrewMember(con, userId); });
 }
 

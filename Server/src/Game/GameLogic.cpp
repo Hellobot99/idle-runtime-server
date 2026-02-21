@@ -205,6 +205,10 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     user->SetGameEntered(true);
 
     // 유저 객체에 DB 데이터 반영
+    if (!data.nickname.empty()) {
+        user->SetNickname(data.nickname);
+        session->SetNickname(data.nickname);
+    }
     user->SetCredits(data.credits);
     user->SetCpuLevel(data.hardware.cpuLevel);
     user->SetRamLevel(data.hardware.ramLevel);
@@ -212,6 +216,7 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     user->SetLevel(data.level);
     user->SetExp(data.exp);
     user->SetDia(data.dia);
+    user->SetCrewId(data.crewId);
 
     // CPS 계산 시각 초기화
     if (data.lastCpsCalcTime == 0) {
