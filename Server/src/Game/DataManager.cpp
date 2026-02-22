@@ -59,6 +59,7 @@ void DataManager::Initialize() {
     LoadAchievementFile("Server/data/achievement.csv");
     LoadWorldEventFile("Server/data/worldevent.csv");
     LoadDailyDungeonFile("Server/data/dailydungeon.csv");
+    LoadCpsBoostFile("Server/data/cps_boost.csv");
 
     // 3. 데이터 검증
     if (!Validate()) {
@@ -114,6 +115,12 @@ bool DataManager::Validate() const {
     // 8. 일일 던전 검증
     if (dailyDungeons_.empty()) {
         std::cerr << "[DataManager] WARNING: No Daily Dungeons loaded!" << std::endl;
+        isValid = false;
+    }
+
+    // 9. CPS 부스트 검증
+    if (cpsBoosts_.empty()) {
+        std::cerr << "[DataManager] WARNING: No CPS Boosts loaded!" << std::endl;
         isValid = false;
     }
 
@@ -526,5 +533,52 @@ const DailyDungeonData* DataManager::GetDailyDungeon(int32_t dungeonType, int32_
     int key = dungeonType * 10 + difficulty;
     auto it = dailyDungeons_.find(key);
     if (it != dailyDungeons_.end()) return &it->second;
+    return nullptr;
+}
+
+// CPS 부스트 로딩
+void DataManager::LoadCpsBoostFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 헤더 스킵
+
+    int lineNum = 1;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        auto row = ParseCSVLine(line);
+
+        // 컬럼: [0]id, [1]label, [2]hours, [3]dia_cost, [4]bonus_percent, [5]description
+        if (row.size() >= 6) {
+            try {
+                CpsBoostData data;
+                data.id = std::stoi(row[0]);
+                data.label = row[1];
+                data.hours = std::stoi(row[2]);
+                data.diaCost = std::stoi(row[3]);
+                data.bonusPercent = std::stoi(row[4]);
+                data.description = row[5];
+
+                cpsBoosts_[data.id] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[CpsBoost] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+                std::cerr << "  Raw line: " << line << std::endl;
+            }
+        } else {
+            std::cerr << "[CpsBoost] Invalid column count at line " << lineNum << ": expected 6, got " << row.size()
+                      << std::endl;
+        }
+    }
+}
+
+const CpsBoostData* DataManager::GetCpsBoost(int32_t id) {
+    auto it = cpsBoosts_.find(id);
+    if (it != cpsBoosts_.end()) return &it->second;
     return nullptr;
 }

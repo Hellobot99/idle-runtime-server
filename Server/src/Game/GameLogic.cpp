@@ -83,8 +83,8 @@ void GameLogic::Run() {
     running_ = true;
 
     using clock = std::chrono::steady_clock;
-    using ms    = std::chrono::milliseconds;
-    using fsec  = std::chrono::duration<float>;
+    using ms = std::chrono::milliseconds;
+    using fsec = std::chrono::duration<float>;
 
     auto lastTime = clock::now();
 
@@ -269,14 +269,14 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
 
     // 리더보드 초기 동기화 (Redis ZAdd 3회 → 워커 스레드로 오프로드)
     if (leaderboardManager_) {
-        auto pid          = user->GetPlayerId();
-        auto nick         = user->GetNickname();
-        auto level        = user->GetLevel();
-        auto exp          = user->GetExp();
-        auto credits      = user->GetCredits();
-        auto infamyLevel  = user->GetInfamyLevel();
+        auto pid = user->GetPlayerId();
+        auto nick = user->GetNickname();
+        auto level = user->GetLevel();
+        auto exp = user->GetExp();
+        auto credits = user->GetCredits();
+        auto infamyLevel = user->GetInfamyLevel();
         auto infamyPoints = user->GetInfamyPoints();
-        auto lm           = leaderboardManager_.get();
+        auto lm = leaderboardManager_.get();
         PersistenceManager::Instance().PushAsyncTask([lm, pid, nick, level, exp, credits, infamyLevel, infamyPoints]() {
             lm->UpdateLevel(pid, nick, level, exp);
             lm->UpdateCredits(pid, nick, credits);
@@ -1837,4 +1837,67 @@ void GameLogic::ProcessEndingReq(uint32_t sessionId) {
         res.set_message("엔딩을 달성했습니다!");
     }
     user->Send(Protocol::PacketId::S_ENDING, res);
+}
+
+void GameLogic::ProcessCpsBoostList(uint32_t sessionId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    const auto& CpsBoostDataList = DataManager::Instance().GetAllCpsBoosts();
+
+    Protocol::S_CpsBoostList res;
+    for (const auto& i : CpsBoostDataList) {
+        auto* item = res.add_items();
+        item->set_id(i.second.id);
+        item->set_label(i.second.label);
+        item->set_hours(i.second.hours);
+        item->set_dia_cost(i.second.diaCost);
+        item->set_bonus_percent(i.second.bonusPercent);
+        item->set_description(i.second.description);
+    }
+
+    user->Send(Protocol::PacketId::S_CPS_BOOST_LIST, res);
+}
+
+void GameLogic::ProcessBuyCpsBoost(uint32_t sessionId, int32_t boostId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    const CpsBoostData* data = DataManager::Instance().GetCpsBoost(boostId);
+    if (!data) {
+        Protocol::S_BuyCpsBoost res;
+        res.set_success(false);
+        res.set_message("잘못된 id");
+        user->Send(Protocol::PacketId::S_BUY_CPS_BOOST, res);
+        return;
+    }
+
+    int64_t dia = user->GetDia();
+    int32_t diaCost = data->diaCost;
+    if (dia < diaCost) {
+        Protocol::S_BuyCpsBoost res;
+        res.set_success(false);
+        res.set_message("다이아 부족");
+        user->Send(Protocol::PacketId::S_BUY_CPS_BOOST, res);
+        return;
+    }
+
+    int64_t earnedCredits = static_cast<int64_t>(user->CalculateCPS() * data->hours * 3600 * (1 + data->bonusPercent / 100.0));
+    user->SetDia(dia - diaCost);
+    user->SetCredits(earnedCredits + user->GetCredits());
+    PersistenceManager::Instance().SaveUserCreditsAndDia(user->GetPlayerId(), user->GetCredits(), user->GetDia());
+
+    Protocol::S_BuyCpsBoost res;
+    res.set_success(true);
+    res.set_boost_id(boostId);
+    res.set_earned_credits(earnedCredits);
+    res.set_remain_dia(dia - diaCost);
+    res.set_message("크레딧 구매 성공");
+    user->Send(Protocol::PacketId::S_BUY_CPS_BOOST, res);
 }

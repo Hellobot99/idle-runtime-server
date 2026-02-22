@@ -61,6 +61,10 @@ class DataManager {
     // 일일 던전 데이터 조회
     const DailyDungeonData* GetDailyDungeon(int32_t dungeonType, int32_t difficulty);
 
+    // CPS 부스트 데이터 조회
+    const CpsBoostData* GetCpsBoost(int32_t id);
+    const std::map<int, CpsBoostData>& GetAllCpsBoosts() { return cpsBoosts_; }
+
    private:
     DataManager() = default;
     ~DataManager() = default;
@@ -76,6 +80,7 @@ class DataManager {
     void LoadAchievementFile(const std::string& path);
     void LoadWorldEventFile(const std::string& path);
     void LoadDailyDungeonFile(const std::string& path);
+    void LoadCpsBoostFile(const std::string& path);
 
     int GetKey(int type, int level);
 
@@ -107,4 +112,7 @@ class DataManager {
 
     // 8. 일일 던전 데이터 (key: dungeonType * 10 + difficulty)
     std::map<int, DailyDungeonData> dailyDungeons_;
+
+    // 9. CPS 부스트 데이터 (ID -> 데이터)
+    std::map<int, CpsBoostData> cpsBoosts_;
 };

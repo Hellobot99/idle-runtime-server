@@ -164,6 +164,12 @@ enum PacketId {
   C_ENDING_REQ     = 182;
   S_ENDING         = 183;
 
+  // CPS 부스트 (다이아 → 크레딧)
+  C_CPS_BOOST_LIST = 190;
+  S_CPS_BOOST_LIST = 191;
+  C_BUY_CPS_BOOST  = 192;
+  S_BUY_CPS_BOOST  = 193;
+
 }
 
 // 채팅 타입 구분
@@ -839,3 +845,39 @@ message S_TutorialClear { bool success = 1; }
 // 엔딩
 message C_EndingReq {}
 message S_Ending { bool success = 1; string message = 2; }
+
+// ==========================================
+// CPS 부스트 (다이아 → 크레딧)
+// ==========================================
+
+// 부스트 아이템 단건 정보 (목록 전송용)
+message CpsBoostItem {
+  int32  id             = 1;
+  string label          = 2;  // "6시간"
+  int32  hours          = 3;  // 기준 시간
+  int32  dia_cost       = 4;  // 다이아 소모량
+  int32  bonus_percent  = 5;  // 보너스 %
+  string description    = 6;
+}
+
+// 목록 요청 (구매 UI 열 때)
+message C_CpsBoostList {}
+
+// 목록 응답
+message S_CpsBoostList {
+  repeated CpsBoostItem items = 1;
+}
+
+// 구매 요청
+message C_BuyCpsBoost {
+  int32 boost_id = 1;  // CpsBoostData.id (8001~)
+}
+
+// 구매 응답
+message S_BuyCpsBoost {
+  bool   success         = 1;
+  int32  boost_id        = 2;
+  uint64 earned_credits  = 3;  // 실제 지급된 크레딧
+  uint64 remain_dia      = 4;  // 구매 후 남은 다이아
+  string message         = 5;  // 실패 사유 (다이아 부족 등)
+}

@@ -198,58 +198,67 @@ namespace GameClient.Network.Gen {
             "B2ljb25faWQYAiABKAUSDwoHbWVzc2FnZRgDIAEoCSIRCg9DX1R1dG9yaWFs",
             "Q2xlYXIiIgoPU19UdXRvcmlhbENsZWFyEg8KB3N1Y2Nlc3MYASABKAgiDQoL",
             "Q19FbmRpbmdSZXEiLAoIU19FbmRpbmcSDwoHc3VjY2VzcxgBIAEoCBIPCgdt",
-            "ZXNzYWdlGAIgASgJKu4PCghQYWNrZXRJZBIMCghQS1RfTk9ORRAAEgsKB0Nf",
-            "TE9HSU4QARILCgdTX0xPR0lOEAISDgoKQ19SRUdJU1RFUhADEg4KClNfUkVH",
-            "SVNURVIQBBIQCgxDX0VOVEVSX0dBTUUQBRIRCg1TX1BMQVlFUl9JTkZPEAYS",
-            "EgoOU19VUERBVEVfR09PRFMQBxIKCgZDX0NIQVQQCBIKCgZTX0NIQVQQCRIM",
-            "CghTX05PVElDRRAKEg0KCUNfV0hJU1BFUhANEg0KCVNfV0hJU1BFUhAOEhYK",
-            "EkNfVVBHUkFERV9IQVJEV0FSRRALEhYKElNfVVBHUkFERV9IQVJEV0FSRRAM",
-            "EhAKDENfRU5URVJfUk9PTRAUEhAKDFNfRU5URVJfUk9PTRAVEhAKDENfTEVB",
-            "VkVfUk9PTRAWEhAKDFNfTEVBVkVfUk9PTRAXEhEKDUNfQ1JFQVRFX1JPT00Q",
-            "KBIRCg1TX0NSRUFURV9ST09NECkSDwoLQ19ST09NX0xJU1QQKhIPCgtTX1JP",
-            "T01fTElTVBArEhAKDFNfU1BBV05fVVNFUhAYEhIKDlNfREVTUEFXTl9VU0VS",
-            "EBkSEQoNQ19DUkVBVEVfQ1JFVxAyEhEKDVNfQ1JFQVRFX0NSRVcQMxIPCgtD",
-            "X0NSRVdfTElTVBA0Eg8KC1NfQ1JFV19MSVNUEDUSEwoPQ19KT0lOX0NSRVdf",
-            "UkVREDYSEwoPU19KT0lOX0NSRVdfUkVREDcSFgoSQ19KT0lOX0NSRVdfQUND",
-            "RVBUEDgSFgoSU19KT0lOX0NSRVdfQUNDRVBUEDkSEAoMQ19MRUFWRV9DUkVX",
-            "EDoSEAoMU19MRUFWRV9DUkVXEDsSFgoSQ19LSUNLX0NSRVdfTUVNQkVSEDwS",
-            "FgoSU19LSUNLX0NSRVdfTUVNQkVSED0SFgoSQ19DUkVXX01FTUJFUl9MSVNU",
-            "ED4SFgoSU19DUkVXX01FTUJFUl9MSVNUED8SEQoNQ19DUkVXX0RPTkFURRBA",
-            "EhEKDVNfQ1JFV19ET05BVEUQQRIPCgtDX0NSRVdfSU5GTxBCEg8KC1NfQ1JF",
-            "V19JTkZPEEMSEgoOQ19DUkVXX1JBTktJTkcQRBISCg5TX0NSRVdfUkFOS0lO",
-            "RxBFEhgKFENfVVBEQVRFX0NSRVdfTk9USUNFEEYSGAoUU19VUERBVEVfQ1JF",
-            "V19OT1RJQ0UQRxIWChJDX0NIQU5HRV9DUkVXX1JPTEUQSBIWChJTX0NIQU5H",
-            "RV9DUkVXX1JPTEUQSRIXChNDX0NSRVdfUEVORElOR19MSVNUEEoSFwoTU19D",
-            "UkVXX1BFTkRJTkdfTElTVBBLEg8KC0NfVE9PTF9MSVNUEFASDwoLU19UT09M",
-            "X0xJU1QQURIOCgpDX0JVWV9UT09MEFISDgoKU19CVVlfVE9PTBBTEhAKDENf",
-            "RVFVSVBfVE9PTBBUEhAKDFNfRVFVSVBfVE9PTBBVEhIKDkNfVU5FUVVJUF9U",
-            "T09MEFYSEgoOU19VTkVRVUlQX1RPT0wQVxIMCghDX0ZPUk1BVBBaEgwKCFNf",
-            "Rk9STUFUEFsSDwoLQ19CVVlfU0tJTEwQXBIPCgtTX0JVWV9TS0lMTBBdEgoK",
-            "BkNfUElORxBjEgoKBlNfUE9ORxBkEgsKB1NfRVJST1IQZRIYChRDX0RBSUxZ",
-            "X0RVTkdFT05fSU5GTxBmEhgKFFNfREFJTFlfRFVOR0VPTl9JTkZPEGcSGQoV",
-            "Q19FTlRFUl9EQUlMWV9EVU5HRU9OEGgSGQoVU19FTlRFUl9EQUlMWV9EVU5H",
-            "RU9OEGkSGQoVQ19DTEVBUl9EQUlMWV9EVU5HRU9OEGoSGQoVU19DTEVBUl9E",
-            "QUlMWV9EVU5HRU9OEGsSFgoSQ19XT1JMRF9FVkVOVF9JTkZPEG4SFgoSU19X",
-            "T1JMRF9FVkVOVF9JTkZPEG8SFwoTU19XT1JMRF9FVkVOVF9TVEFSVBBwEhUK",
-            "EVNfV09STERfRVZFTlRfRU5EEHESFAoQQ19FTlRFUl9NRUdBQ09SUBB4EhQK",
-            "EFNfRU5URVJfTUVHQUNPUlAQeRIUChBDX0NMRUFSX01FR0FDT1JQEHoSFAoQ",
-            "U19DTEVBUl9NRUdBQ09SUBB7EhMKD0NfTUVHQUNPUlBfSU5GTxB8EhMKD1Nf",
-            "TUVHQUNPUlBfSU5GTxB9EhMKD0NfRkFJTF9NRUdBQ09SUBB+EhMKD1NfRkFJ",
-            "TF9NRUdBQ09SUBB/EhcKEkNfQUNISUVWRU1FTlRfTElTVBCCARIXChJTX0FD",
-            "SElFVkVNRU5UX0xJU1QQgwESGwoWU19BQ0hJRVZFTUVOVF9DT01QTEVURRCE",
-            "ARIWChFDX0NIQU5HRV9OSUNLTkFNRRCMARIWChFTX0NIQU5HRV9OSUNLTkFN",
-            "RRCNARIVChBTX09GRkxJTkVfUkVXQVJEEJYBEhMKDkNfTUFOVUFMX0NMSUNL",
-            "EJcBEhMKDlNfTUFOVUFMX0NMSUNLEJgBEhIKDUNfTEVBREVSQk9BUkQQoAES",
-            "EgoNU19MRUFERVJCT0FSRBChARIaChVDX0NIQU5HRV9QUk9GSUxFX0lDT04Q",
-            "qgESGgoVU19DSEFOR0VfUFJPRklMRV9JQ09OEKsBEhUKEENfVFVUT1JJQUxf",
-            "Q0xFQVIQtAESFQoQU19UVVRPUklBTF9DTEVBUhC1ARIRCgxDX0VORElOR19S",
-            "RVEQtgESDQoIU19FTkRJTkcQtwEqiwEKCENoYXRUeXBlEhIKDkNIQVRfVFlQ",
-            "RV9OT05FEAASFAoQQ0hBVF9UWVBFX05PUk1BTBABEhQKEENIQVRfVFlQRV9H",
-            "TE9CQUwQAhISCg5DSEFUX1RZUEVfQ1JFVxADEhUKEUNIQVRfVFlQRV9XSElT",
-            "UEVSEAQSFAoQQ0hBVF9UWVBFX1NZU1RFTRAFKlAKCENyZXdSb2xlEg0KCVJP",
-            "TEVfTk9ORRAAEg8KC1JPTEVfTUVNQkVSEAESEwoPUk9MRV9TVUJfTUFTVEVS",
-            "EAISDwoLUk9MRV9NQVNURVIQA0IZqgIWR2FtZUNsaWVudC5OZXR3b3JrLkdl",
-            "bmIGcHJvdG8z"));
+            "ZXNzYWdlGAIgASgJInYKDENwc0Jvb3N0SXRlbRIKCgJpZBgBIAEoBRINCgVs",
+            "YWJlbBgCIAEoCRINCgVob3VycxgDIAEoBRIQCghkaWFfY29zdBgEIAEoBRIV",
+            "Cg1ib251c19wZXJjZW50GAUgASgFEhMKC2Rlc2NyaXB0aW9uGAYgASgJIhAK",
+            "DkNfQ3BzQm9vc3RMaXN0IjcKDlNfQ3BzQm9vc3RMaXN0EiUKBWl0ZW1zGAEg",
+            "AygLMhYuUHJvdG9jb2wuQ3BzQm9vc3RJdGVtIiEKDUNfQnV5Q3BzQm9vc3QS",
+            "EAoIYm9vc3RfaWQYASABKAUibwoNU19CdXlDcHNCb29zdBIPCgdzdWNjZXNz",
+            "GAEgASgIEhAKCGJvb3N0X2lkGAIgASgFEhYKDmVhcm5lZF9jcmVkaXRzGAMg",
+            "ASgEEhIKCnJlbWFpbl9kaWEYBCABKAQSDwoHbWVzc2FnZRgFIAEoCSrIEAoI",
+            "UGFja2V0SWQSDAoIUEtUX05PTkUQABILCgdDX0xPR0lOEAESCwoHU19MT0dJ",
+            "ThACEg4KCkNfUkVHSVNURVIQAxIOCgpTX1JFR0lTVEVSEAQSEAoMQ19FTlRF",
+            "Ul9HQU1FEAUSEQoNU19QTEFZRVJfSU5GTxAGEhIKDlNfVVBEQVRFX0dPT0RT",
+            "EAcSCgoGQ19DSEFUEAgSCgoGU19DSEFUEAkSDAoIU19OT1RJQ0UQChINCglD",
+            "X1dISVNQRVIQDRINCglTX1dISVNQRVIQDhIWChJDX1VQR1JBREVfSEFSRFdB",
+            "UkUQCxIWChJTX1VQR1JBREVfSEFSRFdBUkUQDBIQCgxDX0VOVEVSX1JPT00Q",
+            "FBIQCgxTX0VOVEVSX1JPT00QFRIQCgxDX0xFQVZFX1JPT00QFhIQCgxTX0xF",
+            "QVZFX1JPT00QFxIRCg1DX0NSRUFURV9ST09NECgSEQoNU19DUkVBVEVfUk9P",
+            "TRApEg8KC0NfUk9PTV9MSVNUECoSDwoLU19ST09NX0xJU1QQKxIQCgxTX1NQ",
+            "QVdOX1VTRVIQGBISCg5TX0RFU1BBV05fVVNFUhAZEhEKDUNfQ1JFQVRFX0NS",
+            "RVcQMhIRCg1TX0NSRUFURV9DUkVXEDMSDwoLQ19DUkVXX0xJU1QQNBIPCgtT",
+            "X0NSRVdfTElTVBA1EhMKD0NfSk9JTl9DUkVXX1JFURA2EhMKD1NfSk9JTl9D",
+            "UkVXX1JFURA3EhYKEkNfSk9JTl9DUkVXX0FDQ0VQVBA4EhYKElNfSk9JTl9D",
+            "UkVXX0FDQ0VQVBA5EhAKDENfTEVBVkVfQ1JFVxA6EhAKDFNfTEVBVkVfQ1JF",
+            "VxA7EhYKEkNfS0lDS19DUkVXX01FTUJFUhA8EhYKElNfS0lDS19DUkVXX01F",
+            "TUJFUhA9EhYKEkNfQ1JFV19NRU1CRVJfTElTVBA+EhYKElNfQ1JFV19NRU1C",
+            "RVJfTElTVBA/EhEKDUNfQ1JFV19ET05BVEUQQBIRCg1TX0NSRVdfRE9OQVRF",
+            "EEESDwoLQ19DUkVXX0lORk8QQhIPCgtTX0NSRVdfSU5GTxBDEhIKDkNfQ1JF",
+            "V19SQU5LSU5HEEQSEgoOU19DUkVXX1JBTktJTkcQRRIYChRDX1VQREFURV9D",
+            "UkVXX05PVElDRRBGEhgKFFNfVVBEQVRFX0NSRVdfTk9USUNFEEcSFgoSQ19D",
+            "SEFOR0VfQ1JFV19ST0xFEEgSFgoSU19DSEFOR0VfQ1JFV19ST0xFEEkSFwoT",
+            "Q19DUkVXX1BFTkRJTkdfTElTVBBKEhcKE1NfQ1JFV19QRU5ESU5HX0xJU1QQ",
+            "SxIPCgtDX1RPT0xfTElTVBBQEg8KC1NfVE9PTF9MSVNUEFESDgoKQ19CVVlf",
+            "VE9PTBBSEg4KClNfQlVZX1RPT0wQUxIQCgxDX0VRVUlQX1RPT0wQVBIQCgxT",
+            "X0VRVUlQX1RPT0wQVRISCg5DX1VORVFVSVBfVE9PTBBWEhIKDlNfVU5FUVVJ",
+            "UF9UT09MEFcSDAoIQ19GT1JNQVQQWhIMCghTX0ZPUk1BVBBbEg8KC0NfQlVZ",
+            "X1NLSUxMEFwSDwoLU19CVVlfU0tJTEwQXRIKCgZDX1BJTkcQYxIKCgZTX1BP",
+            "TkcQZBILCgdTX0VSUk9SEGUSGAoUQ19EQUlMWV9EVU5HRU9OX0lORk8QZhIY",
+            "ChRTX0RBSUxZX0RVTkdFT05fSU5GTxBnEhkKFUNfRU5URVJfREFJTFlfRFVO",
+            "R0VPThBoEhkKFVNfRU5URVJfREFJTFlfRFVOR0VPThBpEhkKFUNfQ0xFQVJf",
+            "REFJTFlfRFVOR0VPThBqEhkKFVNfQ0xFQVJfREFJTFlfRFVOR0VPThBrEhYK",
+            "EkNfV09STERfRVZFTlRfSU5GTxBuEhYKElNfV09STERfRVZFTlRfSU5GTxBv",
+            "EhcKE1NfV09STERfRVZFTlRfU1RBUlQQcBIVChFTX1dPUkxEX0VWRU5UX0VO",
+            "RBBxEhQKEENfRU5URVJfTUVHQUNPUlAQeBIUChBTX0VOVEVSX01FR0FDT1JQ",
+            "EHkSFAoQQ19DTEVBUl9NRUdBQ09SUBB6EhQKEFNfQ0xFQVJfTUVHQUNPUlAQ",
+            "exITCg9DX01FR0FDT1JQX0lORk8QfBITCg9TX01FR0FDT1JQX0lORk8QfRIT",
+            "Cg9DX0ZBSUxfTUVHQUNPUlAQfhITCg9TX0ZBSUxfTUVHQUNPUlAQfxIXChJD",
+            "X0FDSElFVkVNRU5UX0xJU1QQggESFwoSU19BQ0hJRVZFTUVOVF9MSVNUEIMB",
+            "EhsKFlNfQUNISUVWRU1FTlRfQ09NUExFVEUQhAESFgoRQ19DSEFOR0VfTklD",
+            "S05BTUUQjAESFgoRU19DSEFOR0VfTklDS05BTUUQjQESFQoQU19PRkZMSU5F",
+            "X1JFV0FSRBCWARITCg5DX01BTlVBTF9DTElDSxCXARITCg5TX01BTlVBTF9D",
+            "TElDSxCYARISCg1DX0xFQURFUkJPQVJEEKABEhIKDVNfTEVBREVSQk9BUkQQ",
+            "oQESGgoVQ19DSEFOR0VfUFJPRklMRV9JQ09OEKoBEhoKFVNfQ0hBTkdFX1BS",
+            "T0ZJTEVfSUNPThCrARIVChBDX1RVVE9SSUFMX0NMRUFSELQBEhUKEFNfVFVU",
+            "T1JJQUxfQ0xFQVIQtQESEQoMQ19FTkRJTkdfUkVRELYBEg0KCFNfRU5ESU5H",
+            "ELcBEhUKEENfQ1BTX0JPT1NUX0xJU1QQvgESFQoQU19DUFNfQk9PU1RfTElT",
+            "VBC/ARIUCg9DX0JVWV9DUFNfQk9PU1QQwAESFAoPU19CVVlfQ1BTX0JPT1NU",
+            "EMEBKosBCghDaGF0VHlwZRISCg5DSEFUX1RZUEVfTk9ORRAAEhQKEENIQVRf",
+            "VFlQRV9OT1JNQUwQARIUChBDSEFUX1RZUEVfR0xPQkFMEAISEgoOQ0hBVF9U",
+            "WVBFX0NSRVcQAxIVChFDSEFUX1RZUEVfV0hJU1BFUhAEEhQKEENIQVRfVFlQ",
+            "RV9TWVNURU0QBSpQCghDcmV3Um9sZRINCglST0xFX05PTkUQABIPCgtST0xF",
+            "X01FTUJFUhABEhMKD1JPTEVfU1VCX01BU1RFUhACEg8KC1JPTEVfTUFTVEVS",
+            "EANCGaoCFkdhbWVDbGllbnQuTmV0d29yay5HZW5iBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::GameClient.Network.Gen.PacketId), typeof(global::GameClient.Network.Gen.ChatType), typeof(global::GameClient.Network.Gen.CrewRole), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -362,7 +371,12 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_TutorialClear), global::GameClient.Network.Gen.C_TutorialClear.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_TutorialClear), global::GameClient.Network.Gen.S_TutorialClear.Parser, new[]{ "Success" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_EndingReq), global::GameClient.Network.Gen.C_EndingReq.Parser, null, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Ending), global::GameClient.Network.Gen.S_Ending.Parser, new[]{ "Success", "Message" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Ending), global::GameClient.Network.Gen.S_Ending.Parser, new[]{ "Success", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.CpsBoostItem), global::GameClient.Network.Gen.CpsBoostItem.Parser, new[]{ "Id", "Label", "Hours", "DiaCost", "BonusPercent", "Description" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_CpsBoostList), global::GameClient.Network.Gen.C_CpsBoostList.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_CpsBoostList), global::GameClient.Network.Gen.S_CpsBoostList.Parser, new[]{ "Items" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_BuyCpsBoost), global::GameClient.Network.Gen.C_BuyCpsBoost.Parser, new[]{ "BoostId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_BuyCpsBoost), global::GameClient.Network.Gen.S_BuyCpsBoost.Parser, new[]{ "Success", "BoostId", "EarnedCredits", "RemainDia", "Message" }, null, null, null, null)
           }));
     }
     #endregion
@@ -577,6 +591,13 @@ namespace GameClient.Network.Gen {
     [pbr::OriginalName("S_TUTORIAL_CLEAR")] STutorialClear = 181,
     [pbr::OriginalName("C_ENDING_REQ")] CEndingReq = 182,
     [pbr::OriginalName("S_ENDING")] SEnding = 183,
+    /// <summary>
+    /// CPS 부스트 (다이아 → 크레딧)
+    /// </summary>
+    [pbr::OriginalName("C_CPS_BOOST_LIST")] CCpsBoostList = 190,
+    [pbr::OriginalName("S_CPS_BOOST_LIST")] SCpsBoostList = 191,
+    [pbr::OriginalName("C_BUY_CPS_BOOST")] CBuyCpsBoost = 192,
+    [pbr::OriginalName("S_BUY_CPS_BOOST")] SBuyCpsBoost = 193,
   }
 
   /// <summary>
@@ -20154,6 +20175,906 @@ namespace GameClient.Network.Gen {
             break;
           }
           case 18: {
+            Message = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 부스트 아이템 단건 정보 (목록 전송용)
+  /// </summary>
+  public sealed partial class CpsBoostItem : pb::IMessage<CpsBoostItem> {
+    private static readonly pb::MessageParser<CpsBoostItem> _parser = new pb::MessageParser<CpsBoostItem>(() => new CpsBoostItem());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<CpsBoostItem> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[110]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public CpsBoostItem() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public CpsBoostItem(CpsBoostItem other) : this() {
+      id_ = other.id_;
+      label_ = other.label_;
+      hours_ = other.hours_;
+      diaCost_ = other.diaCost_;
+      bonusPercent_ = other.bonusPercent_;
+      description_ = other.description_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public CpsBoostItem Clone() {
+      return new CpsBoostItem(this);
+    }
+
+    /// <summary>Field number for the "id" field.</summary>
+    public const int IdFieldNumber = 1;
+    private int id_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int Id {
+      get { return id_; }
+      set {
+        id_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "label" field.</summary>
+    public const int LabelFieldNumber = 2;
+    private string label_ = "";
+    /// <summary>
+    /// "6시간"
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Label {
+      get { return label_; }
+      set {
+        label_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "hours" field.</summary>
+    public const int HoursFieldNumber = 3;
+    private int hours_;
+    /// <summary>
+    /// 기준 시간
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int Hours {
+      get { return hours_; }
+      set {
+        hours_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "dia_cost" field.</summary>
+    public const int DiaCostFieldNumber = 4;
+    private int diaCost_;
+    /// <summary>
+    /// 다이아 소모량
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int DiaCost {
+      get { return diaCost_; }
+      set {
+        diaCost_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "bonus_percent" field.</summary>
+    public const int BonusPercentFieldNumber = 5;
+    private int bonusPercent_;
+    /// <summary>
+    /// 보너스 %
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int BonusPercent {
+      get { return bonusPercent_; }
+      set {
+        bonusPercent_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "description" field.</summary>
+    public const int DescriptionFieldNumber = 6;
+    private string description_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Description {
+      get { return description_; }
+      set {
+        description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as CpsBoostItem);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(CpsBoostItem other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Id != other.Id) return false;
+      if (Label != other.Label) return false;
+      if (Hours != other.Hours) return false;
+      if (DiaCost != other.DiaCost) return false;
+      if (BonusPercent != other.BonusPercent) return false;
+      if (Description != other.Description) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Id != 0) hash ^= Id.GetHashCode();
+      if (Label.Length != 0) hash ^= Label.GetHashCode();
+      if (Hours != 0) hash ^= Hours.GetHashCode();
+      if (DiaCost != 0) hash ^= DiaCost.GetHashCode();
+      if (BonusPercent != 0) hash ^= BonusPercent.GetHashCode();
+      if (Description.Length != 0) hash ^= Description.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Id != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Id);
+      }
+      if (Label.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Label);
+      }
+      if (Hours != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Hours);
+      }
+      if (DiaCost != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(DiaCost);
+      }
+      if (BonusPercent != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(BonusPercent);
+      }
+      if (Description.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(Description);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Id != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Id);
+      }
+      if (Label.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Label);
+      }
+      if (Hours != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Hours);
+      }
+      if (DiaCost != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(DiaCost);
+      }
+      if (BonusPercent != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(BonusPercent);
+      }
+      if (Description.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(CpsBoostItem other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Id != 0) {
+        Id = other.Id;
+      }
+      if (other.Label.Length != 0) {
+        Label = other.Label;
+      }
+      if (other.Hours != 0) {
+        Hours = other.Hours;
+      }
+      if (other.DiaCost != 0) {
+        DiaCost = other.DiaCost;
+      }
+      if (other.BonusPercent != 0) {
+        BonusPercent = other.BonusPercent;
+      }
+      if (other.Description.Length != 0) {
+        Description = other.Description;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Id = input.ReadInt32();
+            break;
+          }
+          case 18: {
+            Label = input.ReadString();
+            break;
+          }
+          case 24: {
+            Hours = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            DiaCost = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            BonusPercent = input.ReadInt32();
+            break;
+          }
+          case 50: {
+            Description = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 목록 요청 (구매 UI 열 때)
+  /// </summary>
+  public sealed partial class C_CpsBoostList : pb::IMessage<C_CpsBoostList> {
+    private static readonly pb::MessageParser<C_CpsBoostList> _parser = new pb::MessageParser<C_CpsBoostList>(() => new C_CpsBoostList());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_CpsBoostList> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[111]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_CpsBoostList() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_CpsBoostList(C_CpsBoostList other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_CpsBoostList Clone() {
+      return new C_CpsBoostList(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_CpsBoostList);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_CpsBoostList other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_CpsBoostList other) {
+      if (other == null) {
+        return;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 목록 응답
+  /// </summary>
+  public sealed partial class S_CpsBoostList : pb::IMessage<S_CpsBoostList> {
+    private static readonly pb::MessageParser<S_CpsBoostList> _parser = new pb::MessageParser<S_CpsBoostList>(() => new S_CpsBoostList());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_CpsBoostList> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[112]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_CpsBoostList() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_CpsBoostList(S_CpsBoostList other) : this() {
+      items_ = other.items_.Clone();
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_CpsBoostList Clone() {
+      return new S_CpsBoostList(this);
+    }
+
+    /// <summary>Field number for the "items" field.</summary>
+    public const int ItemsFieldNumber = 1;
+    private static readonly pb::FieldCodec<global::GameClient.Network.Gen.CpsBoostItem> _repeated_items_codec
+        = pb::FieldCodec.ForMessage(10, global::GameClient.Network.Gen.CpsBoostItem.Parser);
+    private readonly pbc::RepeatedField<global::GameClient.Network.Gen.CpsBoostItem> items_ = new pbc::RepeatedField<global::GameClient.Network.Gen.CpsBoostItem>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<global::GameClient.Network.Gen.CpsBoostItem> Items {
+      get { return items_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_CpsBoostList);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_CpsBoostList other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if(!items_.Equals(other.items_)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      hash ^= items_.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      items_.WriteTo(output, _repeated_items_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      size += items_.CalculateSize(_repeated_items_codec);
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_CpsBoostList other) {
+      if (other == null) {
+        return;
+      }
+      items_.Add(other.items_);
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            items_.AddEntriesFrom(input, _repeated_items_codec);
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 구매 요청
+  /// </summary>
+  public sealed partial class C_BuyCpsBoost : pb::IMessage<C_BuyCpsBoost> {
+    private static readonly pb::MessageParser<C_BuyCpsBoost> _parser = new pb::MessageParser<C_BuyCpsBoost>(() => new C_BuyCpsBoost());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_BuyCpsBoost> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[113]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuyCpsBoost() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuyCpsBoost(C_BuyCpsBoost other) : this() {
+      boostId_ = other.boostId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_BuyCpsBoost Clone() {
+      return new C_BuyCpsBoost(this);
+    }
+
+    /// <summary>Field number for the "boost_id" field.</summary>
+    public const int BoostIdFieldNumber = 1;
+    private int boostId_;
+    /// <summary>
+    /// CpsBoostData.id (8001~)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int BoostId {
+      get { return boostId_; }
+      set {
+        boostId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_BuyCpsBoost);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_BuyCpsBoost other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (BoostId != other.BoostId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (BoostId != 0) hash ^= BoostId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (BoostId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(BoostId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (BoostId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(BoostId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_BuyCpsBoost other) {
+      if (other == null) {
+        return;
+      }
+      if (other.BoostId != 0) {
+        BoostId = other.BoostId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            BoostId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
+  /// 구매 응답
+  /// </summary>
+  public sealed partial class S_BuyCpsBoost : pb::IMessage<S_BuyCpsBoost> {
+    private static readonly pb::MessageParser<S_BuyCpsBoost> _parser = new pb::MessageParser<S_BuyCpsBoost>(() => new S_BuyCpsBoost());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_BuyCpsBoost> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[114]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuyCpsBoost() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuyCpsBoost(S_BuyCpsBoost other) : this() {
+      success_ = other.success_;
+      boostId_ = other.boostId_;
+      earnedCredits_ = other.earnedCredits_;
+      remainDia_ = other.remainDia_;
+      message_ = other.message_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_BuyCpsBoost Clone() {
+      return new S_BuyCpsBoost(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "boost_id" field.</summary>
+    public const int BoostIdFieldNumber = 2;
+    private int boostId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int BoostId {
+      get { return boostId_; }
+      set {
+        boostId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "earned_credits" field.</summary>
+    public const int EarnedCreditsFieldNumber = 3;
+    private ulong earnedCredits_;
+    /// <summary>
+    /// 실제 지급된 크레딧
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ulong EarnedCredits {
+      get { return earnedCredits_; }
+      set {
+        earnedCredits_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "remain_dia" field.</summary>
+    public const int RemainDiaFieldNumber = 4;
+    private ulong remainDia_;
+    /// <summary>
+    /// 구매 후 남은 다이아
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public ulong RemainDia {
+      get { return remainDia_; }
+      set {
+        remainDia_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "message" field.</summary>
+    public const int MessageFieldNumber = 5;
+    private string message_ = "";
+    /// <summary>
+    /// 실패 사유 (다이아 부족 등)
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public string Message {
+      get { return message_; }
+      set {
+        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_BuyCpsBoost);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_BuyCpsBoost other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      if (BoostId != other.BoostId) return false;
+      if (EarnedCredits != other.EarnedCredits) return false;
+      if (RemainDia != other.RemainDia) return false;
+      if (Message != other.Message) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (BoostId != 0) hash ^= BoostId.GetHashCode();
+      if (EarnedCredits != 0UL) hash ^= EarnedCredits.GetHashCode();
+      if (RemainDia != 0UL) hash ^= RemainDia.GetHashCode();
+      if (Message.Length != 0) hash ^= Message.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (BoostId != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(BoostId);
+      }
+      if (EarnedCredits != 0UL) {
+        output.WriteRawTag(24);
+        output.WriteUInt64(EarnedCredits);
+      }
+      if (RemainDia != 0UL) {
+        output.WriteRawTag(32);
+        output.WriteUInt64(RemainDia);
+      }
+      if (Message.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(Message);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (BoostId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(BoostId);
+      }
+      if (EarnedCredits != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(EarnedCredits);
+      }
+      if (RemainDia != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(RemainDia);
+      }
+      if (Message.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_BuyCpsBoost other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      if (other.BoostId != 0) {
+        BoostId = other.BoostId;
+      }
+      if (other.EarnedCredits != 0UL) {
+        EarnedCredits = other.EarnedCredits;
+      }
+      if (other.RemainDia != 0UL) {
+        RemainDia = other.RemainDia;
+      }
+      if (other.Message.Length != 0) {
+        Message = other.Message;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+          case 16: {
+            BoostId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            EarnedCredits = input.ReadUInt64();
+            break;
+          }
+          case 32: {
+            RemainDia = input.ReadUInt64();
+            break;
+          }
+          case 42: {
             Message = input.ReadString();
             break;
           }

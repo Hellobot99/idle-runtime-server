@@ -281,6 +281,18 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
                 break;
             }
 
+            case Protocol::PacketId::C_CPS_BOOST_LIST: {
+                Protocol::C_CpsBoostList pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCpsBoostListReq(session, pkt);
+                break;
+            }
+
+            case Protocol::PacketId::C_BUY_CPS_BOOST: {
+                Protocol::C_BuyCpsBoost pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleBuyCpsBoostReq(session, pkt);
+                break;
+            }
+
             default:
                 break;
         }
@@ -753,5 +765,19 @@ void PacketHandler::HandleEndingReq(std::shared_ptr<ClientSession> session, cons
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<EndingReqCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleCpsBoostListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CpsBoostList& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<CpsBoostListCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleBuyCpsBoostReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuyCpsBoost& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<BuyCpsBoostCommand>(session->GetSessionId(), pkt.boost_id());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }

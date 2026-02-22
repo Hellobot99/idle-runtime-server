@@ -429,6 +429,19 @@ void PersistenceManager::SaveUserCreditsAndTime(int64_t userId, int64_t credits,
     });
 }
 
+void PersistenceManager::SaveUserDia(int64_t userId, int64_t dia) {
+    UpdateCacheFields(userId, {{"dia", std::to_string(dia)}});
+    PushTask([userId, dia](sql::Connection* con) { UserDAO::SaveUserDia(con, userId, dia); });
+}
+
+void PersistenceManager::SaveUserCreditsAndDia(int64_t userId, int64_t credits, int64_t dia) {
+    UpdateCacheFields(userId, {{"credits", std::to_string(credits)}, {"dia", std::to_string(dia)}});
+    PushTask([userId, credits, dia](sql::Connection* con) {
+        UserDAO::SaveUserCredits(con, userId, credits);
+        UserDAO::SaveUserDia(con, userId, dia);
+    });
+}
+
 void PersistenceManager::SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp) {
     UpdateCacheFields(userId, {{"level", std::to_string(level)}, {"exp", std::to_string(exp)}});
 

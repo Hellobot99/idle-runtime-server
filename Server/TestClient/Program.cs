@@ -21,6 +21,7 @@ class Program
     static int _myLevel = 0;
     static ulong _myExp = 0;
     static ulong _myCredits = 0;
+    static ulong _myDia = 0;
 
     // [1] 로컬 패킷 ID 정의 (Protocol.proto와 일치해야 함)
     enum MsgId : ushort
@@ -99,6 +100,10 @@ class Program
         // Manual Click & Offline Reward
         S_OFFLINE_REWARD = 150,
         C_MANUAL_CLICK = 151, S_MANUAL_CLICK = 152,
+
+        // CPS Boost
+        C_CPS_BOOST_LIST = 190, S_CPS_BOOST_LIST = 191,
+        C_BUY_CPS_BOOST = 192, S_BUY_CPS_BOOST = 193,
     }
 
     static void GenerateRandomDeviceId()
@@ -157,6 +162,7 @@ class Program
                     case ConsoleKey.D0: SendAchievementList(); break;
                     case ConsoleKey.T: SubMenuTutorialEnding(); break;
                     case ConsoleKey.M: SubMenuManualClick(); break;
+                    case ConsoleKey.B: SubMenuCpsBoost(); break;
                     case ConsoleKey.Q:
                         _isConnected = false;
                         _client.Close();
@@ -179,7 +185,7 @@ class Program
     {
         Console.WriteLine("\n========== GAME TEST CLIENT ==========");
         Console.WriteLine($" ID: {_deviceId}");
-        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}  |  Icon: {_myIconId}  |  Lv.{_myLevel}  |  Exp: {_myExp}  |  Credits: {_myCredits}");
+        Console.WriteLine($" Nick: {_myNickname}  |  UID: {_myPlayerId}  |  Icon: {_myIconId}  |  Lv.{_myLevel}  |  Exp: {_myExp}  |  Credits: {_myCredits}  |  Dia: {_myDia}");
         Console.WriteLine("---------------------------------------");
         Console.WriteLine(" [1] 계정        가입 / 로그인 / ID");
         Console.WriteLine(" [2] 방          생성 / 입장 / 목록");
@@ -193,6 +199,7 @@ class Program
         Console.WriteLine(" [0] 업적        업적 목록 조회");
         Console.WriteLine(" [T] 튜토리얼/엔딩");
         Console.WriteLine(" [M] 수동 클릭   클릭 테스트");
+        Console.WriteLine(" [B] CPS 부스트  다이아→크레딧 구매");
         Console.WriteLine(" [Q] 종료");
         Console.Write(" > ");
     }
@@ -671,6 +678,23 @@ class Program
         Console.WriteLine("[Send] 월드 이벤트 정보 요청");
     }
 
+    // ---- B. CPS 부스트 ----
+    static void SubMenuCpsBoost()
+    {
+        Console.WriteLine("\n--- [ CPS 부스트 ] ---");
+        Console.WriteLine(" [1] 부스트 목록 조회");
+        Console.WriteLine(" [2] 부스트 구매 (ID 입력)");
+        Console.WriteLine(" [ESC] 뒤로");
+        Console.Write(" > ");
+        var key = Console.ReadKey(intercept: true).Key;
+        Console.WriteLine();
+        switch (key)
+        {
+            case ConsoleKey.D1: SendCpsBoostList(); break;
+            case ConsoleKey.D2: SendBuyCpsBoost(); break;
+        }
+    }
+
     // --- Manual Click ---
     static void SendManualClick(int clickCount)
     {
@@ -686,6 +710,22 @@ class Program
         {
             SendManualClick(count);
         }
+    }
+
+    // --- CPS Boost ---
+    static void SendCpsBoostList()
+    {
+        SendPacket(new C_CpsBoostList(), (ushort)MsgId.C_CPS_BOOST_LIST);
+        Console.WriteLine("[Send] CPS 부스트 목록 요청");
+    }
+
+    static void SendBuyCpsBoost()
+    {
+        Console.WriteLine($" 현재 다이아: {_myDia} Dia");
+        Console.Write(" 구매할 부스트 ID (8001~8007): ");
+        if (!int.TryParse(Console.ReadLine(), out int boostId)) return;
+        SendPacket(new C_BuyCpsBoost { BoostId = boostId }, (ushort)MsgId.C_BUY_CPS_BOOST);
+        Console.WriteLine($"[Send] CPS 부스트 구매 요청 (ID: {boostId})");
     }
 
     // =========================================================
@@ -1017,6 +1057,34 @@ class Program
                 Console.WriteLine($"  보상: +{achComp.RewardValue} {achComp.RewardType}");
                 break;
 
+            // CPS Boost
+            case MsgId.S_CPS_BOOST_LIST:
+                var boostList = S_CpsBoostList.Parser.ParseFrom(data);
+                Console.WriteLine($"\n[CPS 부스트] {boostList.Items.Count}종");
+                Console.WriteLine($"  현재 다이아: {_myDia}");
+                Console.WriteLine($"  {"ID",-6} {"이름",-20} {"시간",6} {"다이아",8} {"보너스",8}  설명");
+                Console.WriteLine($"  {new string('-', 65)}");
+                foreach (var b in boostList.Items)
+                    Console.WriteLine($"  {b.Id,-6} {b.Label,-20} {b.Hours + "h",6} {b.DiaCost + "dia",8} {b.BonusPercent + "%",8}  {b.Description}");
+                break;
+
+            case MsgId.S_BUY_CPS_BOOST:
+                var buyBoost = S_BuyCpsBoost.Parser.ParseFrom(data);
+                if (buyBoost.Success)
+                {
+                    _myDia = (ulong)buyBoost.RemainDia;
+                    _myCredits += (ulong)buyBoost.EarnedCredits;
+                    Console.WriteLine($"\n[CPS 부스트] 구매 성공!");
+                    Console.WriteLine($"  획득 크레딧: {buyBoost.EarnedCredits}");
+                    Console.WriteLine($"  남은 다이아: {buyBoost.RemainDia}");
+                    Console.WriteLine($"  메시지: {buyBoost.Message}");
+                }
+                else
+                {
+                    Console.WriteLine($"[CPS 부스트] 구매 실패: {buyBoost.Message}");
+                }
+                break;
+
             // Error
             case MsgId.S_ERROR:
                 var err = S_Error.Parser.ParseFrom(data);
@@ -1076,6 +1144,7 @@ class Program
             case MsgId.S_UPDATE_GOODS:
                 var goods = S_UpdateGoods.Parser.ParseFrom(data);
                 _myCredits = goods.CurrentCredits;
+                _myDia = goods.CurrentDia;
                 _myLevel = goods.CurrentLevel;
                 _myExp = goods.CurrentExp;
                 Console.WriteLine($"[Sync] Credits: {goods.CurrentCredits} / Dia: {goods.CurrentDia} / Lv.{goods.CurrentLevel} / Exp: {goods.CurrentExp}");

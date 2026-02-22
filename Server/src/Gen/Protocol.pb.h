@@ -48,7 +48,7 @@ struct TableStruct_Protocol_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxillaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[110]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[115]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -62,6 +62,9 @@ extern AchievementInfoDefaultTypeInternal _AchievementInfo_default_instance_;
 class C_AchievementList;
 class C_AchievementListDefaultTypeInternal;
 extern C_AchievementListDefaultTypeInternal _C_AchievementList_default_instance_;
+class C_BuyCpsBoost;
+class C_BuyCpsBoostDefaultTypeInternal;
+extern C_BuyCpsBoostDefaultTypeInternal _C_BuyCpsBoost_default_instance_;
 class C_BuySkill;
 class C_BuySkillDefaultTypeInternal;
 extern C_BuySkillDefaultTypeInternal _C_BuySkill_default_instance_;
@@ -86,6 +89,9 @@ extern C_ClearDailyDungeonDefaultTypeInternal _C_ClearDailyDungeon_default_insta
 class C_ClearMegaCorp;
 class C_ClearMegaCorpDefaultTypeInternal;
 extern C_ClearMegaCorpDefaultTypeInternal _C_ClearMegaCorp_default_instance_;
+class C_CpsBoostList;
+class C_CpsBoostListDefaultTypeInternal;
+extern C_CpsBoostListDefaultTypeInternal _C_CpsBoostList_default_instance_;
 class C_CreateCrew;
 class C_CreateCrewDefaultTypeInternal;
 extern C_CreateCrewDefaultTypeInternal _C_CreateCrew_default_instance_;
@@ -197,6 +203,9 @@ extern C_WhisperDefaultTypeInternal _C_Whisper_default_instance_;
 class C_WorldEventInfo;
 class C_WorldEventInfoDefaultTypeInternal;
 extern C_WorldEventInfoDefaultTypeInternal _C_WorldEventInfo_default_instance_;
+class CpsBoostItem;
+class CpsBoostItemDefaultTypeInternal;
+extern CpsBoostItemDefaultTypeInternal _CpsBoostItem_default_instance_;
 class CrewBuffInfo;
 class CrewBuffInfoDefaultTypeInternal;
 extern CrewBuffInfoDefaultTypeInternal _CrewBuffInfo_default_instance_;
@@ -224,6 +233,9 @@ extern S_AchievementCompleteDefaultTypeInternal _S_AchievementComplete_default_i
 class S_AchievementList;
 class S_AchievementListDefaultTypeInternal;
 extern S_AchievementListDefaultTypeInternal _S_AchievementList_default_instance_;
+class S_BuyCpsBoost;
+class S_BuyCpsBoostDefaultTypeInternal;
+extern S_BuyCpsBoostDefaultTypeInternal _S_BuyCpsBoost_default_instance_;
 class S_BuySkill;
 class S_BuySkillDefaultTypeInternal;
 extern S_BuySkillDefaultTypeInternal _S_BuySkill_default_instance_;
@@ -248,6 +260,9 @@ extern S_ClearDailyDungeonDefaultTypeInternal _S_ClearDailyDungeon_default_insta
 class S_ClearMegaCorp;
 class S_ClearMegaCorpDefaultTypeInternal;
 extern S_ClearMegaCorpDefaultTypeInternal _S_ClearMegaCorp_default_instance_;
+class S_CpsBoostList;
+class S_CpsBoostListDefaultTypeInternal;
+extern S_CpsBoostListDefaultTypeInternal _S_CpsBoostList_default_instance_;
 class S_CreateCrew;
 class S_CreateCrewDefaultTypeInternal;
 extern S_CreateCrewDefaultTypeInternal _S_CreateCrew_default_instance_;
@@ -390,6 +405,7 @@ extern WorldEventDataDefaultTypeInternal _WorldEventData_default_instance_;
 PROTOBUF_NAMESPACE_OPEN
 template<> ::Protocol::AchievementInfo* Arena::CreateMaybeMessage<::Protocol::AchievementInfo>(Arena*);
 template<> ::Protocol::C_AchievementList* Arena::CreateMaybeMessage<::Protocol::C_AchievementList>(Arena*);
+template<> ::Protocol::C_BuyCpsBoost* Arena::CreateMaybeMessage<::Protocol::C_BuyCpsBoost>(Arena*);
 template<> ::Protocol::C_BuySkill* Arena::CreateMaybeMessage<::Protocol::C_BuySkill>(Arena*);
 template<> ::Protocol::C_BuyTool* Arena::CreateMaybeMessage<::Protocol::C_BuyTool>(Arena*);
 template<> ::Protocol::C_ChangeCrewRole* Arena::CreateMaybeMessage<::Protocol::C_ChangeCrewRole>(Arena*);
@@ -398,6 +414,7 @@ template<> ::Protocol::C_ChangeProfileIcon* Arena::CreateMaybeMessage<::Protocol
 template<> ::Protocol::C_Chat* Arena::CreateMaybeMessage<::Protocol::C_Chat>(Arena*);
 template<> ::Protocol::C_ClearDailyDungeon* Arena::CreateMaybeMessage<::Protocol::C_ClearDailyDungeon>(Arena*);
 template<> ::Protocol::C_ClearMegaCorp* Arena::CreateMaybeMessage<::Protocol::C_ClearMegaCorp>(Arena*);
+template<> ::Protocol::C_CpsBoostList* Arena::CreateMaybeMessage<::Protocol::C_CpsBoostList>(Arena*);
 template<> ::Protocol::C_CreateCrew* Arena::CreateMaybeMessage<::Protocol::C_CreateCrew>(Arena*);
 template<> ::Protocol::C_CreateRoom* Arena::CreateMaybeMessage<::Protocol::C_CreateRoom>(Arena*);
 template<> ::Protocol::C_CrewChat* Arena::CreateMaybeMessage<::Protocol::C_CrewChat>(Arena*);
@@ -435,6 +452,7 @@ template<> ::Protocol::C_UpdateCrewNotice* Arena::CreateMaybeMessage<::Protocol:
 template<> ::Protocol::C_UpgradeHardware* Arena::CreateMaybeMessage<::Protocol::C_UpgradeHardware>(Arena*);
 template<> ::Protocol::C_Whisper* Arena::CreateMaybeMessage<::Protocol::C_Whisper>(Arena*);
 template<> ::Protocol::C_WorldEventInfo* Arena::CreateMaybeMessage<::Protocol::C_WorldEventInfo>(Arena*);
+template<> ::Protocol::CpsBoostItem* Arena::CreateMaybeMessage<::Protocol::CpsBoostItem>(Arena*);
 template<> ::Protocol::CrewBuffInfo* Arena::CreateMaybeMessage<::Protocol::CrewBuffInfo>(Arena*);
 template<> ::Protocol::CrewInfo* Arena::CreateMaybeMessage<::Protocol::CrewInfo>(Arena*);
 template<> ::Protocol::CrewMemberInfo* Arena::CreateMaybeMessage<::Protocol::CrewMemberInfo>(Arena*);
@@ -444,6 +462,7 @@ template<> ::Protocol::LeaderboardEntry* Arena::CreateMaybeMessage<::Protocol::L
 template<> ::Protocol::RoomInfo* Arena::CreateMaybeMessage<::Protocol::RoomInfo>(Arena*);
 template<> ::Protocol::S_AchievementComplete* Arena::CreateMaybeMessage<::Protocol::S_AchievementComplete>(Arena*);
 template<> ::Protocol::S_AchievementList* Arena::CreateMaybeMessage<::Protocol::S_AchievementList>(Arena*);
+template<> ::Protocol::S_BuyCpsBoost* Arena::CreateMaybeMessage<::Protocol::S_BuyCpsBoost>(Arena*);
 template<> ::Protocol::S_BuySkill* Arena::CreateMaybeMessage<::Protocol::S_BuySkill>(Arena*);
 template<> ::Protocol::S_BuyTool* Arena::CreateMaybeMessage<::Protocol::S_BuyTool>(Arena*);
 template<> ::Protocol::S_ChangeCrewRole* Arena::CreateMaybeMessage<::Protocol::S_ChangeCrewRole>(Arena*);
@@ -452,6 +471,7 @@ template<> ::Protocol::S_ChangeProfileIcon* Arena::CreateMaybeMessage<::Protocol
 template<> ::Protocol::S_Chat* Arena::CreateMaybeMessage<::Protocol::S_Chat>(Arena*);
 template<> ::Protocol::S_ClearDailyDungeon* Arena::CreateMaybeMessage<::Protocol::S_ClearDailyDungeon>(Arena*);
 template<> ::Protocol::S_ClearMegaCorp* Arena::CreateMaybeMessage<::Protocol::S_ClearMegaCorp>(Arena*);
+template<> ::Protocol::S_CpsBoostList* Arena::CreateMaybeMessage<::Protocol::S_CpsBoostList>(Arena*);
 template<> ::Protocol::S_CreateCrew* Arena::CreateMaybeMessage<::Protocol::S_CreateCrew>(Arena*);
 template<> ::Protocol::S_CreateRoom* Arena::CreateMaybeMessage<::Protocol::S_CreateRoom>(Arena*);
 template<> ::Protocol::S_CrewDonate* Arena::CreateMaybeMessage<::Protocol::S_CrewDonate>(Arena*);
@@ -602,12 +622,16 @@ enum PacketId : int {
   S_TUTORIAL_CLEAR = 181,
   C_ENDING_REQ = 182,
   S_ENDING = 183,
+  C_CPS_BOOST_LIST = 190,
+  S_CPS_BOOST_LIST = 191,
+  C_BUY_CPS_BOOST = 192,
+  S_BUY_CPS_BOOST = 193,
   PacketId_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
   PacketId_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
 };
 bool PacketId_IsValid(int value);
 constexpr PacketId PacketId_MIN = PKT_NONE;
-constexpr PacketId PacketId_MAX = S_ENDING;
+constexpr PacketId PacketId_MAX = S_BUY_CPS_BOOST;
 constexpr int PacketId_ARRAYSIZE = PacketId_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PacketId_descriptor();
@@ -19161,6 +19185,834 @@ class S_Ending PROTOBUF_FINAL :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class CpsBoostItem PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.CpsBoostItem) */ {
+ public:
+  inline CpsBoostItem() : CpsBoostItem(nullptr) {};
+  virtual ~CpsBoostItem();
+
+  CpsBoostItem(const CpsBoostItem& from);
+  CpsBoostItem(CpsBoostItem&& from) noexcept
+    : CpsBoostItem() {
+    *this = ::std::move(from);
+  }
+
+  inline CpsBoostItem& operator=(const CpsBoostItem& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CpsBoostItem& operator=(CpsBoostItem&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CpsBoostItem& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const CpsBoostItem* internal_default_instance() {
+    return reinterpret_cast<const CpsBoostItem*>(
+               &_CpsBoostItem_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    110;
+
+  friend void swap(CpsBoostItem& a, CpsBoostItem& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CpsBoostItem* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CpsBoostItem* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CpsBoostItem* New() const final {
+    return CreateMaybeMessage<CpsBoostItem>(nullptr);
+  }
+
+  CpsBoostItem* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CpsBoostItem>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CpsBoostItem& from);
+  void MergeFrom(const CpsBoostItem& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CpsBoostItem* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.CpsBoostItem";
+  }
+  protected:
+  explicit CpsBoostItem(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kLabelFieldNumber = 2,
+    kDescriptionFieldNumber = 6,
+    kIdFieldNumber = 1,
+    kHoursFieldNumber = 3,
+    kDiaCostFieldNumber = 4,
+    kBonusPercentFieldNumber = 5,
+  };
+  // string label = 2;
+  void clear_label();
+  const std::string& label() const;
+  void set_label(const std::string& value);
+  void set_label(std::string&& value);
+  void set_label(const char* value);
+  void set_label(const char* value, size_t size);
+  std::string* mutable_label();
+  std::string* release_label();
+  void set_allocated_label(std::string* label);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_label();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_label(
+      std::string* label);
+  private:
+  const std::string& _internal_label() const;
+  void _internal_set_label(const std::string& value);
+  std::string* _internal_mutable_label();
+  public:
+
+  // string description = 6;
+  void clear_description();
+  const std::string& description() const;
+  void set_description(const std::string& value);
+  void set_description(std::string&& value);
+  void set_description(const char* value);
+  void set_description(const char* value, size_t size);
+  std::string* mutable_description();
+  std::string* release_description();
+  void set_allocated_description(std::string* description);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_description();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_description(
+      std::string* description);
+  private:
+  const std::string& _internal_description() const;
+  void _internal_set_description(const std::string& value);
+  std::string* _internal_mutable_description();
+  public:
+
+  // int32 id = 1;
+  void clear_id();
+  ::PROTOBUF_NAMESPACE_ID::int32 id() const;
+  void set_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_id() const;
+  void _internal_set_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // int32 hours = 3;
+  void clear_hours();
+  ::PROTOBUF_NAMESPACE_ID::int32 hours() const;
+  void set_hours(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_hours() const;
+  void _internal_set_hours(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // int32 dia_cost = 4;
+  void clear_dia_cost();
+  ::PROTOBUF_NAMESPACE_ID::int32 dia_cost() const;
+  void set_dia_cost(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_dia_cost() const;
+  void _internal_set_dia_cost(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // int32 bonus_percent = 5;
+  void clear_bonus_percent();
+  ::PROTOBUF_NAMESPACE_ID::int32 bonus_percent() const;
+  void set_bonus_percent(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_bonus_percent() const;
+  void _internal_set_bonus_percent(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.CpsBoostItem)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr label_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr description_;
+  ::PROTOBUF_NAMESPACE_ID::int32 id_;
+  ::PROTOBUF_NAMESPACE_ID::int32 hours_;
+  ::PROTOBUF_NAMESPACE_ID::int32 dia_cost_;
+  ::PROTOBUF_NAMESPACE_ID::int32 bonus_percent_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class C_CpsBoostList PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_CpsBoostList) */ {
+ public:
+  inline C_CpsBoostList() : C_CpsBoostList(nullptr) {};
+  virtual ~C_CpsBoostList();
+
+  C_CpsBoostList(const C_CpsBoostList& from);
+  C_CpsBoostList(C_CpsBoostList&& from) noexcept
+    : C_CpsBoostList() {
+    *this = ::std::move(from);
+  }
+
+  inline C_CpsBoostList& operator=(const C_CpsBoostList& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_CpsBoostList& operator=(C_CpsBoostList&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_CpsBoostList& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_CpsBoostList* internal_default_instance() {
+    return reinterpret_cast<const C_CpsBoostList*>(
+               &_C_CpsBoostList_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    111;
+
+  friend void swap(C_CpsBoostList& a, C_CpsBoostList& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_CpsBoostList* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_CpsBoostList* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_CpsBoostList* New() const final {
+    return CreateMaybeMessage<C_CpsBoostList>(nullptr);
+  }
+
+  C_CpsBoostList* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_CpsBoostList>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_CpsBoostList& from);
+  void MergeFrom(const C_CpsBoostList& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_CpsBoostList* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_CpsBoostList";
+  }
+  protected:
+  explicit C_CpsBoostList(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_CpsBoostList)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_CpsBoostList PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_CpsBoostList) */ {
+ public:
+  inline S_CpsBoostList() : S_CpsBoostList(nullptr) {};
+  virtual ~S_CpsBoostList();
+
+  S_CpsBoostList(const S_CpsBoostList& from);
+  S_CpsBoostList(S_CpsBoostList&& from) noexcept
+    : S_CpsBoostList() {
+    *this = ::std::move(from);
+  }
+
+  inline S_CpsBoostList& operator=(const S_CpsBoostList& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_CpsBoostList& operator=(S_CpsBoostList&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_CpsBoostList& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_CpsBoostList* internal_default_instance() {
+    return reinterpret_cast<const S_CpsBoostList*>(
+               &_S_CpsBoostList_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    112;
+
+  friend void swap(S_CpsBoostList& a, S_CpsBoostList& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_CpsBoostList* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_CpsBoostList* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_CpsBoostList* New() const final {
+    return CreateMaybeMessage<S_CpsBoostList>(nullptr);
+  }
+
+  S_CpsBoostList* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_CpsBoostList>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_CpsBoostList& from);
+  void MergeFrom(const S_CpsBoostList& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_CpsBoostList* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_CpsBoostList";
+  }
+  protected:
+  explicit S_CpsBoostList(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kItemsFieldNumber = 1,
+  };
+  // repeated .Protocol.CpsBoostItem items = 1;
+  int items_size() const;
+  private:
+  int _internal_items_size() const;
+  public:
+  void clear_items();
+  ::Protocol::CpsBoostItem* mutable_items(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::CpsBoostItem >*
+      mutable_items();
+  private:
+  const ::Protocol::CpsBoostItem& _internal_items(int index) const;
+  ::Protocol::CpsBoostItem* _internal_add_items();
+  public:
+  const ::Protocol::CpsBoostItem& items(int index) const;
+  ::Protocol::CpsBoostItem* add_items();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::CpsBoostItem >&
+      items() const;
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_CpsBoostList)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::CpsBoostItem > items_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class C_BuyCpsBoost PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_BuyCpsBoost) */ {
+ public:
+  inline C_BuyCpsBoost() : C_BuyCpsBoost(nullptr) {};
+  virtual ~C_BuyCpsBoost();
+
+  C_BuyCpsBoost(const C_BuyCpsBoost& from);
+  C_BuyCpsBoost(C_BuyCpsBoost&& from) noexcept
+    : C_BuyCpsBoost() {
+    *this = ::std::move(from);
+  }
+
+  inline C_BuyCpsBoost& operator=(const C_BuyCpsBoost& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_BuyCpsBoost& operator=(C_BuyCpsBoost&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_BuyCpsBoost& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_BuyCpsBoost* internal_default_instance() {
+    return reinterpret_cast<const C_BuyCpsBoost*>(
+               &_C_BuyCpsBoost_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    113;
+
+  friend void swap(C_BuyCpsBoost& a, C_BuyCpsBoost& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_BuyCpsBoost* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_BuyCpsBoost* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_BuyCpsBoost* New() const final {
+    return CreateMaybeMessage<C_BuyCpsBoost>(nullptr);
+  }
+
+  C_BuyCpsBoost* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_BuyCpsBoost>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_BuyCpsBoost& from);
+  void MergeFrom(const C_BuyCpsBoost& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_BuyCpsBoost* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_BuyCpsBoost";
+  }
+  protected:
+  explicit C_BuyCpsBoost(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kBoostIdFieldNumber = 1,
+  };
+  // int32 boost_id = 1;
+  void clear_boost_id();
+  ::PROTOBUF_NAMESPACE_ID::int32 boost_id() const;
+  void set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_boost_id() const;
+  void _internal_set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_BuyCpsBoost)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::int32 boost_id_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_BuyCpsBoost PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_BuyCpsBoost) */ {
+ public:
+  inline S_BuyCpsBoost() : S_BuyCpsBoost(nullptr) {};
+  virtual ~S_BuyCpsBoost();
+
+  S_BuyCpsBoost(const S_BuyCpsBoost& from);
+  S_BuyCpsBoost(S_BuyCpsBoost&& from) noexcept
+    : S_BuyCpsBoost() {
+    *this = ::std::move(from);
+  }
+
+  inline S_BuyCpsBoost& operator=(const S_BuyCpsBoost& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_BuyCpsBoost& operator=(S_BuyCpsBoost&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_BuyCpsBoost& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_BuyCpsBoost* internal_default_instance() {
+    return reinterpret_cast<const S_BuyCpsBoost*>(
+               &_S_BuyCpsBoost_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    114;
+
+  friend void swap(S_BuyCpsBoost& a, S_BuyCpsBoost& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_BuyCpsBoost* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_BuyCpsBoost* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_BuyCpsBoost* New() const final {
+    return CreateMaybeMessage<S_BuyCpsBoost>(nullptr);
+  }
+
+  S_BuyCpsBoost* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_BuyCpsBoost>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_BuyCpsBoost& from);
+  void MergeFrom(const S_BuyCpsBoost& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_BuyCpsBoost* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_BuyCpsBoost";
+  }
+  protected:
+  explicit S_BuyCpsBoost(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMessageFieldNumber = 5,
+    kSuccessFieldNumber = 1,
+    kBoostIdFieldNumber = 2,
+    kEarnedCreditsFieldNumber = 3,
+    kRemainDiaFieldNumber = 4,
+  };
+  // string message = 5;
+  void clear_message();
+  const std::string& message() const;
+  void set_message(const std::string& value);
+  void set_message(std::string&& value);
+  void set_message(const char* value);
+  void set_message(const char* value, size_t size);
+  std::string* mutable_message();
+  std::string* release_message();
+  void set_allocated_message(std::string* message);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_message();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_message(
+      std::string* message);
+  private:
+  const std::string& _internal_message() const;
+  void _internal_set_message(const std::string& value);
+  std::string* _internal_mutable_message();
+  public:
+
+  // bool success = 1;
+  void clear_success();
+  bool success() const;
+  void set_success(bool value);
+  private:
+  bool _internal_success() const;
+  void _internal_set_success(bool value);
+  public:
+
+  // int32 boost_id = 2;
+  void clear_boost_id();
+  ::PROTOBUF_NAMESPACE_ID::int32 boost_id() const;
+  void set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_boost_id() const;
+  void _internal_set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // uint64 earned_credits = 3;
+  void clear_earned_credits();
+  ::PROTOBUF_NAMESPACE_ID::uint64 earned_credits() const;
+  void set_earned_credits(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_earned_credits() const;
+  void _internal_set_earned_credits(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // uint64 remain_dia = 4;
+  void clear_remain_dia();
+  ::PROTOBUF_NAMESPACE_ID::uint64 remain_dia() const;
+  void set_remain_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_remain_dia() const;
+  void _internal_set_remain_dia(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_BuyCpsBoost)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+  bool success_;
+  ::PROTOBUF_NAMESPACE_ID::int32 boost_id_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 earned_credits_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 remain_dia_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -30709,9 +31561,501 @@ inline void S_Ending::unsafe_arena_set_allocated_message(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Ending.message)
 }
 
+// -------------------------------------------------------------------
+
+// CpsBoostItem
+
+// int32 id = 1;
+inline void CpsBoostItem::clear_id() {
+  id_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::_internal_id() const {
+  return id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::id() const {
+  // @@protoc_insertion_point(field_get:Protocol.CpsBoostItem.id)
+  return _internal_id();
+}
+inline void CpsBoostItem::_internal_set_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  id_ = value;
+}
+inline void CpsBoostItem::set_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.CpsBoostItem.id)
+}
+
+// string label = 2;
+inline void CpsBoostItem::clear_label() {
+  label_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& CpsBoostItem::label() const {
+  // @@protoc_insertion_point(field_get:Protocol.CpsBoostItem.label)
+  return _internal_label();
+}
+inline void CpsBoostItem::set_label(const std::string& value) {
+  _internal_set_label(value);
+  // @@protoc_insertion_point(field_set:Protocol.CpsBoostItem.label)
+}
+inline std::string* CpsBoostItem::mutable_label() {
+  // @@protoc_insertion_point(field_mutable:Protocol.CpsBoostItem.label)
+  return _internal_mutable_label();
+}
+inline const std::string& CpsBoostItem::_internal_label() const {
+  return label_.Get();
+}
+inline void CpsBoostItem::_internal_set_label(const std::string& value) {
+  
+  label_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void CpsBoostItem::set_label(std::string&& value) {
+  
+  label_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.CpsBoostItem.label)
+}
+inline void CpsBoostItem::set_label(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  label_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.CpsBoostItem.label)
+}
+inline void CpsBoostItem::set_label(const char* value,
+    size_t size) {
+  
+  label_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.CpsBoostItem.label)
+}
+inline std::string* CpsBoostItem::_internal_mutable_label() {
+  
+  return label_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* CpsBoostItem::release_label() {
+  // @@protoc_insertion_point(field_release:Protocol.CpsBoostItem.label)
+  return label_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CpsBoostItem::set_allocated_label(std::string* label) {
+  if (label != nullptr) {
+    
+  } else {
+    
+  }
+  label_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), label,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.CpsBoostItem.label)
+}
+inline std::string* CpsBoostItem::unsafe_arena_release_label() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.CpsBoostItem.label)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return label_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void CpsBoostItem::unsafe_arena_set_allocated_label(
+    std::string* label) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (label != nullptr) {
+    
+  } else {
+    
+  }
+  label_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      label, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.CpsBoostItem.label)
+}
+
+// int32 hours = 3;
+inline void CpsBoostItem::clear_hours() {
+  hours_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::_internal_hours() const {
+  return hours_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::hours() const {
+  // @@protoc_insertion_point(field_get:Protocol.CpsBoostItem.hours)
+  return _internal_hours();
+}
+inline void CpsBoostItem::_internal_set_hours(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  hours_ = value;
+}
+inline void CpsBoostItem::set_hours(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_hours(value);
+  // @@protoc_insertion_point(field_set:Protocol.CpsBoostItem.hours)
+}
+
+// int32 dia_cost = 4;
+inline void CpsBoostItem::clear_dia_cost() {
+  dia_cost_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::_internal_dia_cost() const {
+  return dia_cost_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::dia_cost() const {
+  // @@protoc_insertion_point(field_get:Protocol.CpsBoostItem.dia_cost)
+  return _internal_dia_cost();
+}
+inline void CpsBoostItem::_internal_set_dia_cost(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  dia_cost_ = value;
+}
+inline void CpsBoostItem::set_dia_cost(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_dia_cost(value);
+  // @@protoc_insertion_point(field_set:Protocol.CpsBoostItem.dia_cost)
+}
+
+// int32 bonus_percent = 5;
+inline void CpsBoostItem::clear_bonus_percent() {
+  bonus_percent_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::_internal_bonus_percent() const {
+  return bonus_percent_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CpsBoostItem::bonus_percent() const {
+  // @@protoc_insertion_point(field_get:Protocol.CpsBoostItem.bonus_percent)
+  return _internal_bonus_percent();
+}
+inline void CpsBoostItem::_internal_set_bonus_percent(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  bonus_percent_ = value;
+}
+inline void CpsBoostItem::set_bonus_percent(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_bonus_percent(value);
+  // @@protoc_insertion_point(field_set:Protocol.CpsBoostItem.bonus_percent)
+}
+
+// string description = 6;
+inline void CpsBoostItem::clear_description() {
+  description_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& CpsBoostItem::description() const {
+  // @@protoc_insertion_point(field_get:Protocol.CpsBoostItem.description)
+  return _internal_description();
+}
+inline void CpsBoostItem::set_description(const std::string& value) {
+  _internal_set_description(value);
+  // @@protoc_insertion_point(field_set:Protocol.CpsBoostItem.description)
+}
+inline std::string* CpsBoostItem::mutable_description() {
+  // @@protoc_insertion_point(field_mutable:Protocol.CpsBoostItem.description)
+  return _internal_mutable_description();
+}
+inline const std::string& CpsBoostItem::_internal_description() const {
+  return description_.Get();
+}
+inline void CpsBoostItem::_internal_set_description(const std::string& value) {
+  
+  description_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void CpsBoostItem::set_description(std::string&& value) {
+  
+  description_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.CpsBoostItem.description)
+}
+inline void CpsBoostItem::set_description(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  description_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.CpsBoostItem.description)
+}
+inline void CpsBoostItem::set_description(const char* value,
+    size_t size) {
+  
+  description_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.CpsBoostItem.description)
+}
+inline std::string* CpsBoostItem::_internal_mutable_description() {
+  
+  return description_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* CpsBoostItem::release_description() {
+  // @@protoc_insertion_point(field_release:Protocol.CpsBoostItem.description)
+  return description_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CpsBoostItem::set_allocated_description(std::string* description) {
+  if (description != nullptr) {
+    
+  } else {
+    
+  }
+  description_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), description,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.CpsBoostItem.description)
+}
+inline std::string* CpsBoostItem::unsafe_arena_release_description() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.CpsBoostItem.description)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return description_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void CpsBoostItem::unsafe_arena_set_allocated_description(
+    std::string* description) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (description != nullptr) {
+    
+  } else {
+    
+  }
+  description_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      description, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.CpsBoostItem.description)
+}
+
+// -------------------------------------------------------------------
+
+// C_CpsBoostList
+
+// -------------------------------------------------------------------
+
+// S_CpsBoostList
+
+// repeated .Protocol.CpsBoostItem items = 1;
+inline int S_CpsBoostList::_internal_items_size() const {
+  return items_.size();
+}
+inline int S_CpsBoostList::items_size() const {
+  return _internal_items_size();
+}
+inline void S_CpsBoostList::clear_items() {
+  items_.Clear();
+}
+inline ::Protocol::CpsBoostItem* S_CpsBoostList::mutable_items(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_CpsBoostList.items)
+  return items_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::CpsBoostItem >*
+S_CpsBoostList::mutable_items() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_CpsBoostList.items)
+  return &items_;
+}
+inline const ::Protocol::CpsBoostItem& S_CpsBoostList::_internal_items(int index) const {
+  return items_.Get(index);
+}
+inline const ::Protocol::CpsBoostItem& S_CpsBoostList::items(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CpsBoostList.items)
+  return _internal_items(index);
+}
+inline ::Protocol::CpsBoostItem* S_CpsBoostList::_internal_add_items() {
+  return items_.Add();
+}
+inline ::Protocol::CpsBoostItem* S_CpsBoostList::add_items() {
+  // @@protoc_insertion_point(field_add:Protocol.S_CpsBoostList.items)
+  return _internal_add_items();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::CpsBoostItem >&
+S_CpsBoostList::items() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_CpsBoostList.items)
+  return items_;
+}
+
+// -------------------------------------------------------------------
+
+// C_BuyCpsBoost
+
+// int32 boost_id = 1;
+inline void C_BuyCpsBoost::clear_boost_id() {
+  boost_id_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 C_BuyCpsBoost::_internal_boost_id() const {
+  return boost_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 C_BuyCpsBoost::boost_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_BuyCpsBoost.boost_id)
+  return _internal_boost_id();
+}
+inline void C_BuyCpsBoost::_internal_set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  boost_id_ = value;
+}
+inline void C_BuyCpsBoost::set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_boost_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_BuyCpsBoost.boost_id)
+}
+
+// -------------------------------------------------------------------
+
+// S_BuyCpsBoost
+
+// bool success = 1;
+inline void S_BuyCpsBoost::clear_success() {
+  success_ = false;
+}
+inline bool S_BuyCpsBoost::_internal_success() const {
+  return success_;
+}
+inline bool S_BuyCpsBoost::success() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_BuyCpsBoost.success)
+  return _internal_success();
+}
+inline void S_BuyCpsBoost::_internal_set_success(bool value) {
+  
+  success_ = value;
+}
+inline void S_BuyCpsBoost::set_success(bool value) {
+  _internal_set_success(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_BuyCpsBoost.success)
+}
+
+// int32 boost_id = 2;
+inline void S_BuyCpsBoost::clear_boost_id() {
+  boost_id_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_BuyCpsBoost::_internal_boost_id() const {
+  return boost_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 S_BuyCpsBoost::boost_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_BuyCpsBoost.boost_id)
+  return _internal_boost_id();
+}
+inline void S_BuyCpsBoost::_internal_set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  boost_id_ = value;
+}
+inline void S_BuyCpsBoost::set_boost_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_boost_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_BuyCpsBoost.boost_id)
+}
+
+// uint64 earned_credits = 3;
+inline void S_BuyCpsBoost::clear_earned_credits() {
+  earned_credits_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_BuyCpsBoost::_internal_earned_credits() const {
+  return earned_credits_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_BuyCpsBoost::earned_credits() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_BuyCpsBoost.earned_credits)
+  return _internal_earned_credits();
+}
+inline void S_BuyCpsBoost::_internal_set_earned_credits(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  earned_credits_ = value;
+}
+inline void S_BuyCpsBoost::set_earned_credits(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_earned_credits(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_BuyCpsBoost.earned_credits)
+}
+
+// uint64 remain_dia = 4;
+inline void S_BuyCpsBoost::clear_remain_dia() {
+  remain_dia_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_BuyCpsBoost::_internal_remain_dia() const {
+  return remain_dia_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 S_BuyCpsBoost::remain_dia() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_BuyCpsBoost.remain_dia)
+  return _internal_remain_dia();
+}
+inline void S_BuyCpsBoost::_internal_set_remain_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  remain_dia_ = value;
+}
+inline void S_BuyCpsBoost::set_remain_dia(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_remain_dia(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_BuyCpsBoost.remain_dia)
+}
+
+// string message = 5;
+inline void S_BuyCpsBoost::clear_message() {
+  message_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& S_BuyCpsBoost::message() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_BuyCpsBoost.message)
+  return _internal_message();
+}
+inline void S_BuyCpsBoost::set_message(const std::string& value) {
+  _internal_set_message(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_BuyCpsBoost.message)
+}
+inline std::string* S_BuyCpsBoost::mutable_message() {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_BuyCpsBoost.message)
+  return _internal_mutable_message();
+}
+inline const std::string& S_BuyCpsBoost::_internal_message() const {
+  return message_.Get();
+}
+inline void S_BuyCpsBoost::_internal_set_message(const std::string& value) {
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void S_BuyCpsBoost::set_message(std::string&& value) {
+  
+  message_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.S_BuyCpsBoost.message)
+}
+inline void S_BuyCpsBoost::set_message(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.S_BuyCpsBoost.message)
+}
+inline void S_BuyCpsBoost::set_message(const char* value,
+    size_t size) {
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.S_BuyCpsBoost.message)
+}
+inline std::string* S_BuyCpsBoost::_internal_mutable_message() {
+  
+  return message_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* S_BuyCpsBoost::release_message() {
+  // @@protoc_insertion_point(field_release:Protocol.S_BuyCpsBoost.message)
+  return message_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void S_BuyCpsBoost::set_allocated_message(std::string* message) {
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  message_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), message,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_BuyCpsBoost.message)
+}
+inline std::string* S_BuyCpsBoost::unsafe_arena_release_message() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.S_BuyCpsBoost.message)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return message_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void S_BuyCpsBoost::unsafe_arena_set_allocated_message(
+    std::string* message) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  message_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      message, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_BuyCpsBoost.message)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

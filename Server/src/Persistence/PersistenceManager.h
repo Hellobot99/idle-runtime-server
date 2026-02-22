@@ -38,6 +38,8 @@ class PersistenceManager {
     // 2. 하드웨어 업그레이드 저장 (Write-Through: Redis + DB)
     void SaveHardwareGrowth(int64_t userId, int cpu, int ram, int network);
     void SaveUserCredits(int64_t userId, int64_t credits);
+    void SaveUserDia(int64_t userId, int64_t dia);
+    void SaveUserCreditsAndDia(int64_t userId, int64_t credits, int64_t dia);
     void SaveUserCreditsAndTime(int64_t userId, int64_t credits, int64_t lastCpsCalcTime);
     void SaveUserLevelExp(int64_t userId, int32_t level, int64_t exp);
 

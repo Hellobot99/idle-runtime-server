@@ -568,3 +568,24 @@ class EndingReqCommand : public ICommand {
    private:
     uint32_t sessionId_;
 };
+
+// CPS boost
+
+class CpsBoostListCommand : public ICommand {
+   public:
+    CpsBoostListCommand(uint32_t sessionId) : sessionId_(sessionId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+};
+
+class BuyCpsBoostCommand : public ICommand {
+   public:
+    BuyCpsBoostCommand(uint32_t sessionId, int32_t boostId) : sessionId_(sessionId), boostId_(boostId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t boostId_;
+};

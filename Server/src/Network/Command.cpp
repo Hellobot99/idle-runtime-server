@@ -221,3 +221,11 @@ void TutorialClearCommand::Execute(GameLogic& logic) {
 void EndingReqCommand::Execute(GameLogic& logic) {
     logic.ProcessEndingReq(sessionId_);
 }
+
+void CpsBoostListCommand::Execute(GameLogic& logic) {
+    logic.ProcessCpsBoostList(sessionId_);
+}
+
+void BuyCpsBoostCommand::Execute(GameLogic& logic) {
+    logic.ProcessBuyCpsBoost(sessionId_, boostId_);
+}

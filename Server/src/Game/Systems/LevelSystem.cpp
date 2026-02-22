@@ -57,8 +57,7 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
 
     // 리더보드 업데이트
     if (leaderboardManager_) {
-        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(),
-                                         user->GetLevel(), user->GetExp());
+        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetExp());
     }
 
     // 2. DB 저장 (비동기)
@@ -66,23 +65,23 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
 
     // 4. 클라이언트에 레벨업 알림 전송
     Protocol::S_Notice levelUpNotice;
-    levelUpNotice.set_notice_text("🎉 레벨업! Lv." + std::to_string(newLevel) + " 달성! (보상: " +
-                                   std::to_string(expData->rewardCredit) + " Credits)");
+    levelUpNotice.set_notice_text("레벨업! Lv." + std::to_string(newLevel) +
+                                  " 달성! (보상: " + std::to_string(expData->rewardCredit) + " Credits)");
     levelUpNotice.set_notice_type(1);  // 1 = LevelUp Notice
     user->Send(Protocol::PacketId::S_NOTICE, levelUpNotice);
 
     // 5. 언락 기능이 있다면 추가 알림
     if (!expData->unlockFeature.empty()) {
         Protocol::S_Notice unlockNotice;
-        unlockNotice.set_notice_text("🔓 새로운 기능 언락: " + expData->unlockFeature);
+        unlockNotice.set_notice_text("새로운 기능 언락: " + expData->unlockFeature);
         unlockNotice.set_notice_type(2);  // 2 = Feature Unlock
         user->Send(Protocol::PacketId::S_NOTICE, unlockNotice);
     }
 
     // [밸런스 로그] 레벨업 기록
     int32_t oldLevel = newLevel - 1;
-    LogManager::Instance().LogLevelUp(user->GetPlayerId(), oldLevel, newLevel, user->GetExp(),
-                                      expData->rewardCredit, 0,  // time_spent_seconds는 추후 구현 가능
+    LogManager::Instance().LogLevelUp(user->GetPlayerId(), oldLevel, newLevel, user->GetExp(), expData->rewardCredit,
+                                      0,  // time_spent_seconds는 추후 구현 가능
                                       user->CalculateCPS());
 
     // 6. 플레이어 정보 갱신 패킷 전송

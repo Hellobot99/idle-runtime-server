@@ -1087,3 +1087,18 @@ bool UserDAO::UpdateProfileIcon(sql::Connection* con, int64_t userId, int32_t ne
         return false;
     }
 }
+
+bool UserDAO::SaveUserDia(sql::Connection* con, int64_t userId, int64_t dia) {
+    try {
+        std::unique_ptr<sql::PreparedStatement> pstmt(con->prepareStatement("UPDATE users SET dia = ? WHERE id = ?"));
+        pstmt->setInt64(1, dia);
+        pstmt->setInt64(2, userId);
+
+        int updatedRows = pstmt->executeUpdate();
+
+        return updatedRows > 0;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] Updatedia Error: " << e.what() << std::endl;
+        return false;
+    }
+}

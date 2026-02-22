@@ -264,6 +264,16 @@ struct DailyDungeonData {
     int toolDropLegendary;  // 전설 드랍 확률
 };
 
+// CPS 부스트 구매 데이터
+struct CpsBoostData {
+    int32_t id;              // 고유 ID (8001~)
+    std::string label;       // 표시 이름 (예: "6시간")
+    int32_t hours;           // 기준 시간
+    int32_t diaCost;         // 다이아 소모량
+    int32_t bonusPercent;    // 보너스 % (실제 수령 = hours × (1 + bonusPercent/100))
+    std::string description; // 설명 텍스트
+};
+
 // 월드 이벤트 데이터
 struct WorldEventData {
     int32_t eventType;              // 이벤트 타입 (0, 1, 2, ...)

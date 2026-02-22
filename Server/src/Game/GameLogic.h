@@ -162,6 +162,10 @@ class GameLogic {
     void ProcessTutorialClear(uint32_t sessionId);
     void ProcessEndingReq(uint32_t sessionId);
 
+    // cps boost(다이아 -> 크레딧)
+    void ProcessCpsBoostList(uint32_t sessionId);
+    void ProcessBuyCpsBoost(uint32_t sessionId, int32_t boostId);
+
    private:
     ThreadSafeQueue<std::unique_ptr<ICommand>>& inputQueue_;
     std::atomic<bool> running_;
