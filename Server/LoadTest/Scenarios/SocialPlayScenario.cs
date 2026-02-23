@@ -33,40 +33,48 @@ class SocialPlayScenario : IScenario
 
         var rng = new Random(client.Index);
 
+        // ManualClick은 실제 클라이언트처럼 5초마다 누적 클릭을 한 번에 전송
+        int pendingClicks = 0;
+        var lastClickSent = DateTime.UtcNow;
+
         while (!ct.IsCancellationRequested)
         {
             int roll = rng.Next(100);
 
             try
             {
-                if (roll < 35)
+                // --- ManualClick: 5초마다 누적 클릭 전송 (실제 클라이언트 동작 모방) ---
+                pendingClicks += rng.Next(1, 6); // 매 루프마다 1~5클릭 누적
+                if ((DateTime.UtcNow - lastClickSent).TotalSeconds >= 5.0)
                 {
-                    // --- Chat (35%): 브로드캐스트 부하 ---
+                    int sendClicks = Math.Min(pendingClicks, 50); // 서버 최대치 50
+                    await client.SendAndWaitAsync(
+                        new C_ManualClick { ClickCount = sendClicks },
+                        VirtualClient.PKT_C_MANUAL_CLICK, VirtualClient.PKT_S_MANUAL_CLICK, "ManualClick");
+                    pendingClicks = 0;
+                    lastClickSent = DateTime.UtcNow;
+                }
+
+                if (roll < 45)
+                {
+                    // --- Chat (45%): 브로드캐스트 부하 ---
                     // S_CHAT은 방 broadcast라 응답 보장 안 됨 → fire-and-forget
                     var msg = ChatMessages[rng.Next(ChatMessages.Length)];
                     await client.SendFireAndForget(
                         new C_Chat { Message = msg, Type = ChatType.Normal },
                         VirtualClient.PKT_C_CHAT);
                 }
-                else if (roll < 60)
+                else if (roll < 70)
                 {
-                    // --- ManualClick (25%): 크레딧 계산 + DB 동시 쓰기 ---
-                    int clicks = rng.Next(5, 51);
-                    await client.SendAndWaitAsync(
-                        new C_ManualClick { ClickCount = clicks },
-                        VirtualClient.PKT_C_MANUAL_CLICK, VirtualClient.PKT_S_MANUAL_CLICK, "ManualClick");
-                }
-                else if (roll < 80)
-                {
-                    // --- UpgradeHardware (20%): DB 쓰기 경합 ---
+                    // --- UpgradeHardware (25%): DB 쓰기 경합 ---
                     int hwType = rng.Next(1, 4); // 1=CPU, 2=RAM, 3=Network
                     await client.SendAndWaitAsync(
                         new C_UpgradeHardware { HardwareType = hwType },
                         VirtualClient.PKT_C_UPGRADE_HARDWARE, VirtualClient.PKT_S_UPGRADE_HARDWARE, "Upgrade");
                 }
-                else if (roll < 90)
+                else if (roll < 85)
                 {
-                    // --- Leaderboard (10%): Redis 동시 읽기 ---
+                    // --- Leaderboard (15%): Redis 동시 읽기 ---
                     int lbType = rng.Next(0, 3); // 0=레벨, 1=크레딧, 2=악명
                     await client.SendAndWaitAsync(
                         new C_Leaderboard { Type = lbType },
@@ -74,7 +82,7 @@ class SocialPlayScenario : IScenario
                 }
                 else
                 {
-                    // --- CrewDonate (10%): 크루 DB 경합 ---
+                    // --- CrewDonate (15%): 크루 DB 경합 ---
                     // 크루 미가입 시 서버가 실패 응답 → 정상 처리, 경로 자체를 테스트
                     long amount = rng.Next(100, 10001);
                     await client.SendAndWaitAsync(
@@ -85,7 +93,6 @@ class SocialPlayScenario : IScenario
             catch (OperationCanceledException) { break; }
             catch { /* 개별 액션 실패는 무시하고 계속 */ }
 
-            // NormalPlay(200~800ms)보다 짧은 딜레이 → 더 높은 요청 밀도
             await Task.Delay(rng.Next(100, 401), ct);
         }
     }
