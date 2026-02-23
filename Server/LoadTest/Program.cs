@@ -48,6 +48,7 @@ class Program
         IScenario scenarioObj = scenario switch
         {
             "login-storm" => new LoginStormScenario(),
+            "social" => new SocialPlayScenario(),
             _ => new NormalPlayScenario()
         };
 

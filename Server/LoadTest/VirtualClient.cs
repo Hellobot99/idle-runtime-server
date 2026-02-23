@@ -28,6 +28,7 @@ sealed class VirtualClient : IDisposable
     public const ushort PKT_C_CLEAR_DAILY_DUNGEON = 106, PKT_S_CLEAR_DAILY_DUNGEON = 107;
     public const ushort PKT_C_WORLD_EVENT_INFO = 110, PKT_S_WORLD_EVENT_INFO = 111;
     public const ushort PKT_C_ACHIEVEMENT_LIST = 130, PKT_S_ACHIEVEMENT_LIST = 131;
+    public const ushort PKT_C_CREW_DONATE = 64, PKT_S_CREW_DONATE = 65;
 
     readonly string _host;
     readonly int _port;
