@@ -63,6 +63,9 @@ class User : public std::enable_shared_from_this<User> {
         return crewId_;
     }
 
+    void SetCrewBuffs(double cpsBonus, double creditBonus);
+    void ClearCrewBuffs();
+
     uint64_t GetCredits() const {
         return credits_;
     }
@@ -408,6 +411,8 @@ class User : public std::enable_shared_from_this<User> {
 
     int32_t roomId_ = 0;
     int32_t crewId_ = 0;
+    double crewCpsBonus_ = 0.0;      // 크루 레벨 기반 CPS 보너스 (예: 0.09 = +9%)
+    double crewCreditBonus_ = 0.0;   // 크루 레벨 기반 크레딧 보너스
 
     // 보유 스킬 목록
     std::set<int> skills_;

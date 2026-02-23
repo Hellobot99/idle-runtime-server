@@ -217,6 +217,13 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
     user->SetExp(data.exp);
     user->SetDia(data.dia);
     user->SetCrewId(data.crewId);
+    if (data.crewId != 0) {
+        auto crew = crewManager_->GetCrew(data.crewId);
+        if (crew) {
+            auto buffs = crew->CalculateBuffs();
+            user->SetCrewBuffs(buffs.cps_bonus(), buffs.credit_bonus());
+        }
+    }
 
     // CPS 계산 시각 초기화
     if (data.lastCpsCalcTime == 0) {
@@ -749,6 +756,8 @@ void GameLogic::ProcessJoinCrewAccept(uint32_t sessionId, uint64_t targetUid, bo
 
         if (targetUser) {
             targetUser->SetCrewId(crewId);
+            auto buffs = crew->CalculateBuffs();
+            targetUser->SetCrewBuffs(buffs.cps_bonus(), buffs.credit_bonus());
 
             Protocol::S_Notice notice;
             notice.set_notice_text("[크루] " + crew->GetName() + " 크루에 가입되었습니다!");
@@ -854,6 +863,7 @@ void GameLogic::ProcessKickCrewMember(uint32_t sessionId, uint64_t targetUid) {
     auto targetUser = userManager_->FindUser(targetUid);
     if (targetUser) {
         targetUser->SetCrewId(0);
+        targetUser->ClearCrewBuffs();
     }
     PersistenceManager::Instance().RemoveCrewMember(targetUid);
 
@@ -940,6 +950,7 @@ void GameLogic::ProcessLeaveCrew(uint32_t sessionId) {
     // 공통: 탈퇴 처리
     crew->RemoveMember(playerId);
     user->SetCrewId(0);
+    user->ClearCrewBuffs();
     PersistenceManager::Instance().RemoveCrewMember(playerId);
 
     Protocol::S_LeaveCrew res;
@@ -998,6 +1009,15 @@ void GameLogic::ProcessCrewDonate(uint32_t sessionId, int64_t amount) {
     user->Send(Protocol::PacketId::S_CREW_DONATE, res);
 
     if (levelUps > 0) {
+        // 온라인 멤버 크루 버프 갱신
+        auto buffs = crew->CalculateBuffs();
+        for (uint64_t memberId : crew->GetMemberIds()) {
+            auto member = userManager_->FindUser(memberId);
+            if (member) {
+                member->SetCrewBuffs(buffs.cps_bonus(), buffs.credit_bonus());
+            }
+        }
+
         Protocol::S_Chat notice;
         notice.set_nickname("SYSTEM");
         notice.set_message("[크루] " + user->GetNickname() + "님의 기부로 크루 레벨이 " +

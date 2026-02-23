@@ -175,13 +175,13 @@ User::ToolBonus User::CalculateToolBonus() const {
 
             // 하드웨어 레벨
             case ToolEffectType::HW_CPU_LEVEL_ADD:
-                bonus.hwCpuLevelAdd += static_cast<int>(val);
+                bonus.hwCpuLevelAdd += static_cast<int>(boostedVal);  // 수정 후 (시너지 적용)
                 break;
             case ToolEffectType::HW_RAM_LEVEL_ADD:
-                bonus.hwRamLevelAdd += static_cast<int>(val);
+                bonus.hwRamLevelAdd += static_cast<int>(boostedVal);  // 수정 후 (시너지 적용)
                 break;
             case ToolEffectType::HW_NET_LEVEL_ADD:
-                bonus.hwNetLevelAdd += static_cast<int>(val);
+                bonus.hwNetLevelAdd += static_cast<int>(boostedVal);  // 수정 후 (시너지 적용)
                 break;
 
             // 데미지
@@ -304,6 +304,18 @@ int64_t User::CalculateThreatLevel() const {
     return std::max<int64_t>(0, static_cast<int64_t>(hwScore * xpFactor * infamyMultiplier));
 }
 
+// ===== 크루 버프 =====
+
+void User::SetCrewBuffs(double cpsBonus, double creditBonus) {
+    crewCpsBonus_ = cpsBonus;
+    crewCreditBonus_ = creditBonus;
+}
+
+void User::ClearCrewBuffs() {
+    crewCpsBonus_ = 0.0;
+    crewCreditBonus_ = 0.0;
+}
+
 // ===== CPS 온디맨드 계산 =====
 
 // CPS 계산 (EconomySystem::CalculateIncomePerTick 로직과 동일)
@@ -402,6 +414,11 @@ double User::CalculateCPS() const {
 
         LogManager::Instance().LogBalanceWarning(playerId_, level_, "LOG_SCALING", originalMultiplier, totalMultiplier,
                                                  "Total multiplier exceeded cap, log scaling applied");
+    }
+
+    // 크루 버프 적용
+    if (crewCpsBonus_ > 0.0 || crewCreditBonus_ > 0.0) {
+        finalIncome *= (1.0 + crewCpsBonus_ + crewCreditBonus_);
     }
 
     // 주의: 월드 이벤트 배율은 서버에서만 적용 가능 (클라는 모름)

@@ -37,14 +37,6 @@ void AchievementSystem::OnEvent(std::shared_ptr<User> user, const std::string& e
             int64_t newDia = user->GetDia() + ach->rewardValue;
             user->SetDia(newDia);
             PersistenceManager::Instance().SaveUserDia(user->GetPlayerId(), newDia);
-
-            // 즉시 클라이언트에 재화 동기화 (CPS가 0이면 S_UPDATE_GOODS가 안 와서 dia 반영 안 됨)
-            Protocol::S_UpdateGoods syncPkt;
-            syncPkt.set_current_credits(user->GetCredits());
-            syncPkt.set_current_dia(newDia);
-            syncPkt.set_current_exp(user->GetExp());
-            syncPkt.set_current_level(user->GetLevel());
-            user->Send(Protocol::PacketId::S_UPDATE_GOODS, syncPkt);
         } else if (ach->rewardType == "TITLE") {
             std::string titleKey = "TITLE_" + std::to_string(ach->rewardValue);
             user->SetCounter(titleKey, 1);
@@ -62,6 +54,17 @@ void AchievementSystem::OnEvent(std::shared_ptr<User> user, const std::string& e
         noti.set_reward_type(ach->rewardType);
         noti.set_reward_value(ach->rewardValue);
         user->Send(Protocol::PacketId::S_ACHIEVEMENT_COMPLETE, noti);
+
+        // GEM 보상: S_ACHIEVEMENT_COMPLETE 이후에 동기화 (클라이언트가 알림에서 dia를 직접 더하므로
+        // S_UPDATE_GOODS를 나중에 보내야 올바른 값으로 덮어써짐)
+        if (ach->rewardType == "GEM") {
+            Protocol::S_UpdateGoods syncPkt;
+            syncPkt.set_current_credits(user->GetCredits());
+            syncPkt.set_current_dia(user->GetDia());
+            syncPkt.set_current_exp(user->GetExp());
+            syncPkt.set_current_level(user->GetLevel());
+            user->Send(Protocol::PacketId::S_UPDATE_GOODS, syncPkt);
+        }
 
         // 업적 달성 시 ON_ACHIEVEMENT_COMPLETE 트리거 (재귀 호출)
         if (eventTrigger != "ON_ACHIEVEMENT_COMPLETE") {
