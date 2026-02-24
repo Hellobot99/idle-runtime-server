@@ -163,6 +163,8 @@ enum PacketId {
   S_TUTORIAL_CLEAR = 181;
   C_ENDING_REQ     = 182;
   S_ENDING         = 183;
+  C_DIALOG_CLEAR   = 184;
+  S_DIALOG_CLEAR   = 185;
 
   // CPS 부스트 (다이아 → 크레딧)
   C_CPS_BOOST_LIST = 190;
@@ -243,6 +245,12 @@ message S_PlayerInfo {
   int64 infamy_points = 17;              // 악명 포인트
   repeated int32 skills = 18;            // 보유 악명 스킬 ID 목록
   int32 icon_id = 19;
+  repeated DialogUnlockFlags dialog_unlock_flag = 20;        // 미해금 false, 해금 true
+}
+
+message DialogUnlockFlags {
+  int32 dialog_id = 1;
+  bool unlocked = 2;
 }
 
 message S_UpdateGoods {
@@ -845,6 +853,10 @@ message S_TutorialClear { bool success = 1; }
 // 엔딩
 message C_EndingReq {}
 message S_Ending { bool success = 1; string message = 2; }
+
+// 기타 스토리
+message C_DialogClear { int32 dialog_id = 1; }
+message S_DialogClear { bool success = 1; }
 
 // ==========================================
 // CPS 부스트 (다이아 → 크레딧)

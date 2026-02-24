@@ -48,7 +48,7 @@ struct TableStruct_Protocol_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxillaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[115]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[118]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -122,6 +122,9 @@ extern C_CrewRankingDefaultTypeInternal _C_CrewRanking_default_instance_;
 class C_DailyDungeonInfo;
 class C_DailyDungeonInfoDefaultTypeInternal;
 extern C_DailyDungeonInfoDefaultTypeInternal _C_DailyDungeonInfo_default_instance_;
+class C_DialogClear;
+class C_DialogClearDefaultTypeInternal;
+extern C_DialogClearDefaultTypeInternal _C_DialogClear_default_instance_;
 class C_EndingReq;
 class C_EndingReqDefaultTypeInternal;
 extern C_EndingReqDefaultTypeInternal _C_EndingReq_default_instance_;
@@ -221,6 +224,9 @@ extern CrewPendingInfoDefaultTypeInternal _CrewPendingInfo_default_instance_;
 class CrewRankInfo;
 class CrewRankInfoDefaultTypeInternal;
 extern CrewRankInfoDefaultTypeInternal _CrewRankInfo_default_instance_;
+class DialogUnlockFlags;
+class DialogUnlockFlagsDefaultTypeInternal;
+extern DialogUnlockFlagsDefaultTypeInternal _DialogUnlockFlags_default_instance_;
 class LeaderboardEntry;
 class LeaderboardEntryDefaultTypeInternal;
 extern LeaderboardEntryDefaultTypeInternal _LeaderboardEntry_default_instance_;
@@ -293,6 +299,9 @@ extern S_DailyDungeonInfoDefaultTypeInternal _S_DailyDungeonInfo_default_instanc
 class S_DespawnUser;
 class S_DespawnUserDefaultTypeInternal;
 extern S_DespawnUserDefaultTypeInternal _S_DespawnUser_default_instance_;
+class S_DialogClear;
+class S_DialogClearDefaultTypeInternal;
+extern S_DialogClearDefaultTypeInternal _S_DialogClear_default_instance_;
 class S_Ending;
 class S_EndingDefaultTypeInternal;
 extern S_EndingDefaultTypeInternal _S_Ending_default_instance_;
@@ -425,6 +434,7 @@ template<> ::Protocol::C_CrewMemberList* Arena::CreateMaybeMessage<::Protocol::C
 template<> ::Protocol::C_CrewPendingList* Arena::CreateMaybeMessage<::Protocol::C_CrewPendingList>(Arena*);
 template<> ::Protocol::C_CrewRanking* Arena::CreateMaybeMessage<::Protocol::C_CrewRanking>(Arena*);
 template<> ::Protocol::C_DailyDungeonInfo* Arena::CreateMaybeMessage<::Protocol::C_DailyDungeonInfo>(Arena*);
+template<> ::Protocol::C_DialogClear* Arena::CreateMaybeMessage<::Protocol::C_DialogClear>(Arena*);
 template<> ::Protocol::C_EndingReq* Arena::CreateMaybeMessage<::Protocol::C_EndingReq>(Arena*);
 template<> ::Protocol::C_EnterDailyDungeon* Arena::CreateMaybeMessage<::Protocol::C_EnterDailyDungeon>(Arena*);
 template<> ::Protocol::C_EnterGame* Arena::CreateMaybeMessage<::Protocol::C_EnterGame>(Arena*);
@@ -458,6 +468,7 @@ template<> ::Protocol::CrewInfo* Arena::CreateMaybeMessage<::Protocol::CrewInfo>
 template<> ::Protocol::CrewMemberInfo* Arena::CreateMaybeMessage<::Protocol::CrewMemberInfo>(Arena*);
 template<> ::Protocol::CrewPendingInfo* Arena::CreateMaybeMessage<::Protocol::CrewPendingInfo>(Arena*);
 template<> ::Protocol::CrewRankInfo* Arena::CreateMaybeMessage<::Protocol::CrewRankInfo>(Arena*);
+template<> ::Protocol::DialogUnlockFlags* Arena::CreateMaybeMessage<::Protocol::DialogUnlockFlags>(Arena*);
 template<> ::Protocol::LeaderboardEntry* Arena::CreateMaybeMessage<::Protocol::LeaderboardEntry>(Arena*);
 template<> ::Protocol::RoomInfo* Arena::CreateMaybeMessage<::Protocol::RoomInfo>(Arena*);
 template<> ::Protocol::S_AchievementComplete* Arena::CreateMaybeMessage<::Protocol::S_AchievementComplete>(Arena*);
@@ -482,6 +493,7 @@ template<> ::Protocol::S_CrewPendingList* Arena::CreateMaybeMessage<::Protocol::
 template<> ::Protocol::S_CrewRanking* Arena::CreateMaybeMessage<::Protocol::S_CrewRanking>(Arena*);
 template<> ::Protocol::S_DailyDungeonInfo* Arena::CreateMaybeMessage<::Protocol::S_DailyDungeonInfo>(Arena*);
 template<> ::Protocol::S_DespawnUser* Arena::CreateMaybeMessage<::Protocol::S_DespawnUser>(Arena*);
+template<> ::Protocol::S_DialogClear* Arena::CreateMaybeMessage<::Protocol::S_DialogClear>(Arena*);
 template<> ::Protocol::S_Ending* Arena::CreateMaybeMessage<::Protocol::S_Ending>(Arena*);
 template<> ::Protocol::S_EnterDailyDungeon* Arena::CreateMaybeMessage<::Protocol::S_EnterDailyDungeon>(Arena*);
 template<> ::Protocol::S_EnterMegaCorp* Arena::CreateMaybeMessage<::Protocol::S_EnterMegaCorp>(Arena*);
@@ -622,6 +634,8 @@ enum PacketId : int {
   S_TUTORIAL_CLEAR = 181,
   C_ENDING_REQ = 182,
   S_ENDING = 183,
+  C_DIALOG_CLEAR = 184,
+  S_DIALOG_CLEAR = 185,
   C_CPS_BOOST_LIST = 190,
   S_CPS_BOOST_LIST = 191,
   C_BUY_CPS_BOOST = 192,
@@ -1712,6 +1726,7 @@ class S_PlayerInfo PROTOBUF_FINAL :
     kOwnedToolsFieldNumber = 13,
     kEquippedToolsFieldNumber = 14,
     kSkillsFieldNumber = 18,
+    kDialogUnlockFlagFieldNumber = 20,
     kNicknameFieldNumber = 2,
     kCrewNameFieldNumber = 11,
     kPlayerUidFieldNumber = 1,
@@ -1794,6 +1809,24 @@ class S_PlayerInfo PROTOBUF_FINAL :
       skills() const;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
       mutable_skills();
+
+  // repeated .Protocol.DialogUnlockFlags dialog_unlock_flag = 20;
+  int dialog_unlock_flag_size() const;
+  private:
+  int _internal_dialog_unlock_flag_size() const;
+  public:
+  void clear_dialog_unlock_flag();
+  ::Protocol::DialogUnlockFlags* mutable_dialog_unlock_flag(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::DialogUnlockFlags >*
+      mutable_dialog_unlock_flag();
+  private:
+  const ::Protocol::DialogUnlockFlags& _internal_dialog_unlock_flag(int index) const;
+  ::Protocol::DialogUnlockFlags* _internal_add_dialog_unlock_flag();
+  public:
+  const ::Protocol::DialogUnlockFlags& dialog_unlock_flag(int index) const;
+  ::Protocol::DialogUnlockFlags* add_dialog_unlock_flag();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::DialogUnlockFlags >&
+      dialog_unlock_flag() const;
 
   // string nickname = 2;
   void clear_nickname();
@@ -1984,6 +2017,7 @@ class S_PlayerInfo PROTOBUF_FINAL :
   mutable std::atomic<int> _equipped_tools_cached_byte_size_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 > skills_;
   mutable std::atomic<int> _skills_cached_byte_size_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::DialogUnlockFlags > dialog_unlock_flag_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr crew_name_;
   ::PROTOBUF_NAMESPACE_ID::uint64 player_uid_;
@@ -2000,6 +2034,154 @@ class S_PlayerInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::int64 infamy_points_;
   ::PROTOBUF_NAMESPACE_ID::int32 infamy_level_;
   ::PROTOBUF_NAMESPACE_ID::int32 icon_id_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class DialogUnlockFlags PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.DialogUnlockFlags) */ {
+ public:
+  inline DialogUnlockFlags() : DialogUnlockFlags(nullptr) {};
+  virtual ~DialogUnlockFlags();
+
+  DialogUnlockFlags(const DialogUnlockFlags& from);
+  DialogUnlockFlags(DialogUnlockFlags&& from) noexcept
+    : DialogUnlockFlags() {
+    *this = ::std::move(from);
+  }
+
+  inline DialogUnlockFlags& operator=(const DialogUnlockFlags& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline DialogUnlockFlags& operator=(DialogUnlockFlags&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const DialogUnlockFlags& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const DialogUnlockFlags* internal_default_instance() {
+    return reinterpret_cast<const DialogUnlockFlags*>(
+               &_DialogUnlockFlags_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    6;
+
+  friend void swap(DialogUnlockFlags& a, DialogUnlockFlags& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(DialogUnlockFlags* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(DialogUnlockFlags* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline DialogUnlockFlags* New() const final {
+    return CreateMaybeMessage<DialogUnlockFlags>(nullptr);
+  }
+
+  DialogUnlockFlags* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<DialogUnlockFlags>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const DialogUnlockFlags& from);
+  void MergeFrom(const DialogUnlockFlags& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(DialogUnlockFlags* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.DialogUnlockFlags";
+  }
+  protected:
+  explicit DialogUnlockFlags(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kDialogIdFieldNumber = 1,
+    kUnlockedFieldNumber = 2,
+  };
+  // int32 dialog_id = 1;
+  void clear_dialog_id();
+  ::PROTOBUF_NAMESPACE_ID::int32 dialog_id() const;
+  void set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_dialog_id() const;
+  void _internal_set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // bool unlocked = 2;
+  void clear_unlocked();
+  bool unlocked() const;
+  void set_unlocked(bool value);
+  private:
+  bool _internal_unlocked() const;
+  void _internal_set_unlocked(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.DialogUnlockFlags)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::int32 dialog_id_;
+  bool unlocked_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -2047,7 +2229,7 @@ class S_UpdateGoods PROTOBUF_FINAL :
                &_S_UpdateGoods_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(S_UpdateGoods& a, S_UpdateGoods& b) {
     a.Swap(&b);
@@ -2217,7 +2399,7 @@ class C_Chat PROTOBUF_FINAL :
                &_C_Chat_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(C_Chat& a, C_Chat& b) {
     a.Swap(&b);
@@ -2392,7 +2574,7 @@ class S_Chat PROTOBUF_FINAL :
                &_S_Chat_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(S_Chat& a, S_Chat& b) {
     a.Swap(&b);
@@ -2605,7 +2787,7 @@ class C_Whisper PROTOBUF_FINAL :
                &_C_Whisper_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(C_Whisper& a, C_Whisper& b) {
     a.Swap(&b);
@@ -2785,7 +2967,7 @@ class S_Whisper PROTOBUF_FINAL :
                &_S_Whisper_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(S_Whisper& a, S_Whisper& b) {
     a.Swap(&b);
@@ -2987,7 +3169,7 @@ class S_Notice PROTOBUF_FINAL :
                &_S_Notice_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(S_Notice& a, S_Notice& b) {
     a.Swap(&b);
@@ -3151,7 +3333,7 @@ class C_UpgradeHardware PROTOBUF_FINAL :
                &_C_UpgradeHardware_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(C_UpgradeHardware& a, C_UpgradeHardware& b) {
     a.Swap(&b);
@@ -3288,7 +3470,7 @@ class S_UpgradeHardware PROTOBUF_FINAL :
                &_S_UpgradeHardware_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(S_UpgradeHardware& a, S_UpgradeHardware& b) {
     a.Swap(&b);
@@ -3485,7 +3667,7 @@ class C_CreateRoom PROTOBUF_FINAL :
                &_C_CreateRoom_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(C_CreateRoom& a, C_CreateRoom& b) {
     a.Swap(&b);
@@ -3676,7 +3858,7 @@ class S_CreateRoom PROTOBUF_FINAL :
                &_S_CreateRoom_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(S_CreateRoom& a, S_CreateRoom& b) {
     a.Swap(&b);
@@ -3851,7 +4033,7 @@ class C_EnterRoom PROTOBUF_FINAL :
                &_C_EnterRoom_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(C_EnterRoom& a, C_EnterRoom& b) {
     a.Swap(&b);
@@ -4015,7 +4197,7 @@ class S_EnterRoom PROTOBUF_FINAL :
                &_S_EnterRoom_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(S_EnterRoom& a, S_EnterRoom& b) {
     a.Swap(&b);
@@ -4190,7 +4372,7 @@ class C_LeaveRoom PROTOBUF_FINAL :
                &_C_LeaveRoom_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(C_LeaveRoom& a, C_LeaveRoom& b) {
     a.Swap(&b);
@@ -4314,7 +4496,7 @@ class S_LeaveRoom PROTOBUF_FINAL :
                &_S_LeaveRoom_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(S_LeaveRoom& a, S_LeaveRoom& b) {
     a.Swap(&b);
@@ -4462,7 +4644,7 @@ class C_RoomList PROTOBUF_FINAL :
                &_C_RoomList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(C_RoomList& a, C_RoomList& b) {
     a.Swap(&b);
@@ -4586,7 +4768,7 @@ class RoomInfo PROTOBUF_FINAL :
                &_RoomInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(RoomInfo& a, RoomInfo& b) {
     a.Swap(&b);
@@ -4783,7 +4965,7 @@ class S_RoomList PROTOBUF_FINAL :
                &_S_RoomList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(S_RoomList& a, S_RoomList& b) {
     a.Swap(&b);
@@ -4929,7 +5111,7 @@ class S_SpawnUser PROTOBUF_FINAL :
                &_S_SpawnUser_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(S_SpawnUser& a, S_SpawnUser& b) {
     a.Swap(&b);
@@ -5115,7 +5297,7 @@ class S_DespawnUser PROTOBUF_FINAL :
                &_S_DespawnUser_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(S_DespawnUser& a, S_DespawnUser& b) {
     a.Swap(&b);
@@ -5252,7 +5434,7 @@ class CrewInfo PROTOBUF_FINAL :
                &_CrewInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(CrewInfo& a, CrewInfo& b) {
     a.Swap(&b);
@@ -5492,7 +5674,7 @@ class CrewMemberInfo PROTOBUF_FINAL :
                &_CrewMemberInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(CrewMemberInfo& a, CrewMemberInfo& b) {
     a.Swap(&b);
@@ -5700,7 +5882,7 @@ class C_CreateCrew PROTOBUF_FINAL :
                &_C_CreateCrew_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(C_CreateCrew& a, C_CreateCrew& b) {
     a.Swap(&b);
@@ -5880,7 +6062,7 @@ class S_CreateCrew PROTOBUF_FINAL :
                &_S_CreateCrew_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(S_CreateCrew& a, S_CreateCrew& b) {
     a.Swap(&b);
@@ -6082,7 +6264,7 @@ class C_CrewList PROTOBUF_FINAL :
                &_C_CrewList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(C_CrewList& a, C_CrewList& b) {
     a.Swap(&b);
@@ -6235,7 +6417,7 @@ class S_CrewList PROTOBUF_FINAL :
                &_S_CrewList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(S_CrewList& a, S_CrewList& b) {
     a.Swap(&b);
@@ -6381,7 +6563,7 @@ class C_JoinCrewReq PROTOBUF_FINAL :
                &_C_JoinCrewReq_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(C_JoinCrewReq& a, C_JoinCrewReq& b) {
     a.Swap(&b);
@@ -6518,7 +6700,7 @@ class S_JoinCrewReq PROTOBUF_FINAL :
                &_S_JoinCrewReq_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(S_JoinCrewReq& a, S_JoinCrewReq& b) {
     a.Swap(&b);
@@ -6682,7 +6864,7 @@ class C_JoinCrewAccept PROTOBUF_FINAL :
                &_C_JoinCrewAccept_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(C_JoinCrewAccept& a, C_JoinCrewAccept& b) {
     a.Swap(&b);
@@ -6830,7 +7012,7 @@ class S_JoinCrewAccept PROTOBUF_FINAL :
                &_S_JoinCrewAccept_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(S_JoinCrewAccept& a, S_JoinCrewAccept& b) {
     a.Swap(&b);
@@ -7016,7 +7198,7 @@ class C_CrewMemberList PROTOBUF_FINAL :
                &_C_CrewMemberList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(C_CrewMemberList& a, C_CrewMemberList& b) {
     a.Swap(&b);
@@ -7140,7 +7322,7 @@ class S_CrewMemberList PROTOBUF_FINAL :
                &_S_CrewMemberList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(S_CrewMemberList& a, S_CrewMemberList& b) {
     a.Swap(&b);
@@ -7297,7 +7479,7 @@ class C_KickCrewMember PROTOBUF_FINAL :
                &_C_KickCrewMember_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(C_KickCrewMember& a, C_KickCrewMember& b) {
     a.Swap(&b);
@@ -7434,7 +7616,7 @@ class S_KickCrewMember PROTOBUF_FINAL :
                &_S_KickCrewMember_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(S_KickCrewMember& a, S_KickCrewMember& b) {
     a.Swap(&b);
@@ -7609,7 +7791,7 @@ class C_LeaveCrew PROTOBUF_FINAL :
                &_C_LeaveCrew_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(C_LeaveCrew& a, C_LeaveCrew& b) {
     a.Swap(&b);
@@ -7733,7 +7915,7 @@ class S_LeaveCrew PROTOBUF_FINAL :
                &_S_LeaveCrew_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    41;
 
   friend void swap(S_LeaveCrew& a, S_LeaveCrew& b) {
     a.Swap(&b);
@@ -7897,7 +8079,7 @@ class C_CrewChat PROTOBUF_FINAL :
                &_C_CrewChat_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    42;
 
   friend void swap(C_CrewChat& a, C_CrewChat& b) {
     a.Swap(&b);
@@ -8050,7 +8232,7 @@ class CrewPendingInfo PROTOBUF_FINAL :
                &_CrewPendingInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    43;
 
   friend void swap(CrewPendingInfo& a, CrewPendingInfo& b) {
     a.Swap(&b);
@@ -8236,7 +8418,7 @@ class C_CrewPendingList PROTOBUF_FINAL :
                &_C_CrewPendingList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    44;
 
   friend void swap(C_CrewPendingList& a, C_CrewPendingList& b) {
     a.Swap(&b);
@@ -8360,7 +8542,7 @@ class S_CrewPendingList PROTOBUF_FINAL :
                &_S_CrewPendingList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    45;
 
   friend void swap(S_CrewPendingList& a, S_CrewPendingList& b) {
     a.Swap(&b);
@@ -8506,7 +8688,7 @@ class C_CrewDonate PROTOBUF_FINAL :
                &_C_CrewDonate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    46;
 
   friend void swap(C_CrewDonate& a, C_CrewDonate& b) {
     a.Swap(&b);
@@ -8643,7 +8825,7 @@ class S_CrewDonate PROTOBUF_FINAL :
                &_S_CrewDonate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    47;
 
   friend void swap(S_CrewDonate& a, S_CrewDonate& b) {
     a.Swap(&b);
@@ -8840,7 +9022,7 @@ class C_CrewInfo PROTOBUF_FINAL :
                &_C_CrewInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    48;
 
   friend void swap(C_CrewInfo& a, C_CrewInfo& b) {
     a.Swap(&b);
@@ -8964,7 +9146,7 @@ class S_CrewInfo PROTOBUF_FINAL :
                &_S_CrewInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    49;
 
   friend void swap(S_CrewInfo& a, S_CrewInfo& b) {
     a.Swap(&b);
@@ -9268,7 +9450,7 @@ class CrewBuffInfo PROTOBUF_FINAL :
                &_CrewBuffInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    50;
 
   friend void swap(CrewBuffInfo& a, CrewBuffInfo& b) {
     a.Swap(&b);
@@ -9438,7 +9620,7 @@ class C_CrewRanking PROTOBUF_FINAL :
                &_C_CrewRanking_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    51;
 
   friend void swap(C_CrewRanking& a, C_CrewRanking& b) {
     a.Swap(&b);
@@ -9562,7 +9744,7 @@ class S_CrewRanking PROTOBUF_FINAL :
                &_S_CrewRanking_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    52;
 
   friend void swap(S_CrewRanking& a, S_CrewRanking& b) {
     a.Swap(&b);
@@ -9708,7 +9890,7 @@ class CrewRankInfo PROTOBUF_FINAL :
                &_CrewRankInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    53;
 
   friend void swap(CrewRankInfo& a, CrewRankInfo& b) {
     a.Swap(&b);
@@ -9916,7 +10098,7 @@ class C_UpdateCrewNotice PROTOBUF_FINAL :
                &_C_UpdateCrewNotice_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    54;
 
   friend void swap(C_UpdateCrewNotice& a, C_UpdateCrewNotice& b) {
     a.Swap(&b);
@@ -10069,7 +10251,7 @@ class S_UpdateCrewNotice PROTOBUF_FINAL :
                &_S_UpdateCrewNotice_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    55;
 
   friend void swap(S_UpdateCrewNotice& a, S_UpdateCrewNotice& b) {
     a.Swap(&b);
@@ -10233,7 +10415,7 @@ class C_ChangeCrewRole PROTOBUF_FINAL :
                &_C_ChangeCrewRole_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    56;
 
   friend void swap(C_ChangeCrewRole& a, C_ChangeCrewRole& b) {
     a.Swap(&b);
@@ -10381,7 +10563,7 @@ class S_ChangeCrewRole PROTOBUF_FINAL :
                &_S_ChangeCrewRole_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    57;
 
   friend void swap(S_ChangeCrewRole& a, S_ChangeCrewRole& b) {
     a.Swap(&b);
@@ -10545,7 +10727,7 @@ class C_EnterMegaCorp PROTOBUF_FINAL :
                &_C_EnterMegaCorp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    58;
 
   friend void swap(C_EnterMegaCorp& a, C_EnterMegaCorp& b) {
     a.Swap(&b);
@@ -10682,7 +10864,7 @@ class S_EnterMegaCorp PROTOBUF_FINAL :
                &_S_EnterMegaCorp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(S_EnterMegaCorp& a, S_EnterMegaCorp& b) {
     a.Swap(&b);
@@ -10906,7 +11088,7 @@ class C_ClearMegaCorp PROTOBUF_FINAL :
                &_C_ClearMegaCorp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(C_ClearMegaCorp& a, C_ClearMegaCorp& b) {
     a.Swap(&b);
@@ -11054,7 +11236,7 @@ class S_ClearMegaCorp PROTOBUF_FINAL :
                &_S_ClearMegaCorp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    61;
 
   friend void swap(S_ClearMegaCorp& a, S_ClearMegaCorp& b) {
     a.Swap(&b);
@@ -11273,7 +11455,7 @@ class C_MegaCorpInfo PROTOBUF_FINAL :
                &_C_MegaCorpInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    62;
 
   friend void swap(C_MegaCorpInfo& a, C_MegaCorpInfo& b) {
     a.Swap(&b);
@@ -11397,7 +11579,7 @@ class S_MegaCorpInfo PROTOBUF_FINAL :
                &_S_MegaCorpInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    63;
 
   friend void swap(S_MegaCorpInfo& a, S_MegaCorpInfo& b) {
     a.Swap(&b);
@@ -11556,7 +11738,7 @@ class C_FailMegaCorp PROTOBUF_FINAL :
                &_C_FailMegaCorp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    64;
 
   friend void swap(C_FailMegaCorp& a, C_FailMegaCorp& b) {
     a.Swap(&b);
@@ -11693,7 +11875,7 @@ class S_FailMegaCorp PROTOBUF_FINAL :
                &_S_FailMegaCorp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    65;
 
   friend void swap(S_FailMegaCorp& a, S_FailMegaCorp& b) {
     a.Swap(&b);
@@ -11857,7 +12039,7 @@ class C_Format PROTOBUF_FINAL :
                &_C_Format_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    66;
 
   friend void swap(C_Format& a, C_Format& b) {
     a.Swap(&b);
@@ -11981,7 +12163,7 @@ class S_Format PROTOBUF_FINAL :
                &_S_Format_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    67;
 
   friend void swap(S_Format& a, S_Format& b) {
     a.Swap(&b);
@@ -12178,7 +12360,7 @@ class C_BuySkill PROTOBUF_FINAL :
                &_C_BuySkill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    68;
 
   friend void swap(C_BuySkill& a, C_BuySkill& b) {
     a.Swap(&b);
@@ -12315,7 +12497,7 @@ class S_BuySkill PROTOBUF_FINAL :
                &_S_BuySkill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    69;
 
   friend void swap(S_BuySkill& a, S_BuySkill& b) {
     a.Swap(&b);
@@ -12501,7 +12683,7 @@ class C_Ping PROTOBUF_FINAL :
                &_C_Ping_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    70;
 
   friend void swap(C_Ping& a, C_Ping& b) {
     a.Swap(&b);
@@ -12638,7 +12820,7 @@ class S_Pong PROTOBUF_FINAL :
                &_S_Pong_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    71;
 
   friend void swap(S_Pong& a, S_Pong& b) {
     a.Swap(&b);
@@ -12775,7 +12957,7 @@ class S_Error PROTOBUF_FINAL :
                &_S_Error_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    72;
 
   friend void swap(S_Error& a, S_Error& b) {
     a.Swap(&b);
@@ -12939,7 +13121,7 @@ class ToolInfo PROTOBUF_FINAL :
                &_ToolInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    73;
 
   friend void swap(ToolInfo& a, ToolInfo& b) {
     a.Swap(&b);
@@ -13087,7 +13269,7 @@ class C_ToolList PROTOBUF_FINAL :
                &_C_ToolList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    74;
 
   friend void swap(C_ToolList& a, C_ToolList& b) {
     a.Swap(&b);
@@ -13211,7 +13393,7 @@ class S_ToolList PROTOBUF_FINAL :
                &_S_ToolList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    75;
 
   friend void swap(S_ToolList& a, S_ToolList& b) {
     a.Swap(&b);
@@ -13393,7 +13575,7 @@ class C_BuyTool PROTOBUF_FINAL :
                &_C_BuyTool_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    76;
 
   friend void swap(C_BuyTool& a, C_BuyTool& b) {
     a.Swap(&b);
@@ -13530,7 +13712,7 @@ class S_BuyTool PROTOBUF_FINAL :
                &_S_BuyTool_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    77;
 
   friend void swap(S_BuyTool& a, S_BuyTool& b) {
     a.Swap(&b);
@@ -13716,7 +13898,7 @@ class C_EquipTool PROTOBUF_FINAL :
                &_C_EquipTool_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    78;
 
   friend void swap(C_EquipTool& a, C_EquipTool& b) {
     a.Swap(&b);
@@ -13853,7 +14035,7 @@ class S_EquipTool PROTOBUF_FINAL :
                &_S_EquipTool_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    78;
+    79;
 
   friend void swap(S_EquipTool& a, S_EquipTool& b) {
     a.Swap(&b);
@@ -14053,7 +14235,7 @@ class C_UnequipTool PROTOBUF_FINAL :
                &_C_UnequipTool_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    79;
+    80;
 
   friend void swap(C_UnequipTool& a, C_UnequipTool& b) {
     a.Swap(&b);
@@ -14190,7 +14372,7 @@ class S_UnequipTool PROTOBUF_FINAL :
                &_S_UnequipTool_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    80;
+    81;
 
   friend void swap(S_UnequipTool& a, S_UnequipTool& b) {
     a.Swap(&b);
@@ -14390,7 +14572,7 @@ class C_DailyDungeonInfo PROTOBUF_FINAL :
                &_C_DailyDungeonInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    81;
+    82;
 
   friend void swap(C_DailyDungeonInfo& a, C_DailyDungeonInfo& b) {
     a.Swap(&b);
@@ -14514,7 +14696,7 @@ class S_DailyDungeonInfo PROTOBUF_FINAL :
                &_S_DailyDungeonInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    82;
+    83;
 
   friend void swap(S_DailyDungeonInfo& a, S_DailyDungeonInfo& b) {
     a.Swap(&b);
@@ -14673,7 +14855,7 @@ class C_EnterDailyDungeon PROTOBUF_FINAL :
                &_C_EnterDailyDungeon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    83;
+    84;
 
   friend void swap(C_EnterDailyDungeon& a, C_EnterDailyDungeon& b) {
     a.Swap(&b);
@@ -14821,7 +15003,7 @@ class S_EnterDailyDungeon PROTOBUF_FINAL :
                &_S_EnterDailyDungeon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    84;
+    85;
 
   friend void swap(S_EnterDailyDungeon& a, S_EnterDailyDungeon& b) {
     a.Swap(&b);
@@ -15007,7 +15189,7 @@ class C_ClearDailyDungeon PROTOBUF_FINAL :
                &_C_ClearDailyDungeon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    85;
+    86;
 
   friend void swap(C_ClearDailyDungeon& a, C_ClearDailyDungeon& b) {
     a.Swap(&b);
@@ -15155,7 +15337,7 @@ class S_ClearDailyDungeon PROTOBUF_FINAL :
                &_S_ClearDailyDungeon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    86;
+    87;
 
   friend void swap(S_ClearDailyDungeon& a, S_ClearDailyDungeon& b) {
     a.Swap(&b);
@@ -15388,7 +15570,7 @@ class WorldEventData PROTOBUF_FINAL :
                &_WorldEventData_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    87;
+    88;
 
   friend void swap(WorldEventData& a, WorldEventData& b) {
     a.Swap(&b);
@@ -15623,7 +15805,7 @@ class C_WorldEventInfo PROTOBUF_FINAL :
                &_C_WorldEventInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    88;
+    89;
 
   friend void swap(C_WorldEventInfo& a, C_WorldEventInfo& b) {
     a.Swap(&b);
@@ -15747,7 +15929,7 @@ class S_WorldEventInfo PROTOBUF_FINAL :
                &_S_WorldEventInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    89;
+    90;
 
   friend void swap(S_WorldEventInfo& a, S_WorldEventInfo& b) {
     a.Swap(&b);
@@ -15893,7 +16075,7 @@ class S_WorldEventStart PROTOBUF_FINAL :
                &_S_WorldEventStart_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    90;
+    91;
 
   friend void swap(S_WorldEventStart& a, S_WorldEventStart& b) {
     a.Swap(&b);
@@ -16066,7 +16248,7 @@ class S_WorldEventEnd PROTOBUF_FINAL :
                &_S_WorldEventEnd_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    91;
+    92;
 
   friend void swap(S_WorldEventEnd& a, S_WorldEventEnd& b) {
     a.Swap(&b);
@@ -16230,7 +16412,7 @@ class AchievementInfo PROTOBUF_FINAL :
                &_AchievementInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    92;
+    93;
 
   friend void swap(AchievementInfo& a, AchievementInfo& b) {
     a.Swap(&b);
@@ -16492,7 +16674,7 @@ class C_AchievementList PROTOBUF_FINAL :
                &_C_AchievementList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    93;
+    94;
 
   friend void swap(C_AchievementList& a, C_AchievementList& b) {
     a.Swap(&b);
@@ -16616,7 +16798,7 @@ class S_AchievementList PROTOBUF_FINAL :
                &_S_AchievementList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    94;
+    95;
 
   friend void swap(S_AchievementList& a, S_AchievementList& b) {
     a.Swap(&b);
@@ -16762,7 +16944,7 @@ class S_AchievementComplete PROTOBUF_FINAL :
                &_S_AchievementComplete_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    95;
+    96;
 
   friend void swap(S_AchievementComplete& a, S_AchievementComplete& b) {
     a.Swap(&b);
@@ -16991,7 +17173,7 @@ class C_ChangeNickname PROTOBUF_FINAL :
                &_C_ChangeNickname_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    96;
+    97;
 
   friend void swap(C_ChangeNickname& a, C_ChangeNickname& b) {
     a.Swap(&b);
@@ -17144,7 +17326,7 @@ class S_ChangeNickname PROTOBUF_FINAL :
                &_S_ChangeNickname_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    97;
+    98;
 
   friend void swap(S_ChangeNickname& a, S_ChangeNickname& b) {
     a.Swap(&b);
@@ -17335,7 +17517,7 @@ class S_OfflineReward PROTOBUF_FINAL :
                &_S_OfflineReward_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    98;
+    99;
 
   friend void swap(S_OfflineReward& a, S_OfflineReward& b) {
     a.Swap(&b);
@@ -17532,7 +17714,7 @@ class C_ManualClick PROTOBUF_FINAL :
                &_C_ManualClick_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    99;
+    100;
 
   friend void swap(C_ManualClick& a, C_ManualClick& b) {
     a.Swap(&b);
@@ -17669,7 +17851,7 @@ class S_ManualClick PROTOBUF_FINAL :
                &_S_ManualClick_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    100;
+    101;
 
   friend void swap(S_ManualClick& a, S_ManualClick& b) {
     a.Swap(&b);
@@ -17855,7 +18037,7 @@ class LeaderboardEntry PROTOBUF_FINAL :
                &_LeaderboardEntry_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    101;
+    102;
 
   friend void swap(LeaderboardEntry& a, LeaderboardEntry& b) {
     a.Swap(&b);
@@ -18052,7 +18234,7 @@ class C_Leaderboard PROTOBUF_FINAL :
                &_C_Leaderboard_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    102;
+    103;
 
   friend void swap(C_Leaderboard& a, C_Leaderboard& b) {
     a.Swap(&b);
@@ -18189,7 +18371,7 @@ class S_Leaderboard PROTOBUF_FINAL :
                &_S_Leaderboard_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    103;
+    104;
 
   friend void swap(S_Leaderboard& a, S_Leaderboard& b) {
     a.Swap(&b);
@@ -18368,7 +18550,7 @@ class C_ChangeProfileIcon PROTOBUF_FINAL :
                &_C_ChangeProfileIcon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    104;
+    105;
 
   friend void swap(C_ChangeProfileIcon& a, C_ChangeProfileIcon& b) {
     a.Swap(&b);
@@ -18505,7 +18687,7 @@ class S_ChangeProfileIcon PROTOBUF_FINAL :
                &_S_ChangeProfileIcon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    105;
+    106;
 
   friend void swap(S_ChangeProfileIcon& a, S_ChangeProfileIcon& b) {
     a.Swap(&b);
@@ -18680,7 +18862,7 @@ class C_TutorialClear PROTOBUF_FINAL :
                &_C_TutorialClear_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    106;
+    107;
 
   friend void swap(C_TutorialClear& a, C_TutorialClear& b) {
     a.Swap(&b);
@@ -18804,7 +18986,7 @@ class S_TutorialClear PROTOBUF_FINAL :
                &_S_TutorialClear_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    107;
+    108;
 
   friend void swap(S_TutorialClear& a, S_TutorialClear& b) {
     a.Swap(&b);
@@ -18941,7 +19123,7 @@ class C_EndingReq PROTOBUF_FINAL :
                &_C_EndingReq_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    108;
+    109;
 
   friend void swap(C_EndingReq& a, C_EndingReq& b) {
     a.Swap(&b);
@@ -19065,7 +19247,7 @@ class S_Ending PROTOBUF_FINAL :
                &_S_Ending_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    109;
+    110;
 
   friend void swap(S_Ending& a, S_Ending& b) {
     a.Swap(&b);
@@ -19187,6 +19369,280 @@ class S_Ending PROTOBUF_FINAL :
 };
 // -------------------------------------------------------------------
 
+class C_DialogClear PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_DialogClear) */ {
+ public:
+  inline C_DialogClear() : C_DialogClear(nullptr) {};
+  virtual ~C_DialogClear();
+
+  C_DialogClear(const C_DialogClear& from);
+  C_DialogClear(C_DialogClear&& from) noexcept
+    : C_DialogClear() {
+    *this = ::std::move(from);
+  }
+
+  inline C_DialogClear& operator=(const C_DialogClear& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_DialogClear& operator=(C_DialogClear&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_DialogClear& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_DialogClear* internal_default_instance() {
+    return reinterpret_cast<const C_DialogClear*>(
+               &_C_DialogClear_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    111;
+
+  friend void swap(C_DialogClear& a, C_DialogClear& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_DialogClear* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_DialogClear* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_DialogClear* New() const final {
+    return CreateMaybeMessage<C_DialogClear>(nullptr);
+  }
+
+  C_DialogClear* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_DialogClear>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_DialogClear& from);
+  void MergeFrom(const C_DialogClear& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_DialogClear* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_DialogClear";
+  }
+  protected:
+  explicit C_DialogClear(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kDialogIdFieldNumber = 1,
+  };
+  // int32 dialog_id = 1;
+  void clear_dialog_id();
+  ::PROTOBUF_NAMESPACE_ID::int32 dialog_id() const;
+  void set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_dialog_id() const;
+  void _internal_set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_DialogClear)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::int32 dialog_id_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_DialogClear PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_DialogClear) */ {
+ public:
+  inline S_DialogClear() : S_DialogClear(nullptr) {};
+  virtual ~S_DialogClear();
+
+  S_DialogClear(const S_DialogClear& from);
+  S_DialogClear(S_DialogClear&& from) noexcept
+    : S_DialogClear() {
+    *this = ::std::move(from);
+  }
+
+  inline S_DialogClear& operator=(const S_DialogClear& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_DialogClear& operator=(S_DialogClear&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_DialogClear& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_DialogClear* internal_default_instance() {
+    return reinterpret_cast<const S_DialogClear*>(
+               &_S_DialogClear_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    112;
+
+  friend void swap(S_DialogClear& a, S_DialogClear& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_DialogClear* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_DialogClear* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_DialogClear* New() const final {
+    return CreateMaybeMessage<S_DialogClear>(nullptr);
+  }
+
+  S_DialogClear* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_DialogClear>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_DialogClear& from);
+  void MergeFrom(const S_DialogClear& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_DialogClear* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_DialogClear";
+  }
+  protected:
+  explicit S_DialogClear(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSuccessFieldNumber = 1,
+  };
+  // bool success = 1;
+  void clear_success();
+  bool success() const;
+  void set_success(bool value);
+  private:
+  bool _internal_success() const;
+  void _internal_set_success(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_DialogClear)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  bool success_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CpsBoostItem PROTOBUF_FINAL :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.CpsBoostItem) */ {
  public:
@@ -19229,7 +19685,7 @@ class CpsBoostItem PROTOBUF_FINAL :
                &_CpsBoostItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    110;
+    113;
 
   friend void swap(CpsBoostItem& a, CpsBoostItem& b) {
     a.Swap(&b);
@@ -19453,7 +19909,7 @@ class C_CpsBoostList PROTOBUF_FINAL :
                &_C_CpsBoostList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    111;
+    114;
 
   friend void swap(C_CpsBoostList& a, C_CpsBoostList& b) {
     a.Swap(&b);
@@ -19577,7 +20033,7 @@ class S_CpsBoostList PROTOBUF_FINAL :
                &_S_CpsBoostList_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    112;
+    115;
 
   friend void swap(S_CpsBoostList& a, S_CpsBoostList& b) {
     a.Swap(&b);
@@ -19723,7 +20179,7 @@ class C_BuyCpsBoost PROTOBUF_FINAL :
                &_C_BuyCpsBoost_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    113;
+    116;
 
   friend void swap(C_BuyCpsBoost& a, C_BuyCpsBoost& b) {
     a.Swap(&b);
@@ -19860,7 +20316,7 @@ class S_BuyCpsBoost PROTOBUF_FINAL :
                &_S_BuyCpsBoost_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    114;
+    117;
 
   friend void swap(S_BuyCpsBoost& a, S_BuyCpsBoost& b) {
     a.Swap(&b);
@@ -21353,6 +21809,89 @@ inline void S_PlayerInfo::_internal_set_icon_id(::PROTOBUF_NAMESPACE_ID::int32 v
 inline void S_PlayerInfo::set_icon_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
   _internal_set_icon_id(value);
   // @@protoc_insertion_point(field_set:Protocol.S_PlayerInfo.icon_id)
+}
+
+// repeated .Protocol.DialogUnlockFlags dialog_unlock_flag = 20;
+inline int S_PlayerInfo::_internal_dialog_unlock_flag_size() const {
+  return dialog_unlock_flag_.size();
+}
+inline int S_PlayerInfo::dialog_unlock_flag_size() const {
+  return _internal_dialog_unlock_flag_size();
+}
+inline void S_PlayerInfo::clear_dialog_unlock_flag() {
+  dialog_unlock_flag_.Clear();
+}
+inline ::Protocol::DialogUnlockFlags* S_PlayerInfo::mutable_dialog_unlock_flag(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_PlayerInfo.dialog_unlock_flag)
+  return dialog_unlock_flag_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::DialogUnlockFlags >*
+S_PlayerInfo::mutable_dialog_unlock_flag() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_PlayerInfo.dialog_unlock_flag)
+  return &dialog_unlock_flag_;
+}
+inline const ::Protocol::DialogUnlockFlags& S_PlayerInfo::_internal_dialog_unlock_flag(int index) const {
+  return dialog_unlock_flag_.Get(index);
+}
+inline const ::Protocol::DialogUnlockFlags& S_PlayerInfo::dialog_unlock_flag(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_PlayerInfo.dialog_unlock_flag)
+  return _internal_dialog_unlock_flag(index);
+}
+inline ::Protocol::DialogUnlockFlags* S_PlayerInfo::_internal_add_dialog_unlock_flag() {
+  return dialog_unlock_flag_.Add();
+}
+inline ::Protocol::DialogUnlockFlags* S_PlayerInfo::add_dialog_unlock_flag() {
+  // @@protoc_insertion_point(field_add:Protocol.S_PlayerInfo.dialog_unlock_flag)
+  return _internal_add_dialog_unlock_flag();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::DialogUnlockFlags >&
+S_PlayerInfo::dialog_unlock_flag() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_PlayerInfo.dialog_unlock_flag)
+  return dialog_unlock_flag_;
+}
+
+// -------------------------------------------------------------------
+
+// DialogUnlockFlags
+
+// int32 dialog_id = 1;
+inline void DialogUnlockFlags::clear_dialog_id() {
+  dialog_id_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 DialogUnlockFlags::_internal_dialog_id() const {
+  return dialog_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 DialogUnlockFlags::dialog_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.DialogUnlockFlags.dialog_id)
+  return _internal_dialog_id();
+}
+inline void DialogUnlockFlags::_internal_set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  dialog_id_ = value;
+}
+inline void DialogUnlockFlags::set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_dialog_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.DialogUnlockFlags.dialog_id)
+}
+
+// bool unlocked = 2;
+inline void DialogUnlockFlags::clear_unlocked() {
+  unlocked_ = false;
+}
+inline bool DialogUnlockFlags::_internal_unlocked() const {
+  return unlocked_;
+}
+inline bool DialogUnlockFlags::unlocked() const {
+  // @@protoc_insertion_point(field_get:Protocol.DialogUnlockFlags.unlocked)
+  return _internal_unlocked();
+}
+inline void DialogUnlockFlags::_internal_set_unlocked(bool value) {
+  
+  unlocked_ = value;
+}
+inline void DialogUnlockFlags::set_unlocked(bool value) {
+  _internal_set_unlocked(value);
+  // @@protoc_insertion_point(field_set:Protocol.DialogUnlockFlags.unlocked)
 }
 
 // -------------------------------------------------------------------
@@ -31563,6 +32102,54 @@ inline void S_Ending::unsafe_arena_set_allocated_message(
 
 // -------------------------------------------------------------------
 
+// C_DialogClear
+
+// int32 dialog_id = 1;
+inline void C_DialogClear::clear_dialog_id() {
+  dialog_id_ = 0;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 C_DialogClear::_internal_dialog_id() const {
+  return dialog_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 C_DialogClear::dialog_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DialogClear.dialog_id)
+  return _internal_dialog_id();
+}
+inline void C_DialogClear::_internal_set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  
+  dialog_id_ = value;
+}
+inline void C_DialogClear::set_dialog_id(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_dialog_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DialogClear.dialog_id)
+}
+
+// -------------------------------------------------------------------
+
+// S_DialogClear
+
+// bool success = 1;
+inline void S_DialogClear::clear_success() {
+  success_ = false;
+}
+inline bool S_DialogClear::_internal_success() const {
+  return success_;
+}
+inline bool S_DialogClear::success() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DialogClear.success)
+  return _internal_success();
+}
+inline void S_DialogClear::_internal_set_success(bool value) {
+  
+  success_ = value;
+}
+inline void S_DialogClear::set_success(bool value) {
+  _internal_set_success(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DialogClear.success)
+}
+
+// -------------------------------------------------------------------
+
 // CpsBoostItem
 
 // int32 id = 1;
@@ -32046,6 +32633,12 @@ inline void S_BuyCpsBoost::unsafe_arena_set_allocated_message(
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
