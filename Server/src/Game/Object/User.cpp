@@ -421,6 +421,9 @@ double User::CalculateCPS() const {
         finalIncome *= (1.0 + crewCpsBonus_ + crewCreditBonus_);
     }
 
+    // 메가코프 점령 수입 (flat 추가, 배율 무관)
+    finalIncome += megaCorpTotalCreditPerSec_;
+
     // 주의: 월드 이벤트 배율은 서버에서만 적용 가능 (클라는 모름)
     // 클라이언트는 이 값으로 근사치만 계산
 
