@@ -158,9 +158,10 @@ class GameLogic {
     void ProcessManualClick(uint32_t sessionId, int32_t clickCount);
     void ProcessLeaderboard(uint32_t sessionId, int32_t type);
 
-    // 튜토리얼 / 엔딩
+    // 튜토리얼 / 엔딩 / 다이얼로그
     void ProcessTutorialClear(uint32_t sessionId);
     void ProcessEndingReq(uint32_t sessionId);
+    void ProcessDialogClear(uint32_t sessionId, int32_t dialogId);
 
     // cps boost(다이아 -> 크레딧)
     void ProcessCpsBoostList(uint32_t sessionId);

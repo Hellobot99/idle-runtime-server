@@ -93,9 +93,10 @@ class Program
         C_CHANGE_PROFILE_ICON = 170,
         S_CHANGE_PROFILE_ICON = 171,
 
-        // Tutorial & Ending
+        // Tutorial & Ending & Dialog
         C_TUTORIAL_CLEAR = 180, S_TUTORIAL_CLEAR = 181,
         C_ENDING_REQ = 182, S_ENDING = 183,
+        C_DIALOG_CLEAR = 184, S_DIALOG_CLEAR = 185,
 
         // Manual Click & Offline Reward
         S_OFFLINE_REWARD = 150,
@@ -374,12 +375,13 @@ class Program
         }
     }
 
-    // ---- T. 튜토리얼 / 엔딩 ----
+    // ---- T. 튜토리얼 / 엔딩 / 다이얼로그 ----
     static void SubMenuTutorialEnding()
     {
-        Console.WriteLine("\n--- [ 튜토리얼 / 엔딩 ] ---");
+        Console.WriteLine("\n--- [ 튜토리얼 / 엔딩 / 다이얼로그 ] ---");
         Console.WriteLine(" [1] 튜토리얼 클리어  (레벨 0 → 1)");
         Console.WriteLine(" [2] 엔딩 요청        (최고 스테이지 7500 필요)");
+        Console.WriteLine(" [3] 다이얼로그 언락  (ID 입력)");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
         var key = Console.ReadKey(intercept: true).Key;
@@ -388,6 +390,7 @@ class Program
         {
             case ConsoleKey.D1: SendTutorialClear(); break;
             case ConsoleKey.D2: SendEndingReq(); break;
+            case ConsoleKey.D3: SendDialogClear(); break;
         }
     }
 
@@ -652,7 +655,7 @@ class Program
         Console.WriteLine($"[Send] 던전 빠른 실행 (타입: {dungeonType}, 난이도: {difficulty})");
     }
 
-    // --- Tutorial / Ending ---
+    // --- Tutorial / Ending / Dialog ---
     static void SendTutorialClear()
     {
         SendPacket(new C_TutorialClear(), (ushort)MsgId.C_TUTORIAL_CLEAR);
@@ -662,6 +665,15 @@ class Program
     {
         SendPacket(new C_EndingReq(), (ushort)MsgId.C_ENDING_REQ);
         Console.WriteLine("[Send] 엔딩 요청");
+    }
+    static void SendDialogClear()
+    {
+        Console.WriteLine(" 다이얼로그 ID:");
+        Console.WriteLine("  9001 = 튜토리얼  9002 = 엔딩  9003 = 포맷");
+        Console.Write(" ID: ");
+        if (!int.TryParse(Console.ReadLine(), out int dialogId)) return;
+        SendPacket(new C_DialogClear { DialogId = dialogId }, (ushort)MsgId.C_DIALOG_CLEAR);
+        Console.WriteLine($"[Send] 다이얼로그 언락 요청 (ID: {dialogId})");
     }
 
     // --- Achievement ---
@@ -810,6 +822,18 @@ class Program
                     Console.WriteLine($"  악명 스킬: [{string.Join(", ", info.Skills)}]");
                 Console.WriteLine($"  레벨: {info.Level} (Exp: {info.Exp})");
                 Console.WriteLine($"  스펙: CPU Lv.{info.CpuLevel} | RAM Lv.{info.RamLevel} | Net Lv.{info.NetworkLevel}");
+                if (info.DialogUnlockFlag.Count > 0)
+                {
+                    var unlocked = new System.Collections.Generic.List<string>();
+                    var locked = new System.Collections.Generic.List<string>();
+                    foreach (var flag in info.DialogUnlockFlag)
+                    {
+                        string label = $"{flag.DialogId}";
+                        if (flag.Unlocked) unlocked.Add(label);
+                        else locked.Add(label);
+                    }
+                    Console.WriteLine($"  다이얼로그 언락: [{string.Join(", ", unlocked)}] / 잠김: [{string.Join(", ", locked)}]");
+                }
                 Console.WriteLine("================================================");
                 break;
 
@@ -1125,6 +1149,11 @@ class Program
                     Console.WriteLine("[Tutorial] 튜토리얼 클리어! 레벨 1로 시작합니다.");
                 else
                     Console.WriteLine("[Tutorial] 이미 튜토리얼을 완료했습니다.");
+                break;
+
+            case MsgId.S_DIALOG_CLEAR:
+                var dlg = S_DialogClear.Parser.ParseFrom(data);
+                Console.WriteLine(dlg.Success ? "[Dialog] 언락 성공!" : "[Dialog] 언락 실패");
                 break;
 
             case MsgId.S_ENDING:

@@ -65,6 +65,10 @@ class DataManager {
     const CpsBoostData* GetCpsBoost(int32_t id);
     const std::map<int, CpsBoostData>& GetAllCpsBoosts() { return cpsBoosts_; }
 
+    // 다이얼로그 언락 데이터 조회
+    const DialogData* GetDialog(int32_t id);
+    const std::map<int, DialogData>& GetAllDialogs() { return dialogs_; }
+
    private:
     DataManager() = default;
     ~DataManager() = default;
@@ -81,6 +85,7 @@ class DataManager {
     void LoadWorldEventFile(const std::string& path);
     void LoadDailyDungeonFile(const std::string& path);
     void LoadCpsBoostFile(const std::string& path);
+    void LoadDialogFile(const std::string& path);
 
     int GetKey(int type, int level);
 
@@ -115,4 +120,7 @@ class DataManager {
 
     // 9. CPS 부스트 데이터 (ID -> 데이터)
     std::map<int, CpsBoostData> cpsBoosts_;
+
+    // 10. 다이얼로그 언락 데이터 (ID -> 데이터)
+    std::map<int, DialogData> dialogs_;
 };

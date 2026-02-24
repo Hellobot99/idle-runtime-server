@@ -60,6 +60,7 @@ void DataManager::Initialize() {
     LoadWorldEventFile("Server/data/worldevent.csv");
     LoadDailyDungeonFile("Server/data/dailydungeon.csv");
     LoadCpsBoostFile("Server/data/cps_boost.csv");
+    LoadDialogFile("Server/data/dialog_unlock.csv");
 
     // 3. 데이터 검증
     if (!Validate()) {
@@ -580,5 +581,43 @@ void DataManager::LoadCpsBoostFile(const std::string& path) {
 const CpsBoostData* DataManager::GetCpsBoost(int32_t id) {
     auto it = cpsBoosts_.find(id);
     if (it != cpsBoosts_.end()) return &it->second;
+    return nullptr;
+}
+
+void DataManager::LoadDialogFile(const std::string& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "[DataManager] Error: " << path << " not found." << std::endl;
+        return;
+    }
+
+    std::string line;
+    std::getline(file, line);  // 빈 첫 행 스킵 (,)
+    std::getline(file, line);  // 헤더 스킵 (ID,event_name)
+
+    int lineNum = 2;
+    while (std::getline(file, line)) {
+        lineNum++;
+        if (line.empty()) continue;
+
+        auto row = ParseCSVLine(line);
+
+        // 컬럼: [0]ID, [1]event_name
+        if (row.size() >= 2) {
+            try {
+                DialogData data;
+                data.id = std::stoi(row[0]);
+                data.eventName = row[1];
+                dialogs_[data.id] = data;
+            } catch (const std::exception& e) {
+                std::cerr << "[Dialog] Parse Error at line " << lineNum << ": " << e.what() << std::endl;
+            }
+        }
+    }
+}
+
+const DialogData* DataManager::GetDialog(int32_t id) {
+    auto it = dialogs_.find(id);
+    if (it != dialogs_.end()) return &it->second;
     return nullptr;
 }

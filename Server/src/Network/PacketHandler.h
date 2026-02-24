@@ -87,9 +87,10 @@ class PacketHandler {
     // [13] 리더보드 핸들러
     static void HandleLeaderboardReq(std::shared_ptr<ClientSession> session, const Protocol::C_Leaderboard& pkt);
 
-    // [14] 튜토리얼 / 엔딩 핸들러
+    // [14] 튜토리얼 / 엔딩 / 다이얼로그 핸들러
     static void HandleTutorialClearReq(std::shared_ptr<ClientSession> session, const Protocol::C_TutorialClear& pkt);
     static void HandleEndingReq(std::shared_ptr<ClientSession> session, const Protocol::C_EndingReq& pkt);
+    static void HandleDialogClearReq(std::shared_ptr<ClientSession> session, const Protocol::C_DialogClear& pkt);
 
     static void HandleCpsBoostListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CpsBoostList& pkt);
     static void HandleBuyCpsBoostReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuyCpsBoost& pkt);

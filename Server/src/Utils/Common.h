@@ -265,6 +265,11 @@ struct DailyDungeonData {
 };
 
 // CPS 부스트 구매 데이터
+struct DialogData {
+    int32_t id;              // 고유 ID (9001~)
+    std::string eventName;   // 이벤트 이름 (tutorial, ending, format ...)
+};
+
 struct CpsBoostData {
     int32_t id;              // 고유 ID (8001~)
     std::string label;       // 표시 이름 (예: "6시간")

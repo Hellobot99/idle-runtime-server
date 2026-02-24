@@ -569,6 +569,17 @@ class EndingReqCommand : public ICommand {
     uint32_t sessionId_;
 };
 
+class DialogClearCommand : public ICommand {
+   public:
+    DialogClearCommand(uint32_t sessionId, int32_t dialogId)
+        : sessionId_(sessionId), dialogId_(dialogId) {}
+    void Execute(GameLogic& logic) override;
+
+   private:
+    uint32_t sessionId_;
+    int32_t dialogId_;
+};
+
 // CPS boost
 
 class CpsBoostListCommand : public ICommand {

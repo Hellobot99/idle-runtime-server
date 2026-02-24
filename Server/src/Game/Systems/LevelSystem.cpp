@@ -116,6 +116,11 @@ void LevelSystem::ProcessLevelUp(std::shared_ptr<User> user, int32_t newLevel, c
         infoUpdate.add_skills(skillId);
     }
     infoUpdate.set_icon_id(user->GetIconId());
+    for (const auto& [id, dlg] : DataManager::Instance().GetAllDialogs()) {
+        auto* flag = infoUpdate.add_dialog_unlock_flag();
+        flag->set_dialog_id(id);
+        flag->set_unlocked(user->IsDialogUnlocked(id));
+    }
     user->Send(Protocol::PacketId::S_PLAYER_INFO, infoUpdate);
 }
 

@@ -281,6 +281,12 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
                 break;
             }
 
+            case Protocol::PacketId::C_DIALOG_CLEAR: {
+                Protocol::C_DialogClear pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleDialogClearReq(session, pkt);
+                break;
+            }
+
             case Protocol::PacketId::C_CPS_BOOST_LIST: {
                 Protocol::C_CpsBoostList pkt;
                 if (pkt.ParseFromArray(safeBuf, safeLen)) HandleCpsBoostListReq(session, pkt);
@@ -758,6 +764,13 @@ void PacketHandler::HandleTutorialClearReq(std::shared_ptr<ClientSession> sessio
     if (session->GetPlayerId() == 0) return;
 
     auto cmd = std::make_unique<TutorialClearCommand>(session->GetSessionId());
+    if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleDialogClearReq(std::shared_ptr<ClientSession> session, const Protocol::C_DialogClear& pkt) {
+    if (session->GetPlayerId() == 0) return;
+
+    auto cmd = std::make_unique<DialogClearCommand>(session->GetSessionId(), pkt.dialog_id());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
 

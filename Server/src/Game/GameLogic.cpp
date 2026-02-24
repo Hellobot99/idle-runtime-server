@@ -331,6 +331,12 @@ void GameLogic::ProcessEnterGameLoaded(uint32_t sessionId, const PlayerData& dat
         }
         res.set_icon_id(user->GetIconId());
 
+        for (const auto& [id, dlg] : DataManager::Instance().GetAllDialogs()) {
+            auto* flag = res.add_dialog_unlock_flag();
+            flag->set_dialog_id(id);
+            flag->set_unlocked(user->IsDialogUnlocked(id));
+        }
+
         user->Send(Protocol::PacketId::S_PLAYER_INFO, res);
     }
 
@@ -1836,6 +1842,10 @@ void GameLogic::ProcessTutorialClear(uint32_t sessionId) {
     user->SetLevel(1);
     PersistenceManager::Instance().SaveUserLevelExp(user->GetPlayerId(), 1, user->GetExp());
 
+    // 튜토리얼 다이얼로그 언락 저장 (dialog_id=9001)
+    user->UnlockDialog(9001);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "DIALOG_9001", 1);
+
     Protocol::S_TutorialClear res;
     res.set_success(true);
     user->Send(Protocol::PacketId::S_TUTORIAL_CLEAR, res);
@@ -1855,8 +1865,36 @@ void GameLogic::ProcessEndingReq(uint32_t sessionId) {
     } else {
         res.set_success(true);
         res.set_message("엔딩을 달성했습니다!");
+
+        // 엔딩 다이얼로그 언락 저장 (dialog_id=9002)
+        user->UnlockDialog(9002);
+        PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "DIALOG_9002", 1);
     }
     user->Send(Protocol::PacketId::S_ENDING, res);
+}
+
+void GameLogic::ProcessDialogClear(uint32_t sessionId, int32_t dialogId) {
+    auto session = g_Server->GetSession(sessionId);
+    if (!session) return;
+
+    auto user = userManager_->FindUser(session->GetPlayerId());
+    if (!user) return;
+
+    Protocol::S_DialogClear res;
+
+    // 유효한 dialog_id인지 확인
+    if (!DataManager::Instance().GetDialog(dialogId)) {
+        res.set_success(false);
+        user->Send(Protocol::PacketId::S_DIALOG_CLEAR, res);
+        return;
+    }
+
+    user->UnlockDialog(dialogId);
+    PersistenceManager::Instance().SaveCounter(
+        user->GetPlayerId(), "DIALOG_" + std::to_string(dialogId), 1);
+
+    res.set_success(true);
+    user->Send(Protocol::PacketId::S_DIALOG_CLEAR, res);
 }
 
 void GameLogic::ProcessCpsBoostList(uint32_t sessionId) {

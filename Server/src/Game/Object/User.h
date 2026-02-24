@@ -350,6 +350,13 @@ class User : public std::enable_shared_from_this<User> {
         return counters_;
     }
 
+    bool IsDialogUnlocked(int32_t dialogId) const {
+        return GetCounter("DIALOG_" + std::to_string(dialogId)) > 0;
+    }
+    void UnlockDialog(int32_t dialogId) {
+        SetCounter("DIALOG_" + std::to_string(dialogId), 1);
+    }
+
     bool IsAchievementCompleted(int id) const {
         return completedAchievements_.count(id) > 0;
     }

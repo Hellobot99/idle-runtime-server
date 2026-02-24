@@ -31,7 +31,7 @@ namespace GameClient.Network.Gen {
             "CWF1dGhfdHlwZRgBIAEoCRIQCghhdXRoX2tleRgCIAEoCRIQCghuaWNrbmFt",
             "ZRgDIAEoCSIuCgpTX1JlZ2lzdGVyEg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVz",
             "c2FnZRgCIAEoCSIhCgtDX0VudGVyR2FtZRISCgpwbGF5ZXJfdWlkGAEgASgE",
-            "IocDCgxTX1BsYXllckluZm8SEgoKcGxheWVyX3VpZBgBIAEoBBIQCghuaWNr",
+            "IsADCgxTX1BsYXllckluZm8SEgoKcGxheWVyX3VpZBgBIAEoBBIQCghuaWNr",
             "bmFtZRgCIAEoCRIPCgdjcmVkaXRzGAMgASgEEgsKA2RpYRgEIAEoBBINCgVs",
             "ZXZlbBgFIAEoBRILCgNleHAYBiABKAQSEQoJY3B1X2xldmVsGAcgASgFEhEK",
             "CXJhbV9sZXZlbBgIIAEoBRIVCg1uZXR3b3JrX2xldmVsGAkgASgFEg8KB2Ny",
@@ -39,226 +39,231 @@ namespace GameClient.Network.Gen {
             "IAEoDjISLlByb3RvY29sLkNyZXdSb2xlEhMKC293bmVkX3Rvb2xzGA0gAygF",
             "EhYKDmVxdWlwcGVkX3Rvb2xzGA4gAygFEhQKDHRocmVhdF9sZXZlbBgPIAEo",
             "AxIUCgxpbmZhbXlfbGV2ZWwYECABKAUSFQoNaW5mYW15X3BvaW50cxgRIAEo",
-            "AxIOCgZza2lsbHMYEiADKAUSDwoHaWNvbl9pZBgTIAEoBSJpCg1TX1VwZGF0",
-            "ZUdvb2RzEhcKD2N1cnJlbnRfY3JlZGl0cxgBIAEoBBITCgtjdXJyZW50X2Rp",
-            "YRgCIAEoBBITCgtjdXJyZW50X2V4cBgDIAEoBBIVCg1jdXJyZW50X2xldmVs",
-            "GAQgASgFIk8KBkNfQ2hhdBIPCgdtZXNzYWdlGAEgASgJEiAKBHR5cGUYAiAB",
-            "KA4yEi5Qcm90b2NvbC5DaGF0VHlwZRISCgp0YXJnZXRfdWlkGAMgASgEIncK",
-            "BlNfQ2hhdBISCgpwbGF5ZXJfdWlkGAEgASgEEhAKCG5pY2tuYW1lGAIgASgJ",
-            "Eg8KB21lc3NhZ2UYAyABKAkSIAoEdHlwZRgEIAEoDjISLlByb3RvY29sLkNo",
-            "YXRUeXBlEhQKDGluZmFteV9sZXZlbBgFIAEoBSI1CglDX1doaXNwZXISFwoP",
-            "dGFyZ2V0X25pY2tuYW1lGAEgASgJEg8KB21lc3NhZ2UYAiABKAkiWAoJU19X",
-            "aGlzcGVyEg8KB2lzX3NlbmQYASABKAgSEQoJb3RoZXJfdWlkGAIgASgEEhYK",
-            "Dm90aGVyX25pY2tuYW1lGAMgASgJEg8KB21lc3NhZ2UYBCABKAkiNAoIU19O",
-            "b3RpY2USEwoLbm90aWNlX3RleHQYASABKAkSEwoLbm90aWNlX3R5cGUYAiAB",
-            "KAUiKgoRQ19VcGdyYWRlSGFyZHdhcmUSFQoNaGFyZHdhcmVfdHlwZRgBIAEo",
-            "BSJ3ChFTX1VwZ3JhZGVIYXJkd2FyZRIPCgdzdWNjZXNzGAEgASgIEhUKDWhh",
-            "cmR3YXJlX3R5cGUYAiABKAUSEQoJbmV3X2xldmVsGAMgASgFEhYKDnJlbWFp",
-            "bl9jcmVkaXRzGAQgASgEEg8KB21lc3NhZ2UYBSABKAkiRwoMQ19DcmVhdGVS",
-            "b29tEg0KBXRpdGxlGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJEhYKDm1heF91",
-            "c2VyX2NvdW50GAMgASgFIj8KDFNfQ3JlYXRlUm9vbRIPCgdzdWNjZXNzGAEg",
-            "ASgIEg8KB3Jvb21faWQYAiABKAUSDQoFdGl0bGUYAyABKAkiMAoLQ19FbnRl",
-            "clJvb20SDwoHcm9vbV9pZBgBIAEoBRIQCghwYXNzd29yZBgCIAEoCSI+CgtT",
-            "X0VudGVyUm9vbRIPCgdzdWNjZXNzGAEgASgIEg8KB3Jvb21faWQYAiABKAUS",
-            "DQoFdGl0bGUYAyABKAkiDQoLQ19MZWF2ZVJvb20iNAoLU19MZWF2ZVJvb20S",
-            "DwoHc3VjY2VzcxgBIAEoCBIUCgxwcmV2X3Jvb21faWQYAiABKAUiDAoKQ19S",
-            "b29tTGlzdCJoCghSb29tSW5mbxIPCgdyb29tX2lkGAEgASgFEg0KBXRpdGxl",
-            "GAIgASgJEhUKDWN1cnJlbnRfY291bnQYAyABKAUSEQoJbWF4X2NvdW50GAQg",
-            "ASgFEhIKCmlzX3ByaXZhdGUYBSABKAgiLwoKU19Sb29tTGlzdBIhCgVyb29t",
-            "cxgBIAMoCzISLlByb3RvY29sLlJvb21JbmZvIloKC1NfU3Bhd25Vc2VyEhIK",
-            "CnBsYXllcl91aWQYASABKAQSEAoIbmlja25hbWUYAiABKAkSDwoHcm9vbV9p",
-            "ZBgDIAEoBRIUCgxpbmZhbXlfbGV2ZWwYBCABKAUiIwoNU19EZXNwYXduVXNl",
-            "chISCgpwbGF5ZXJfdWlkGAEgASgEIn4KCENyZXdJbmZvEg8KB2NyZXdfaWQY",
-            "ASABKAUSDAoEbmFtZRgCIAEoCRITCgttYXN0ZXJfbmFtZRgDIAEoCRIUCgxt",
-            "ZW1iZXJfY291bnQYBCABKAUSGAoQbWF4X21lbWJlcl9jb3VudBgFIAEoBRIO",
-            "CgZub3RpY2UYBiABKAkikAEKDkNyZXdNZW1iZXJJbmZvEhIKCnBsYXllcl91",
-            "aWQYASABKAQSEAoIbmlja25hbWUYAiABKAkSIAoEcm9sZRgDIAEoDjISLlBy",
-            "b3RvY29sLkNyZXdSb2xlEhEKCWlzX29ubGluZRgEIAEoCBINCgVsZXZlbBgF",
-            "IAEoBRIUCgxpbmZhbXlfbGV2ZWwYBiABKAUiLAoMQ19DcmVhdGVDcmV3EgwK",
-            "BG5hbWUYASABKAkSDgoGbm90aWNlGAIgASgJIk8KDFNfQ3JlYXRlQ3JldxIP",
-            "CgdzdWNjZXNzGAEgASgIEg8KB2NyZXdfaWQYAiABKAUSDAoEbmFtZRgDIAEo",
-            "CRIPCgdtZXNzYWdlGAQgASgJIiQKCkNfQ3Jld0xpc3QSFgoOc2VhcmNoX2tl",
-            "eXdvcmQYASABKAkiLwoKU19DcmV3TGlzdBIhCgVjcmV3cxgBIAMoCzISLlBy",
-            "b3RvY29sLkNyZXdJbmZvIiAKDUNfSm9pbkNyZXdSZXESDwoHY3Jld19pZBgB",
-            "IAEoBSIxCg1TX0pvaW5DcmV3UmVxEg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVz",
-            "c2FnZRgCIAEoCSI5ChBDX0pvaW5DcmV3QWNjZXB0EhIKCnRhcmdldF91aWQY",
-            "ASABKAQSEQoJaXNfYWNjZXB0GAIgASgIImMKEFNfSm9pbkNyZXdBY2NlcHQS",
-            "DwoHc3VjY2VzcxgBIAEoCBISCgp0YXJnZXRfdWlkGAIgASgEEhEKCWlzX2Fj",
-            "Y2VwdBgDIAEoCBIXCg90YXJnZXRfbmlja25hbWUYBCABKAkiEgoQQ19DcmV3",
-            "TWVtYmVyTGlzdCJOChBTX0NyZXdNZW1iZXJMaXN0Eg8KB2NyZXdfaWQYASAB",
-            "KAUSKQoHbWVtYmVycxgCIAMoCzIYLlByb3RvY29sLkNyZXdNZW1iZXJJbmZv",
-            "IiYKEENfS2lja0NyZXdNZW1iZXISEgoKdGFyZ2V0X3VpZBgBIAEoBCJIChBT",
-            "X0tpY2tDcmV3TWVtYmVyEg8KB3N1Y2Nlc3MYASABKAgSEgoKdGFyZ2V0X3Vp",
-            "ZBgCIAEoBBIPCgdtZXNzYWdlGAMgASgJIg0KC0NfTGVhdmVDcmV3Ii8KC1Nf",
-            "TGVhdmVDcmV3Eg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVzc2FnZRgCIAEoCSId",
-            "CgpDX0NyZXdDaGF0Eg8KB21lc3NhZ2UYASABKAkiXAoPQ3Jld1BlbmRpbmdJ",
-            "bmZvEhIKCnBsYXllcl91aWQYASABKAQSEAoIbmlja25hbWUYAiABKAkSDQoF",
-            "bGV2ZWwYAyABKAUSFAoMaW5mYW15X2xldmVsGAQgASgFIhMKEUNfQ3Jld1Bl",
-            "bmRpbmdMaXN0IkQKEVNfQ3Jld1BlbmRpbmdMaXN0Ei8KDHBlbmRpbmdfbGlz",
-            "dBgBIAMoCzIZLlByb3RvY29sLkNyZXdQZW5kaW5nSW5mbyIeCgxDX0NyZXdE",
-            "b25hdGUSDgoGYW1vdW50GAEgASgDInAKDFNfQ3Jld0RvbmF0ZRIPCgdzdWNj",
-            "ZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkSGAoQbXlfdG90YWxfZG9uYXRl",
-            "ZBgDIAEoAxISCgpjcmV3X2xldmVsGAQgASgFEhAKCGNyZXdfZXhwGAUgASgD",
-            "IgwKCkNfQ3Jld0luZm8i+wEKClNfQ3Jld0luZm8SDwoHY3Jld19pZBgBIAEo",
-            "BRIMCgRuYW1lGAIgASgJEhIKCmNyZXdfbGV2ZWwYAyABKAUSEAoIY3Jld19l",
-            "eHAYBCABKAMSEwoLZXhwX3RvX25leHQYBSABKAMSFwoPdG90YWxfZG9uYXRp",
-            "b25zGAYgASgDEhMKC21hc3Rlcl9uYW1lGAcgASgJEhQKDG1lbWJlcl9jb3Vu",
-            "dBgIIAEoBRIYChBtYXhfbWVtYmVyX2NvdW50GAkgASgFEg4KBm5vdGljZRgK",
-            "IAEoCRIlCgVidWZmcxgLIAEoCzIWLlByb3RvY29sLkNyZXdCdWZmSW5mbyJt",
-            "CgxDcmV3QnVmZkluZm8SGwoTaGFja2luZ19zcGVlZF9ib251cxgBIAEoARIR",
-            "CgljcHNfYm9udXMYAiABKAESFAoMY3JlZGl0X2JvbnVzGAMgASgBEhcKD2Ry",
-            "b3BfcmF0ZV9ib251cxgEIAEoASIPCg1DX0NyZXdSYW5raW5nIjkKDVNfQ3Jl",
-            "d1JhbmtpbmcSKAoIcmFua2luZ3MYASADKAsyFi5Qcm90b2NvbC5DcmV3UmFu",
-            "a0luZm8igwEKDENyZXdSYW5rSW5mbxIMCgRyYW5rGAEgASgFEg8KB2NyZXdf",
-            "aWQYAiABKAUSEQoJY3Jld19uYW1lGAMgASgJEhIKCmNyZXdfbGV2ZWwYBCAB",
-            "KAUSFAoMbWVtYmVyX2NvdW50GAUgASgFEhcKD3RvdGFsX2RvbmF0aW9ucxgG",
-            "IAEoAyIkChJDX1VwZGF0ZUNyZXdOb3RpY2USDgoGbm90aWNlGAEgASgJIjYK",
-            "ElNfVXBkYXRlQ3Jld05vdGljZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3Nh",
-            "Z2UYAiABKAkiTAoQQ19DaGFuZ2VDcmV3Um9sZRISCgp0YXJnZXRfdWlkGAEg",
-            "ASgEEiQKCG5ld19yb2xlGAIgASgOMhIuUHJvdG9jb2wuQ3Jld1JvbGUiNAoQ",
-            "U19DaGFuZ2VDcmV3Um9sZRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UY",
-            "AiABKAkiIwoPQ19FbnRlck1lZ2FDb3JwEhAKCHN0YWdlX2lkGAEgASgFIn4K",
-            "D1NfRW50ZXJNZWdhQ29ycBIPCgdzdWNjZXNzGAEgASgIEhAKCHN0YWdlX2lk",
-            "GAIgASgFEhIKCnN0YWdlX25hbWUYAyABKAkSDwoHYm9zc19ocBgEIAEoAxIS",
-            "Cgp0aW1lX2xpbWl0GAUgASgFEg8KB21lc3NhZ2UYBiABKAkiOQoPQ19DbGVh",
-            "ck1lZ2FDb3JwEhAKCHN0YWdlX2lkGAEgASgFEhQKDGRhbWFnZV9kZWFsdBgC",
-            "IAEoAyKjAQoPU19DbGVhck1lZ2FDb3JwEg8KB3N1Y2Nlc3MYASABKAgSEAoI",
-            "c3RhZ2VfaWQYAiABKAUSFgoOaXNfZmlyc3RfY2xlYXIYAyABKAgSFQoNcmV3",
-            "YXJkX2NyZWRpdBgEIAEoAxIWCg5jcmVkaXRfcGVyX3NlYxgFIAEoARIVCg1u",
-            "ZXh0X3N0YWdlX2lkGAYgASgFEg8KB21lc3NhZ2UYByABKAkiEAoOQ19NZWdh",
-            "Q29ycEluZm8iYAoOU19NZWdhQ29ycEluZm8SGAoQY3VycmVudF9zdGFnZV9p",
-            "ZBgBIAEoBRIWCg5tYXhfY2xlYXJlZF9pZBgCIAEoBRIcChR0b3RhbF9jcmVk",
-            "aXRfcGVyX3NlYxgDIAEoASIiCg5DX0ZhaWxNZWdhQ29ycBIQCghzdGFnZV9p",
-            "ZBgBIAEoBSIyCg5TX0ZhaWxNZWdhQ29ycBIPCgdzdWNjZXNzGAEgASgIEg8K",
-            "B21lc3NhZ2UYAiABKAkiCgoIQ19Gb3JtYXQicwoIU19Gb3JtYXQSDwoHc3Vj",
-            "Y2VzcxgBIAEoCBIYChBuZXdfaW5mYW15X2xldmVsGAIgASgFEhUKDWVhcm5l",
-            "ZF9wb2ludHMYAyABKAMSFAoMdG90YWxfcG9pbnRzGAQgASgDEg8KB21lc3Nh",
-            "Z2UYBSABKAkiHgoKQ19CdXlTa2lsbBIQCghza2lsbF9pZBgBIAEoBSJXCgpT",
-            "X0J1eVNraWxsEg8KB3N1Y2Nlc3MYASABKAgSEAoIc2tpbGxfaWQYAiABKAUS",
-            "FQoNcmVtYWluX3BvaW50cxgDIAEoAxIPCgdtZXNzYWdlGAQgASgJIhsKBkNf",
-            "UGluZxIRCgl0aW1lc3RhbXAYASABKAMiGwoGU19Qb25nEhEKCXRpbWVzdGFt",
-            "cBgBIAEoAyIwCgdTX0Vycm9yEhIKCmVycm9yX2NvZGUYASABKAUSEQoJZXJy",
-            "b3JfbXNnGAIgASgJIjAKCFRvb2xJbmZvEg8KB3Rvb2xfaWQYASABKAUSEwoL",
-            "aXNfZXF1aXBwZWQYAiABKAgiDAoKQ19Ub29sTGlzdCJaCgpTX1Rvb2xMaXN0",
-            "EiEKBXRvb2xzGAEgAygLMhIuUHJvdG9jb2wuVG9vbEluZm8SFgoOZXF1aXBw",
-            "ZWRfdG9vbHMYAiADKAUSEQoJbWF4X3Nsb3RzGAMgASgFIhwKCUNfQnV5VG9v",
-            "bBIPCgd0b29sX2lkGAEgASgFIlYKCVNfQnV5VG9vbBIPCgdzdWNjZXNzGAEg",
-            "ASgIEg8KB3Rvb2xfaWQYAiABKAUSFgoOcmVtYWluX2NyZWRpdHMYAyABKAQS",
-            "DwoHbWVzc2FnZRgEIAEoCSIeCgtDX0VxdWlwVG9vbBIPCgd0b29sX2lkGAEg",
-            "ASgFIlgKC1NfRXF1aXBUb29sEg8KB3N1Y2Nlc3MYASABKAgSDwoHdG9vbF9p",
-            "ZBgCIAEoBRIWCg5lcXVpcHBlZF90b29scxgDIAMoBRIPCgdtZXNzYWdlGAQg",
-            "ASgJIiAKDUNfVW5lcXVpcFRvb2wSDwoHdG9vbF9pZBgBIAEoBSJaCg1TX1Vu",
-            "ZXF1aXBUb29sEg8KB3N1Y2Nlc3MYASABKAgSDwoHdG9vbF9pZBgCIAEoBRIW",
-            "Cg5lcXVpcHBlZF90b29scxgDIAMoBRIPCgdtZXNzYWdlGAQgASgJIhQKEkNf",
-            "RGFpbHlEdW5nZW9uSW5mbyJeChJTX0RhaWx5RHVuZ2VvbkluZm8SGgoSY3Jl",
-            "ZGl0X2NsZWFyc19sZWZ0GAEgASgFEhgKEHRvb2xfY2xlYXJzX2xlZnQYAiAB",
-            "KAUSEgoKbWF4X2NsZWFycxgDIAEoBSI/ChNDX0VudGVyRGFpbHlEdW5nZW9u",
-            "EhQKDGR1bmdlb25fdHlwZRgBIAEoBRISCgpkaWZmaWN1bHR5GAIgASgFImEK",
-            "E1NfRW50ZXJEYWlseUR1bmdlb24SDwoHc3VjY2VzcxgBIAEoCBIUCgxkdW5n",
-            "ZW9uX3R5cGUYAiABKAUSEgoKZGlmZmljdWx0eRgDIAEoBRIPCgdtZXNzYWdl",
-            "GAQgASgJIj8KE0NfQ2xlYXJEYWlseUR1bmdlb24SFAoMZHVuZ2Vvbl90eXBl",
-            "GAEgASgFEhIKCmRpZmZpY3VsdHkYAiABKAUiqAEKE1NfQ2xlYXJEYWlseUR1",
-            "bmdlb24SDwoHc3VjY2VzcxgBIAEoCBIUCgxkdW5nZW9uX3R5cGUYAiABKAUS",
-            "EgoKZGlmZmljdWx0eRgDIAEoBRIVCg1yZXdhcmRfY3JlZGl0GAQgASgDEhQK",
-            "DHJld2FyZF90b29scxgFIAMoBRIYChByZW1haW5pbmdfY2xlYXJzGAYgASgF",
-            "Eg8KB21lc3NhZ2UYByABKAkiswEKDldvcmxkRXZlbnREYXRhEhAKCGV2ZW50",
-            "X2lkGAEgASgFEhIKCmV2ZW50X3R5cGUYAiABKAUSEgoKZXZlbnRfbmFtZRgD",
-            "IAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIZChFjcmVkaXRfbXVsdGlwbGll",
-            "chgFIAEoARIcChRkcm9wX3JhdGVfbXVsdGlwbGllchgGIAEoARIZChFyZW1h",
-            "aW5pbmdfc2Vjb25kcxgHIAEoBSISChBDX1dvcmxkRXZlbnRJbmZvIkMKEFNf",
-            "V29ybGRFdmVudEluZm8SLwoNYWN0aXZlX2V2ZW50cxgBIAMoCzIYLlByb3Rv",
-            "Y29sLldvcmxkRXZlbnREYXRhIlgKEVNfV29ybGRFdmVudFN0YXJ0EiwKCmV2",
-            "ZW50X2RhdGEYASABKAsyGC5Qcm90b2NvbC5Xb3JsZEV2ZW50RGF0YRIVCg1h",
-            "bGVydF9tZXNzYWdlGAIgASgJIjQKD1NfV29ybGRFdmVudEVuZBIQCghldmVu",
-            "dF9pZBgBIAEoBRIPCgdtZXNzYWdlGAIgASgJIqsBCg9BY2hpZXZlbWVudElu",
-            "Zm8SCgoCaWQYASABKAUSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgD",
-            "IAEoCRIRCgljb21wbGV0ZWQYBCABKAgSFQoNY3VycmVudF92YWx1ZRgFIAEo",
-            "AxIUCgx0YXJnZXRfdmFsdWUYBiABKAMSEwoLcmV3YXJkX3R5cGUYByABKAkS",
-            "FAoMcmV3YXJkX3ZhbHVlGAggASgDIhMKEUNfQWNoaWV2ZW1lbnRMaXN0IkQK",
-            "EVNfQWNoaWV2ZW1lbnRMaXN0Ei8KDGFjaGlldmVtZW50cxgBIAMoCzIZLlBy",
-            "b3RvY29sLkFjaGlldmVtZW50SW5mbyJ9ChVTX0FjaGlldmVtZW50Q29tcGxl",
-            "dGUSFgoOYWNoaWV2ZW1lbnRfaWQYASABKAUSDAoEbmFtZRgCIAEoCRITCgtk",
-            "ZXNjcmlwdGlvbhgDIAEoCRITCgtyZXdhcmRfdHlwZRgEIAEoCRIUCgxyZXdh",
-            "cmRfdmFsdWUYBSABKAMiKAoQQ19DaGFuZ2VOaWNrbmFtZRIUCgxuZXdfbmlj",
-            "a25hbWUYASABKAkiSgoQU19DaGFuZ2VOaWNrbmFtZRIPCgdzdWNjZXNzGAEg",
-            "ASgIEg8KB21lc3NhZ2UYAiABKAkSFAoMbmV3X25pY2tuYW1lGAMgASgJInkK",
-            "D1NfT2ZmbGluZVJld2FyZBIXCg9vZmZsaW5lX3NlY29uZHMYASABKAMSFgoO",
-            "ZWFybmVkX2NyZWRpdHMYAiABKAQSEAoIY3BzX3VzZWQYAyABKAESEgoKZWZm",
-            "aWNpZW5jeRgEIAEoARIPCgdtZXNzYWdlGAUgASgJIiQKDUNfTWFudWFsQ2xp",
-            "Y2sSEwoLY2xpY2tfY291bnQYASABKAUiYwoNU19NYW51YWxDbGljaxIPCgdz",
-            "dWNjZXNzGAEgASgIEhYKDmVhcm5lZF9jcmVkaXRzGAIgASgEEhgKEHByb2Nl",
-            "c3NlZF9jbGlja3MYAyABKAUSDwoHbWVzc2FnZRgEIAEoCSJjChBMZWFkZXJi",
-            "b2FyZEVudHJ5EgwKBHJhbmsYASABKAUSEQoJcGxheWVyX2lkGAIgASgDEhAK",
-            "CG5pY2tuYW1lGAMgASgJEg0KBXNjb3JlGAQgASgDEg0KBWxldmVsGAUgASgF",
-            "Ih0KDUNfTGVhZGVyYm9hcmQSDAoEdHlwZRgBIAEoBSJtCg1TX0xlYWRlcmJv",
-            "YXJkEgwKBHR5cGUYASABKAUSKwoHZW50cmllcxgCIAMoCzIaLlByb3RvY29s",
-            "LkxlYWRlcmJvYXJkRW50cnkSDwoHbXlfcmFuaxgDIAEoBRIQCghteV9zY29y",
-            "ZRgEIAEoAyImChNDX0NoYW5nZVByb2ZpbGVJY29uEg8KB2ljb25faWQYASAB",
-            "KAUiSAoTU19DaGFuZ2VQcm9maWxlSWNvbhIPCgdzdWNjZXNzGAEgASgIEg8K",
-            "B2ljb25faWQYAiABKAUSDwoHbWVzc2FnZRgDIAEoCSIRCg9DX1R1dG9yaWFs",
-            "Q2xlYXIiIgoPU19UdXRvcmlhbENsZWFyEg8KB3N1Y2Nlc3MYASABKAgiDQoL",
-            "Q19FbmRpbmdSZXEiLAoIU19FbmRpbmcSDwoHc3VjY2VzcxgBIAEoCBIPCgdt",
-            "ZXNzYWdlGAIgASgJInYKDENwc0Jvb3N0SXRlbRIKCgJpZBgBIAEoBRINCgVs",
-            "YWJlbBgCIAEoCRINCgVob3VycxgDIAEoBRIQCghkaWFfY29zdBgEIAEoBRIV",
-            "Cg1ib251c19wZXJjZW50GAUgASgFEhMKC2Rlc2NyaXB0aW9uGAYgASgJIhAK",
-            "DkNfQ3BzQm9vc3RMaXN0IjcKDlNfQ3BzQm9vc3RMaXN0EiUKBWl0ZW1zGAEg",
-            "AygLMhYuUHJvdG9jb2wuQ3BzQm9vc3RJdGVtIiEKDUNfQnV5Q3BzQm9vc3QS",
-            "EAoIYm9vc3RfaWQYASABKAUibwoNU19CdXlDcHNCb29zdBIPCgdzdWNjZXNz",
-            "GAEgASgIEhAKCGJvb3N0X2lkGAIgASgFEhYKDmVhcm5lZF9jcmVkaXRzGAMg",
-            "ASgEEhIKCnJlbWFpbl9kaWEYBCABKAQSDwoHbWVzc2FnZRgFIAEoCSrIEAoI",
-            "UGFja2V0SWQSDAoIUEtUX05PTkUQABILCgdDX0xPR0lOEAESCwoHU19MT0dJ",
-            "ThACEg4KCkNfUkVHSVNURVIQAxIOCgpTX1JFR0lTVEVSEAQSEAoMQ19FTlRF",
-            "Ul9HQU1FEAUSEQoNU19QTEFZRVJfSU5GTxAGEhIKDlNfVVBEQVRFX0dPT0RT",
-            "EAcSCgoGQ19DSEFUEAgSCgoGU19DSEFUEAkSDAoIU19OT1RJQ0UQChINCglD",
-            "X1dISVNQRVIQDRINCglTX1dISVNQRVIQDhIWChJDX1VQR1JBREVfSEFSRFdB",
-            "UkUQCxIWChJTX1VQR1JBREVfSEFSRFdBUkUQDBIQCgxDX0VOVEVSX1JPT00Q",
-            "FBIQCgxTX0VOVEVSX1JPT00QFRIQCgxDX0xFQVZFX1JPT00QFhIQCgxTX0xF",
-            "QVZFX1JPT00QFxIRCg1DX0NSRUFURV9ST09NECgSEQoNU19DUkVBVEVfUk9P",
-            "TRApEg8KC0NfUk9PTV9MSVNUECoSDwoLU19ST09NX0xJU1QQKxIQCgxTX1NQ",
-            "QVdOX1VTRVIQGBISCg5TX0RFU1BBV05fVVNFUhAZEhEKDUNfQ1JFQVRFX0NS",
-            "RVcQMhIRCg1TX0NSRUFURV9DUkVXEDMSDwoLQ19DUkVXX0xJU1QQNBIPCgtT",
-            "X0NSRVdfTElTVBA1EhMKD0NfSk9JTl9DUkVXX1JFURA2EhMKD1NfSk9JTl9D",
-            "UkVXX1JFURA3EhYKEkNfSk9JTl9DUkVXX0FDQ0VQVBA4EhYKElNfSk9JTl9D",
-            "UkVXX0FDQ0VQVBA5EhAKDENfTEVBVkVfQ1JFVxA6EhAKDFNfTEVBVkVfQ1JF",
-            "VxA7EhYKEkNfS0lDS19DUkVXX01FTUJFUhA8EhYKElNfS0lDS19DUkVXX01F",
-            "TUJFUhA9EhYKEkNfQ1JFV19NRU1CRVJfTElTVBA+EhYKElNfQ1JFV19NRU1C",
-            "RVJfTElTVBA/EhEKDUNfQ1JFV19ET05BVEUQQBIRCg1TX0NSRVdfRE9OQVRF",
-            "EEESDwoLQ19DUkVXX0lORk8QQhIPCgtTX0NSRVdfSU5GTxBDEhIKDkNfQ1JF",
-            "V19SQU5LSU5HEEQSEgoOU19DUkVXX1JBTktJTkcQRRIYChRDX1VQREFURV9D",
-            "UkVXX05PVElDRRBGEhgKFFNfVVBEQVRFX0NSRVdfTk9USUNFEEcSFgoSQ19D",
-            "SEFOR0VfQ1JFV19ST0xFEEgSFgoSU19DSEFOR0VfQ1JFV19ST0xFEEkSFwoT",
-            "Q19DUkVXX1BFTkRJTkdfTElTVBBKEhcKE1NfQ1JFV19QRU5ESU5HX0xJU1QQ",
-            "SxIPCgtDX1RPT0xfTElTVBBQEg8KC1NfVE9PTF9MSVNUEFESDgoKQ19CVVlf",
-            "VE9PTBBSEg4KClNfQlVZX1RPT0wQUxIQCgxDX0VRVUlQX1RPT0wQVBIQCgxT",
-            "X0VRVUlQX1RPT0wQVRISCg5DX1VORVFVSVBfVE9PTBBWEhIKDlNfVU5FUVVJ",
-            "UF9UT09MEFcSDAoIQ19GT1JNQVQQWhIMCghTX0ZPUk1BVBBbEg8KC0NfQlVZ",
-            "X1NLSUxMEFwSDwoLU19CVVlfU0tJTEwQXRIKCgZDX1BJTkcQYxIKCgZTX1BP",
-            "TkcQZBILCgdTX0VSUk9SEGUSGAoUQ19EQUlMWV9EVU5HRU9OX0lORk8QZhIY",
-            "ChRTX0RBSUxZX0RVTkdFT05fSU5GTxBnEhkKFUNfRU5URVJfREFJTFlfRFVO",
-            "R0VPThBoEhkKFVNfRU5URVJfREFJTFlfRFVOR0VPThBpEhkKFUNfQ0xFQVJf",
-            "REFJTFlfRFVOR0VPThBqEhkKFVNfQ0xFQVJfREFJTFlfRFVOR0VPThBrEhYK",
-            "EkNfV09STERfRVZFTlRfSU5GTxBuEhYKElNfV09STERfRVZFTlRfSU5GTxBv",
-            "EhcKE1NfV09STERfRVZFTlRfU1RBUlQQcBIVChFTX1dPUkxEX0VWRU5UX0VO",
-            "RBBxEhQKEENfRU5URVJfTUVHQUNPUlAQeBIUChBTX0VOVEVSX01FR0FDT1JQ",
-            "EHkSFAoQQ19DTEVBUl9NRUdBQ09SUBB6EhQKEFNfQ0xFQVJfTUVHQUNPUlAQ",
-            "exITCg9DX01FR0FDT1JQX0lORk8QfBITCg9TX01FR0FDT1JQX0lORk8QfRIT",
-            "Cg9DX0ZBSUxfTUVHQUNPUlAQfhITCg9TX0ZBSUxfTUVHQUNPUlAQfxIXChJD",
-            "X0FDSElFVkVNRU5UX0xJU1QQggESFwoSU19BQ0hJRVZFTUVOVF9MSVNUEIMB",
-            "EhsKFlNfQUNISUVWRU1FTlRfQ09NUExFVEUQhAESFgoRQ19DSEFOR0VfTklD",
-            "S05BTUUQjAESFgoRU19DSEFOR0VfTklDS05BTUUQjQESFQoQU19PRkZMSU5F",
-            "X1JFV0FSRBCWARITCg5DX01BTlVBTF9DTElDSxCXARITCg5TX01BTlVBTF9D",
-            "TElDSxCYARISCg1DX0xFQURFUkJPQVJEEKABEhIKDVNfTEVBREVSQk9BUkQQ",
-            "oQESGgoVQ19DSEFOR0VfUFJPRklMRV9JQ09OEKoBEhoKFVNfQ0hBTkdFX1BS",
-            "T0ZJTEVfSUNPThCrARIVChBDX1RVVE9SSUFMX0NMRUFSELQBEhUKEFNfVFVU",
-            "T1JJQUxfQ0xFQVIQtQESEQoMQ19FTkRJTkdfUkVRELYBEg0KCFNfRU5ESU5H",
-            "ELcBEhUKEENfQ1BTX0JPT1NUX0xJU1QQvgESFQoQU19DUFNfQk9PU1RfTElT",
-            "VBC/ARIUCg9DX0JVWV9DUFNfQk9PU1QQwAESFAoPU19CVVlfQ1BTX0JPT1NU",
-            "EMEBKosBCghDaGF0VHlwZRISCg5DSEFUX1RZUEVfTk9ORRAAEhQKEENIQVRf",
-            "VFlQRV9OT1JNQUwQARIUChBDSEFUX1RZUEVfR0xPQkFMEAISEgoOQ0hBVF9U",
-            "WVBFX0NSRVcQAxIVChFDSEFUX1RZUEVfV0hJU1BFUhAEEhQKEENIQVRfVFlQ",
-            "RV9TWVNURU0QBSpQCghDcmV3Um9sZRINCglST0xFX05PTkUQABIPCgtST0xF",
-            "X01FTUJFUhABEhMKD1JPTEVfU1VCX01BU1RFUhACEg8KC1JPTEVfTUFTVEVS",
-            "EANCGaoCFkdhbWVDbGllbnQuTmV0d29yay5HZW5iBnByb3RvMw=="));
+            "AxIOCgZza2lsbHMYEiADKAUSDwoHaWNvbl9pZBgTIAEoBRI3ChJkaWFsb2df",
+            "dW5sb2NrX2ZsYWcYFCADKAsyGy5Qcm90b2NvbC5EaWFsb2dVbmxvY2tGbGFn",
+            "cyI4ChFEaWFsb2dVbmxvY2tGbGFncxIRCglkaWFsb2dfaWQYASABKAUSEAoI",
+            "dW5sb2NrZWQYAiABKAgiaQoNU19VcGRhdGVHb29kcxIXCg9jdXJyZW50X2Ny",
+            "ZWRpdHMYASABKAQSEwoLY3VycmVudF9kaWEYAiABKAQSEwoLY3VycmVudF9l",
+            "eHAYAyABKAQSFQoNY3VycmVudF9sZXZlbBgEIAEoBSJPCgZDX0NoYXQSDwoH",
+            "bWVzc2FnZRgBIAEoCRIgCgR0eXBlGAIgASgOMhIuUHJvdG9jb2wuQ2hhdFR5",
+            "cGUSEgoKdGFyZ2V0X3VpZBgDIAEoBCJ3CgZTX0NoYXQSEgoKcGxheWVyX3Vp",
+            "ZBgBIAEoBBIQCghuaWNrbmFtZRgCIAEoCRIPCgdtZXNzYWdlGAMgASgJEiAK",
+            "BHR5cGUYBCABKA4yEi5Qcm90b2NvbC5DaGF0VHlwZRIUCgxpbmZhbXlfbGV2",
+            "ZWwYBSABKAUiNQoJQ19XaGlzcGVyEhcKD3RhcmdldF9uaWNrbmFtZRgBIAEo",
+            "CRIPCgdtZXNzYWdlGAIgASgJIlgKCVNfV2hpc3BlchIPCgdpc19zZW5kGAEg",
+            "ASgIEhEKCW90aGVyX3VpZBgCIAEoBBIWCg5vdGhlcl9uaWNrbmFtZRgDIAEo",
+            "CRIPCgdtZXNzYWdlGAQgASgJIjQKCFNfTm90aWNlEhMKC25vdGljZV90ZXh0",
+            "GAEgASgJEhMKC25vdGljZV90eXBlGAIgASgFIioKEUNfVXBncmFkZUhhcmR3",
+            "YXJlEhUKDWhhcmR3YXJlX3R5cGUYASABKAUidwoRU19VcGdyYWRlSGFyZHdh",
+            "cmUSDwoHc3VjY2VzcxgBIAEoCBIVCg1oYXJkd2FyZV90eXBlGAIgASgFEhEK",
+            "CW5ld19sZXZlbBgDIAEoBRIWCg5yZW1haW5fY3JlZGl0cxgEIAEoBBIPCgdt",
+            "ZXNzYWdlGAUgASgJIkcKDENfQ3JlYXRlUm9vbRINCgV0aXRsZRgBIAEoCRIQ",
+            "CghwYXNzd29yZBgCIAEoCRIWCg5tYXhfdXNlcl9jb3VudBgDIAEoBSI/CgxT",
+            "X0NyZWF0ZVJvb20SDwoHc3VjY2VzcxgBIAEoCBIPCgdyb29tX2lkGAIgASgF",
+            "Eg0KBXRpdGxlGAMgASgJIjAKC0NfRW50ZXJSb29tEg8KB3Jvb21faWQYASAB",
+            "KAUSEAoIcGFzc3dvcmQYAiABKAkiPgoLU19FbnRlclJvb20SDwoHc3VjY2Vz",
+            "cxgBIAEoCBIPCgdyb29tX2lkGAIgASgFEg0KBXRpdGxlGAMgASgJIg0KC0Nf",
+            "TGVhdmVSb29tIjQKC1NfTGVhdmVSb29tEg8KB3N1Y2Nlc3MYASABKAgSFAoM",
+            "cHJldl9yb29tX2lkGAIgASgFIgwKCkNfUm9vbUxpc3QiaAoIUm9vbUluZm8S",
+            "DwoHcm9vbV9pZBgBIAEoBRINCgV0aXRsZRgCIAEoCRIVCg1jdXJyZW50X2Nv",
+            "dW50GAMgASgFEhEKCW1heF9jb3VudBgEIAEoBRISCgppc19wcml2YXRlGAUg",
+            "ASgIIi8KClNfUm9vbUxpc3QSIQoFcm9vbXMYASADKAsyEi5Qcm90b2NvbC5S",
+            "b29tSW5mbyJaCgtTX1NwYXduVXNlchISCgpwbGF5ZXJfdWlkGAEgASgEEhAK",
+            "CG5pY2tuYW1lGAIgASgJEg8KB3Jvb21faWQYAyABKAUSFAoMaW5mYW15X2xl",
+            "dmVsGAQgASgFIiMKDVNfRGVzcGF3blVzZXISEgoKcGxheWVyX3VpZBgBIAEo",
+            "BCJ+CghDcmV3SW5mbxIPCgdjcmV3X2lkGAEgASgFEgwKBG5hbWUYAiABKAkS",
+            "EwoLbWFzdGVyX25hbWUYAyABKAkSFAoMbWVtYmVyX2NvdW50GAQgASgFEhgK",
+            "EG1heF9tZW1iZXJfY291bnQYBSABKAUSDgoGbm90aWNlGAYgASgJIpABCg5D",
+            "cmV3TWVtYmVySW5mbxISCgpwbGF5ZXJfdWlkGAEgASgEEhAKCG5pY2tuYW1l",
+            "GAIgASgJEiAKBHJvbGUYAyABKA4yEi5Qcm90b2NvbC5DcmV3Um9sZRIRCglp",
+            "c19vbmxpbmUYBCABKAgSDQoFbGV2ZWwYBSABKAUSFAoMaW5mYW15X2xldmVs",
+            "GAYgASgFIiwKDENfQ3JlYXRlQ3JldxIMCgRuYW1lGAEgASgJEg4KBm5vdGlj",
+            "ZRgCIAEoCSJPCgxTX0NyZWF0ZUNyZXcSDwoHc3VjY2VzcxgBIAEoCBIPCgdj",
+            "cmV3X2lkGAIgASgFEgwKBG5hbWUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCSIk",
+            "CgpDX0NyZXdMaXN0EhYKDnNlYXJjaF9rZXl3b3JkGAEgASgJIi8KClNfQ3Jl",
+            "d0xpc3QSIQoFY3Jld3MYASADKAsyEi5Qcm90b2NvbC5DcmV3SW5mbyIgCg1D",
+            "X0pvaW5DcmV3UmVxEg8KB2NyZXdfaWQYASABKAUiMQoNU19Kb2luQ3Jld1Jl",
+            "cRIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkiOQoQQ19Kb2lu",
+            "Q3Jld0FjY2VwdBISCgp0YXJnZXRfdWlkGAEgASgEEhEKCWlzX2FjY2VwdBgC",
+            "IAEoCCJjChBTX0pvaW5DcmV3QWNjZXB0Eg8KB3N1Y2Nlc3MYASABKAgSEgoK",
+            "dGFyZ2V0X3VpZBgCIAEoBBIRCglpc19hY2NlcHQYAyABKAgSFwoPdGFyZ2V0",
+            "X25pY2tuYW1lGAQgASgJIhIKEENfQ3Jld01lbWJlckxpc3QiTgoQU19DcmV3",
+            "TWVtYmVyTGlzdBIPCgdjcmV3X2lkGAEgASgFEikKB21lbWJlcnMYAiADKAsy",
+            "GC5Qcm90b2NvbC5DcmV3TWVtYmVySW5mbyImChBDX0tpY2tDcmV3TWVtYmVy",
+            "EhIKCnRhcmdldF91aWQYASABKAQiSAoQU19LaWNrQ3Jld01lbWJlchIPCgdz",
+            "dWNjZXNzGAEgASgIEhIKCnRhcmdldF91aWQYAiABKAQSDwoHbWVzc2FnZRgD",
+            "IAEoCSINCgtDX0xlYXZlQ3JldyIvCgtTX0xlYXZlQ3JldxIPCgdzdWNjZXNz",
+            "GAEgASgIEg8KB21lc3NhZ2UYAiABKAkiHQoKQ19DcmV3Q2hhdBIPCgdtZXNz",
+            "YWdlGAEgASgJIlwKD0NyZXdQZW5kaW5nSW5mbxISCgpwbGF5ZXJfdWlkGAEg",
+            "ASgEEhAKCG5pY2tuYW1lGAIgASgJEg0KBWxldmVsGAMgASgFEhQKDGluZmFt",
+            "eV9sZXZlbBgEIAEoBSITChFDX0NyZXdQZW5kaW5nTGlzdCJEChFTX0NyZXdQ",
+            "ZW5kaW5nTGlzdBIvCgxwZW5kaW5nX2xpc3QYASADKAsyGS5Qcm90b2NvbC5D",
+            "cmV3UGVuZGluZ0luZm8iHgoMQ19DcmV3RG9uYXRlEg4KBmFtb3VudBgBIAEo",
+            "AyJwCgxTX0NyZXdEb25hdGUSDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdl",
+            "GAIgASgJEhgKEG15X3RvdGFsX2RvbmF0ZWQYAyABKAMSEgoKY3Jld19sZXZl",
+            "bBgEIAEoBRIQCghjcmV3X2V4cBgFIAEoAyIMCgpDX0NyZXdJbmZvIvsBCgpT",
+            "X0NyZXdJbmZvEg8KB2NyZXdfaWQYASABKAUSDAoEbmFtZRgCIAEoCRISCgpj",
+            "cmV3X2xldmVsGAMgASgFEhAKCGNyZXdfZXhwGAQgASgDEhMKC2V4cF90b19u",
+            "ZXh0GAUgASgDEhcKD3RvdGFsX2RvbmF0aW9ucxgGIAEoAxITCgttYXN0ZXJf",
+            "bmFtZRgHIAEoCRIUCgxtZW1iZXJfY291bnQYCCABKAUSGAoQbWF4X21lbWJl",
+            "cl9jb3VudBgJIAEoBRIOCgZub3RpY2UYCiABKAkSJQoFYnVmZnMYCyABKAsy",
+            "Fi5Qcm90b2NvbC5DcmV3QnVmZkluZm8ibQoMQ3Jld0J1ZmZJbmZvEhsKE2hh",
+            "Y2tpbmdfc3BlZWRfYm9udXMYASABKAESEQoJY3BzX2JvbnVzGAIgASgBEhQK",
+            "DGNyZWRpdF9ib251cxgDIAEoARIXCg9kcm9wX3JhdGVfYm9udXMYBCABKAEi",
+            "DwoNQ19DcmV3UmFua2luZyI5Cg1TX0NyZXdSYW5raW5nEigKCHJhbmtpbmdz",
+            "GAEgAygLMhYuUHJvdG9jb2wuQ3Jld1JhbmtJbmZvIoMBCgxDcmV3UmFua0lu",
+            "Zm8SDAoEcmFuaxgBIAEoBRIPCgdjcmV3X2lkGAIgASgFEhEKCWNyZXdfbmFt",
+            "ZRgDIAEoCRISCgpjcmV3X2xldmVsGAQgASgFEhQKDG1lbWJlcl9jb3VudBgF",
+            "IAEoBRIXCg90b3RhbF9kb25hdGlvbnMYBiABKAMiJAoSQ19VcGRhdGVDcmV3",
+            "Tm90aWNlEg4KBm5vdGljZRgBIAEoCSI2ChJTX1VwZGF0ZUNyZXdOb3RpY2US",
+            "DwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdlGAIgASgJIkwKEENfQ2hhbmdl",
+            "Q3Jld1JvbGUSEgoKdGFyZ2V0X3VpZBgBIAEoBBIkCghuZXdfcm9sZRgCIAEo",
+            "DjISLlByb3RvY29sLkNyZXdSb2xlIjQKEFNfQ2hhbmdlQ3Jld1JvbGUSDwoH",
+            "c3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdlGAIgASgJIiMKD0NfRW50ZXJNZWdh",
+            "Q29ycBIQCghzdGFnZV9pZBgBIAEoBSJ+Cg9TX0VudGVyTWVnYUNvcnASDwoH",
+            "c3VjY2VzcxgBIAEoCBIQCghzdGFnZV9pZBgCIAEoBRISCgpzdGFnZV9uYW1l",
+            "GAMgASgJEg8KB2Jvc3NfaHAYBCABKAMSEgoKdGltZV9saW1pdBgFIAEoBRIP",
+            "CgdtZXNzYWdlGAYgASgJIjkKD0NfQ2xlYXJNZWdhQ29ycBIQCghzdGFnZV9p",
+            "ZBgBIAEoBRIUCgxkYW1hZ2VfZGVhbHQYAiABKAMiowEKD1NfQ2xlYXJNZWdh",
+            "Q29ycBIPCgdzdWNjZXNzGAEgASgIEhAKCHN0YWdlX2lkGAIgASgFEhYKDmlz",
+            "X2ZpcnN0X2NsZWFyGAMgASgIEhUKDXJld2FyZF9jcmVkaXQYBCABKAMSFgoO",
+            "Y3JlZGl0X3Blcl9zZWMYBSABKAESFQoNbmV4dF9zdGFnZV9pZBgGIAEoBRIP",
+            "CgdtZXNzYWdlGAcgASgJIhAKDkNfTWVnYUNvcnBJbmZvImAKDlNfTWVnYUNv",
+            "cnBJbmZvEhgKEGN1cnJlbnRfc3RhZ2VfaWQYASABKAUSFgoObWF4X2NsZWFy",
+            "ZWRfaWQYAiABKAUSHAoUdG90YWxfY3JlZGl0X3Blcl9zZWMYAyABKAEiIgoO",
+            "Q19GYWlsTWVnYUNvcnASEAoIc3RhZ2VfaWQYASABKAUiMgoOU19GYWlsTWVn",
+            "YUNvcnASDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdlGAIgASgJIgoKCENf",
+            "Rm9ybWF0InMKCFNfRm9ybWF0Eg8KB3N1Y2Nlc3MYASABKAgSGAoQbmV3X2lu",
+            "ZmFteV9sZXZlbBgCIAEoBRIVCg1lYXJuZWRfcG9pbnRzGAMgASgDEhQKDHRv",
+            "dGFsX3BvaW50cxgEIAEoAxIPCgdtZXNzYWdlGAUgASgJIh4KCkNfQnV5U2tp",
+            "bGwSEAoIc2tpbGxfaWQYASABKAUiVwoKU19CdXlTa2lsbBIPCgdzdWNjZXNz",
+            "GAEgASgIEhAKCHNraWxsX2lkGAIgASgFEhUKDXJlbWFpbl9wb2ludHMYAyAB",
+            "KAMSDwoHbWVzc2FnZRgEIAEoCSIbCgZDX1BpbmcSEQoJdGltZXN0YW1wGAEg",
+            "ASgDIhsKBlNfUG9uZxIRCgl0aW1lc3RhbXAYASABKAMiMAoHU19FcnJvchIS",
+            "CgplcnJvcl9jb2RlGAEgASgFEhEKCWVycm9yX21zZxgCIAEoCSIwCghUb29s",
+            "SW5mbxIPCgd0b29sX2lkGAEgASgFEhMKC2lzX2VxdWlwcGVkGAIgASgIIgwK",
+            "CkNfVG9vbExpc3QiWgoKU19Ub29sTGlzdBIhCgV0b29scxgBIAMoCzISLlBy",
+            "b3RvY29sLlRvb2xJbmZvEhYKDmVxdWlwcGVkX3Rvb2xzGAIgAygFEhEKCW1h",
+            "eF9zbG90cxgDIAEoBSIcCglDX0J1eVRvb2wSDwoHdG9vbF9pZBgBIAEoBSJW",
+            "CglTX0J1eVRvb2wSDwoHc3VjY2VzcxgBIAEoCBIPCgd0b29sX2lkGAIgASgF",
+            "EhYKDnJlbWFpbl9jcmVkaXRzGAMgASgEEg8KB21lc3NhZ2UYBCABKAkiHgoL",
+            "Q19FcXVpcFRvb2wSDwoHdG9vbF9pZBgBIAEoBSJYCgtTX0VxdWlwVG9vbBIP",
+            "CgdzdWNjZXNzGAEgASgIEg8KB3Rvb2xfaWQYAiABKAUSFgoOZXF1aXBwZWRf",
+            "dG9vbHMYAyADKAUSDwoHbWVzc2FnZRgEIAEoCSIgCg1DX1VuZXF1aXBUb29s",
+            "Eg8KB3Rvb2xfaWQYASABKAUiWgoNU19VbmVxdWlwVG9vbBIPCgdzdWNjZXNz",
+            "GAEgASgIEg8KB3Rvb2xfaWQYAiABKAUSFgoOZXF1aXBwZWRfdG9vbHMYAyAD",
+            "KAUSDwoHbWVzc2FnZRgEIAEoCSIUChJDX0RhaWx5RHVuZ2VvbkluZm8iXgoS",
+            "U19EYWlseUR1bmdlb25JbmZvEhoKEmNyZWRpdF9jbGVhcnNfbGVmdBgBIAEo",
+            "BRIYChB0b29sX2NsZWFyc19sZWZ0GAIgASgFEhIKCm1heF9jbGVhcnMYAyAB",
+            "KAUiPwoTQ19FbnRlckRhaWx5RHVuZ2VvbhIUCgxkdW5nZW9uX3R5cGUYASAB",
+            "KAUSEgoKZGlmZmljdWx0eRgCIAEoBSJhChNTX0VudGVyRGFpbHlEdW5nZW9u",
+            "Eg8KB3N1Y2Nlc3MYASABKAgSFAoMZHVuZ2Vvbl90eXBlGAIgASgFEhIKCmRp",
+            "ZmZpY3VsdHkYAyABKAUSDwoHbWVzc2FnZRgEIAEoCSI/ChNDX0NsZWFyRGFp",
+            "bHlEdW5nZW9uEhQKDGR1bmdlb25fdHlwZRgBIAEoBRISCgpkaWZmaWN1bHR5",
+            "GAIgASgFIqgBChNTX0NsZWFyRGFpbHlEdW5nZW9uEg8KB3N1Y2Nlc3MYASAB",
+            "KAgSFAoMZHVuZ2Vvbl90eXBlGAIgASgFEhIKCmRpZmZpY3VsdHkYAyABKAUS",
+            "FQoNcmV3YXJkX2NyZWRpdBgEIAEoAxIUCgxyZXdhcmRfdG9vbHMYBSADKAUS",
+            "GAoQcmVtYWluaW5nX2NsZWFycxgGIAEoBRIPCgdtZXNzYWdlGAcgASgJIrMB",
+            "Cg5Xb3JsZEV2ZW50RGF0YRIQCghldmVudF9pZBgBIAEoBRISCgpldmVudF90",
+            "eXBlGAIgASgFEhIKCmV2ZW50X25hbWUYAyABKAkSEwoLZGVzY3JpcHRpb24Y",
+            "BCABKAkSGQoRY3JlZGl0X211bHRpcGxpZXIYBSABKAESHAoUZHJvcF9yYXRl",
+            "X211bHRpcGxpZXIYBiABKAESGQoRcmVtYWluaW5nX3NlY29uZHMYByABKAUi",
+            "EgoQQ19Xb3JsZEV2ZW50SW5mbyJDChBTX1dvcmxkRXZlbnRJbmZvEi8KDWFj",
+            "dGl2ZV9ldmVudHMYASADKAsyGC5Qcm90b2NvbC5Xb3JsZEV2ZW50RGF0YSJY",
+            "ChFTX1dvcmxkRXZlbnRTdGFydBIsCgpldmVudF9kYXRhGAEgASgLMhguUHJv",
+            "dG9jb2wuV29ybGRFdmVudERhdGESFQoNYWxlcnRfbWVzc2FnZRgCIAEoCSI0",
+            "Cg9TX1dvcmxkRXZlbnRFbmQSEAoIZXZlbnRfaWQYASABKAUSDwoHbWVzc2Fn",
+            "ZRgCIAEoCSKrAQoPQWNoaWV2ZW1lbnRJbmZvEgoKAmlkGAEgASgFEgwKBG5h",
+            "bWUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSEQoJY29tcGxldGVkGAQg",
+            "ASgIEhUKDWN1cnJlbnRfdmFsdWUYBSABKAMSFAoMdGFyZ2V0X3ZhbHVlGAYg",
+            "ASgDEhMKC3Jld2FyZF90eXBlGAcgASgJEhQKDHJld2FyZF92YWx1ZRgIIAEo",
+            "AyITChFDX0FjaGlldmVtZW50TGlzdCJEChFTX0FjaGlldmVtZW50TGlzdBIv",
+            "CgxhY2hpZXZlbWVudHMYASADKAsyGS5Qcm90b2NvbC5BY2hpZXZlbWVudElu",
+            "Zm8ifQoVU19BY2hpZXZlbWVudENvbXBsZXRlEhYKDmFjaGlldmVtZW50X2lk",
+            "GAEgASgFEgwKBG5hbWUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSEwoL",
+            "cmV3YXJkX3R5cGUYBCABKAkSFAoMcmV3YXJkX3ZhbHVlGAUgASgDIigKEENf",
+            "Q2hhbmdlTmlja25hbWUSFAoMbmV3X25pY2tuYW1lGAEgASgJIkoKEFNfQ2hh",
+            "bmdlTmlja25hbWUSDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdlGAIgASgJ",
+            "EhQKDG5ld19uaWNrbmFtZRgDIAEoCSJ5Cg9TX09mZmxpbmVSZXdhcmQSFwoP",
+            "b2ZmbGluZV9zZWNvbmRzGAEgASgDEhYKDmVhcm5lZF9jcmVkaXRzGAIgASgE",
+            "EhAKCGNwc191c2VkGAMgASgBEhIKCmVmZmljaWVuY3kYBCABKAESDwoHbWVz",
+            "c2FnZRgFIAEoCSIkCg1DX01hbnVhbENsaWNrEhMKC2NsaWNrX2NvdW50GAEg",
+            "ASgFImMKDVNfTWFudWFsQ2xpY2sSDwoHc3VjY2VzcxgBIAEoCBIWCg5lYXJu",
+            "ZWRfY3JlZGl0cxgCIAEoBBIYChBwcm9jZXNzZWRfY2xpY2tzGAMgASgFEg8K",
+            "B21lc3NhZ2UYBCABKAkiYwoQTGVhZGVyYm9hcmRFbnRyeRIMCgRyYW5rGAEg",
+            "ASgFEhEKCXBsYXllcl9pZBgCIAEoAxIQCghuaWNrbmFtZRgDIAEoCRINCgVz",
+            "Y29yZRgEIAEoAxINCgVsZXZlbBgFIAEoBSIdCg1DX0xlYWRlcmJvYXJkEgwK",
+            "BHR5cGUYASABKAUibQoNU19MZWFkZXJib2FyZBIMCgR0eXBlGAEgASgFEisK",
+            "B2VudHJpZXMYAiADKAsyGi5Qcm90b2NvbC5MZWFkZXJib2FyZEVudHJ5Eg8K",
+            "B215X3JhbmsYAyABKAUSEAoIbXlfc2NvcmUYBCABKAMiJgoTQ19DaGFuZ2VQ",
+            "cm9maWxlSWNvbhIPCgdpY29uX2lkGAEgASgFIkgKE1NfQ2hhbmdlUHJvZmls",
+            "ZUljb24SDwoHc3VjY2VzcxgBIAEoCBIPCgdpY29uX2lkGAIgASgFEg8KB21l",
+            "c3NhZ2UYAyABKAkiEQoPQ19UdXRvcmlhbENsZWFyIiIKD1NfVHV0b3JpYWxD",
+            "bGVhchIPCgdzdWNjZXNzGAEgASgIIg0KC0NfRW5kaW5nUmVxIiwKCFNfRW5k",
+            "aW5nEg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVzc2FnZRgCIAEoCSIiCg1DX0Rp",
+            "YWxvZ0NsZWFyEhEKCWRpYWxvZ19pZBgBIAEoBSIgCg1TX0RpYWxvZ0NsZWFy",
+            "Eg8KB3N1Y2Nlc3MYASABKAgidgoMQ3BzQm9vc3RJdGVtEgoKAmlkGAEgASgF",
+            "Eg0KBWxhYmVsGAIgASgJEg0KBWhvdXJzGAMgASgFEhAKCGRpYV9jb3N0GAQg",
+            "ASgFEhUKDWJvbnVzX3BlcmNlbnQYBSABKAUSEwoLZGVzY3JpcHRpb24YBiAB",
+            "KAkiEAoOQ19DcHNCb29zdExpc3QiNwoOU19DcHNCb29zdExpc3QSJQoFaXRl",
+            "bXMYASADKAsyFi5Qcm90b2NvbC5DcHNCb29zdEl0ZW0iIQoNQ19CdXlDcHNC",
+            "b29zdBIQCghib29zdF9pZBgBIAEoBSJvCg1TX0J1eUNwc0Jvb3N0Eg8KB3N1",
+            "Y2Nlc3MYASABKAgSEAoIYm9vc3RfaWQYAiABKAUSFgoOZWFybmVkX2NyZWRp",
+            "dHMYAyABKAQSEgoKcmVtYWluX2RpYRgEIAEoBBIPCgdtZXNzYWdlGAUgASgJ",
+            "KvIQCghQYWNrZXRJZBIMCghQS1RfTk9ORRAAEgsKB0NfTE9HSU4QARILCgdT",
+            "X0xPR0lOEAISDgoKQ19SRUdJU1RFUhADEg4KClNfUkVHSVNURVIQBBIQCgxD",
+            "X0VOVEVSX0dBTUUQBRIRCg1TX1BMQVlFUl9JTkZPEAYSEgoOU19VUERBVEVf",
+            "R09PRFMQBxIKCgZDX0NIQVQQCBIKCgZTX0NIQVQQCRIMCghTX05PVElDRRAK",
+            "Eg0KCUNfV0hJU1BFUhANEg0KCVNfV0hJU1BFUhAOEhYKEkNfVVBHUkFERV9I",
+            "QVJEV0FSRRALEhYKElNfVVBHUkFERV9IQVJEV0FSRRAMEhAKDENfRU5URVJf",
+            "Uk9PTRAUEhAKDFNfRU5URVJfUk9PTRAVEhAKDENfTEVBVkVfUk9PTRAWEhAK",
+            "DFNfTEVBVkVfUk9PTRAXEhEKDUNfQ1JFQVRFX1JPT00QKBIRCg1TX0NSRUFU",
+            "RV9ST09NECkSDwoLQ19ST09NX0xJU1QQKhIPCgtTX1JPT01fTElTVBArEhAK",
+            "DFNfU1BBV05fVVNFUhAYEhIKDlNfREVTUEFXTl9VU0VSEBkSEQoNQ19DUkVB",
+            "VEVfQ1JFVxAyEhEKDVNfQ1JFQVRFX0NSRVcQMxIPCgtDX0NSRVdfTElTVBA0",
+            "Eg8KC1NfQ1JFV19MSVNUEDUSEwoPQ19KT0lOX0NSRVdfUkVREDYSEwoPU19K",
+            "T0lOX0NSRVdfUkVREDcSFgoSQ19KT0lOX0NSRVdfQUNDRVBUEDgSFgoSU19K",
+            "T0lOX0NSRVdfQUNDRVBUEDkSEAoMQ19MRUFWRV9DUkVXEDoSEAoMU19MRUFW",
+            "RV9DUkVXEDsSFgoSQ19LSUNLX0NSRVdfTUVNQkVSEDwSFgoSU19LSUNLX0NS",
+            "RVdfTUVNQkVSED0SFgoSQ19DUkVXX01FTUJFUl9MSVNUED4SFgoSU19DUkVX",
+            "X01FTUJFUl9MSVNUED8SEQoNQ19DUkVXX0RPTkFURRBAEhEKDVNfQ1JFV19E",
+            "T05BVEUQQRIPCgtDX0NSRVdfSU5GTxBCEg8KC1NfQ1JFV19JTkZPEEMSEgoO",
+            "Q19DUkVXX1JBTktJTkcQRBISCg5TX0NSRVdfUkFOS0lORxBFEhgKFENfVVBE",
+            "QVRFX0NSRVdfTk9USUNFEEYSGAoUU19VUERBVEVfQ1JFV19OT1RJQ0UQRxIW",
+            "ChJDX0NIQU5HRV9DUkVXX1JPTEUQSBIWChJTX0NIQU5HRV9DUkVXX1JPTEUQ",
+            "SRIXChNDX0NSRVdfUEVORElOR19MSVNUEEoSFwoTU19DUkVXX1BFTkRJTkdf",
+            "TElTVBBLEg8KC0NfVE9PTF9MSVNUEFASDwoLU19UT09MX0xJU1QQURIOCgpD",
+            "X0JVWV9UT09MEFISDgoKU19CVVlfVE9PTBBTEhAKDENfRVFVSVBfVE9PTBBU",
+            "EhAKDFNfRVFVSVBfVE9PTBBVEhIKDkNfVU5FUVVJUF9UT09MEFYSEgoOU19V",
+            "TkVRVUlQX1RPT0wQVxIMCghDX0ZPUk1BVBBaEgwKCFNfRk9STUFUEFsSDwoL",
+            "Q19CVVlfU0tJTEwQXBIPCgtTX0JVWV9TS0lMTBBdEgoKBkNfUElORxBjEgoK",
+            "BlNfUE9ORxBkEgsKB1NfRVJST1IQZRIYChRDX0RBSUxZX0RVTkdFT05fSU5G",
+            "TxBmEhgKFFNfREFJTFlfRFVOR0VPTl9JTkZPEGcSGQoVQ19FTlRFUl9EQUlM",
+            "WV9EVU5HRU9OEGgSGQoVU19FTlRFUl9EQUlMWV9EVU5HRU9OEGkSGQoVQ19D",
+            "TEVBUl9EQUlMWV9EVU5HRU9OEGoSGQoVU19DTEVBUl9EQUlMWV9EVU5HRU9O",
+            "EGsSFgoSQ19XT1JMRF9FVkVOVF9JTkZPEG4SFgoSU19XT1JMRF9FVkVOVF9J",
+            "TkZPEG8SFwoTU19XT1JMRF9FVkVOVF9TVEFSVBBwEhUKEVNfV09STERfRVZF",
+            "TlRfRU5EEHESFAoQQ19FTlRFUl9NRUdBQ09SUBB4EhQKEFNfRU5URVJfTUVH",
+            "QUNPUlAQeRIUChBDX0NMRUFSX01FR0FDT1JQEHoSFAoQU19DTEVBUl9NRUdB",
+            "Q09SUBB7EhMKD0NfTUVHQUNPUlBfSU5GTxB8EhMKD1NfTUVHQUNPUlBfSU5G",
+            "TxB9EhMKD0NfRkFJTF9NRUdBQ09SUBB+EhMKD1NfRkFJTF9NRUdBQ09SUBB/",
+            "EhcKEkNfQUNISUVWRU1FTlRfTElTVBCCARIXChJTX0FDSElFVkVNRU5UX0xJ",
+            "U1QQgwESGwoWU19BQ0hJRVZFTUVOVF9DT01QTEVURRCEARIWChFDX0NIQU5H",
+            "RV9OSUNLTkFNRRCMARIWChFTX0NIQU5HRV9OSUNLTkFNRRCNARIVChBTX09G",
+            "RkxJTkVfUkVXQVJEEJYBEhMKDkNfTUFOVUFMX0NMSUNLEJcBEhMKDlNfTUFO",
+            "VUFMX0NMSUNLEJgBEhIKDUNfTEVBREVSQk9BUkQQoAESEgoNU19MRUFERVJC",
+            "T0FSRBChARIaChVDX0NIQU5HRV9QUk9GSUxFX0lDT04QqgESGgoVU19DSEFO",
+            "R0VfUFJPRklMRV9JQ09OEKsBEhUKEENfVFVUT1JJQUxfQ0xFQVIQtAESFQoQ",
+            "U19UVVRPUklBTF9DTEVBUhC1ARIRCgxDX0VORElOR19SRVEQtgESDQoIU19F",
+            "TkRJTkcQtwESEwoOQ19ESUFMT0dfQ0xFQVIQuAESEwoOU19ESUFMT0dfQ0xF",
+            "QVIQuQESFQoQQ19DUFNfQk9PU1RfTElTVBC+ARIVChBTX0NQU19CT09TVF9M",
+            "SVNUEL8BEhQKD0NfQlVZX0NQU19CT09TVBDAARIUCg9TX0JVWV9DUFNfQk9P",
+            "U1QQwQEqiwEKCENoYXRUeXBlEhIKDkNIQVRfVFlQRV9OT05FEAASFAoQQ0hB",
+            "VF9UWVBFX05PUk1BTBABEhQKEENIQVRfVFlQRV9HTE9CQUwQAhISCg5DSEFU",
+            "X1RZUEVfQ1JFVxADEhUKEUNIQVRfVFlQRV9XSElTUEVSEAQSFAoQQ0hBVF9U",
+            "WVBFX1NZU1RFTRAFKlAKCENyZXdSb2xlEg0KCVJPTEVfTk9ORRAAEg8KC1JP",
+            "TEVfTUVNQkVSEAESEwoPUk9MRV9TVUJfTUFTVEVSEAISDwoLUk9MRV9NQVNU",
+            "RVIQA0IZqgIWR2FtZUNsaWVudC5OZXR3b3JrLkdlbmIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::GameClient.Network.Gen.PacketId), typeof(global::GameClient.Network.Gen.ChatType), typeof(global::GameClient.Network.Gen.CrewRole), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -267,7 +272,8 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Register), global::GameClient.Network.Gen.C_Register.Parser, new[]{ "AuthType", "AuthKey", "Nickname" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Register), global::GameClient.Network.Gen.S_Register.Parser, new[]{ "Success", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_EnterGame), global::GameClient.Network.Gen.C_EnterGame.Parser, new[]{ "PlayerUid" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_PlayerInfo), global::GameClient.Network.Gen.S_PlayerInfo.Parser, new[]{ "PlayerUid", "Nickname", "Credits", "Dia", "Level", "Exp", "CpuLevel", "RamLevel", "NetworkLevel", "CrewId", "CrewName", "CrewRole", "OwnedTools", "EquippedTools", "ThreatLevel", "InfamyLevel", "InfamyPoints", "Skills", "IconId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_PlayerInfo), global::GameClient.Network.Gen.S_PlayerInfo.Parser, new[]{ "PlayerUid", "Nickname", "Credits", "Dia", "Level", "Exp", "CpuLevel", "RamLevel", "NetworkLevel", "CrewId", "CrewName", "CrewRole", "OwnedTools", "EquippedTools", "ThreatLevel", "InfamyLevel", "InfamyPoints", "Skills", "IconId", "DialogUnlockFlag" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.DialogUnlockFlags), global::GameClient.Network.Gen.DialogUnlockFlags.Parser, new[]{ "DialogId", "Unlocked" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_UpdateGoods), global::GameClient.Network.Gen.S_UpdateGoods.Parser, new[]{ "CurrentCredits", "CurrentDia", "CurrentExp", "CurrentLevel" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_Chat), global::GameClient.Network.Gen.C_Chat.Parser, new[]{ "Message", "Type", "TargetUid" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Chat), global::GameClient.Network.Gen.S_Chat.Parser, new[]{ "PlayerUid", "Nickname", "Message", "Type", "InfamyLevel" }, null, null, null, null),
@@ -372,6 +378,8 @@ namespace GameClient.Network.Gen {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_TutorialClear), global::GameClient.Network.Gen.S_TutorialClear.Parser, new[]{ "Success" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_EndingReq), global::GameClient.Network.Gen.C_EndingReq.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_Ending), global::GameClient.Network.Gen.S_Ending.Parser, new[]{ "Success", "Message" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_DialogClear), global::GameClient.Network.Gen.C_DialogClear.Parser, new[]{ "DialogId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_DialogClear), global::GameClient.Network.Gen.S_DialogClear.Parser, new[]{ "Success" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.CpsBoostItem), global::GameClient.Network.Gen.CpsBoostItem.Parser, new[]{ "Id", "Label", "Hours", "DiaCost", "BonusPercent", "Description" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.C_CpsBoostList), global::GameClient.Network.Gen.C_CpsBoostList.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameClient.Network.Gen.S_CpsBoostList), global::GameClient.Network.Gen.S_CpsBoostList.Parser, new[]{ "Items" }, null, null, null, null),
@@ -591,6 +599,8 @@ namespace GameClient.Network.Gen {
     [pbr::OriginalName("S_TUTORIAL_CLEAR")] STutorialClear = 181,
     [pbr::OriginalName("C_ENDING_REQ")] CEndingReq = 182,
     [pbr::OriginalName("S_ENDING")] SEnding = 183,
+    [pbr::OriginalName("C_DIALOG_CLEAR")] CDialogClear = 184,
+    [pbr::OriginalName("S_DIALOG_CLEAR")] SDialogClear = 185,
     /// <summary>
     /// CPS 부스트 (다이아 → 크레딧)
     /// </summary>
@@ -1547,6 +1557,7 @@ namespace GameClient.Network.Gen {
       infamyPoints_ = other.infamyPoints_;
       skills_ = other.skills_.Clone();
       iconId_ = other.iconId_;
+      dialogUnlockFlag_ = other.dialogUnlockFlag_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1782,6 +1793,19 @@ namespace GameClient.Network.Gen {
       }
     }
 
+    /// <summary>Field number for the "dialog_unlock_flag" field.</summary>
+    public const int DialogUnlockFlagFieldNumber = 20;
+    private static readonly pb::FieldCodec<global::GameClient.Network.Gen.DialogUnlockFlags> _repeated_dialogUnlockFlag_codec
+        = pb::FieldCodec.ForMessage(162, global::GameClient.Network.Gen.DialogUnlockFlags.Parser);
+    private readonly pbc::RepeatedField<global::GameClient.Network.Gen.DialogUnlockFlags> dialogUnlockFlag_ = new pbc::RepeatedField<global::GameClient.Network.Gen.DialogUnlockFlags>();
+    /// <summary>
+    /// 미해금 false, 해금 true
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public pbc::RepeatedField<global::GameClient.Network.Gen.DialogUnlockFlags> DialogUnlockFlag {
+      get { return dialogUnlockFlag_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public override bool Equals(object other) {
       return Equals(other as S_PlayerInfo);
@@ -1814,6 +1838,7 @@ namespace GameClient.Network.Gen {
       if (InfamyPoints != other.InfamyPoints) return false;
       if(!skills_.Equals(other.skills_)) return false;
       if (IconId != other.IconId) return false;
+      if(!dialogUnlockFlag_.Equals(other.dialogUnlockFlag_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1839,6 +1864,7 @@ namespace GameClient.Network.Gen {
       if (InfamyPoints != 0L) hash ^= InfamyPoints.GetHashCode();
       hash ^= skills_.GetHashCode();
       if (IconId != 0) hash ^= IconId.GetHashCode();
+      hash ^= dialogUnlockFlag_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1919,6 +1945,7 @@ namespace GameClient.Network.Gen {
         output.WriteRawTag(152, 1);
         output.WriteInt32(IconId);
       }
+      dialogUnlockFlag_.WriteTo(output, _repeated_dialogUnlockFlag_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1978,6 +2005,7 @@ namespace GameClient.Network.Gen {
       if (IconId != 0) {
         size += 2 + pb::CodedOutputStream.ComputeInt32Size(IconId);
       }
+      size += dialogUnlockFlag_.CalculateSize(_repeated_dialogUnlockFlag_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -2040,6 +2068,7 @@ namespace GameClient.Network.Gen {
       if (other.IconId != 0) {
         IconId = other.IconId;
       }
+      dialogUnlockFlag_.Add(other.dialogUnlockFlag_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -2130,6 +2159,167 @@ namespace GameClient.Network.Gen {
             IconId = input.ReadInt32();
             break;
           }
+          case 162: {
+            dialogUnlockFlag_.AddEntriesFrom(input, _repeated_dialogUnlockFlag_codec);
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class DialogUnlockFlags : pb::IMessage<DialogUnlockFlags> {
+    private static readonly pb::MessageParser<DialogUnlockFlags> _parser = new pb::MessageParser<DialogUnlockFlags>(() => new DialogUnlockFlags());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<DialogUnlockFlags> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[6]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public DialogUnlockFlags() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public DialogUnlockFlags(DialogUnlockFlags other) : this() {
+      dialogId_ = other.dialogId_;
+      unlocked_ = other.unlocked_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public DialogUnlockFlags Clone() {
+      return new DialogUnlockFlags(this);
+    }
+
+    /// <summary>Field number for the "dialog_id" field.</summary>
+    public const int DialogIdFieldNumber = 1;
+    private int dialogId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int DialogId {
+      get { return dialogId_; }
+      set {
+        dialogId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "unlocked" field.</summary>
+    public const int UnlockedFieldNumber = 2;
+    private bool unlocked_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Unlocked {
+      get { return unlocked_; }
+      set {
+        unlocked_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as DialogUnlockFlags);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(DialogUnlockFlags other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (DialogId != other.DialogId) return false;
+      if (Unlocked != other.Unlocked) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (DialogId != 0) hash ^= DialogId.GetHashCode();
+      if (Unlocked != false) hash ^= Unlocked.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (DialogId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(DialogId);
+      }
+      if (Unlocked != false) {
+        output.WriteRawTag(16);
+        output.WriteBool(Unlocked);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (DialogId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(DialogId);
+      }
+      if (Unlocked != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(DialogUnlockFlags other) {
+      if (other == null) {
+        return;
+      }
+      if (other.DialogId != 0) {
+        DialogId = other.DialogId;
+      }
+      if (other.Unlocked != false) {
+        Unlocked = other.Unlocked;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            DialogId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            Unlocked = input.ReadBool();
+            break;
+          }
         }
       }
     }
@@ -2144,7 +2334,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[6]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2374,7 +2564,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[7]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2565,7 +2755,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[8]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2809,7 +2999,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[9]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2966,7 +3156,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[10]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3188,7 +3378,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[11]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3353,7 +3543,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[12]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3485,7 +3675,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[13]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3729,7 +3919,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[14]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3920,7 +4110,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[15]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[16]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4105,7 +4295,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[16]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[17]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4265,7 +4455,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[17]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[18]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4450,7 +4640,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[18]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[19]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4551,7 +4741,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[19]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[20]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4708,7 +4898,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[20]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[21]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4809,7 +4999,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[21]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[22]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5053,7 +5243,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[22]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[23]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5174,7 +5364,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[23]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[24]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5390,7 +5580,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[24]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[25]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5522,7 +5712,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[25]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[26]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5797,7 +5987,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[26]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[27]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6078,7 +6268,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[27]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[28]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6238,7 +6428,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[28]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[29]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6454,7 +6644,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[29]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[30]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6586,7 +6776,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[30]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[31]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6710,7 +6900,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[31]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[32]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6839,7 +7029,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[32]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[33]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7002,7 +7192,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[33]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[34]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7165,7 +7355,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[34]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[35]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7381,7 +7571,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[35]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[36]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7482,7 +7672,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[36]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[37]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7634,7 +7824,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[37]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[38]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7763,7 +7953,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[38]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[39]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7954,7 +8144,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[39]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[40]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8055,7 +8245,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[40]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[41]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8215,7 +8405,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[41]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[42]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8344,7 +8534,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[42]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[43]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8557,7 +8747,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[43]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[44]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8658,7 +8848,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[44]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[45]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8782,7 +8972,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[45]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[46]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8911,7 +9101,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[46]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[47]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9155,7 +9345,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[47]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[48]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9256,7 +9446,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[48]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[49]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9674,7 +9864,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[49]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[50]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9902,7 +10092,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[50]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[51]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10003,7 +10193,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[51]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[52]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10124,7 +10314,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[52]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[53]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10396,7 +10586,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[53]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[54]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10525,7 +10715,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[54]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[55]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10685,7 +10875,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[55]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[56]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10842,7 +11032,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[56]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[57]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11002,7 +11192,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[57]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[58]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11137,7 +11327,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[58]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[59]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11415,7 +11605,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[59]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[60]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11578,7 +11768,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[60]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[61]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11890,7 +12080,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[61]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[62]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11994,7 +12184,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[62]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[63]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12188,7 +12378,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[63]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[64]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12317,7 +12507,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[64]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[65]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12477,7 +12667,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[65]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[66]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12578,7 +12768,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[66]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[67]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12828,7 +13018,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[67]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[68]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12957,7 +13147,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[68]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[69]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13178,7 +13368,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[69]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[70]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13307,7 +13497,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[70]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[71]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13436,7 +13626,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[71]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[72]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13593,7 +13783,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[72]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[73]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13753,7 +13943,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[73]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[74]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -13854,7 +14044,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[74]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[75]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14036,7 +14226,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[75]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[76]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14165,7 +14355,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[76]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[77]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14381,7 +14571,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[77]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[78]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14510,7 +14700,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[78]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[79]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14722,7 +14912,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[79]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[80]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14851,7 +15041,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[80]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[81]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15057,7 +15247,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[81]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[82]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15158,7 +15348,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[82]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[83]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15352,7 +15542,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[83]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[84]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15515,7 +15705,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[84]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[85]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15728,7 +15918,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[85]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[86]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15885,7 +16075,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[86]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[87]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16184,7 +16374,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[87]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[88]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16496,7 +16686,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[88]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[89]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16597,7 +16787,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[89]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[90]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16718,7 +16908,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[90]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[91]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16884,7 +17074,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[91]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[92]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17047,7 +17237,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[92]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[93]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17384,7 +17574,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[93]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[94]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17485,7 +17675,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[94]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[95]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17609,7 +17799,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[95]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[96]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17853,7 +18043,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[96]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[97]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17985,7 +18175,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[97]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[98]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -18179,7 +18369,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[98]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[99]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -18440,7 +18630,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[99]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[100]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -18572,7 +18762,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[100]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[101]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -18794,7 +18984,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[101]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[102]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19038,7 +19228,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[102]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[103]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19173,7 +19363,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[103]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[104]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19378,7 +19568,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[104]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[105]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19507,7 +19697,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[105]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[106]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19701,7 +19891,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[106]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[107]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19802,7 +19992,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[107]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[108]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19934,7 +20124,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[108]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[109]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20035,7 +20225,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[109]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[110]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20185,6 +20375,267 @@ namespace GameClient.Network.Gen {
   }
 
   /// <summary>
+  /// 기타 스토리
+  /// </summary>
+  public sealed partial class C_DialogClear : pb::IMessage<C_DialogClear> {
+    private static readonly pb::MessageParser<C_DialogClear> _parser = new pb::MessageParser<C_DialogClear>(() => new C_DialogClear());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<C_DialogClear> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[111]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_DialogClear() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_DialogClear(C_DialogClear other) : this() {
+      dialogId_ = other.dialogId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public C_DialogClear Clone() {
+      return new C_DialogClear(this);
+    }
+
+    /// <summary>Field number for the "dialog_id" field.</summary>
+    public const int DialogIdFieldNumber = 1;
+    private int dialogId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int DialogId {
+      get { return dialogId_; }
+      set {
+        dialogId_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as C_DialogClear);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(C_DialogClear other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (DialogId != other.DialogId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (DialogId != 0) hash ^= DialogId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (DialogId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(DialogId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (DialogId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(DialogId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(C_DialogClear other) {
+      if (other == null) {
+        return;
+      }
+      if (other.DialogId != 0) {
+        DialogId = other.DialogId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            DialogId = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  public sealed partial class S_DialogClear : pb::IMessage<S_DialogClear> {
+    private static readonly pb::MessageParser<S_DialogClear> _parser = new pb::MessageParser<S_DialogClear>(() => new S_DialogClear());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pb::MessageParser<S_DialogClear> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[112]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_DialogClear() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_DialogClear(S_DialogClear other) : this() {
+      success_ = other.success_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public S_DialogClear Clone() {
+      return new S_DialogClear(this);
+    }
+
+    /// <summary>Field number for the "success" field.</summary>
+    public const int SuccessFieldNumber = 1;
+    private bool success_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Success {
+      get { return success_; }
+      set {
+        success_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override bool Equals(object other) {
+      return Equals(other as S_DialogClear);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public bool Equals(S_DialogClear other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Success != other.Success) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Success != false) hash ^= Success.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void WriteTo(pb::CodedOutputStream output) {
+      if (Success != false) {
+        output.WriteRawTag(8);
+        output.WriteBool(Success);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public int CalculateSize() {
+      int size = 0;
+      if (Success != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(S_DialogClear other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Success != false) {
+        Success = other.Success;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    public void MergeFrom(pb::CodedInputStream input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Success = input.ReadBool();
+            break;
+          }
+        }
+      }
+    }
+
+  }
+
+  /// <summary>
   /// 부스트 아이템 단건 정보 (목록 전송용)
   /// </summary>
   public sealed partial class CpsBoostItem : pb::IMessage<CpsBoostItem> {
@@ -20195,7 +20646,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[110]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[113]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20479,7 +20930,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[111]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[114]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20583,7 +21034,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[112]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[115]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20707,7 +21158,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[113]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[116]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20842,7 +21293,7 @@ namespace GameClient.Network.Gen {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[114]; }
+      get { return global::GameClient.Network.Gen.ProtocolReflection.Descriptor.MessageTypes[117]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

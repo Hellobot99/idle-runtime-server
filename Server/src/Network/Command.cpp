@@ -222,6 +222,10 @@ void EndingReqCommand::Execute(GameLogic& logic) {
     logic.ProcessEndingReq(sessionId_);
 }
 
+void DialogClearCommand::Execute(GameLogic& logic) {
+    logic.ProcessDialogClear(sessionId_, dialogId_);
+}
+
 void CpsBoostListCommand::Execute(GameLogic& logic) {
     logic.ProcessCpsBoostList(sessionId_);
 }
