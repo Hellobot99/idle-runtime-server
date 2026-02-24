@@ -100,34 +100,8 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
 
     // 5. DPS 검증: 유저 DPS * 경과시간 vs 클라이언트 보고 데미지
     int64_t userDPS = CalculateUserDPS(user, stageData->theme, stageData->layer);
-    double serverCPS = user->CalculateCPS();
     // +1초: std::time 초 단위 해상도 보정 (실제 전투 시간이 최대 1초 더 길 수 있음)
     int64_t maxPossibleDamage = userDPS * (elapsedTime + 1);
-
-    // [DEBUG] CPS/DPS 비교 출력
-    {
-        User::ToolBonus tb = user->CalculateToolBonus();
-        int32_t cpuEff = user->GetCpuLevel() + tb.hwCpuLevelAdd;
-        int32_t ramEff = user->GetRamLevel() + tb.hwRamLevelAdd;
-        int32_t netEff = user->GetNetworkLevel() + tb.hwNetLevelAdd;
-        std::cerr << "[MegaCorp][DEBUG] User=" << user->GetNickname()
-                  << " stage=" << stageId << " theme=" << stageData->theme << " layer=" << stageData->layer
-                  << "\n  [클라->서버] damageDealt=" << damageDealt
-                  << "\n  [서버계산]  DPS=" << userDPS
-                  << "  maxPossibleDmg=" << maxPossibleDamage << " (x1.2=" << static_cast<int64_t>(maxPossibleDamage * 1.2) << ")"
-                  << "  elapsedTime=" << elapsedTime << "s"
-                  << "\n  [서버계산]  CPS=" << static_cast<int64_t>(serverCPS)
-                  << "\n  [HW]  cpu=" << user->GetCpuLevel() << "(eff=" << cpuEff << ")"
-                  << "  ram=" << user->GetRamLevel() << "(eff=" << ramEff << ")"
-                  << "  net=" << user->GetNetworkLevel() << "(eff=" << netEff << ")"
-                  << "\n  [ToolBonus] hwCpuEff=" << tb.hwCpuEff
-                  << "  hwRamEff=" << tb.hwRamEff
-                  << "  hwNetEff=" << tb.hwNetEff
-                  << "  synergyBoost=" << tb.synergyBoost
-                  << "  statAllBoost=" << tb.statAllBoost
-                  << "  dmgPer=" << tb.dmgPer
-                  << std::endl;
-    }
 
     if (damageDealt > maxPossibleDamage * 1.2) {  // 20% 여유 (프레임 누적 오차)
         user->SetMegaCorpEntryTime(0);
@@ -170,11 +144,10 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     if (isFirstClear) {
         rewardCredit = stageData->reward;
 
-        // 보스 처치 크레딧 보너스 적용
+        // 크레딧 보너스 적용 (보스 처치 보너스 + 크레딧 획득량 보너스)
         User::ToolBonus toolBonus = user->CalculateToolBonus();
-        if (toolBonus.rewardBossCredit > 0.0) {
-            rewardCredit = static_cast<int64_t>(rewardCredit * (1.0 + toolBonus.rewardBossCredit));
-        }
+        double bonusMul = 1.0 + toolBonus.rewardBossCredit + toolBonus.incomeCreditPer;
+        rewardCredit = static_cast<int64_t>(rewardCredit * bonusMul);
 
         if (economySystem_) {
             economySystem_->EarnMoney(user, rewardCredit);
