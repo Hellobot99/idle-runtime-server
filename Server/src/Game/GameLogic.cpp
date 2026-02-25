@@ -996,6 +996,13 @@ void GameLogic::ProcessCrewDonate(uint32_t sessionId, int64_t amount) {
         return;
     }
 
+    if (crew->GetCrewLevel() >= Crew::MAX_CREW_LEVEL) {
+        res.set_success(false);
+        res.set_message("크루가 최대 레벨입니다.");
+        user->Send(Protocol::PacketId::S_CREW_DONATE, res);
+        return;
+    }
+
     if (!economySystem_->SpendMoney(user, amount)) {
         res.set_success(false);
         res.set_message("크레딧이 부족합니다.");

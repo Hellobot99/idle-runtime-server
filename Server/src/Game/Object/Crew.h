@@ -181,6 +181,8 @@ class Crew {
     }
 
     // ===== 크루 레벨/경험치/기부 시스템 =====
+    static constexpr int32_t MAX_CREW_LEVEL = 10;
+
     int32_t GetCrewLevel() const { return crewLevel_; }
     void SetCrewLevel(int32_t level) { crewLevel_ = level; }
 
@@ -192,15 +194,18 @@ class Crew {
 
     // 기부 처리: 경험치 추가 + 레벨업 체크, 레벨업 횟수 반환
     int32_t AddDonation(int64_t amount) {
+        if (crewLevel_ >= MAX_CREW_LEVEL) return 0;
+
         crewExp_ += amount;
         totalDonations_ += amount;
 
         int32_t levelUps = 0;
-        while (crewExp_ >= GetExpToNext()) {
+        while (crewLevel_ < MAX_CREW_LEVEL && crewExp_ >= GetExpToNext()) {
             crewExp_ -= GetExpToNext();
             crewLevel_++;
             levelUps++;
         }
+        if (crewLevel_ >= MAX_CREW_LEVEL) crewExp_ = 0;
         return levelUps;
     }
 

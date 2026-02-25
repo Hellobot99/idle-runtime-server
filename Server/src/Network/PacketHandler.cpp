@@ -422,6 +422,9 @@ void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const 
         return;
     }
 
+    // 채팅 길이 제한 (100자)
+    if (pkt.message().size() > 100) return;
+
     // Command 생성자에 type과 target_uid를 같이 넘깁니다.
     auto cmd = std::make_unique<ChatCommand>(session->GetSessionId(), pkt.message(), pkt.type(), pkt.target_uid());
 
