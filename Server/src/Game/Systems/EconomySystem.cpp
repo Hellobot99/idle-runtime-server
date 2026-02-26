@@ -35,11 +35,12 @@ void EconomySystem::Update(float dt, UserManager& userMgr) {
         user->SetCredits(user->GetCredits() + earned);
 
         // EXP 지급 (크레딧 100당 1)
+        int64_t expToGain = 0;
         if (levelSystem_) {
             user->AddPendingExp(static_cast<double>(earned));
             double pending = user->GetPendingExp();
             if (pending >= 100.0) {
-                int64_t expToGain = static_cast<int64_t>(pending / 100.0);
+                expToGain = static_cast<int64_t>(pending / 100.0);
                 user->SetPendingExp(pending - expToGain * 100.0);
                 levelSystem_->GainExp(user, expToGain);
             }
@@ -48,12 +49,12 @@ void EconomySystem::Update(float dt, UserManager& userMgr) {
         // DB 저장 (비동기)
         PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
 
-        // 클라이언트 보정 패킷
+        // 클라이언트 델타 패킷 (절댓값 아닌 이번 틱 증가분만 전송 → 롤백 방지)
         Protocol::S_UpdateGoods pkt;
-        pkt.set_current_credits(user->GetCredits());
-        pkt.set_current_dia(user->GetDia());
-        pkt.set_current_exp(user->GetExp());
+        pkt.set_current_credits(earned);
+        pkt.set_current_exp(static_cast<uint64_t>(expToGain));
         pkt.set_current_level(user->GetLevel());
+        pkt.set_is_delta(true);
         user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
     }
 }

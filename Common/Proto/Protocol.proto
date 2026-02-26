@@ -258,6 +258,7 @@ message S_UpdateGoods {
   uint64 current_dia = 2;     // 변경 후 총 다이아
   uint64  current_exp = 3;    // 변경 후 exp
   int32  current_level = 4;  // 변경 후 레벨
+  bool   is_delta = 5;       // true면 클라이언트가 += 처리, false(기본값)면 = 처리
 }
 
 // ---------------------------------------------------------

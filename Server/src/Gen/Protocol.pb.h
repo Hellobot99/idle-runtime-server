@@ -2304,6 +2304,7 @@ class S_UpdateGoods PROTOBUF_FINAL :
     kCurrentDiaFieldNumber = 2,
     kCurrentExpFieldNumber = 3,
     kCurrentLevelFieldNumber = 4,
+    kIsDeltaFieldNumber = 5,
   };
   // uint64 current_credits = 1;
   void clear_current_credits();
@@ -2341,6 +2342,15 @@ class S_UpdateGoods PROTOBUF_FINAL :
   void _internal_set_current_level(::PROTOBUF_NAMESPACE_ID::int32 value);
   public:
 
+  // bool is_delta = 5;
+  void clear_is_delta();
+  bool is_delta() const;
+  void set_is_delta(bool value);
+  private:
+  bool _internal_is_delta() const;
+  void _internal_set_is_delta(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_UpdateGoods)
  private:
   class _Internal;
@@ -2352,6 +2362,7 @@ class S_UpdateGoods PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::uint64 current_dia_;
   ::PROTOBUF_NAMESPACE_ID::uint64 current_exp_;
   ::PROTOBUF_NAMESPACE_ID::int32 current_level_;
+  bool is_delta_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -21976,6 +21987,26 @@ inline void S_UpdateGoods::_internal_set_current_level(::PROTOBUF_NAMESPACE_ID::
 inline void S_UpdateGoods::set_current_level(::PROTOBUF_NAMESPACE_ID::int32 value) {
   _internal_set_current_level(value);
   // @@protoc_insertion_point(field_set:Protocol.S_UpdateGoods.current_level)
+}
+
+// bool is_delta = 5;
+inline void S_UpdateGoods::clear_is_delta() {
+  is_delta_ = false;
+}
+inline bool S_UpdateGoods::_internal_is_delta() const {
+  return is_delta_;
+}
+inline bool S_UpdateGoods::is_delta() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_UpdateGoods.is_delta)
+  return _internal_is_delta();
+}
+inline void S_UpdateGoods::_internal_set_is_delta(bool value) {
+  
+  is_delta_ = value;
+}
+inline void S_UpdateGoods::set_is_delta(bool value) {
+  _internal_set_is_delta(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_UpdateGoods.is_delta)
 }
 
 // -------------------------------------------------------------------
