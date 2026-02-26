@@ -15,8 +15,12 @@ class InfamySystem {
     InfamySystem() = default;
     ~InfamySystem() = default;
 
-    void SetEconomySystem(EconomySystem* eco) { economySystem_ = eco; }
-    void SetLeaderboardManager(LeaderboardManager* lb) { leaderboardManager_ = lb; }
+    void SetEconomySystem(EconomySystem* eco) {
+        economySystem_ = eco;
+    }
+    void SetLeaderboardManager(LeaderboardManager* lb) {
+        leaderboardManager_ = lb;
+    }
 
     // 신분 세탁 (포맷)
     struct FormatResult {
@@ -45,7 +49,7 @@ class InfamySystem {
     int32_t CalculateStartLevel(std::shared_ptr<User> user);
 
     // 포맷 조건
-    static constexpr int32_t FORMAT_REQUIRED_LEVEL = 100;
-    static constexpr int32_t FORMAT_REQUIRED_CLEAR_ID = 7050;
-    static constexpr int64_t FORMAT_BASE_POINTS = 10;
+    static constexpr int32_t FORMAT_REQUIRED_LEVEL = 60;
+    static constexpr int32_t FORMAT_REQUIRED_CLEAR_ID = 7001;
+    static constexpr int64_t FORMAT_BASE_POINTS = 1;
 };

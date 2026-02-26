@@ -1531,6 +1531,37 @@ void GameLogic::ProcessFormat(uint32_t sessionId) {
 
     user->Send(Protocol::PacketId::S_FORMAT, res);
 
+    if (result.success) {
+        Protocol::S_PlayerInfo info;
+        info.set_player_uid(user->GetPlayerId());
+        info.set_nickname(user->GetNickname());
+        info.set_credits(user->GetCredits());
+        info.set_dia(user->GetDia());
+        info.set_level(user->GetLevel());
+        info.set_exp(user->GetExp());
+        info.set_cpu_level(user->GetCpuLevel());
+        info.set_ram_level(user->GetRamLevel());
+        info.set_network_level(user->GetNetworkLevel());
+        info.set_crew_id(user->GetCrewId());
+        info.set_threat_level(user->CalculateThreatLevel());
+        info.set_infamy_level(user->GetInfamyLevel());
+        info.set_infamy_points(user->GetInfamyPoints());
+        for (int skillId : user->GetSkills()) {
+            info.add_skills(skillId);
+        }
+        user->Send(Protocol::PacketId::S_PLAYER_INFO, info);
+
+        // 메가코프 상태 동기화 (MaxClearedId=0, CurrentStageId=7001 리셋 반영)
+        if (megaCorpSystem_) {
+            auto megaResult = megaCorpSystem_->GetInfo(user);
+            Protocol::S_MegaCorpInfo megaInfo;
+            megaInfo.set_current_stage_id(megaResult.currentStageId);
+            megaInfo.set_max_cleared_id(megaResult.maxClearedId);
+            megaInfo.set_total_credit_per_sec(megaResult.totalCreditPerSec);
+            user->Send(Protocol::PacketId::S_MEGACORP_INFO, megaInfo);
+        }
+    }
+
     if (result.success && achievementSystem_) {
         user->AddCounter("PRESTIGE_COUNT", 1);
         PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "PRESTIGE_COUNT",

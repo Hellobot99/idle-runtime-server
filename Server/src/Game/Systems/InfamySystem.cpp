@@ -26,9 +26,9 @@ InfamySystem::FormatResult InfamySystem::Format(std::shared_ptr<User> user) {
         return result;
     }
 
-    // 3. 획득 포인트 계산: 10 + (maxClearedId - 7050) / 2
+    // 3. 획득 포인트 계산: 1 + (maxClearedId - 7001) / 25
     int64_t earnedPoints = FORMAT_BASE_POINTS +
-                            (user->GetMaxClearedId() - FORMAT_REQUIRED_CLEAR_ID) / 2;
+                            (user->GetMaxClearedId() - FORMAT_REQUIRED_CLEAR_ID) / 25;
 
     // 4. 새 악명 레벨/포인트
     int32_t newInfamyLevel = user->GetInfamyLevel() + 1;
