@@ -5,6 +5,8 @@
 #include <iostream>
 #include <sstream>
 
+#include "../Utils/ChatFilter.h"
+
 // CSV 라인 파싱 (따옴표 안의 쉼표 처리)
 static std::vector<std::string> ParseCSVLine(const std::string& line) {
     std::vector<std::string> result;
@@ -61,6 +63,7 @@ void DataManager::Initialize() {
     LoadDailyDungeonFile("Server/data/dailydungeon.csv");
     LoadCpsBoostFile("Server/data/cps_boost.csv");
     LoadDialogFile("Server/data/dialog_unlock.csv");
+    ChatFilter::Load("Server/data/slang.csv");
 
     // 3. 데이터 검증
     if (!Validate()) {

@@ -507,10 +507,20 @@ class Program
 
     static void SendChat()
     {
+        Console.WriteLine("[1] 일반(룸) [2] 전체 [3] 크루");
+        Console.Write("채팅 타입: ");
+        string typeInput = Console.ReadLine();
+        ChatType chatType = typeInput switch {
+            "1" => ChatType.Normal,
+            "2" => ChatType.Global,
+            "3" => ChatType.Crew,
+            _ => ChatType.Global
+        };
+
         Console.Write("메시지: ");
         string msg = Console.ReadLine();
         if (string.IsNullOrEmpty(msg)) return;
-        C_Chat pkt = new C_Chat { Message = msg, Type = ChatType.Normal };
+        C_Chat pkt = new C_Chat { Message = msg, Type = chatType };
         SendPacket(pkt, (ushort)MsgId.C_CHAT);
     }
 
@@ -1208,17 +1218,17 @@ class Program
                 if (goods.IsDelta)
                 {
                     _myCredits += goods.CurrentCredits;
-                    _myExp     += goods.CurrentExp;
-                    _myLevel   += goods.CurrentLevel;
-                    Console.WriteLine($"[Tick+] Credits: +{goods.CurrentCredits} (={_myCredits}) / Exp: +{goods.CurrentExp} (={_myExp}) / Lv.{_myLevel} (+{goods.CurrentLevel})");
+                    _myExp += goods.CurrentExp;
+                    _myLevel += goods.CurrentLevel;
+                    //Console.WriteLine($"[Tick+] Credits: +{goods.CurrentCredits} (={_myCredits}) / Exp: +{goods.CurrentExp} (={_myExp}) / Lv.{_myLevel} (+{goods.CurrentLevel})");
                 }
                 else
                 {
                     _myCredits = goods.CurrentCredits;
-                    _myDia     = goods.CurrentDia;
-                    _myLevel   = goods.CurrentLevel;
-                    _myExp     = goods.CurrentExp;
-                    Console.WriteLine($"[Sync] Credits: {goods.CurrentCredits} / Dia: {goods.CurrentDia} / Lv.{goods.CurrentLevel} / Exp: {goods.CurrentExp}");
+                    _myDia = goods.CurrentDia;
+                    _myLevel = goods.CurrentLevel;
+                    _myExp = goods.CurrentExp;
+                    //Console.WriteLine($"[Sync] Credits: {goods.CurrentCredits} / Dia: {goods.CurrentDia} / Lv.{goods.CurrentLevel} / Exp: {goods.CurrentExp}");
                 }
                 break;
 

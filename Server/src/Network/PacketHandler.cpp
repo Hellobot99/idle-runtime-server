@@ -6,6 +6,7 @@
 #include "../Network/Command.h"
 #include "../Network/Server.h"
 #include "../Persistence/PersistenceManager.h"
+#include "../Utils/ChatFilter.h"
 
 extern Server* g_Server;
 
@@ -431,8 +432,10 @@ void PacketHandler::HandleChatReq(std::shared_ptr<ClientSession> session, const 
     // 채팅 길이 제한 (100자)
     if (pkt.message().size() > 100) return;
 
-    // Command 생성자에 type과 target_uid를 같이 넘깁니다.
-    auto cmd = std::make_unique<ChatCommand>(session->GetSessionId(), pkt.message(), pkt.type(), pkt.target_uid());
+    std::string filtered = ChatFilter::Filter(pkt.message());
+    if (filtered.empty()) return;
+
+    auto cmd = std::make_unique<ChatCommand>(session->GetSessionId(), filtered, pkt.type(), pkt.target_uid());
 
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
@@ -447,8 +450,11 @@ void PacketHandler::HandleWhisperReq(std::shared_ptr<ClientSession> session, con
         return;
     }
 
+    std::string filtered = ChatFilter::Filter(pkt.message());
+    if (filtered.empty()) return;
+
     // 귓속말 커맨드 생성 (상대 닉네임, 메시지)
-    auto cmd = std::make_unique<WhisperCommand>(session->GetSessionId(), pkt.target_nickname(), pkt.message());
+    auto cmd = std::make_unique<WhisperCommand>(session->GetSessionId(), pkt.target_nickname(), filtered);
 
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
 }
