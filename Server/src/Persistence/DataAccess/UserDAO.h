@@ -100,4 +100,7 @@ class UserDAO {
     static bool UpdateProfileIcon(sql::Connection* con, int64_t userId, int32_t newIconId);
 
     static bool SaveUserDia(sql::Connection* con, int64_t userId, int64_t dia);
+
+    static bool DeleteUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey,
+                                    int64_t& outUserId);
 };

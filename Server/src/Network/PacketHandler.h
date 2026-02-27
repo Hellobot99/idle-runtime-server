@@ -94,4 +94,7 @@ class PacketHandler {
 
     static void HandleCpsBoostListReq(std::shared_ptr<ClientSession> session, const Protocol::C_CpsBoostList& pkt);
     static void HandleBuyCpsBoostReq(std::shared_ptr<ClientSession> session, const Protocol::C_BuyCpsBoost& pkt);
+
+    // [15] 계정 삭제
+    static void HandleDeleteAccountReq(std::shared_ptr<ClientSession> session, const Protocol::C_DeleteAccount& pkt);
 };

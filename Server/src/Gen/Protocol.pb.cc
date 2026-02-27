@@ -499,6 +499,14 @@ class S_BuyCpsBoostDefaultTypeInternal {
  public:
   ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<S_BuyCpsBoost> _instance;
 } _S_BuyCpsBoost_default_instance_;
+class C_DeleteAccountDefaultTypeInternal {
+ public:
+  ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<C_DeleteAccount> _instance;
+} _C_DeleteAccount_default_instance_;
+class S_DeleteAccountDefaultTypeInternal {
+ public:
+  ::PROTOBUF_NAMESPACE_ID::internal::ExplicitlyConstructed<S_DeleteAccount> _instance;
+} _S_DeleteAccount_default_instance_;
 }  // namespace Protocol
 static void InitDefaultsscc_info_AchievementInfo_Protocol_2eproto() {
   GOOGLE_PROTOBUF_VERIFY_VERSION;
@@ -807,6 +815,20 @@ static void InitDefaultsscc_info_C_DailyDungeonInfo_Protocol_2eproto() {
 
 ::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_C_DailyDungeonInfo_Protocol_2eproto =
     {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_C_DailyDungeonInfo_Protocol_2eproto}, {}};
+
+static void InitDefaultsscc_info_C_DeleteAccount_Protocol_2eproto() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+  {
+    void* ptr = &::Protocol::_C_DeleteAccount_default_instance_;
+    new (ptr) ::Protocol::C_DeleteAccount();
+    ::PROTOBUF_NAMESPACE_ID::internal::OnShutdownDestroyMessage(ptr);
+  }
+  ::Protocol::C_DeleteAccount::InitAsDefaultInstance();
+}
+
+::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_C_DeleteAccount_Protocol_2eproto =
+    {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_C_DeleteAccount_Protocol_2eproto}, {}};
 
 static void InitDefaultsscc_info_C_DialogClear_Protocol_2eproto() {
   GOOGLE_PROTOBUF_VERIFY_VERSION;
@@ -1627,6 +1649,20 @@ static void InitDefaultsscc_info_S_DailyDungeonInfo_Protocol_2eproto() {
 ::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_S_DailyDungeonInfo_Protocol_2eproto =
     {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_S_DailyDungeonInfo_Protocol_2eproto}, {}};
 
+static void InitDefaultsscc_info_S_DeleteAccount_Protocol_2eproto() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+
+  {
+    void* ptr = &::Protocol::_S_DeleteAccount_default_instance_;
+    new (ptr) ::Protocol::S_DeleteAccount();
+    ::PROTOBUF_NAMESPACE_ID::internal::OnShutdownDestroyMessage(ptr);
+  }
+  ::Protocol::S_DeleteAccount::InitAsDefaultInstance();
+}
+
+::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_S_DeleteAccount_Protocol_2eproto =
+    {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_S_DeleteAccount_Protocol_2eproto}, {}};
+
 static void InitDefaultsscc_info_S_DespawnUser_Protocol_2eproto() {
   GOOGLE_PROTOBUF_VERIFY_VERSION;
 
@@ -2165,7 +2201,7 @@ static void InitDefaultsscc_info_WorldEventData_Protocol_2eproto() {
 ::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_WorldEventData_Protocol_2eproto =
     {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_WorldEventData_Protocol_2eproto}, {}};
 
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_Protocol_2eproto[118];
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_Protocol_2eproto[120];
 static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_Protocol_2eproto[3];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_Protocol_2eproto = nullptr;
 
@@ -3069,6 +3105,20 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::Protocol::S_BuyCpsBoost, earned_credits_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_BuyCpsBoost, remain_dia_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_BuyCpsBoost, message_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_DeleteAccount, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_DeleteAccount, auth_type_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_DeleteAccount, auth_key_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_DeleteAccount, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_DeleteAccount, success_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_DeleteAccount, message_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, sizeof(::Protocol::C_Login)},
@@ -3189,6 +3239,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 877, -1, sizeof(::Protocol::S_CpsBoostList)},
   { 883, -1, sizeof(::Protocol::C_BuyCpsBoost)},
   { 889, -1, sizeof(::Protocol::S_BuyCpsBoost)},
+  { 899, -1, sizeof(::Protocol::C_DeleteAccount)},
+  { 906, -1, sizeof(::Protocol::S_DeleteAccount)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -3310,6 +3362,8 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_S_CpsBoostList_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_C_BuyCpsBoost_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_S_BuyCpsBoost_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_C_DeleteAccount_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_S_DeleteAccount_default_instance_),
 };
 
 const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -3522,72 +3576,76 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "\"!\n\rC_BuyCpsBoost\022\020\n\010boost_id\030\001 \001(\005\"o\n\rS"
   "_BuyCpsBoost\022\017\n\007success\030\001 \001(\010\022\020\n\010boost_i"
   "d\030\002 \001(\005\022\026\n\016earned_credits\030\003 \001(\004\022\022\n\nremai"
-  "n_dia\030\004 \001(\004\022\017\n\007message\030\005 \001(\t*\362\020\n\010PacketI"
-  "d\022\014\n\010PKT_NONE\020\000\022\013\n\007C_LOGIN\020\001\022\013\n\007S_LOGIN\020"
-  "\002\022\016\n\nC_REGISTER\020\003\022\016\n\nS_REGISTER\020\004\022\020\n\014C_E"
-  "NTER_GAME\020\005\022\021\n\rS_PLAYER_INFO\020\006\022\022\n\016S_UPDA"
-  "TE_GOODS\020\007\022\n\n\006C_CHAT\020\010\022\n\n\006S_CHAT\020\t\022\014\n\010S_"
-  "NOTICE\020\n\022\r\n\tC_WHISPER\020\r\022\r\n\tS_WHISPER\020\016\022\026"
-  "\n\022C_UPGRADE_HARDWARE\020\013\022\026\n\022S_UPGRADE_HARD"
-  "WARE\020\014\022\020\n\014C_ENTER_ROOM\020\024\022\020\n\014S_ENTER_ROOM"
-  "\020\025\022\020\n\014C_LEAVE_ROOM\020\026\022\020\n\014S_LEAVE_ROOM\020\027\022\021"
-  "\n\rC_CREATE_ROOM\020(\022\021\n\rS_CREATE_ROOM\020)\022\017\n\013"
-  "C_ROOM_LIST\020*\022\017\n\013S_ROOM_LIST\020+\022\020\n\014S_SPAW"
-  "N_USER\020\030\022\022\n\016S_DESPAWN_USER\020\031\022\021\n\rC_CREATE"
-  "_CREW\0202\022\021\n\rS_CREATE_CREW\0203\022\017\n\013C_CREW_LIS"
-  "T\0204\022\017\n\013S_CREW_LIST\0205\022\023\n\017C_JOIN_CREW_REQ\020"
-  "6\022\023\n\017S_JOIN_CREW_REQ\0207\022\026\n\022C_JOIN_CREW_AC"
-  "CEPT\0208\022\026\n\022S_JOIN_CREW_ACCEPT\0209\022\020\n\014C_LEAV"
-  "E_CREW\020:\022\020\n\014S_LEAVE_CREW\020;\022\026\n\022C_KICK_CRE"
-  "W_MEMBER\020<\022\026\n\022S_KICK_CREW_MEMBER\020=\022\026\n\022C_"
-  "CREW_MEMBER_LIST\020>\022\026\n\022S_CREW_MEMBER_LIST"
-  "\020\?\022\021\n\rC_CREW_DONATE\020@\022\021\n\rS_CREW_DONATE\020A"
-  "\022\017\n\013C_CREW_INFO\020B\022\017\n\013S_CREW_INFO\020C\022\022\n\016C_"
-  "CREW_RANKING\020D\022\022\n\016S_CREW_RANKING\020E\022\030\n\024C_"
-  "UPDATE_CREW_NOTICE\020F\022\030\n\024S_UPDATE_CREW_NO"
-  "TICE\020G\022\026\n\022C_CHANGE_CREW_ROLE\020H\022\026\n\022S_CHAN"
-  "GE_CREW_ROLE\020I\022\027\n\023C_CREW_PENDING_LIST\020J\022"
-  "\027\n\023S_CREW_PENDING_LIST\020K\022\017\n\013C_TOOL_LIST\020"
-  "P\022\017\n\013S_TOOL_LIST\020Q\022\016\n\nC_BUY_TOOL\020R\022\016\n\nS_"
-  "BUY_TOOL\020S\022\020\n\014C_EQUIP_TOOL\020T\022\020\n\014S_EQUIP_"
-  "TOOL\020U\022\022\n\016C_UNEQUIP_TOOL\020V\022\022\n\016S_UNEQUIP_"
-  "TOOL\020W\022\014\n\010C_FORMAT\020Z\022\014\n\010S_FORMAT\020[\022\017\n\013C_"
-  "BUY_SKILL\020\\\022\017\n\013S_BUY_SKILL\020]\022\n\n\006C_PING\020c"
-  "\022\n\n\006S_PONG\020d\022\013\n\007S_ERROR\020e\022\030\n\024C_DAILY_DUN"
-  "GEON_INFO\020f\022\030\n\024S_DAILY_DUNGEON_INFO\020g\022\031\n"
-  "\025C_ENTER_DAILY_DUNGEON\020h\022\031\n\025S_ENTER_DAIL"
-  "Y_DUNGEON\020i\022\031\n\025C_CLEAR_DAILY_DUNGEON\020j\022\031"
-  "\n\025S_CLEAR_DAILY_DUNGEON\020k\022\026\n\022C_WORLD_EVE"
-  "NT_INFO\020n\022\026\n\022S_WORLD_EVENT_INFO\020o\022\027\n\023S_W"
-  "ORLD_EVENT_START\020p\022\025\n\021S_WORLD_EVENT_END\020"
-  "q\022\024\n\020C_ENTER_MEGACORP\020x\022\024\n\020S_ENTER_MEGAC"
-  "ORP\020y\022\024\n\020C_CLEAR_MEGACORP\020z\022\024\n\020S_CLEAR_M"
-  "EGACORP\020{\022\023\n\017C_MEGACORP_INFO\020|\022\023\n\017S_MEGA"
-  "CORP_INFO\020}\022\023\n\017C_FAIL_MEGACORP\020~\022\023\n\017S_FA"
-  "IL_MEGACORP\020\177\022\027\n\022C_ACHIEVEMENT_LIST\020\202\001\022\027"
-  "\n\022S_ACHIEVEMENT_LIST\020\203\001\022\033\n\026S_ACHIEVEMENT"
-  "_COMPLETE\020\204\001\022\026\n\021C_CHANGE_NICKNAME\020\214\001\022\026\n\021"
-  "S_CHANGE_NICKNAME\020\215\001\022\025\n\020S_OFFLINE_REWARD"
-  "\020\226\001\022\023\n\016C_MANUAL_CLICK\020\227\001\022\023\n\016S_MANUAL_CLI"
-  "CK\020\230\001\022\022\n\rC_LEADERBOARD\020\240\001\022\022\n\rS_LEADERBOA"
-  "RD\020\241\001\022\032\n\025C_CHANGE_PROFILE_ICON\020\252\001\022\032\n\025S_C"
-  "HANGE_PROFILE_ICON\020\253\001\022\025\n\020C_TUTORIAL_CLEA"
-  "R\020\264\001\022\025\n\020S_TUTORIAL_CLEAR\020\265\001\022\021\n\014C_ENDING_"
-  "REQ\020\266\001\022\r\n\010S_ENDING\020\267\001\022\023\n\016C_DIALOG_CLEAR\020"
-  "\270\001\022\023\n\016S_DIALOG_CLEAR\020\271\001\022\025\n\020C_CPS_BOOST_L"
-  "IST\020\276\001\022\025\n\020S_CPS_BOOST_LIST\020\277\001\022\024\n\017C_BUY_C"
-  "PS_BOOST\020\300\001\022\024\n\017S_BUY_CPS_BOOST\020\301\001*\213\001\n\010Ch"
-  "atType\022\022\n\016CHAT_TYPE_NONE\020\000\022\024\n\020CHAT_TYPE_"
-  "NORMAL\020\001\022\024\n\020CHAT_TYPE_GLOBAL\020\002\022\022\n\016CHAT_T"
-  "YPE_CREW\020\003\022\025\n\021CHAT_TYPE_WHISPER\020\004\022\024\n\020CHA"
-  "T_TYPE_SYSTEM\020\005*P\n\010CrewRole\022\r\n\tROLE_NONE"
-  "\020\000\022\017\n\013ROLE_MEMBER\020\001\022\023\n\017ROLE_SUB_MASTER\020\002"
-  "\022\017\n\013ROLE_MASTER\020\003B\031\252\002\026GameClient.Network"
-  ".Genb\006proto3"
+  "n_dia\030\004 \001(\004\022\017\n\007message\030\005 \001(\t\"6\n\017C_Delete"
+  "Account\022\021\n\tauth_type\030\001 \001(\t\022\020\n\010auth_key\030\002"
+  " \001(\t\"3\n\017S_DeleteAccount\022\017\n\007success\030\001 \001(\010"
+  "\022\017\n\007message\030\002 \001(\t*\240\021\n\010PacketId\022\014\n\010PKT_NO"
+  "NE\020\000\022\013\n\007C_LOGIN\020\001\022\013\n\007S_LOGIN\020\002\022\016\n\nC_REGI"
+  "STER\020\003\022\016\n\nS_REGISTER\020\004\022\020\n\014C_ENTER_GAME\020\005"
+  "\022\021\n\rS_PLAYER_INFO\020\006\022\022\n\016S_UPDATE_GOODS\020\007\022"
+  "\n\n\006C_CHAT\020\010\022\n\n\006S_CHAT\020\t\022\014\n\010S_NOTICE\020\n\022\r\n"
+  "\tC_WHISPER\020\r\022\r\n\tS_WHISPER\020\016\022\026\n\022C_UPGRADE"
+  "_HARDWARE\020\013\022\026\n\022S_UPGRADE_HARDWARE\020\014\022\020\n\014C"
+  "_ENTER_ROOM\020\024\022\020\n\014S_ENTER_ROOM\020\025\022\020\n\014C_LEA"
+  "VE_ROOM\020\026\022\020\n\014S_LEAVE_ROOM\020\027\022\021\n\rC_CREATE_"
+  "ROOM\020(\022\021\n\rS_CREATE_ROOM\020)\022\017\n\013C_ROOM_LIST"
+  "\020*\022\017\n\013S_ROOM_LIST\020+\022\020\n\014S_SPAWN_USER\020\030\022\022\n"
+  "\016S_DESPAWN_USER\020\031\022\021\n\rC_CREATE_CREW\0202\022\021\n\r"
+  "S_CREATE_CREW\0203\022\017\n\013C_CREW_LIST\0204\022\017\n\013S_CR"
+  "EW_LIST\0205\022\023\n\017C_JOIN_CREW_REQ\0206\022\023\n\017S_JOIN"
+  "_CREW_REQ\0207\022\026\n\022C_JOIN_CREW_ACCEPT\0208\022\026\n\022S"
+  "_JOIN_CREW_ACCEPT\0209\022\020\n\014C_LEAVE_CREW\020:\022\020\n"
+  "\014S_LEAVE_CREW\020;\022\026\n\022C_KICK_CREW_MEMBER\020<\022"
+  "\026\n\022S_KICK_CREW_MEMBER\020=\022\026\n\022C_CREW_MEMBER"
+  "_LIST\020>\022\026\n\022S_CREW_MEMBER_LIST\020\?\022\021\n\rC_CRE"
+  "W_DONATE\020@\022\021\n\rS_CREW_DONATE\020A\022\017\n\013C_CREW_"
+  "INFO\020B\022\017\n\013S_CREW_INFO\020C\022\022\n\016C_CREW_RANKIN"
+  "G\020D\022\022\n\016S_CREW_RANKING\020E\022\030\n\024C_UPDATE_CREW"
+  "_NOTICE\020F\022\030\n\024S_UPDATE_CREW_NOTICE\020G\022\026\n\022C"
+  "_CHANGE_CREW_ROLE\020H\022\026\n\022S_CHANGE_CREW_ROL"
+  "E\020I\022\027\n\023C_CREW_PENDING_LIST\020J\022\027\n\023S_CREW_P"
+  "ENDING_LIST\020K\022\017\n\013C_TOOL_LIST\020P\022\017\n\013S_TOOL"
+  "_LIST\020Q\022\016\n\nC_BUY_TOOL\020R\022\016\n\nS_BUY_TOOL\020S\022"
+  "\020\n\014C_EQUIP_TOOL\020T\022\020\n\014S_EQUIP_TOOL\020U\022\022\n\016C"
+  "_UNEQUIP_TOOL\020V\022\022\n\016S_UNEQUIP_TOOL\020W\022\014\n\010C"
+  "_FORMAT\020Z\022\014\n\010S_FORMAT\020[\022\017\n\013C_BUY_SKILL\020\\"
+  "\022\017\n\013S_BUY_SKILL\020]\022\n\n\006C_PING\020c\022\n\n\006S_PONG\020"
+  "d\022\013\n\007S_ERROR\020e\022\030\n\024C_DAILY_DUNGEON_INFO\020f"
+  "\022\030\n\024S_DAILY_DUNGEON_INFO\020g\022\031\n\025C_ENTER_DA"
+  "ILY_DUNGEON\020h\022\031\n\025S_ENTER_DAILY_DUNGEON\020i"
+  "\022\031\n\025C_CLEAR_DAILY_DUNGEON\020j\022\031\n\025S_CLEAR_D"
+  "AILY_DUNGEON\020k\022\026\n\022C_WORLD_EVENT_INFO\020n\022\026"
+  "\n\022S_WORLD_EVENT_INFO\020o\022\027\n\023S_WORLD_EVENT_"
+  "START\020p\022\025\n\021S_WORLD_EVENT_END\020q\022\024\n\020C_ENTE"
+  "R_MEGACORP\020x\022\024\n\020S_ENTER_MEGACORP\020y\022\024\n\020C_"
+  "CLEAR_MEGACORP\020z\022\024\n\020S_CLEAR_MEGACORP\020{\022\023"
+  "\n\017C_MEGACORP_INFO\020|\022\023\n\017S_MEGACORP_INFO\020}"
+  "\022\023\n\017C_FAIL_MEGACORP\020~\022\023\n\017S_FAIL_MEGACORP"
+  "\020\177\022\027\n\022C_ACHIEVEMENT_LIST\020\202\001\022\027\n\022S_ACHIEVE"
+  "MENT_LIST\020\203\001\022\033\n\026S_ACHIEVEMENT_COMPLETE\020\204"
+  "\001\022\026\n\021C_CHANGE_NICKNAME\020\214\001\022\026\n\021S_CHANGE_NI"
+  "CKNAME\020\215\001\022\025\n\020S_OFFLINE_REWARD\020\226\001\022\023\n\016C_MA"
+  "NUAL_CLICK\020\227\001\022\023\n\016S_MANUAL_CLICK\020\230\001\022\022\n\rC_"
+  "LEADERBOARD\020\240\001\022\022\n\rS_LEADERBOARD\020\241\001\022\032\n\025C_"
+  "CHANGE_PROFILE_ICON\020\252\001\022\032\n\025S_CHANGE_PROFI"
+  "LE_ICON\020\253\001\022\025\n\020C_TUTORIAL_CLEAR\020\264\001\022\025\n\020S_T"
+  "UTORIAL_CLEAR\020\265\001\022\021\n\014C_ENDING_REQ\020\266\001\022\r\n\010S"
+  "_ENDING\020\267\001\022\023\n\016C_DIALOG_CLEAR\020\270\001\022\023\n\016S_DIA"
+  "LOG_CLEAR\020\271\001\022\025\n\020C_CPS_BOOST_LIST\020\276\001\022\025\n\020S"
+  "_CPS_BOOST_LIST\020\277\001\022\024\n\017C_BUY_CPS_BOOST\020\300\001"
+  "\022\024\n\017S_BUY_CPS_BOOST\020\301\001\022\025\n\020C_DELETE_ACCOU"
+  "NT\020\310\001\022\025\n\020S_DELETE_ACCOUNT\020\311\001*\213\001\n\010ChatTyp"
+  "e\022\022\n\016CHAT_TYPE_NONE\020\000\022\024\n\020CHAT_TYPE_NORMA"
+  "L\020\001\022\024\n\020CHAT_TYPE_GLOBAL\020\002\022\022\n\016CHAT_TYPE_C"
+  "REW\020\003\022\025\n\021CHAT_TYPE_WHISPER\020\004\022\024\n\020CHAT_TYP"
+  "E_SYSTEM\020\005*P\n\010CrewRole\022\r\n\tROLE_NONE\020\000\022\017\n"
+  "\013ROLE_MEMBER\020\001\022\023\n\017ROLE_SUB_MASTER\020\002\022\017\n\013R"
+  "OLE_MASTER\020\003B\031\252\002\026GameClient.Network.Genb"
+  "\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Protocol_2eproto_deps[1] = {
 };
-static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Protocol_2eproto_sccs[118] = {
+static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Protocol_2eproto_sccs[120] = {
   &scc_info_AchievementInfo_Protocol_2eproto.base,
   &scc_info_C_AchievementList_Protocol_2eproto.base,
   &scc_info_C_BuyCpsBoost_Protocol_2eproto.base,
@@ -3610,6 +3668,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Pro
   &scc_info_C_CrewPendingList_Protocol_2eproto.base,
   &scc_info_C_CrewRanking_Protocol_2eproto.base,
   &scc_info_C_DailyDungeonInfo_Protocol_2eproto.base,
+  &scc_info_C_DeleteAccount_Protocol_2eproto.base,
   &scc_info_C_DialogClear_Protocol_2eproto.base,
   &scc_info_C_EndingReq_Protocol_2eproto.base,
   &scc_info_C_EnterDailyDungeon_Protocol_2eproto.base,
@@ -3668,6 +3727,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Pro
   &scc_info_S_CrewPendingList_Protocol_2eproto.base,
   &scc_info_S_CrewRanking_Protocol_2eproto.base,
   &scc_info_S_DailyDungeonInfo_Protocol_2eproto.base,
+  &scc_info_S_DeleteAccount_Protocol_2eproto.base,
   &scc_info_S_DespawnUser_Protocol_2eproto.base,
   &scc_info_S_DialogClear_Protocol_2eproto.base,
   &scc_info_S_Ending_Protocol_2eproto.base,
@@ -3709,10 +3769,10 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_Pro
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Protocol_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Protocol_2eproto = {
-  false, false, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 10812,
-  &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_sccs, descriptor_table_Protocol_2eproto_deps, 118, 0,
+  false, false, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 10967,
+  &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_sccs, descriptor_table_Protocol_2eproto_deps, 120, 0,
   schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
-  file_level_metadata_Protocol_2eproto, 118, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
+  file_level_metadata_Protocol_2eproto, 120, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
 };
 
 // Force running AddDescriptors() at dynamic initialization time.
@@ -3830,6 +3890,8 @@ bool PacketId_IsValid(int value) {
     case 191:
     case 192:
     case 193:
+    case 200:
+    case 201:
       return true;
     default:
       return false;
@@ -33305,6 +33367,487 @@ void S_BuyCpsBoost::InternalSwap(S_BuyCpsBoost* other) {
 }
 
 
+// ===================================================================
+
+void C_DeleteAccount::InitAsDefaultInstance() {
+}
+class C_DeleteAccount::_Internal {
+ public:
+};
+
+C_DeleteAccount::C_DeleteAccount(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:Protocol.C_DeleteAccount)
+}
+C_DeleteAccount::C_DeleteAccount(const C_DeleteAccount& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  auth_type_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_auth_type().empty()) {
+    auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_auth_type(),
+      GetArena());
+  }
+  auth_key_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_auth_key().empty()) {
+    auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_auth_key(),
+      GetArena());
+  }
+  // @@protoc_insertion_point(copy_constructor:Protocol.C_DeleteAccount)
+}
+
+void C_DeleteAccount::SharedCtor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_C_DeleteAccount_Protocol_2eproto.base);
+  auth_type_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  auth_key_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+C_DeleteAccount::~C_DeleteAccount() {
+  // @@protoc_insertion_point(destructor:Protocol.C_DeleteAccount)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void C_DeleteAccount::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  auth_type_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  auth_key_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void C_DeleteAccount::ArenaDtor(void* object) {
+  C_DeleteAccount* _this = reinterpret_cast< C_DeleteAccount* >(object);
+  (void)_this;
+}
+void C_DeleteAccount::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void C_DeleteAccount::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+const C_DeleteAccount& C_DeleteAccount::default_instance() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&::scc_info_C_DeleteAccount_Protocol_2eproto.base);
+  return *internal_default_instance();
+}
+
+
+void C_DeleteAccount::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.C_DeleteAccount)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  auth_type_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  auth_key_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* C_DeleteAccount::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  ::PROTOBUF_NAMESPACE_ID::Arena* arena = GetArena(); (void)arena;
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // string auth_type = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
+          auto str = _internal_mutable_auth_type();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.C_DeleteAccount.auth_type"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string auth_key = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_auth_key();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.C_DeleteAccount.auth_key"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* C_DeleteAccount::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.C_DeleteAccount)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string auth_type = 1;
+  if (this->auth_type().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_auth_type().data(), static_cast<int>(this->_internal_auth_type().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "Protocol.C_DeleteAccount.auth_type");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_auth_type(), target);
+  }
+
+  // string auth_key = 2;
+  if (this->auth_key().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_auth_key().data(), static_cast<int>(this->_internal_auth_key().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "Protocol.C_DeleteAccount.auth_key");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_auth_key(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.C_DeleteAccount)
+  return target;
+}
+
+size_t C_DeleteAccount::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.C_DeleteAccount)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string auth_type = 1;
+  if (this->auth_type().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_auth_type());
+  }
+
+  // string auth_key = 2;
+  if (this->auth_key().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_auth_key());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void C_DeleteAccount::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:Protocol.C_DeleteAccount)
+  GOOGLE_DCHECK_NE(&from, this);
+  const C_DeleteAccount* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<C_DeleteAccount>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:Protocol.C_DeleteAccount)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:Protocol.C_DeleteAccount)
+    MergeFrom(*source);
+  }
+}
+
+void C_DeleteAccount::MergeFrom(const C_DeleteAccount& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.C_DeleteAccount)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from.auth_type().size() > 0) {
+    _internal_set_auth_type(from._internal_auth_type());
+  }
+  if (from.auth_key().size() > 0) {
+    _internal_set_auth_key(from._internal_auth_key());
+  }
+}
+
+void C_DeleteAccount::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:Protocol.C_DeleteAccount)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void C_DeleteAccount::CopyFrom(const C_DeleteAccount& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.C_DeleteAccount)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool C_DeleteAccount::IsInitialized() const {
+  return true;
+}
+
+void C_DeleteAccount::InternalSwap(C_DeleteAccount* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  auth_type_.Swap(&other->auth_type_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  auth_key_.Swap(&other->auth_key_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata C_DeleteAccount::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
+void S_DeleteAccount::InitAsDefaultInstance() {
+}
+class S_DeleteAccount::_Internal {
+ public:
+};
+
+S_DeleteAccount::S_DeleteAccount(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:Protocol.S_DeleteAccount)
+}
+S_DeleteAccount::S_DeleteAccount(const S_DeleteAccount& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_message().empty()) {
+    message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_message(),
+      GetArena());
+  }
+  success_ = from.success_;
+  // @@protoc_insertion_point(copy_constructor:Protocol.S_DeleteAccount)
+}
+
+void S_DeleteAccount::SharedCtor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_S_DeleteAccount_Protocol_2eproto.base);
+  message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  success_ = false;
+}
+
+S_DeleteAccount::~S_DeleteAccount() {
+  // @@protoc_insertion_point(destructor:Protocol.S_DeleteAccount)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void S_DeleteAccount::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  message_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void S_DeleteAccount::ArenaDtor(void* object) {
+  S_DeleteAccount* _this = reinterpret_cast< S_DeleteAccount* >(object);
+  (void)_this;
+}
+void S_DeleteAccount::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void S_DeleteAccount::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+const S_DeleteAccount& S_DeleteAccount::default_instance() {
+  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&::scc_info_S_DeleteAccount_Protocol_2eproto.base);
+  return *internal_default_instance();
+}
+
+
+void S_DeleteAccount::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.S_DeleteAccount)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  message_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  success_ = false;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* S_DeleteAccount::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  ::PROTOBUF_NAMESPACE_ID::Arena* arena = GetArena(); (void)arena;
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // bool success = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          success_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string message = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_message();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.S_DeleteAccount.message"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* S_DeleteAccount::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.S_DeleteAccount)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // bool success = 1;
+  if (this->success() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(1, this->_internal_success(), target);
+  }
+
+  // string message = 2;
+  if (this->message().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_message().data(), static_cast<int>(this->_internal_message().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "Protocol.S_DeleteAccount.message");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_message(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.S_DeleteAccount)
+  return target;
+}
+
+size_t S_DeleteAccount::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.S_DeleteAccount)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string message = 2;
+  if (this->message().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_message());
+  }
+
+  // bool success = 1;
+  if (this->success() != 0) {
+    total_size += 1 + 1;
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void S_DeleteAccount::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:Protocol.S_DeleteAccount)
+  GOOGLE_DCHECK_NE(&from, this);
+  const S_DeleteAccount* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<S_DeleteAccount>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:Protocol.S_DeleteAccount)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:Protocol.S_DeleteAccount)
+    MergeFrom(*source);
+  }
+}
+
+void S_DeleteAccount::MergeFrom(const S_DeleteAccount& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.S_DeleteAccount)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from.message().size() > 0) {
+    _internal_set_message(from._internal_message());
+  }
+  if (from.success() != 0) {
+    _internal_set_success(from._internal_success());
+  }
+}
+
+void S_DeleteAccount::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:Protocol.S_DeleteAccount)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void S_DeleteAccount::CopyFrom(const S_DeleteAccount& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.S_DeleteAccount)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool S_DeleteAccount::IsInitialized() const {
+  return true;
+}
+
+void S_DeleteAccount::InternalSwap(S_DeleteAccount* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  message_.Swap(&other->message_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  swap(success_, other->success_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata S_DeleteAccount::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace Protocol
 PROTOBUF_NAMESPACE_OPEN
@@ -33661,6 +34204,12 @@ template<> PROTOBUF_NOINLINE ::Protocol::C_BuyCpsBoost* Arena::CreateMaybeMessag
 }
 template<> PROTOBUF_NOINLINE ::Protocol::S_BuyCpsBoost* Arena::CreateMaybeMessage< ::Protocol::S_BuyCpsBoost >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::S_BuyCpsBoost >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::C_DeleteAccount* Arena::CreateMaybeMessage< ::Protocol::C_DeleteAccount >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::C_DeleteAccount >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::S_DeleteAccount* Arena::CreateMaybeMessage< ::Protocol::S_DeleteAccount >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::S_DeleteAccount >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

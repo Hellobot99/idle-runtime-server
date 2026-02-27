@@ -101,6 +101,10 @@ class PersistenceManager {
     // 캐시 무효화 (외부에서 대규모 리셋 시 호출 가능)
     void InvalidateCache(int64_t userId);
 
+    // 계정 완전 삭제 (DB + Redis + L1 캐시)
+    void DeleteAccount(const std::string& authType, const std::string& authKey,
+                       std::function<void(bool, int64_t)> callback);
+
     void LoadUserToCache();
 
     // RedisClient 접근

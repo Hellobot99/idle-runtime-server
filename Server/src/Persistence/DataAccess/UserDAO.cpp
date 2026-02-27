@@ -1102,3 +1102,31 @@ bool UserDAO::SaveUserDia(sql::Connection* con, int64_t userId, int64_t dia) {
         return false;
     }
 }
+
+bool UserDAO::DeleteUserByAuthKey(sql::Connection* con, const std::string& authType, const std::string& authKey,
+                                  int64_t& outUserId) {
+    if (!con) return false;
+    outUserId = 0;
+
+    try {
+        // 1. auth_key로 userId 조회
+        std::unique_ptr<sql::PreparedStatement> sel(
+            con->prepareStatement("SELECT user_id FROM user_auth WHERE auth_type = ? AND auth_key = ?"));
+        sel->setString(1, authType);
+        sel->setString(2, authKey);
+        std::unique_ptr<sql::ResultSet> rs(sel->executeQuery());
+
+        if (!rs->next()) return false;
+        outUserId = rs->getInt64("user_id");
+
+        // 2. users 삭제 (ON DELETE CASCADE → 연관 테이블 자동 삭제)
+        std::unique_ptr<sql::PreparedStatement> del(
+            con->prepareStatement("DELETE FROM users WHERE id = ?"));
+        del->setInt64(1, outUserId);
+
+        return del->executeUpdate() > 0;
+    } catch (sql::SQLException& e) {
+        std::cerr << "[UserDAO] DeleteUserByAuthKey Error: " << e.what() << std::endl;
+        return false;
+    }
+}

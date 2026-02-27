@@ -172,6 +172,9 @@ enum PacketId {
   C_BUY_CPS_BOOST  = 192;
   S_BUY_CPS_BOOST  = 193;
 
+  C_DELETE_ACCOUNT = 200;
+  S_DELETE_ACCOUNT = 201;
+
 }
 
 // 채팅 타입 구분
@@ -893,4 +896,14 @@ message S_BuyCpsBoost {
   uint64 earned_credits  = 3;  // 실제 지급된 크레딧
   uint64 remain_dia      = 4;  // 구매 후 남은 다이아
   string message         = 5;  // 실패 사유 (다이아 부족 등)
+}
+
+message C_DeleteAccount {
+  string auth_type = 1;  // "guest" or "google"
+  string auth_key  = 2;  // 디바이스 키 or 구글 ID
+}
+
+message S_DeleteAccount {
+  bool   success = 1;
+  string message = 2;
 }

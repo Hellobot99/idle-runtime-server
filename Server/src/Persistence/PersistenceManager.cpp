@@ -232,6 +232,34 @@ void PersistenceManager::InvalidateCache(int64_t userId) {
     redis_.Del(PlayerCacheKey(userId));
 }
 
+void PersistenceManager::DeleteAccount(const std::string& authType, const std::string& authKey,
+                                       std::function<void(bool, int64_t)> callback) {
+    PushTask([this, authType, authKey, callback](sql::Connection* con) {
+        int64_t userId = 0;
+        bool ok = UserDAO::DeleteUserByAuthKey(con, authType, authKey, userId);
+
+        if (ok && userId > 0) {
+            // L1 캐시 제거
+            {
+                std::unique_lock<std::shared_mutex> lock(playerCacheMutex_);
+                playerCache_.erase(userId);
+            }
+            {
+                std::unique_lock<std::shared_mutex> lock(loginCacheMutex_);
+                loginCache_.erase("login:" + authType + ":" + authKey);
+            }
+
+            // Redis 캐시 제거
+            if (redis_.IsConnected()) {
+                redis_.Del(PlayerCacheKey(userId));
+                redis_.Del("login:" + authType + ":" + authKey);
+            }
+        }
+
+        if (callback) callback(ok, userId);
+    });
+}
+
 // =============================================================
 // 인증
 // =============================================================

@@ -48,7 +48,7 @@ struct TableStruct_Protocol_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxillaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[118]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[120]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -122,6 +122,9 @@ extern C_CrewRankingDefaultTypeInternal _C_CrewRanking_default_instance_;
 class C_DailyDungeonInfo;
 class C_DailyDungeonInfoDefaultTypeInternal;
 extern C_DailyDungeonInfoDefaultTypeInternal _C_DailyDungeonInfo_default_instance_;
+class C_DeleteAccount;
+class C_DeleteAccountDefaultTypeInternal;
+extern C_DeleteAccountDefaultTypeInternal _C_DeleteAccount_default_instance_;
 class C_DialogClear;
 class C_DialogClearDefaultTypeInternal;
 extern C_DialogClearDefaultTypeInternal _C_DialogClear_default_instance_;
@@ -296,6 +299,9 @@ extern S_CrewRankingDefaultTypeInternal _S_CrewRanking_default_instance_;
 class S_DailyDungeonInfo;
 class S_DailyDungeonInfoDefaultTypeInternal;
 extern S_DailyDungeonInfoDefaultTypeInternal _S_DailyDungeonInfo_default_instance_;
+class S_DeleteAccount;
+class S_DeleteAccountDefaultTypeInternal;
+extern S_DeleteAccountDefaultTypeInternal _S_DeleteAccount_default_instance_;
 class S_DespawnUser;
 class S_DespawnUserDefaultTypeInternal;
 extern S_DespawnUserDefaultTypeInternal _S_DespawnUser_default_instance_;
@@ -434,6 +440,7 @@ template<> ::Protocol::C_CrewMemberList* Arena::CreateMaybeMessage<::Protocol::C
 template<> ::Protocol::C_CrewPendingList* Arena::CreateMaybeMessage<::Protocol::C_CrewPendingList>(Arena*);
 template<> ::Protocol::C_CrewRanking* Arena::CreateMaybeMessage<::Protocol::C_CrewRanking>(Arena*);
 template<> ::Protocol::C_DailyDungeonInfo* Arena::CreateMaybeMessage<::Protocol::C_DailyDungeonInfo>(Arena*);
+template<> ::Protocol::C_DeleteAccount* Arena::CreateMaybeMessage<::Protocol::C_DeleteAccount>(Arena*);
 template<> ::Protocol::C_DialogClear* Arena::CreateMaybeMessage<::Protocol::C_DialogClear>(Arena*);
 template<> ::Protocol::C_EndingReq* Arena::CreateMaybeMessage<::Protocol::C_EndingReq>(Arena*);
 template<> ::Protocol::C_EnterDailyDungeon* Arena::CreateMaybeMessage<::Protocol::C_EnterDailyDungeon>(Arena*);
@@ -492,6 +499,7 @@ template<> ::Protocol::S_CrewMemberList* Arena::CreateMaybeMessage<::Protocol::S
 template<> ::Protocol::S_CrewPendingList* Arena::CreateMaybeMessage<::Protocol::S_CrewPendingList>(Arena*);
 template<> ::Protocol::S_CrewRanking* Arena::CreateMaybeMessage<::Protocol::S_CrewRanking>(Arena*);
 template<> ::Protocol::S_DailyDungeonInfo* Arena::CreateMaybeMessage<::Protocol::S_DailyDungeonInfo>(Arena*);
+template<> ::Protocol::S_DeleteAccount* Arena::CreateMaybeMessage<::Protocol::S_DeleteAccount>(Arena*);
 template<> ::Protocol::S_DespawnUser* Arena::CreateMaybeMessage<::Protocol::S_DespawnUser>(Arena*);
 template<> ::Protocol::S_DialogClear* Arena::CreateMaybeMessage<::Protocol::S_DialogClear>(Arena*);
 template<> ::Protocol::S_Ending* Arena::CreateMaybeMessage<::Protocol::S_Ending>(Arena*);
@@ -640,12 +648,14 @@ enum PacketId : int {
   S_CPS_BOOST_LIST = 191,
   C_BUY_CPS_BOOST = 192,
   S_BUY_CPS_BOOST = 193,
+  C_DELETE_ACCOUNT = 200,
+  S_DELETE_ACCOUNT = 201,
   PacketId_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
   PacketId_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
 };
 bool PacketId_IsValid(int value);
 constexpr PacketId PacketId_MIN = PKT_NONE;
-constexpr PacketId PacketId_MAX = S_BUY_CPS_BOOST;
+constexpr PacketId PacketId_MAX = S_DELETE_ACCOUNT;
 constexpr int PacketId_ARRAYSIZE = PacketId_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PacketId_descriptor();
@@ -20480,6 +20490,350 @@ class S_BuyCpsBoost PROTOBUF_FINAL :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class C_DeleteAccount PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_DeleteAccount) */ {
+ public:
+  inline C_DeleteAccount() : C_DeleteAccount(nullptr) {};
+  virtual ~C_DeleteAccount();
+
+  C_DeleteAccount(const C_DeleteAccount& from);
+  C_DeleteAccount(C_DeleteAccount&& from) noexcept
+    : C_DeleteAccount() {
+    *this = ::std::move(from);
+  }
+
+  inline C_DeleteAccount& operator=(const C_DeleteAccount& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_DeleteAccount& operator=(C_DeleteAccount&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const C_DeleteAccount& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const C_DeleteAccount* internal_default_instance() {
+    return reinterpret_cast<const C_DeleteAccount*>(
+               &_C_DeleteAccount_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    118;
+
+  friend void swap(C_DeleteAccount& a, C_DeleteAccount& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_DeleteAccount* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_DeleteAccount* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline C_DeleteAccount* New() const final {
+    return CreateMaybeMessage<C_DeleteAccount>(nullptr);
+  }
+
+  C_DeleteAccount* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<C_DeleteAccount>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const C_DeleteAccount& from);
+  void MergeFrom(const C_DeleteAccount& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_DeleteAccount* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_DeleteAccount";
+  }
+  protected:
+  explicit C_DeleteAccount(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kAuthTypeFieldNumber = 1,
+    kAuthKeyFieldNumber = 2,
+  };
+  // string auth_type = 1;
+  void clear_auth_type();
+  const std::string& auth_type() const;
+  void set_auth_type(const std::string& value);
+  void set_auth_type(std::string&& value);
+  void set_auth_type(const char* value);
+  void set_auth_type(const char* value, size_t size);
+  std::string* mutable_auth_type();
+  std::string* release_auth_type();
+  void set_allocated_auth_type(std::string* auth_type);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_auth_type();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_auth_type(
+      std::string* auth_type);
+  private:
+  const std::string& _internal_auth_type() const;
+  void _internal_set_auth_type(const std::string& value);
+  std::string* _internal_mutable_auth_type();
+  public:
+
+  // string auth_key = 2;
+  void clear_auth_key();
+  const std::string& auth_key() const;
+  void set_auth_key(const std::string& value);
+  void set_auth_key(std::string&& value);
+  void set_auth_key(const char* value);
+  void set_auth_key(const char* value, size_t size);
+  std::string* mutable_auth_key();
+  std::string* release_auth_key();
+  void set_allocated_auth_key(std::string* auth_key);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_auth_key();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_auth_key(
+      std::string* auth_key);
+  private:
+  const std::string& _internal_auth_key() const;
+  void _internal_set_auth_key(const std::string& value);
+  std::string* _internal_mutable_auth_key();
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_DeleteAccount)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr auth_type_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr auth_key_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_DeleteAccount PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_DeleteAccount) */ {
+ public:
+  inline S_DeleteAccount() : S_DeleteAccount(nullptr) {};
+  virtual ~S_DeleteAccount();
+
+  S_DeleteAccount(const S_DeleteAccount& from);
+  S_DeleteAccount(S_DeleteAccount&& from) noexcept
+    : S_DeleteAccount() {
+    *this = ::std::move(from);
+  }
+
+  inline S_DeleteAccount& operator=(const S_DeleteAccount& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_DeleteAccount& operator=(S_DeleteAccount&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const S_DeleteAccount& default_instance();
+
+  static void InitAsDefaultInstance();  // FOR INTERNAL USE ONLY
+  static inline const S_DeleteAccount* internal_default_instance() {
+    return reinterpret_cast<const S_DeleteAccount*>(
+               &_S_DeleteAccount_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    119;
+
+  friend void swap(S_DeleteAccount& a, S_DeleteAccount& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_DeleteAccount* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_DeleteAccount* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline S_DeleteAccount* New() const final {
+    return CreateMaybeMessage<S_DeleteAccount>(nullptr);
+  }
+
+  S_DeleteAccount* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<S_DeleteAccount>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const S_DeleteAccount& from);
+  void MergeFrom(const S_DeleteAccount& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_DeleteAccount* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_DeleteAccount";
+  }
+  protected:
+  explicit S_DeleteAccount(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&::descriptor_table_Protocol_2eproto);
+    return ::descriptor_table_Protocol_2eproto.file_level_metadata[kIndexInFileMessages];
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMessageFieldNumber = 2,
+    kSuccessFieldNumber = 1,
+  };
+  // string message = 2;
+  void clear_message();
+  const std::string& message() const;
+  void set_message(const std::string& value);
+  void set_message(std::string&& value);
+  void set_message(const char* value);
+  void set_message(const char* value, size_t size);
+  std::string* mutable_message();
+  std::string* release_message();
+  void set_allocated_message(std::string* message);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_message();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_message(
+      std::string* message);
+  private:
+  const std::string& _internal_message() const;
+  void _internal_set_message(const std::string& value);
+  std::string* _internal_mutable_message();
+  public:
+
+  // bool success = 1;
+  void clear_success();
+  bool success() const;
+  void set_success(bool value);
+  private:
+  bool _internal_success() const;
+  void _internal_set_success(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_DeleteAccount)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+  bool success_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -32661,9 +33015,284 @@ inline void S_BuyCpsBoost::unsafe_arena_set_allocated_message(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_BuyCpsBoost.message)
 }
 
+// -------------------------------------------------------------------
+
+// C_DeleteAccount
+
+// string auth_type = 1;
+inline void C_DeleteAccount::clear_auth_type() {
+  auth_type_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& C_DeleteAccount::auth_type() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DeleteAccount.auth_type)
+  return _internal_auth_type();
+}
+inline void C_DeleteAccount::set_auth_type(const std::string& value) {
+  _internal_set_auth_type(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DeleteAccount.auth_type)
+}
+inline std::string* C_DeleteAccount::mutable_auth_type() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_DeleteAccount.auth_type)
+  return _internal_mutable_auth_type();
+}
+inline const std::string& C_DeleteAccount::_internal_auth_type() const {
+  return auth_type_.Get();
+}
+inline void C_DeleteAccount::_internal_set_auth_type(const std::string& value) {
+  
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void C_DeleteAccount::set_auth_type(std::string&& value) {
+  
+  auth_type_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_DeleteAccount.auth_type)
+}
+inline void C_DeleteAccount::set_auth_type(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.C_DeleteAccount.auth_type)
+}
+inline void C_DeleteAccount::set_auth_type(const char* value,
+    size_t size) {
+  
+  auth_type_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_DeleteAccount.auth_type)
+}
+inline std::string* C_DeleteAccount::_internal_mutable_auth_type() {
+  
+  return auth_type_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* C_DeleteAccount::release_auth_type() {
+  // @@protoc_insertion_point(field_release:Protocol.C_DeleteAccount.auth_type)
+  return auth_type_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void C_DeleteAccount::set_allocated_auth_type(std::string* auth_type) {
+  if (auth_type != nullptr) {
+    
+  } else {
+    
+  }
+  auth_type_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), auth_type,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_DeleteAccount.auth_type)
+}
+inline std::string* C_DeleteAccount::unsafe_arena_release_auth_type() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_DeleteAccount.auth_type)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return auth_type_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void C_DeleteAccount::unsafe_arena_set_allocated_auth_type(
+    std::string* auth_type) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (auth_type != nullptr) {
+    
+  } else {
+    
+  }
+  auth_type_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      auth_type, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_DeleteAccount.auth_type)
+}
+
+// string auth_key = 2;
+inline void C_DeleteAccount::clear_auth_key() {
+  auth_key_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& C_DeleteAccount::auth_key() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DeleteAccount.auth_key)
+  return _internal_auth_key();
+}
+inline void C_DeleteAccount::set_auth_key(const std::string& value) {
+  _internal_set_auth_key(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DeleteAccount.auth_key)
+}
+inline std::string* C_DeleteAccount::mutable_auth_key() {
+  // @@protoc_insertion_point(field_mutable:Protocol.C_DeleteAccount.auth_key)
+  return _internal_mutable_auth_key();
+}
+inline const std::string& C_DeleteAccount::_internal_auth_key() const {
+  return auth_key_.Get();
+}
+inline void C_DeleteAccount::_internal_set_auth_key(const std::string& value) {
+  
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void C_DeleteAccount::set_auth_key(std::string&& value) {
+  
+  auth_key_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.C_DeleteAccount.auth_key)
+}
+inline void C_DeleteAccount::set_auth_key(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.C_DeleteAccount.auth_key)
+}
+inline void C_DeleteAccount::set_auth_key(const char* value,
+    size_t size) {
+  
+  auth_key_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.C_DeleteAccount.auth_key)
+}
+inline std::string* C_DeleteAccount::_internal_mutable_auth_key() {
+  
+  return auth_key_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* C_DeleteAccount::release_auth_key() {
+  // @@protoc_insertion_point(field_release:Protocol.C_DeleteAccount.auth_key)
+  return auth_key_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void C_DeleteAccount::set_allocated_auth_key(std::string* auth_key) {
+  if (auth_key != nullptr) {
+    
+  } else {
+    
+  }
+  auth_key_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), auth_key,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_DeleteAccount.auth_key)
+}
+inline std::string* C_DeleteAccount::unsafe_arena_release_auth_key() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.C_DeleteAccount.auth_key)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return auth_key_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void C_DeleteAccount::unsafe_arena_set_allocated_auth_key(
+    std::string* auth_key) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (auth_key != nullptr) {
+    
+  } else {
+    
+  }
+  auth_key_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      auth_key, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_DeleteAccount.auth_key)
+}
+
+// -------------------------------------------------------------------
+
+// S_DeleteAccount
+
+// bool success = 1;
+inline void S_DeleteAccount::clear_success() {
+  success_ = false;
+}
+inline bool S_DeleteAccount::_internal_success() const {
+  return success_;
+}
+inline bool S_DeleteAccount::success() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DeleteAccount.success)
+  return _internal_success();
+}
+inline void S_DeleteAccount::_internal_set_success(bool value) {
+  
+  success_ = value;
+}
+inline void S_DeleteAccount::set_success(bool value) {
+  _internal_set_success(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DeleteAccount.success)
+}
+
+// string message = 2;
+inline void S_DeleteAccount::clear_message() {
+  message_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& S_DeleteAccount::message() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DeleteAccount.message)
+  return _internal_message();
+}
+inline void S_DeleteAccount::set_message(const std::string& value) {
+  _internal_set_message(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DeleteAccount.message)
+}
+inline std::string* S_DeleteAccount::mutable_message() {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_DeleteAccount.message)
+  return _internal_mutable_message();
+}
+inline const std::string& S_DeleteAccount::_internal_message() const {
+  return message_.Get();
+}
+inline void S_DeleteAccount::_internal_set_message(const std::string& value) {
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void S_DeleteAccount::set_message(std::string&& value) {
+  
+  message_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:Protocol.S_DeleteAccount.message)
+}
+inline void S_DeleteAccount::set_message(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:Protocol.S_DeleteAccount.message)
+}
+inline void S_DeleteAccount::set_message(const char* value,
+    size_t size) {
+  
+  message_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:Protocol.S_DeleteAccount.message)
+}
+inline std::string* S_DeleteAccount::_internal_mutable_message() {
+  
+  return message_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* S_DeleteAccount::release_message() {
+  // @@protoc_insertion_point(field_release:Protocol.S_DeleteAccount.message)
+  return message_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void S_DeleteAccount::set_allocated_message(std::string* message) {
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  message_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), message,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_DeleteAccount.message)
+}
+inline std::string* S_DeleteAccount::unsafe_arena_release_message() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:Protocol.S_DeleteAccount.message)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return message_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void S_DeleteAccount::unsafe_arena_set_allocated_message(
+    std::string* message) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (message != nullptr) {
+    
+  } else {
+    
+  }
+  message_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      message, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_DeleteAccount.message)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

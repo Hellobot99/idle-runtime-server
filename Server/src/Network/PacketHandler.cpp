@@ -299,6 +299,12 @@ void PacketHandler::HandlePacket(std::shared_ptr<ClientSession> session, uint16_
                 break;
             }
 
+            case Protocol::PacketId::C_DELETE_ACCOUNT: {
+                Protocol::C_DeleteAccount pkt;
+                if (pkt.ParseFromArray(safeBuf, safeLen)) HandleDeleteAccountReq(session, pkt);
+                break;
+            }
+
             default:
                 break;
         }
@@ -796,4 +802,38 @@ void PacketHandler::HandleBuyCpsBoostReq(std::shared_ptr<ClientSession> session,
 
     auto cmd = std::make_unique<BuyCpsBoostCommand>(session->GetSessionId(), pkt.boost_id());
     if (g_Server) g_Server->GetGLTInputQueue().Push(std::move(cmd));
+}
+
+void PacketHandler::HandleDeleteAccountReq(std::shared_ptr<ClientSession> session,
+                                           const Protocol::C_DeleteAccount& pkt) {
+    std::string authType = pkt.auth_type();
+    std::string authKey  = pkt.auth_key();
+
+    if (authType.empty() || authKey.empty()) {
+        Protocol::S_DeleteAccount res;
+        res.set_success(false);
+        res.set_message("Invalid request");
+        session->Send(Protocol::PacketId::S_DELETE_ACCOUNT, res);
+        return;
+    }
+
+    // Rate limit: auth_key당 60초에 3회
+    auto& rl = PersistenceManager::Instance().GetRateLimiter();
+    if (!rl.AllowRequest("delete_account", authKey, 3, 60)) {
+        Protocol::S_DeleteAccount res;
+        res.set_success(false);
+        res.set_message("Too many attempts. Try again later.");
+        session->Send(Protocol::PacketId::S_DELETE_ACCOUNT, res);
+        return;
+    }
+
+    PersistenceManager::Instance().DeleteAccount(
+        authType, authKey, [session](bool ok, int64_t /*userId*/) {
+            Protocol::S_DeleteAccount res;
+            res.set_success(ok);
+            res.set_message(ok ? "Account deleted" : "Account not found");
+            session->Send(Protocol::PacketId::S_DELETE_ACCOUNT, res);
+
+            if (ok) session->Disconnect();
+        });
 }
