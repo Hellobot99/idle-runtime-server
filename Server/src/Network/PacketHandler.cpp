@@ -833,7 +833,6 @@ void PacketHandler::HandleDeleteAccountReq(std::shared_ptr<ClientSession> sessio
             res.set_success(ok);
             res.set_message(ok ? "Account deleted" : "Account not found");
             session->Send(Protocol::PacketId::S_DELETE_ACCOUNT, res);
-
-            if (ok) session->Disconnect();
+            // Disconnect은 클라이언트가 응답 수신 후 처리 (서버에서 즉시 끊으면 Send 버퍼가 flush되기 전에 소켓이 닫힘)
         });
 }

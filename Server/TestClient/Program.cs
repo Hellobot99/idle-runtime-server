@@ -105,6 +105,9 @@ class Program
         // CPS Boost
         C_CPS_BOOST_LIST = 190, S_CPS_BOOST_LIST = 191,
         C_BUY_CPS_BOOST = 192, S_BUY_CPS_BOOST = 193,
+
+        // 계정 삭제
+        C_DELETE_ACCOUNT = 200, S_DELETE_ACCOUNT = 201,
     }
 
     static void GenerateRandomDeviceId()
@@ -213,6 +216,7 @@ class Program
         Console.WriteLine(" [3] 하드웨어 업그레이드");
         Console.WriteLine(" [4] 닉네임 변경  [5] 프로필 아이콘 변경");
         Console.WriteLine(" [6] Google 가입  [7] Google 로그인");
+        Console.WriteLine(" [8] 계정 삭제(게스트)  [9] 계정 삭제(구글)");
         Console.WriteLine(" [R] 랜덤 ID   [F] 고정 ID");
         Console.WriteLine(" [ESC] 뒤로");
         Console.Write(" > ");
@@ -227,6 +231,8 @@ class Program
             case ConsoleKey.D5: SendChangeProfileIcon(); break;
             case ConsoleKey.D6: SendGoogleRegister(); break;
             case ConsoleKey.D7: SendGoogleLogin(); break;
+            case ConsoleKey.D8: SendDeleteAccount(); break;
+            case ConsoleKey.D9: SendGoogleDeleteAccount(); break;
             case ConsoleKey.R: GenerateRandomDeviceId(); break;
             case ConsoleKey.F: ResetToFixedDeviceId(); break;
         }
@@ -462,6 +468,33 @@ class Program
         C_Login pkt = new C_Login { AuthType = "GOOGLE", AuthKey = token, ClientVersion = "1.0.0" };
         SendPacket(pkt, (ushort)MsgId.C_LOGIN);
         Console.WriteLine($"[Send] Google 로그인 요청");
+    }
+
+    static void SendDeleteAccount()
+    {
+        Console.WriteLine($"[경고] 현재 Device ID({_deviceId})의 계정을 삭제합니다.");
+        Console.Write("정말 삭제하시겠습니까? (yes 입력): ");
+        string confirm = Console.ReadLine();
+        if (confirm != "yes") { Console.WriteLine("[취소] 계정 삭제 취소됨"); return; }
+
+        var pkt = new C_DeleteAccount { AuthType = "DEVICE", AuthKey = _deviceId };
+        SendPacket(pkt, (ushort)MsgId.C_DELETE_ACCOUNT);
+        Console.WriteLine($"[Send] 게스트 계정 삭제 요청 (DeviceId: {_deviceId})");
+    }
+
+    static void SendGoogleDeleteAccount()
+    {
+        Console.Write("삭제할 계정의 Google ID Token 붙여넣기: ");
+        string token = Console.ReadLine();
+        if (string.IsNullOrEmpty(token)) { Console.WriteLine("[Error] 토큰이 비어있습니다."); return; }
+
+        Console.Write("정말 삭제하시겠습니까? (yes 입력): ");
+        string confirm = Console.ReadLine();
+        if (confirm != "yes") { Console.WriteLine("[취소] 계정 삭제 취소됨"); return; }
+
+        var pkt = new C_DeleteAccount { AuthType = "GOOGLE", AuthKey = token };
+        SendPacket(pkt, (ushort)MsgId.C_DELETE_ACCOUNT);
+        Console.WriteLine($"[Send] Google 계정 삭제 요청");
     }
 
     static void SendEnterGame()
@@ -1172,11 +1205,21 @@ class Program
 
             case MsgId.S_UPDATE_GOODS:
                 var goods = S_UpdateGoods.Parser.ParseFrom(data);
-                _myCredits = goods.CurrentCredits;
-                _myDia = goods.CurrentDia;
-                _myLevel = goods.CurrentLevel;
-                _myExp = goods.CurrentExp;
-                Console.WriteLine($"[Sync] Credits: {goods.CurrentCredits} / Dia: {goods.CurrentDia} / Lv.{goods.CurrentLevel} / Exp: {goods.CurrentExp}");
+                if (goods.IsDelta)
+                {
+                    _myCredits += goods.CurrentCredits;
+                    _myExp     += goods.CurrentExp;
+                    _myLevel    = goods.CurrentLevel; // 레벨은 항상 절댓값
+                    Console.WriteLine($"[Tick+] Credits: +{goods.CurrentCredits} (={_myCredits}) / Exp: +{goods.CurrentExp} (={_myExp}) / Lv.{goods.CurrentLevel}");
+                }
+                else
+                {
+                    _myCredits = goods.CurrentCredits;
+                    _myDia     = goods.CurrentDia;
+                    _myLevel   = goods.CurrentLevel;
+                    _myExp     = goods.CurrentExp;
+                    Console.WriteLine($"[Sync] Credits: {goods.CurrentCredits} / Dia: {goods.CurrentDia} / Lv.{goods.CurrentLevel} / Exp: {goods.CurrentExp}");
+                }
                 break;
 
             // Manual Click
@@ -1197,6 +1240,23 @@ class Program
                 break;
 
             // Offline Reward
+            case MsgId.S_DELETE_ACCOUNT:
+                var deleteRes = S_DeleteAccount.Parser.ParseFrom(data);
+                if (deleteRes.Success)
+                {
+                    Console.WriteLine("\n[계정 삭제] 성공 - 계정이 완전히 삭제되었습니다.");
+                    _myPlayerId = 0;
+                    _myNickname = "Unknown";
+                    _myCredits = 0;
+                    _myExp = 0;
+                    _myLevel = 0;
+                }
+                else
+                {
+                    Console.WriteLine($"[계정 삭제] 실패: {deleteRes.Message}");
+                }
+                break;
+
             case MsgId.S_OFFLINE_REWARD:
                 var offlineReward = S_OfflineReward.Parser.ParseFrom(data);
                 if (offlineReward.OfflineSeconds > 0)
