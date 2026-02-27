@@ -36,13 +36,16 @@ void EconomySystem::Update(float dt, UserManager& userMgr) {
 
         // EXP 지급 (크레딧 100당 1)
         int64_t expToGain = 0;
+        int32_t levelDelta = 0;
         if (levelSystem_) {
             user->AddPendingExp(static_cast<double>(earned));
             double pending = user->GetPendingExp();
             if (pending >= 100.0) {
                 expToGain = static_cast<int64_t>(pending / 100.0);
                 user->SetPendingExp(pending - expToGain * 100.0);
+                int32_t levelBefore = user->GetLevel();
                 levelSystem_->GainExp(user, expToGain);
+                levelDelta = user->GetLevel() - levelBefore;
             }
         }
 
@@ -53,7 +56,7 @@ void EconomySystem::Update(float dt, UserManager& userMgr) {
         Protocol::S_UpdateGoods pkt;
         pkt.set_current_credits(earned);
         pkt.set_current_exp(static_cast<uint64_t>(expToGain));
-        pkt.set_current_level(user->GetLevel());
+        pkt.set_current_level(levelDelta);
         pkt.set_is_delta(true);
         user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
     }

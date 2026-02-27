@@ -1209,8 +1209,8 @@ class Program
                 {
                     _myCredits += goods.CurrentCredits;
                     _myExp     += goods.CurrentExp;
-                    _myLevel    = goods.CurrentLevel; // 레벨은 항상 절댓값
-                    Console.WriteLine($"[Tick+] Credits: +{goods.CurrentCredits} (={_myCredits}) / Exp: +{goods.CurrentExp} (={_myExp}) / Lv.{goods.CurrentLevel}");
+                    _myLevel   += goods.CurrentLevel;
+                    Console.WriteLine($"[Tick+] Credits: +{goods.CurrentCredits} (={_myCredits}) / Exp: +{goods.CurrentExp} (={_myExp}) / Lv.{_myLevel} (+{goods.CurrentLevel})");
                 }
                 else
                 {
