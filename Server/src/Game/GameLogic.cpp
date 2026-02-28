@@ -1887,6 +1887,14 @@ void GameLogic::ProcessTutorialClear(uint32_t sessionId) {
     Protocol::S_TutorialClear res;
     res.set_success(true);
     user->Send(Protocol::PacketId::S_TUTORIAL_CLEAR, res);
+
+    // 레벨 변경을 클라이언트에 동기화 (goodsForSync 기준값 갱신)
+    Protocol::S_UpdateGoods syncPkt;
+    syncPkt.set_current_credits(user->GetCredits());
+    syncPkt.set_current_dia(user->GetDia());
+    syncPkt.set_current_exp(user->GetExp());
+    syncPkt.set_current_level(user->GetLevel());
+    user->Send(Protocol::PacketId::S_UPDATE_GOODS, syncPkt);
 }
 
 void GameLogic::ProcessEndingReq(uint32_t sessionId) {
