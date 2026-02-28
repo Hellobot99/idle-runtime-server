@@ -1827,11 +1827,12 @@ void GameLogic::ProcessManualClick(uint32_t sessionId, int32_t clickCount) {
     user->Send(Protocol::PacketId::S_MANUAL_CLICK, res);
 
     // 2. S_UPDATE_GOODS 이후 전송 (크레딧/exp 동기화, 롤백 방지)
+    // 레벨업 시 ProcessLevelUp이 S_PLAYER_INFO(절댓값)를 보내므로 이중 적용 방지: exp/level=0
     if (result.success && result.earnedCredits > 0) {
         Protocol::S_UpdateGoods syncPkt;
         syncPkt.set_current_credits(result.earnedCredits);
-        syncPkt.set_current_exp(static_cast<uint64_t>(result.expDelta));
-        syncPkt.set_current_level(result.levelDelta);
+        syncPkt.set_current_exp(result.levelDelta == 0 ? static_cast<uint64_t>(result.expDelta) : 0);
+        syncPkt.set_current_level(0);
         syncPkt.set_is_delta(true);
         user->Send(Protocol::PacketId::S_UPDATE_GOODS, syncPkt);
     }

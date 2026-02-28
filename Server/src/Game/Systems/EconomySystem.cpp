@@ -53,10 +53,11 @@ void EconomySystem::Update(float dt, UserManager& userMgr) {
         PersistenceManager::Instance().SaveUserCredits(user->GetPlayerId(), user->GetCredits());
 
         // 클라이언트 델타 패킷 (절댓값 아닌 이번 틱 증가분만 전송 → 롤백 방지)
+        // 레벨업 시 ProcessLevelUp이 S_PLAYER_INFO(절댓값)를 보내므로 이중 적용 방지: exp/level=0
         Protocol::S_UpdateGoods pkt;
         pkt.set_current_credits(earned);
-        pkt.set_current_exp(static_cast<uint64_t>(expToGain));
-        pkt.set_current_level(levelDelta);
+        pkt.set_current_exp(levelDelta == 0 ? static_cast<uint64_t>(expToGain) : 0);
+        pkt.set_current_level(0);
         pkt.set_is_delta(true);
         user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
     }
@@ -165,10 +166,11 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount, bool s
     }
 
     if (sendPacket) {
+        // 레벨업 시 ProcessLevelUp이 S_PLAYER_INFO(절댓값)를 보내므로 이중 적용 방지: exp/level=0
         Protocol::S_UpdateGoods pkt;
         pkt.set_current_credits(static_cast<uint64_t>(amount));
-        pkt.set_current_exp(static_cast<uint64_t>(expDelta));
-        pkt.set_current_level(levelDelta);
+        pkt.set_current_exp(levelDelta == 0 ? static_cast<uint64_t>(expDelta) : 0);
+        pkt.set_current_level(0);
         pkt.set_is_delta(true);
         user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
     }
