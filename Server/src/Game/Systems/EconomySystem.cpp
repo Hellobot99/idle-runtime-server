@@ -148,25 +148,28 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
     PersistenceManager::Instance().SaveUserLevelExp(user->GetPlayerId(), user->GetLevel(), user->GetExp());
 
     // 3. 경험치 지급 (크레딧 / 100, 누적 방식)
+    int64_t expDelta = 0;
+    int32_t levelDelta = 0;
     if (levelSystem_) {
-        // 크레딧을 누적 경험치에 추가
         user->AddPendingExp(static_cast<double>(amount));
-
-        // 100 이상이면 경험치로 변환
         double pending = user->GetPendingExp();
         if (pending >= 100.0) {
             int64_t expToGain = static_cast<int64_t>(pending / 100.0);
             double remainder = pending - (expToGain * 100.0);
             user->SetPendingExp(remainder);
+            int32_t levelBefore = user->GetLevel();
             levelSystem_->GainExp(user, expToGain);
+            expDelta = expToGain;
+            levelDelta = user->GetLevel() - levelBefore;
         }
     }
 
+    // 크레딧은 절댓값(정확한 잔액), exp/level은 델타(롤백 방지)
     Protocol::S_UpdateGoods pkt;
-    pkt.set_current_credits(user->GetCredits());
-    pkt.set_current_dia(user->GetDia());
-    pkt.set_current_exp(user->GetExp());
-    pkt.set_current_level(user->GetLevel());
+    pkt.set_current_credits(static_cast<uint64_t>(amount));
+    pkt.set_current_exp(static_cast<uint64_t>(expDelta));
+    pkt.set_current_level(levelDelta);
+    pkt.set_is_delta(true);
     user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
 
     return true;
