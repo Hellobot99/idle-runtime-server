@@ -126,7 +126,7 @@ uint64_t EconomySystem::ApplyAccumulatedCredits(std::shared_ptr<User> user) {
 }
 
 // 돈 벌기 (메모리 + DB 저장 + 경험치 지급)
-bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
+bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount, bool sendPacket) {
     if (!user || amount <= 0) return false;
 
     // 1. 메모리 업데이트
@@ -164,13 +164,14 @@ bool EconomySystem::EarnMoney(std::shared_ptr<User> user, int64_t amount) {
         }
     }
 
-    // 크레딧은 절댓값(정확한 잔액), exp/level은 델타(롤백 방지)
-    Protocol::S_UpdateGoods pkt;
-    pkt.set_current_credits(static_cast<uint64_t>(amount));
-    pkt.set_current_exp(static_cast<uint64_t>(expDelta));
-    pkt.set_current_level(levelDelta);
-    pkt.set_is_delta(true);
-    user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
+    if (sendPacket) {
+        Protocol::S_UpdateGoods pkt;
+        pkt.set_current_credits(static_cast<uint64_t>(amount));
+        pkt.set_current_exp(static_cast<uint64_t>(expDelta));
+        pkt.set_current_level(levelDelta);
+        pkt.set_is_delta(true);
+        user->Send(Protocol::PacketId::S_UPDATE_GOODS, pkt);
+    }
 
     return true;
 }
@@ -329,7 +330,11 @@ EconomySystem::ManualClickResult EconomySystem::ProcessManualClickBatch(std::sha
     uint64_t totalReward = static_cast<uint64_t>(cps * clickCount);
 
     if (totalReward > 0) {
-        EarnMoney(user, totalReward);
+        int64_t expBefore = user->GetExp();
+        int32_t levelBefore = user->GetLevel();
+        EarnMoney(user, totalReward, /*sendPacket=*/false);  // 패킷은 호출자가 직접 전송
+        result.expDelta = user->GetExp() - expBefore;
+        result.levelDelta = user->GetLevel() - levelBefore;
     }
 
     result.success = true;

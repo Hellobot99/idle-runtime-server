@@ -24,8 +24,8 @@ class EconomySystem {
     void SetLeaderboardManager(LeaderboardManager* lb) { leaderboardManager_ = lb; }
 
     // [공용 API] 돈 벌기 (퀘스트 완료, 아이템 판매 등)
-    // return: 성공 시 true, 현재 소지 한도 초과 등 실패 시 false
-    bool EarnMoney(std::shared_ptr<User> user, int64_t amount);
+    // sendPacket=false 시 S_UPDATE_GOODS 전송 생략 (호출자가 직접 전송)
+    bool EarnMoney(std::shared_ptr<User> user, int64_t amount, bool sendPacket = true);
 
     // [공용 API] 돈 쓰기 (상점 구매, 업그레이드 등)
     // return: 잔액이 충분하면 차감 후 true, 부족하면 false
@@ -51,6 +51,8 @@ class EconomySystem {
         bool success = false;
         uint64_t earnedCredits = 0;
         int32_t processedClicks = 0;
+        int64_t expDelta = 0;
+        int32_t levelDelta = 0;
         std::string message;
     };
     ManualClickResult ProcessManualClickBatch(std::shared_ptr<User> user, int32_t clickCount);
