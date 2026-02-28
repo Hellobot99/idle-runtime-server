@@ -19,11 +19,11 @@ CYAN='\033[0;36m'
 NC='\033[0m'
 
 function run_sql() {
-    mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "$1"
+    docker exec server_db_1 mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "$1"
 }
 
 function run_sql_silent() {
-    mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -N -e "$1" 2>/dev/null
+    docker exec server_db_1 mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -N -e "$1" 2>/dev/null
 }
 
 function print_header() {
