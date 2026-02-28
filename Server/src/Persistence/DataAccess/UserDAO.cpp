@@ -73,8 +73,9 @@ int64_t UserDAO::CreateUser(sql::Connection* con, const std::string& authType, c
         con->setAutoCommit(false);
 
         std::unique_ptr<sql::PreparedStatement> pstmtUser(
-            con->prepareStatement("INSERT INTO users (username) VALUES (?)"));
+            con->prepareStatement("INSERT INTO users (username, level) VALUES (?, ?)"));
         pstmtUser->setString(1, defaultUsername);
+        pstmtUser->setInt64(2, 0);
         pstmtUser->executeUpdate();
 
         std::unique_ptr<sql::PreparedStatement> pstmtId(con->prepareStatement("SELECT LAST_INSERT_ID()"));
@@ -1120,8 +1121,7 @@ bool UserDAO::DeleteUserByAuthKey(sql::Connection* con, const std::string& authT
         outUserId = rs->getInt64("user_id");
 
         // 2. users 삭제 (ON DELETE CASCADE → 연관 테이블 자동 삭제)
-        std::unique_ptr<sql::PreparedStatement> del(
-            con->prepareStatement("DELETE FROM users WHERE id = ?"));
+        std::unique_ptr<sql::PreparedStatement> del(con->prepareStatement("DELETE FROM users WHERE id = ?"));
         del->setInt64(1, outUserId);
 
         return del->executeUpdate() > 0;

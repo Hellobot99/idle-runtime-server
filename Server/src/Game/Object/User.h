@@ -357,6 +357,11 @@ class User : public std::enable_shared_from_this<User> {
         SetCounter("DIALOG_" + std::to_string(dialogId), 1);
     }
 
+    // 튜토리얼 완료 여부: level > 0 이고 tutorial 다이얼로그(9001) 해제됨
+    bool IsTutorialComplete() const {
+        return GetLevel() > 0 && IsDialogUnlocked(9001);
+    }
+
     bool IsAchievementCompleted(int id) const {
         return completedAchievements_.count(id) > 0;
     }
