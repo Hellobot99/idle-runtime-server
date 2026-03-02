@@ -50,6 +50,6 @@ bool RoomManager::DeleteRoom(int32_t roomId) {
 
 void RoomManager::CreateRoomInternal(int32_t roomId, const std::string& title) {
     std::lock_guard<std::mutex> lock(mutex_);
-    auto room = std::make_shared<Room>(roomId, title);
+    auto room = std::make_shared<Room>(roomId, title, "", 0, 100, false);
     rooms_[roomId] = room;
 }
