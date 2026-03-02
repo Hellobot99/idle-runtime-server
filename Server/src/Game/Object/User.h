@@ -197,6 +197,7 @@ class User : public std::enable_shared_from_this<User> {
     const std::vector<int>& GetEquippedTools() const {
         return equippedTools_;
     }
+    void UnequipAllTool();
     int GetMaxToolSlots() const;  // 레벨 기반 + 툴 보너스
 
     // 툴 효과 합산 (장착된 툴 기준)
@@ -423,8 +424,8 @@ class User : public std::enable_shared_from_this<User> {
 
     int32_t roomId_ = 0;
     int32_t crewId_ = 0;
-    double crewCpsBonus_ = 0.0;      // 크루 레벨 기반 CPS 보너스 (예: 0.09 = +9%)
-    double crewCreditBonus_ = 0.0;   // 크루 레벨 기반 크레딧 보너스
+    double crewCpsBonus_ = 0.0;     // 크루 레벨 기반 CPS 보너스 (예: 0.09 = +9%)
+    double crewCreditBonus_ = 0.0;  // 크루 레벨 기반 크레딧 보너스
 
     // 보유 스킬 목록
     std::set<int> skills_;

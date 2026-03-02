@@ -75,6 +75,10 @@ bool User::UnequipTool(int toolId) {
     return true;
 }
 
+void User::UnequipAllTool() {
+    equippedTools_.clear();
+}
+
 int User::GetMaxToolSlots() const {
     int slots = BASE_TOOL_SLOTS;
 

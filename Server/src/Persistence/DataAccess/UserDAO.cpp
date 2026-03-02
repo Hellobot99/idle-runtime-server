@@ -844,6 +844,12 @@ bool UserDAO::SaveInfamyFormat(sql::Connection* con, int64_t userId, int32_t new
         pstmt3->setInt64(1, userId);
         pstmt3->executeUpdate();
 
+        // 4. user_equipped_tools: 장착 해제 (보유 툴은 유지)
+        std::unique_ptr<sql::PreparedStatement> pstmt4(
+            con->prepareStatement("DELETE FROM user_equipped_tools WHERE user_id = ?"));
+        pstmt4->setInt64(1, userId);
+        pstmt4->executeUpdate();
+
         con->commit();
         con->setAutoCommit(true);
         return true;

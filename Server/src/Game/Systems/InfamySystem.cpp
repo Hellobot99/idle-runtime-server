@@ -14,21 +14,20 @@ InfamySystem::FormatResult InfamySystem::Format(std::shared_ptr<User> user) {
 
     // 1. 조건 확인: 레벨 >= 100
     if (user->GetLevel() < FORMAT_REQUIRED_LEVEL) {
-        result.message = "Level " + std::to_string(FORMAT_REQUIRED_LEVEL) + " required. Current: " +
-                          std::to_string(user->GetLevel());
+        result.message = "Level " + std::to_string(FORMAT_REQUIRED_LEVEL) +
+                         " required. Current: " + std::to_string(user->GetLevel());
         return result;
     }
 
     // 2. 조건 확인: maxClearedId >= 7050
     if (user->GetMaxClearedId() < FORMAT_REQUIRED_CLEAR_ID) {
-        result.message = "Stage " + std::to_string(FORMAT_REQUIRED_CLEAR_ID) + " clear required. Current: " +
-                          std::to_string(user->GetMaxClearedId());
+        result.message = "Stage " + std::to_string(FORMAT_REQUIRED_CLEAR_ID) +
+                         " clear required. Current: " + std::to_string(user->GetMaxClearedId());
         return result;
     }
 
     // 3. 획득 포인트 계산: 1 + (maxClearedId - 7001) / 25
-    int64_t earnedPoints = FORMAT_BASE_POINTS +
-                            (user->GetMaxClearedId() - FORMAT_REQUIRED_CLEAR_ID) / 25;
+    int64_t earnedPoints = FORMAT_BASE_POINTS + (user->GetMaxClearedId() - FORMAT_REQUIRED_CLEAR_ID) / 25;
 
     // 4. 새 악명 레벨/포인트
     int32_t newInfamyLevel = user->GetInfamyLevel() + 1;
@@ -56,19 +55,17 @@ InfamySystem::FormatResult InfamySystem::Format(std::shared_ptr<User> user) {
     user->SetInfamyLevel(newInfamyLevel);
     user->SetInfamyPoints(newTotalPoints);
 
+    user->UnequipAllTool();
+
     // 리더보드 업데이트 (포맷 시 모든 리더보드 갱신)
     if (leaderboardManager_) {
-        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(),
-                                          newInfamyLevel, newTotalPoints);
-        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(),
-                                         user->GetLevel(), user->GetExp());
-        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(),
-                                           user->GetCredits());
+        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(), newInfamyLevel, newTotalPoints);
+        leaderboardManager_->UpdateLevel(user->GetPlayerId(), user->GetNickname(), user->GetLevel(), user->GetExp());
+        leaderboardManager_->UpdateCredits(user->GetPlayerId(), user->GetNickname(), user->GetCredits());
     }
 
     // 7. DB 저장
-    PersistenceManager::Instance().SaveInfamyFormat(
-        user->GetPlayerId(), newInfamyLevel, newTotalPoints, startLevel);
+    PersistenceManager::Instance().SaveInfamyFormat(user->GetPlayerId(), newInfamyLevel, newTotalPoints, startLevel);
 
     // 8. 결과
     result.success = true;
@@ -117,8 +114,8 @@ InfamySystem::BuySkillResult InfamySystem::BuySkill(std::shared_ptr<User> user, 
 
     // 리더보드 업데이트
     if (leaderboardManager_) {
-        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(),
-                                          user->GetInfamyLevel(), user->GetInfamyPoints());
+        leaderboardManager_->UpdateInfamy(user->GetPlayerId(), user->GetNickname(), user->GetInfamyLevel(),
+                                          user->GetInfamyPoints());
     }
 
     // 5. DB 저장
