@@ -1848,8 +1848,8 @@ void GameLogic::ProcessLeaderboard(uint32_t sessionId, int32_t type) {
     if (!leaderboardManager_) return;
 
     auto entries = leaderboardManager_->GetTopN(type, 50);
-    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId(), user->GetNickname());
-    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId(), user->GetNickname());
+    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId());
+    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId());
 
     Protocol::S_Leaderboard res;
     res.set_type(type);
