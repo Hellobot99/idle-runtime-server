@@ -1755,9 +1755,8 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
 
     std::string oldNickname = user->GetNickname();
     auto* um = userManager_.get();
-    auto* lm = leaderboardManager_.get();
     PersistenceManager::Instance().UpdateNickname(
-        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um, lm](bool success) {
+        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um](bool success) {
             if (!user) return;
 
             Protocol::S_ChangeNickname res;
@@ -1765,14 +1764,6 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
                 if (cost > 0) user->SetDia(user->GetDia() - cost);
                 user->SetNickname(newNickname);
                 um->UpdateNickname(user->GetPlayerId(), oldNickname, newNickname);
-
-                // 리더보드 닉네임 hash 업데이트 (Sorted Set member는 UID라 변경 불필요)
-                if (lm) {
-                    auto pid = user->GetPlayerId();
-                    PersistenceManager::Instance().PushAsyncTask([lm, pid, newNickname]() {
-                        lm->UpdateNickname(pid, newNickname);
-                    });
-                }
 
                 res.set_success(true);
                 res.set_new_nickname(newNickname);
@@ -1857,8 +1848,8 @@ void GameLogic::ProcessLeaderboard(uint32_t sessionId, int32_t type) {
     if (!leaderboardManager_) return;
 
     auto entries = leaderboardManager_->GetTopN(type, 50);
-    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId());
-    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId());
+    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId(), user->GetNickname());
+    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId(), user->GetNickname());
 
     Protocol::S_Leaderboard res;
     res.set_type(type);
@@ -1956,8 +1947,7 @@ void GameLogic::ProcessDialogClear(uint32_t sessionId, int32_t dialogId) {
     }
 
     user->UnlockDialog(dialogId);
-    PersistenceManager::Instance().SaveCounter(
-        user->GetPlayerId(), "DIALOG_" + std::to_string(dialogId), 1);
+    PersistenceManager::Instance().SaveCounter(user->GetPlayerId(), "DIALOG_" + std::to_string(dialogId), 1);
 
     res.set_success(true);
     user->Send(Protocol::PacketId::S_DIALOG_CLEAR, res);
@@ -2012,7 +2002,8 @@ void GameLogic::ProcessBuyCpsBoost(uint32_t sessionId, int32_t boostId) {
         return;
     }
 
-    int64_t earnedCredits = static_cast<int64_t>(user->CalculateCPS() * data->hours * 3600 * (1 + data->bonusPercent / 100.0));
+    int64_t earnedCredits =
+        static_cast<int64_t>(user->CalculateCPS() * data->hours * 3600 * (1 + data->bonusPercent / 100.0));
     user->SetDia(dia - diaCost);
     user->SetCredits(earnedCredits + user->GetCredits());
     PersistenceManager::Instance().SaveUserCreditsAndDia(user->GetPlayerId(), user->GetCredits(), user->GetDia());
