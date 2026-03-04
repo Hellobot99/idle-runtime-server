@@ -29,6 +29,7 @@ class RedisClient {
 
     // ===== Sorted Set 명령어 =====
     void ZAdd(const std::string& key, double score, const std::string& member);
+    void ZRem(const std::string& key, const std::string& member);
     int64_t ZRevRank(const std::string& key, const std::string& member);
     std::vector<std::pair<std::string, double>> ZRevRangeWithScores(const std::string& key, int start, int stop);
     double ZScore(const std::string& key, const std::string& member);

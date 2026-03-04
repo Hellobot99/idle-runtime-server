@@ -155,6 +155,21 @@ void RedisClient::ZAdd(const std::string& key, double score, const std::string& 
     pool.Return(ctx);
 }
 
+void RedisClient::ZRem(const std::string& key, const std::string& member) {
+    auto& pool = RedisConnectionPool::Instance();
+    auto* ctx = pool.Borrow();
+    if (!ctx) return;
+
+    redisReply* reply = (redisReply*)redisCommand(ctx, "ZREM %s %s", key.c_str(), member.c_str());
+    if (reply) {
+        freeReplyObject(reply);
+    } else {
+        std::cerr << "[Redis] ZREM Failed" << std::endl;
+    }
+
+    pool.Return(ctx);
+}
+
 int64_t RedisClient::ZRevRank(const std::string& key, const std::string& member) {
     auto& pool = RedisConnectionPool::Instance();
     auto* ctx = pool.Borrow();

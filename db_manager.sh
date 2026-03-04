@@ -195,7 +195,7 @@ function view_balance_logs() {
 # [기능 9] 전체 초기화 (WIPE)
 # ==========================================
 function truncate_all() {
-    echo -e "\n${RED}!!! 경고 !!! 모든 데이터가 삭제됩니다.${NC}"
+    echo -e "\n${RED}!!! 경고 !!! DB 및 Redis 모든 데이터가 삭제됩니다.${NC}"
     read -p "정말 초기화 하시겠습니까? (type 'yes'): " confirm
     if [[ "$confirm" != "yes" ]]; then echo "취소."; return; fi
 
@@ -207,7 +207,10 @@ function truncate_all() {
     SQL="${SQL} SET FOREIGN_KEY_CHECKS = 1;"
 
     run_sql "$SQL"
-    echo -e "${GREEN}✨ 모든 데이터 초기화 완료.${NC}"
+    echo -e "${GREEN}✨ DB 초기화 완료.${NC}"
+
+    docker exec server_redis_1 redis-cli FLUSHALL
+    echo -e "${GREEN}✨ Redis 초기화 완료.${NC}"
 }
 
 # ==========================================

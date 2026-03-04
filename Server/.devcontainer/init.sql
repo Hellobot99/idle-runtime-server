@@ -7,7 +7,7 @@ USE game_db;
 -- 1. 유저 테이블 (기본 정보 + 성장/재화 통합)
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL DEFAULT 'Unknown',
+    username VARCHAR(50) NOT NULL DEFAULT 'Unknown' UNIQUE,
     credits BIGINT DEFAULT 1000,
     dia BIGINT DEFAULT 0,
     level INT DEFAULT 0,

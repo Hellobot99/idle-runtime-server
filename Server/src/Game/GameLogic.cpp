@@ -1755,8 +1755,9 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
 
     std::string oldNickname = user->GetNickname();
     auto* um = userManager_.get();
+    auto* lm = leaderboardManager_.get();
     PersistenceManager::Instance().UpdateNickname(
-        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um](bool success) {
+        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um, lm](bool success) {
             if (!user) return;
 
             Protocol::S_ChangeNickname res;
@@ -1764,6 +1765,14 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
                 if (cost > 0) user->SetDia(user->GetDia() - cost);
                 user->SetNickname(newNickname);
                 um->UpdateNickname(user->GetPlayerId(), oldNickname, newNickname);
+
+                // 리더보드 닉네임 hash 업데이트 (Sorted Set member는 UID라 변경 불필요)
+                if (lm) {
+                    auto pid = user->GetPlayerId();
+                    PersistenceManager::Instance().PushAsyncTask([lm, pid, newNickname]() {
+                        lm->UpdateNickname(pid, newNickname);
+                    });
+                }
 
                 res.set_success(true);
                 res.set_new_nickname(newNickname);
@@ -1848,8 +1857,8 @@ void GameLogic::ProcessLeaderboard(uint32_t sessionId, int32_t type) {
     if (!leaderboardManager_) return;
 
     auto entries = leaderboardManager_->GetTopN(type, 50);
-    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId(), user->GetNickname());
-    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId(), user->GetNickname());
+    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId());
+    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId());
 
     Protocol::S_Leaderboard res;
     res.set_type(type);

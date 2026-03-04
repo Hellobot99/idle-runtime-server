@@ -45,6 +45,13 @@ DEALLOCATE PREPARE stmt;
 -- 1-2. username 컬럼 속성 확실하게 맞추기
 ALTER TABLE users MODIFY username VARCHAR(50) NOT NULL DEFAULT 'Unknown';
 
+-- 1-2a. username UNIQUE 제약 추가 (닉네임 중복 방지) [NEW]
+SET @exist_uk_username := (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_name = 'uk_username' AND table_name = 'users' AND table_schema = '$DB_NAME');
+SET @sql_uk_username := IF(@exist_uk_username = 0, 'ALTER TABLE users ADD UNIQUE KEY uk_username (username)', 'SELECT "uk_username already exists"');
+PREPARE stmt FROM @sql_uk_username;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
 -- 1-3. crew_id 컬럼 추가 (없으면 추가)
 SET @exist_crew := (SELECT COUNT(*) FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'crew_id' AND table_schema = '$DB_NAME');
 SET @sql_crew := IF(@exist_crew = 0, 'ALTER TABLE users ADD COLUMN crew_id INT DEFAULT 0', 'SELECT "crew_id already exists"');
