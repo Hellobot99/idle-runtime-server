@@ -13,13 +13,7 @@ echo "========================================================"
 echo "🛠️  Updating Database Schema on host '$DB_HOST'..."
 echo "========================================================"
 
-if ! command -v mysql &> /dev/null; then
-    echo "❌ Error: 'mysql' command not found."
-    echo "   Run 'sudo apt-get update && sudo apt-get install default-mysql-client -y' to install it."
-    exit 1
-fi
-
-mysql -h $DB_HOST -u$DB_USER -p$DB_PASS $DB_NAME <<EOF
+docker exec -i server_db_1 mysql -u$DB_USER -p$DB_PASS $DB_NAME <<EOF
 
 -- [0] users 테이블 생성 (없으면 만들기)
 CREATE TABLE IF NOT EXISTS users (
