@@ -34,8 +34,7 @@ class LeaderboardManager {
 
     void UpdateLevel(int64_t playerId, const std::string& nickname, int32_t level, int64_t exp) {
         if (!redis_ || !redis_->IsConnected()) return;
-        double score = static_cast<double>(level) * 1000000.0 + static_cast<double>(exp);
-        redis_->ZAdd(KeyForType(0), score, std::to_string(playerId));
+        redis_->ZAdd(KeyForType(0), static_cast<double>(level), std::to_string(playerId));
         redis_->HSet(KeyNicknames(), std::to_string(playerId), nickname);
     }
 
