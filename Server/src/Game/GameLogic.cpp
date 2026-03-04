@@ -1755,8 +1755,9 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
 
     std::string oldNickname = user->GetNickname();
     auto* um = userManager_.get();
+    auto* lm = leaderboardManager_.get();
     PersistenceManager::Instance().UpdateNickname(
-        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um](bool success) {
+        user->GetPlayerId(), newNickname, [user, newNickname, oldNickname, cost, um, lm](bool success) {
             if (!user) return;
 
             Protocol::S_ChangeNickname res;
@@ -1764,6 +1765,17 @@ void GameLogic::ProcessChangeNickname(uint32_t sessionId, const std::string& new
                 if (cost > 0) user->SetDia(user->GetDia() - cost);
                 user->SetNickname(newNickname);
                 um->UpdateNickname(user->GetPlayerId(), oldNickname, newNickname);
+
+                if (lm) {
+                    auto pid = user->GetPlayerId();
+                    auto level = user->GetLevel();
+                    auto credits = user->GetCredits();
+                    auto infamyLevel = user->GetInfamyLevel();
+                    auto infamyPoints = user->GetInfamyPoints();
+                    PersistenceManager::Instance().PushAsyncTask([lm, pid, oldNickname, newNickname, level, credits, infamyLevel, infamyPoints]() {
+                        lm->RenamePlayer(pid, oldNickname, newNickname, level, credits, infamyLevel, infamyPoints);
+                    });
+                }
 
                 res.set_success(true);
                 res.set_new_nickname(newNickname);
@@ -1848,8 +1860,8 @@ void GameLogic::ProcessLeaderboard(uint32_t sessionId, int32_t type) {
     if (!leaderboardManager_) return;
 
     auto entries = leaderboardManager_->GetTopN(type, 50);
-    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId());
-    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId());
+    int32_t myRank = leaderboardManager_->GetRank(type, user->GetPlayerId(), user->GetNickname());
+    int64_t myScore = leaderboardManager_->GetScore(type, user->GetPlayerId(), user->GetNickname());
 
     Protocol::S_Leaderboard res;
     res.set_type(type);
