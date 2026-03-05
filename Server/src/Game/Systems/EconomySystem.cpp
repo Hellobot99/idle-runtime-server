@@ -305,8 +305,8 @@ EconomySystem::ManualClickResult EconomySystem::ProcessManualClickBatch(std::sha
         return result;
     }
 
-    // 검증: 5초 동안 최대 50회 (초당 10회)
-    const int32_t MAX_CLICKS_PER_5SEC = 50;
+    // 검증: 5초 동안 최대 150회 (초당 30회)
+    const int32_t MAX_CLICKS_PER_5SEC = 150;
 
     if (clickCount <= 0) {
         result.message = "Invalid click count";
