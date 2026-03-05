@@ -168,23 +168,55 @@ function modify_user() {
 # ==========================================
 function view_balance_logs() {
     echo ""
-    echo "1. 최근 레벨업 로그 (20건)"
-    echo "2. 밸런스 경고 로그 (캡/스케일링)"
+    echo "1. 최근 레벨업 로그"
+    echo "2. 밸런스 경고 로그"
     echo "3. 유저별 레벨업 내역"
+    echo "4. 툴 거래 로그"
+    echo "5. 메가코프 클리어 로그"
+    echo "6. 크레딧 추이 로그"
+    echo "7. CPS 계산 로그"
+    echo "8. 유저별 전체 로그"
     read -p "선택: " log_choice
+    read -p "조회 건수 (기본 20): " log_limit
+    log_limit=${log_limit:-20}
 
     case $log_choice in
         1)
-            run_sql "SELECT user_id, old_level, new_level, total_exp, current_cps, created_at FROM player_levelup_log ORDER BY created_at DESC LIMIT 20;"
+            run_sql "SELECT user_id, old_level, new_level, total_exp, current_cps, created_at FROM player_levelup_log ORDER BY created_at DESC LIMIT $log_limit;"
             ;;
         2)
-            run_sql "SELECT user_id, player_level, warning_type, original_value, capped_value, created_at FROM balance_warning_log ORDER BY created_at DESC LIMIT 20;"
+            run_sql "SELECT user_id, player_level, warning_type, original_value, capped_value, created_at FROM balance_warning_log ORDER BY created_at DESC LIMIT $log_limit;"
             ;;
         3)
             list_users
             echo ""
             read -p "유저 닉네임: " target_name
-            run_sql "SELECT old_level, new_level, total_exp, current_cps, created_at FROM player_levelup_log WHERE user_id=(SELECT id FROM users WHERE username='$target_name') ORDER BY created_at DESC LIMIT 20;"
+            run_sql "SELECT old_level, new_level, total_exp, current_cps, created_at FROM player_levelup_log WHERE user_id=(SELECT id FROM users WHERE username='$target_name') ORDER BY created_at DESC LIMIT $log_limit;"
+            ;;
+        4)
+            run_sql "SELECT user_id, player_level, tool_id, tool_grade, transaction_type, price, drop_source, user_credits_after, created_at FROM tool_transaction_log ORDER BY created_at DESC LIMIT $log_limit;"
+            ;;
+        5)
+            run_sql "SELECT user_id, player_level, stage_id, stage_tier, clear_time_seconds, player_dps, reward_credits, reward_cps, created_at FROM megacorp_clear_log ORDER BY created_at DESC LIMIT $log_limit;"
+            ;;
+        6)
+            run_sql "SELECT user_id, player_level, total_credits, credits_earned_1h, current_cps, playtime_hours, created_at FROM credit_tracking_log ORDER BY created_at DESC LIMIT $log_limit;"
+            ;;
+        7)
+            run_sql "SELECT user_id, player_level, base_cps, final_cps, skill_multiplier, equipped_tools, created_at FROM balance_cps_log ORDER BY created_at DESC LIMIT $log_limit;"
+            ;;
+        8)
+            list_users
+            echo ""
+            read -p "유저 닉네임: " target_name
+            echo -e "\n${CYAN}-- 레벨업 --${NC}"
+            run_sql "SELECT old_level, new_level, current_cps, created_at FROM player_levelup_log WHERE user_id=(SELECT id FROM users WHERE username='$target_name') ORDER BY created_at DESC LIMIT $log_limit;"
+            echo -e "\n${CYAN}-- 툴 거래 --${NC}"
+            run_sql "SELECT tool_id, tool_grade, transaction_type, price, created_at FROM tool_transaction_log WHERE user_id=(SELECT id FROM users WHERE username='$target_name') ORDER BY created_at DESC LIMIT $log_limit;"
+            echo -e "\n${CYAN}-- 메가코프 클리어 --${NC}"
+            run_sql "SELECT stage_id, stage_tier, clear_time_seconds, reward_credits, created_at FROM megacorp_clear_log WHERE user_id=(SELECT id FROM users WHERE username='$target_name') ORDER BY created_at DESC LIMIT $log_limit;"
+            echo -e "\n${CYAN}-- 크레딧 추이 --${NC}"
+            run_sql "SELECT total_credits, current_cps, playtime_hours, created_at FROM credit_tracking_log WHERE user_id=(SELECT id FROM users WHERE username='$target_name') ORDER BY created_at DESC LIMIT $log_limit;"
             ;;
         *)
             echo "취소." ;;
