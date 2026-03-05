@@ -2027,4 +2027,13 @@ void GameLogic::ProcessBuyCpsBoost(uint32_t sessionId, int32_t boostId) {
     res.set_remain_dia(dia - diaCost);
     res.set_message("크레딧 구매 성공");
     user->Send(Protocol::PacketId::S_BUY_CPS_BOOST, res);
+
+    // goodsForSync 갱신: 절댓값 S_UPDATE_GOODS로 클라이언트 베이스라인 동기화
+    Protocol::S_UpdateGoods syncPkt;
+    syncPkt.set_current_credits(user->GetCredits());
+    syncPkt.set_current_dia(user->GetDia());
+    syncPkt.set_current_exp(user->GetExp());
+    syncPkt.set_current_level(user->GetLevel());
+    syncPkt.set_is_delta(false);
+    user->Send(Protocol::PacketId::S_UPDATE_GOODS, syncPkt);
 }
