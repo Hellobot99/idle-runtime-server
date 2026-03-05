@@ -85,5 +85,5 @@ class MegaCorpSystem {
     SocialSystem* socialSystem_ = nullptr;
 
     // 시간 제한 상수 (초)
-    static constexpr int32_t TIME_LIMIT_SECONDS = 60;
+    static constexpr int32_t TIME_LIMIT_SECONDS = 20;
 };

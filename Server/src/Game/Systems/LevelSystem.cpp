@@ -39,7 +39,7 @@ bool LevelSystem::TryLevelUp(std::shared_ptr<User> user) {
     }
 
     // 필요한 누적 경험치와 비교
-    if (currentExp >= nextLevelData->totalExp) {
+    if (currentExp >= nextLevelData->requiredExp) {
         // 레벨업!
         ProcessLevelUp(user, nextLevel, nextLevelData);
         return true;  // 연속 레벨업을 위해 true 반환
