@@ -130,14 +130,23 @@ MegaCorpSystem::ClearResult MegaCorpSystem::ClearStage(std::shared_ptr<User> use
     user->SetMegaCorpEntryTime(0);  // 입장 시간 초기화
     user->SetCurrentStageId(nextStageId);
 
+    double deltaCreditPerSec = 0.0;
     if (isFirstClear) {
         user->SetMaxClearedId(stageId);
-        user->AddCreditPerSec(stageData->creditPerSec);
+
+        // 대체 방식: 이전 최고 스테이지의 creditPerSec를 빼고 새 스테이지의 creditPerSec로 교체
+        double oldCreditPerSec = 0.0;
+        if (maxClearedId > 0) {
+            const MegaCorpData* prevData = DataManager::Instance().GetMegaCorp(maxClearedId);
+            if (prevData) oldCreditPerSec = prevData->creditPerSec;
+        }
+        deltaCreditPerSec = stageData->creditPerSec - oldCreditPerSec;
+        user->AddCreditPerSec(deltaCreditPerSec);
     }
 
     // 10. DB 저장
     PersistenceManager::Instance().SaveMegaCorpClear(user->GetPlayerId(), stageId, nextStageId,
-                                                     isFirstClear ? stageData->creditPerSec : 0.0);
+                                                     deltaCreditPerSec);
 
     // 11. 보상 지급 (REWARD_BOSS_CREDIT_PER 툴 효과 적용)
     int64_t rewardCredit = 0;
