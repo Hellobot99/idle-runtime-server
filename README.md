@@ -8,19 +8,52 @@ boost.asio 기반 방치형(Idle) 멀티플레이 게임 서버입니다. 2인 �
 ## 기술 스택
 - C++, boost.asio (네트워크)
 - Protocol Buffers (패킷 직렬화)
-- MySQL (영속 데이터), Redis (캐시/Pub-Sub)
+- MySQL (영속 데이터), Redis (캐시, 리더보드용 Sorted Set)
 - Docker / Docker Compose (배포)
 - GitHub Actions (서버 빌드 CI)
+
+## 스레드 구조 — Command 패턴으로 게임 로직을 한 스레드에 몰아넣기
+```
+IO 스레드 풀(N개)  →  Command 큐(ThreadSafe)  →  GameLogic 스레드(1개)  →  Task 큐  →  DB 워커 풀(N개)
+ accept/read/write     요청을 Command 객체로       Command 순차 실행         MySQL/Redis 처리
+                        만들어 큐에 적재             (User 상태 변경 등)
+```
+네트워크 I/O는 여러 스레드가 처리하지만, 실제 게임 상태를 바꾸는 로직(Command::Execute)은
+**전부 GameLogic 스레드 하나에서 순차 실행**한다. 여러 스레드가 유저 상태를 동시에
+건드릴 일이 아예 없어서 락 없이도 레이스 컨디션을 원천 차단하는 구조 — C++
+IOCP/csharp-zone-mmo-server 프로젝트가 세션별/존별 뮤텍스로 동시성을 제어하는 것과는
+다른 접근이다. DB 저장은 Redis에 즉시 쓰고 MySQL은 워커 스레드가 비동기로 따라가는
+Write-Through 캐싱 구조.
+
+아키텍처 전체(요청-응답 흐름, 폴더 구조, 설계 패턴 표 등)는
+[`Server/docs/architecture.md`](Server/docs/architecture.md)에 더 자세히 정리돼 있다.
+
+## 게임 시스템
+방치형 게임 특유의 시스템을 서버 권위(server-authoritative)로 구현했다.
+
+| 시스템 | 역할 |
+|---|---|
+| EconomySystem | 크레딧/인컴 자동 지급 |
+| GrowthSystem | 하드웨어(CPU/RAM/Network) 업그레이드 |
+| LevelSystem | 레벨/경험치 |
+| MegaCorpSystem | 보스전(스테이지) |
+| InfamySystem | 악명/신분 세탁 |
+| DailyDungeonSystem | 일일 던전 |
+| SocialSystem | 친구/팔로우 |
+| WorldEventSystem | 월드 이벤트 |
+| AchievementSystem | 업적 |
+| LeaderboardManager | 리더보드 (Redis Sorted Set) |
 
 ## 구성
 ```
 Server/
- ├─ src/Network      Server, ClientSession, PacketHandler, Command
- ├─ src/Game         GameLogic, DataManager
- ├─ src/Persistence  DBConnectionPool(MySQL), RedisConnectionPool/RedisPubSub,
- │                    PersistenceManager, RateLimiter
- ├─ src/Auth         GoogleAuthHelper
- └─ src/Logging      LogManager
+ ├─ src/Network      Server, ClientSession, PacketHandler, Command (40+ 커맨드 클래스)
+ ├─ src/Game         GameLogic, DataManager, Object(User 등), Systems(위 10개)
+ ├─ src/Persistence  DBConnectionPool(MySQL), RedisClient, PersistenceManager, DAO
+ ├─ src/Auth         GoogleAuthHelper (구글 OAuth 로그인)
+ ├─ src/Logging      LogManager
+ ├─ docs/            architecture.md
+ └─ LoadTest/        부하테스트 도구 (아래 참고)
 Common/Proto/         서버·클라 공용 패킷 정의(.proto)
 ```
 
@@ -62,6 +95,24 @@ chmod +x run_server.sh
 ```bash
 make proto
 ```
+
+## 부하테스트 도구
+`Server/LoadTest`에 C# 기반 부하테스트 클라이언트가 있다. 램프업(점진적 접속),
+5초마다 실시간 통계 출력, 종료 시 최종 리포트를 지원하고, 시나리오를 나눠서
+접속 패턴 자체를 다르게 시뮬레이션한다.
+
+| 시나리오 | 내용 |
+|---|---|
+| `normal` (기본) | 일반적인 플레이 패턴 |
+| `login-storm` | 짧은 시간에 로그인이 몰리는 상황 (오픈/이벤트 직후 가정) |
+| `social` | 친구/소셜 기능 위주 트래픽 |
+
+```bash
+cd Server/LoadTest
+dotnet run -- --host <서버IP> --port 7777 --clients 100 --ramp-up 10 --duration 60 --scenario normal
+```
+※ 실제로 돌려서 얻은 결과(수치)는 아직 이 문서에 정리하지 않았다 — 배포 환경에
+재현 가능한 형태로 돌린 뒤 추가할 예정.
 
 ## 참고
 - Unity 클라이언트를 포함한 원본 팀 프로젝트는
