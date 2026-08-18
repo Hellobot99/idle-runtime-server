@@ -52,7 +52,7 @@ Server/
  ├─ src/Persistence  DBConnectionPool(MySQL), RedisClient, PersistenceManager, DAO
  ├─ src/Auth         GoogleAuthHelper (구글 OAuth 로그인)
  ├─ src/Logging      LogManager
- ├─ docs/            architecture.md
+ ├─ docs/            architecture.md, optimization/(부하테스트 최적화 기록)
  └─ LoadTest/        부하테스트 도구 (아래 참고)
 Common/Proto/         서버·클라 공용 패킷 정의(.proto)
 ```
@@ -65,7 +65,7 @@ Common/Proto/         서버·클라 공용 패킷 정의(.proto)
 ## 2. 프로젝트 설치
 
 ```bash
-git clone git@github.com:Hellobot99/Idle-Runtime-Server.git
+git clone git@github.com:Hellobot99/idle-runtime-server.git
 ```
 
 ## 3. 서버 실행
@@ -111,8 +111,11 @@ make proto
 cd Server/LoadTest
 dotnet run -- --host <서버IP> --port 7777 --clients 100 --ramp-up 10 --duration 60 --scenario normal
 ```
-※ 실제로 돌려서 얻은 결과(수치)는 아직 이 문서에 정리하지 않았다 — 배포 환경에
-재현 가능한 형태로 돌린 뒤 추가할 예정.
+AWS EC2 t3.small에 실제로 배포해서 4000 CCU까지 돌렸다. 로그인 폭주 시나리오에서
+DB 풀 튜닝 → 캐싱(L1/Redis) → 스레드 튜닝까지 12단계로 최적화(Login 평균
+3,931ms → 605ms, **-85%**)한 과정과, 일반 플레이 시나리오에서 IOCP 프로젝트와
+동일한 Nagle/TCP_NODELAY 버그를 발견해 고친 기록(특정 액션 -83%)을
+[LOADTEST.md](LOADTEST.md)에 정리했다.
 
 ## 참고
 - Unity 클라이언트를 포함한 원본 팀 프로젝트는
