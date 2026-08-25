@@ -112,10 +112,10 @@ cd Server/LoadTest
 dotnet run -- --host <서버IP> --port 7777 --clients 100 --ramp-up 10 --duration 60 --scenario normal
 ```
 AWS EC2 t3.small에 실제로 배포해서 4000 CCU까지 돌렸다. 로그인 폭주 시나리오에서
-DB 풀 튜닝 → 캐싱(L1/Redis) → 스레드 튜닝까지 12단계로 최적화(Login 평균
-3,931ms → 605ms, **-85%**)한 과정과, 일반 플레이 시나리오에서 IOCP 프로젝트와
-동일한 Nagle/TCP_NODELAY 버그를 발견해 고친 기록(특정 액션 -83%)을
-[LOADTEST.md](LOADTEST.md)에 정리했다.
+DB 풀 튜닝, 캐싱(L1/Redis), 스레드 튜닝을 거쳐 12단계로 최적화한 과정(Login 평균
+3,931ms → 605ms, **-85%**)과, 일반 플레이 시나리오에서 IOCP 프로젝트와 동일한
+Nagle/TCP_NODELAY 버그를 발견해 고친 기록(특정 액션 -83%)을 [LOADTEST.md](LOADTEST.md)에
+정리했다.
 
 ## 참고
 - Unity 클라이언트를 포함한 원본 팀 프로젝트는
